@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -30,150 +30,150 @@ class GFXPalette;
 namespace Direct3D {
 
 struct BucketSurface {
-   Int32 widthHeight;  // width << 16 | height
-   Int32  lastUsed;
-   
-   IDirectDrawSurface2* pSurface;
-   IDirect3DTexture2*   pTexture;
+	Int32 widthHeight;  // width << 16 | height
+	Int32  lastUsed;
+
+	IDirectDrawSurface2* pSurface;
+	IDirect3DTexture2*   pTexture;
 };
 
 struct TextureCacheEntry {
-   DWORD key;
+	DWORD key;
 
-   D3DTEXTUREHANDLE     d3dTexHandle;
-   IDirectDrawSurface2* pSurface;
-   IDirect3DTexture2*   pTexture;
-   
-   Munger* pCreator;
+	D3DTEXTUREHANDLE     d3dTexHandle;
+	IDirectDrawSurface2* pSurface;
+	IDirect3DTexture2*   pTexture;
 
-   Int16 width;
-   Int16 height;
-   Int32 mipLevels;  
+	Munger* pCreator;
 
-   TextureCacheEntry* freeLink;
-   TextureCacheEntry* cacheNext;
-   TextureCacheEntry* cachePrev;
-   TextureCacheEntry* ageNext;
-   TextureCacheEntry* agePrev;
+	Int16 width;
+	Int16 height;
+	Int32 mipLevels;
+
+	TextureCacheEntry* freeLink;
+	TextureCacheEntry* cacheNext;
+	TextureCacheEntry* cachePrev;
+	TextureCacheEntry* ageNext;
+	TextureCacheEntry* agePrev;
 
 #ifdef DEBUG
-   Int32 frameU;
-   Int32 cardSize;
+	Int32 frameU;
+	Int32 cardSize;
 #endif
 
-   ~TextureCacheEntry() { AssertWarn(pSurface == NULL && pTexture == NULL,
-                                                "Error, deleting loaded texture!"); }
+	~TextureCacheEntry() { AssertWarn(pSurface == NULL && pTexture == NULL,
+																"Error, deleting loaded texture!"); }
 };
 
 class Surface;
 
 class TextureCache {
   private:
-   enum { hashTableSize = 256 };
+	enum { hashTableSize = 256 };
 
-   // Translators for downloading textures
-   TextureTranslator* pTexTranslator;
-   
-   // Current Palettes
-   GFXPalette*         pPalette;
-   IDirectDrawPalette* pDDPalette;
+	// Translators for downloading textures
+	TextureTranslator* pTexTranslator;
 
-   // don't touch!
-   const Int32        numCacheEntries;
-   TextureCacheEntry* allocArray;
-   
-   // Free list sentry
-   TextureCacheEntry freeList;
+	// Current Palettes
+	GFXPalette*         pPalette;
+	IDirectDrawPalette* pDDPalette;
 
-   // Currently loaded textures
-   TextureCacheEntry ageList;
-   TextureCacheEntry ageTail;
+	// don't touch!
+	const Int32        numCacheEntries;
+	TextureCacheEntry* allocArray;
 
-   TextureCacheEntry**  hashTable;
-   TextureCacheEntry*   pCurrentTexture;
+	// Free list sentry
+	TextureCacheEntry freeList;
 
-   // Bucket Surface Textures...
-   //
-   static int    sm_numBucketEntries;
-   int           m_bucketTime;
-   BucketSurface m_sysmemCache[4][256];
+	// Currently loaded textures
+	TextureCacheEntry ageList;
+	TextureCacheEntry ageTail;
 
-   TextureCacheEntry* getFreeEntry();
-   void               unloadEntry(TextureCacheEntry* io_pTex);
-   void               releaseEntry(TextureCacheEntry* io_pTrash);
+	TextureCacheEntry**  hashTable;
+	TextureCacheEntry*   pCurrentTexture;
 
-   void   placeInCache(TextureCacheEntry* io_pEntry);
-   void   removeFromCache(TextureCacheEntry* io_pRemove);
-   void   makeCurrentEntry(TextureCacheEntry* io_pCurrent);
-   UInt16 hashEntry(const TextureCacheEntry* in_pEntry) const;
-   UInt16 hashKey(const DWORD in_key) const;
-   bool   texturesRemainingInCache() const;
+	// Bucket Surface Textures...
+	//
+	static int    sm_numBucketEntries;
+	int           m_bucketTime;
+	BucketSurface m_sysmemCache[4][256];
 
-   // Private download functions
-   //
-   bool getD3DTexture(const Surface*        io_pSurface,
-                              DDSURFACEDESC*        io_pDDSD,
-                              IDirectDrawSurface2** out_ppDDSurface2,
-                              IDirect3DTexture2**   out_ppD3DTexture2,
-                              const bool            in_unloadIfFailed);
-   bool getBucketTexture(const Surface*        in_pSurface,
-                                 Munger*             io_pMunger,
-                                 DDSURFACEDESC*        in_pDDSD,
-                                 IDirectDrawSurface2** out_ppDDSurface2,
-                                 IDirect3DTexture2**   out_ppD3DTexture2,
-                                 int                   in_type);
-   
-   void scavengeTextureEntry(const Surface*      in_pSurface,
-                                     TextureCacheEntry*& out_pEntry,
-                                     Munger*             io_pMunger,
-                                     DDSURFACEDESC*      io_pDDSD);
-   void _bmDownload(GFXSurface*      io_pSurf,
-                            const GFXBitmap* io_pTexture,
-                            const DWORD      in_key,
-                            TextureMunger*   io_pMunger);
-   void _bmDownload(GFXSurface*            io_pSurf,
-                            const GFXCacheCallback in_cb,
-                            const GFXTextureHandle in_texHandle,
-                            const Int32            in_size,
-                            const DWORD            in_key,
-                            TextureMunger*         io_pMunger);
+	TextureCacheEntry* getFreeEntry();
+	void               unloadEntry(TextureCacheEntry* io_pTex);
+	void               releaseEntry(TextureCacheEntry* io_pTrash);
+
+	void   placeInCache(TextureCacheEntry* io_pEntry);
+	void   removeFromCache(TextureCacheEntry* io_pRemove);
+	void   makeCurrentEntry(TextureCacheEntry* io_pCurrent);
+	UInt16 hashEntry(const TextureCacheEntry* in_pEntry) const;
+	UInt16 hashKey(const DWORD in_key) const;
+	bool   texturesRemainingInCache() const;
+
+	// Private download functions
+	//
+	bool getD3DTexture(const Surface*        io_pSurface,
+										DDSURFACEDESC*        io_pDDSD,
+										IDirectDrawSurface2** out_ppDDSurface2,
+										IDirect3DTexture2**   out_ppD3DTexture2,
+										const bool            in_unloadIfFailed);
+	bool getBucketTexture(const Surface*        in_pSurface,
+											Munger*             io_pMunger,
+											DDSURFACEDESC*        in_pDDSD,
+											IDirectDrawSurface2** out_ppDDSurface2,
+											IDirect3DTexture2**   out_ppD3DTexture2,
+											int                   in_type);
+
+	void scavengeTextureEntry(const Surface*      in_pSurface,
+												 TextureCacheEntry*& out_pEntry,
+												 Munger*             io_pMunger,
+												 DDSURFACEDESC*      io_pDDSD);
+	void _bmDownload(GFXSurface*      io_pSurf,
+									 const GFXBitmap* io_pTexture,
+									 const DWORD      in_key,
+									 TextureMunger*   io_pMunger);
+	void _bmDownload(GFXSurface*            io_pSurf,
+									 const GFXCacheCallback in_cb,
+									 const GFXTextureHandle in_texHandle,
+									 const Int32            in_size,
+									 const DWORD            in_key,
+									 TextureMunger*         io_pMunger);
   public:
-   Int32 frameU;
+	Int32 frameU;
 
-   void setPalette(GFXPalette*         pGFXPalette,
-                           IDirectDrawPalette* pDDPalette);
+	void setPalette(GFXPalette*         pGFXPalette,
+									IDirectDrawPalette* pDDPalette);
 
-   void downloadBitmap(GFXSurface*            io_pSurface,
-                               const GFXCacheCallback in_cb,
-                               const GFXTextureHandle in_texHandle,
-                               const Int32            in_size,
-                               const DWORD            in_key);
-   void downloadBitmap(GFXSurface*      io_pSurf,
-                               const GFXBitmap* io_pTexture,
-                               const DWORD      in_key);
-   void downloadAlphaBitmap(GFXSurface*      io_pSurf,
-                                    const GFXBitmap* io_pTexture,
-                                    const DWORD      in_key);
-   void downloadTransparentBitmap(GFXSurface*      io_pSurf,
-                                          const GFXBitmap* io_pTexture,
-                                          const DWORD      in_key);
-   void downloadLightMap(GFXSurface*        io_pSurf,
-                                 const GFXLightMap* in_pLightMap,
-                                 const DWORD        in_key);
+	void downloadBitmap(GFXSurface*            io_pSurface,
+										 const GFXCacheCallback in_cb,
+										 const GFXTextureHandle in_texHandle,
+										 const Int32            in_size,
+										 const DWORD            in_key);
+	void downloadBitmap(GFXSurface*      io_pSurf,
+										 const GFXBitmap* io_pTexture,
+										 const DWORD      in_key);
+	void downloadAlphaBitmap(GFXSurface*      io_pSurf,
+												const GFXBitmap* io_pTexture,
+												const DWORD      in_key);
+	void downloadTransparentBitmap(GFXSurface*      io_pSurf,
+														const GFXBitmap* io_pTexture,
+														const DWORD      in_key);
+	void downloadLightMap(GFXSurface*        io_pSurf,
+											const GFXLightMap* in_pLightMap,
+											const DWORD        in_key);
 
-   bool setCurrentTexture(const DWORD in_key);
-   void activateCurrentTexture(GFXSurface* io_pSurface);
-   void flagCurrentForRecache();
+	bool setCurrentTexture(const DWORD in_key);
+	void activateCurrentTexture(GFXSurface* io_pSurface);
+	void flagCurrentForRecache();
 
-   void unloadOldestTexture();
+	void unloadOldestTexture();
 
-   void flush();
+	void flush();
 
-   TextureCache(const Int32        in_numEntries,
-                           TextureTranslator* in_pTexTranslator);
-   ~TextureCache();
+	TextureCache(const Int32        in_numEntries,
+									TextureTranslator* in_pTexTranslator);
+	~TextureCache();
 
-   UInt8* pCallBackBuffer;
+	UInt8* pCallBackBuffer;
 };
 
 

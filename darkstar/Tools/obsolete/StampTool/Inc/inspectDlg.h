@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -21,21 +21,21 @@ typedef LSTerrainStamp::TextureType TextureInfo;
 
 
 #include "GridWindow.h"
-class GridWindow;      
+class GridWindow;
 
 
 class InspectDlg : public GWDialog
 {
 private:
-   GridWindow  *parent;
+	GridWindow  *parent;
 
 public:
-   InspectDlg(GridWindow *parent);
+	InspectDlg(GridWindow *parent);
 
-   void onCommand(int id, HWND hwndCtl, UINT codeNotify);
-   void updateView();
-   void onApplyTile();
-   void onApplyStamp();
+	void onCommand(int id, HWND hwndCtl, UINT codeNotify);
+	void updateView();
+	void onApplyTile();
+	void onApplyStamp();
 };
 
 #endif //_INSPECTDLG_H_

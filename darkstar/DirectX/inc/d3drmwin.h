@@ -30,18 +30,18 @@ WIN_TYPES(IDirect3DRMWinDevice, DIRECT3DRMWINDEVICE);
 
 DECLARE_INTERFACE_(IDirect3DRMWinDevice, IDirect3DRMObject)
 {
-    IUNKNOWN_METHODS(PURE);
-    IDIRECT3DRMOBJECT_METHODS(PURE);
+	 IUNKNOWN_METHODS(PURE);
+	 IDIRECT3DRMOBJECT_METHODS(PURE);
 
-    /*
-     * IDirect3DRMWinDevice methods
-     */
+	 /*
+	  * IDirect3DRMWinDevice methods
+	  */
 
-    /* Repaint the window with the last frame which was rendered. */
-    STDMETHOD(HandlePaint)(THIS_ HDC hdc) PURE;
+	 /* Repaint the window with the last frame which was rendered. */
+	 STDMETHOD(HandlePaint)(THIS_ HDC hdc) PURE;
 
-    /* Respond to a WM_ACTIVATE message. */
-    STDMETHOD(HandleActivate)(THIS_ WORD wparam) PURE;
+	 /* Respond to a WM_ACTIVATE message. */
+	 STDMETHOD(HandleActivate)(THIS_ WORD wparam) PURE;
 };
 
 

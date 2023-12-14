@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -114,7 +114,7 @@ void bindFunctions( HINSTANCE hDll )
 	fp_getprotobynumber = (typ_fp_getprotobynumber) GetProcAddress(hDll, "getprotobynumber");
 	fp_getprotobyname = (typ_fp_getprotobyname) GetProcAddress(hDll, "getprotobyname");
 	fp___WSAFDIsSet = (typ_fp___WSAFDIsSet) GetProcAddress(hDll, "__WSAFDIsSet");
-}   
+}
 
 
 
@@ -197,7 +197,7 @@ int PASCAL FAR recv (SOCKET s, char FAR * buf, int len, int flags)
 int PASCAL FAR recvfrom (SOCKET s, char FAR * buf, int len, int flags,struct sockaddr FAR *from, int FAR * fromlen)
 {
 //   return fp_recvfrom (s, buf, len, flags, from, fromlen);
-   return wsockLag->recvfrom (s, buf, len, flags, from, fromlen);
+	return wsockLag->recvfrom (s, buf, len, flags, from, fromlen);
 }
 
 int PASCAL FAR select (int nfds, fd_set FAR *readfds, fd_set FAR *writefds, fd_set FAR *exceptfds, const struct timeval FAR *timeout)
@@ -213,7 +213,7 @@ int PASCAL FAR send (SOCKET s, const char FAR * buf, int len, int flags)
 int PASCAL FAR sendto (SOCKET s, const char FAR * buf, int len, int flags,const struct sockaddr FAR *to, int tolen)
 {
 //   return fp_sendto(s, buf, len, flags, to, tolen);
-   return wsockLag->sendto(s, buf, len, flags, to, tolen);
+	return wsockLag->sendto(s, buf, len, flags, to, tolen);
 }
 
 int PASCAL FAR setsockopt (SOCKET s, int level, int optname,const char FAR * optval, int optlen)
@@ -223,12 +223,12 @@ int PASCAL FAR setsockopt (SOCKET s, int level, int optname,const char FAR * opt
 
 int PASCAL FAR shutdown (SOCKET s, int how)
 {
-   if (instanceCount) instanceCount--;
-   if (!instanceCount)
-   {
-      delete wsockLag;
-      wsockLag = NULL;
-   }
+	if (instanceCount) instanceCount--;
+	if (!instanceCount)
+	{
+		delete wsockLag;
+		wsockLag = NULL;
+	}
 	return fp_shutdown (s, how);
 }
 
@@ -244,12 +244,12 @@ int PASCAL FAR gethostname (char FAR * name, int namelen)
 
 int PASCAL FAR WSAStartup (WORD wVersionRequired, LPWSADATA lpWSAData)
 {
-   if (!instanceCount)
-   {
-      wsockLag = new WSockLag;
-      wsockLag->open();
-   }
-   instanceCount++;
+	if (!instanceCount)
+	{
+		wsockLag = new WSockLag;
+		wsockLag->open();
+	}
+	instanceCount++;
 	return fp_WSAStartup (wVersionRequired, lpWSAData);
 }
 

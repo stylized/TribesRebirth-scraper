@@ -12,7 +12,7 @@
 
 class GFXPlugin: public SimConsolePlugin
 {
-   bool m_fullyInitialized;
+	bool m_fullyInitialized;
 
 public:
 	void init();

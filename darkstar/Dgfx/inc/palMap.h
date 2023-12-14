@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -18,30 +18,30 @@
 class PaletteMap: public Persistent::VersionedBase
 {
 public:
-   enum constants {
-      PMP_VERSION = 1,   
-   };
-   struct HAZE_SHADE
-   {
-      BitVector inclusion[256];
-      float max;
-      int levels;      
-   };
-   HAZE_SHADE haze;
-   HAZE_SHADE shade;
-   BYTE hazeR;
-   BYTE hazeG;
-   BYTE hazeB;
-   float gamma;
-   bool  useLUV;
+	enum constants {
+		PMP_VERSION = 1,
+	};
+	struct HAZE_SHADE
+	{
+		BitVector inclusion[256];
+		float max;
+		int levels;
+	};
+	HAZE_SHADE haze;
+	HAZE_SHADE shade;
+	BYTE hazeR;
+	BYTE hazeG;
+	BYTE hazeB;
+	float gamma;
+	bool  useLUV;
 
-   PaletteMap();
+	PaletteMap();
 
-   //--------------------------------------
-   DECLARE_PERSISTENT(PaletteMap);
-   int version();
-   Persistent::Base::Error read( StreamIO &, int version, int user = 0 );
-   Persistent::Base::Error write( StreamIO &, int version, int user = 0 );
+	//--------------------------------------
+	DECLARE_PERSISTENT(PaletteMap);
+	int version();
+	Persistent::Base::Error read( StreamIO &, int version, int user = 0 );
+	Persistent::Base::Error write( StreamIO &, int version, int user = 0 );
 };
 
 

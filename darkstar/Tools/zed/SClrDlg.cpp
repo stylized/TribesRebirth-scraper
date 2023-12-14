@@ -22,15 +22,15 @@ CSelectColorDialog::CSelectColorDialog(CWnd* pParent /*=NULL*/)
 		// NOTE: the ClassWizard will add member initialization here
 	//}}AFX_DATA_INIT
 
-    m_pFrame = NULL;
+	 m_pFrame = NULL;
 }
 
 CSelectColorDialog::~CSelectColorDialog()
 {
-    if (m_pFrame)
-    {
+	 if (m_pFrame)
+	 {
 	  delete m_pFrame;
-    }
+	 }
 }
 
 void CSelectColorDialog::DoDataExchange(CDataExchange* pDX)
@@ -54,7 +54,7 @@ END_MESSAGE_MAP()
 /////////////////////////////////////////////////////////////////////////////
 // CSelectColorDialog message handlers
 
-void CSelectColorDialog::OnPaint() 
+void CSelectColorDialog::OnPaint()
 {
   RectI   therect;
   int     row, col;
@@ -66,19 +66,19 @@ void CSelectColorDialog::OnPaint()
 
   for (row = 0; row < 16; row++)
   {
-    for (col = 0; col < 16; col++)
-    {
+	 for (col = 0; col < 16; col++)
+	 {
 	  if (m_pFrame)
-      {
-        therect.upperL.x = (col * 15) + 2;
-        therect.upperL.y = (row * 15) + 2;
-        therect.lowerR.x = therect.upperL.x + 12;
-        therect.lowerR.y = therect.upperL.y + 12;
+		{
+		  therect.upperL.x = (col * 15) + 2;
+		  therect.upperL.y = (row * 15) + 2;
+		  therect.lowerR.x = therect.upperL.x + 12;
+		  therect.lowerR.y = therect.upperL.y + 12;
 
-	    // Redraw the colors
-	    m_pFrame->DrawFilledRect(&therect, ((row * 16) + col));
-      }
-    }
+		 // Redraw the colors
+		 m_pFrame->DrawFilledRect(&therect, ((row * 16) + col));
+		}
+	 }
   }
 
   DrawOutlineRect();
@@ -99,7 +99,7 @@ void CSelectColorDialog::DrawOutlineRect()
   therect.upperL.y = (row * 15) + 1;
   therect.lowerR.x = therect.upperL.x + 13;
   therect.lowerR.y = therect.upperL.y + 13;
-  
+
   m_pFrame->DrawRect(&therect, 249);
 }
 
@@ -118,131 +118,131 @@ void CSelectColorDialog::EraseOutlineRect()
   therect.upperL.y = (row * 15) + 1;
   therect.lowerR.x = therect.upperL.x + 13;
   therect.lowerR.y = therect.upperL.y + 13;
-  
+
   m_pFrame->DrawRect(&therect, 255);
 
   m_pFrame->Unlockit();
 }
 
-BOOL CSelectColorDialog::OnInitDialog() 
+BOOL CSelectColorDialog::OnInitDialog()
 {
 	CDialog::OnInitDialog();
-	
+
 	// TODO: Add extra initialization here
 	CWnd *temp;
 	RECT rect;
 
-    temp = GetDlgItem(IDD_RECT0);
+	 temp = GetDlgItem(IDD_RECT0);
 	temp->GetClientRect(&rect);
 
 	m_pFrame = new CMatCanvas;
 	m_pFrame->Create(temp, rect, IDD_RECT0);
 
-    ((CComboBox*)GetDlgItem(IDC_COLORSELECT))->SetCurSel(current_selection);
-	
+	 ((CComboBox*)GetDlgItem(IDC_COLORSELECT))->SetCurSel(current_selection);
+
 	return TRUE;  // return TRUE unless you set the focus to a control
-	              // EXCEPTION: OCX Property Pages should return FALSE
+					  // EXCEPTION: OCX Property Pages should return FALSE
 }
 
-void CSelectColorDialog::OnKeyDown(UINT nChar, UINT nRepCnt, UINT nFlags) 
+void CSelectColorDialog::OnKeyDown(UINT nChar, UINT nRepCnt, UINT nFlags)
 {
 	// TODO: Add your message handler code here and/or call default
-    switch (nChar)
-    {
-    case VK_UP:
-      selectedcolor[current_selection] -= 16;
-      if (selectedcolor[current_selection] < 0)
-      {
-        selectedcolor[current_selection] += 256;
-      }
-      break;
-    case VK_DOWN:
-      selectedcolor[current_selection] += 16;
-      if (selectedcolor[current_selection] > 255)
-      {
-        selectedcolor[current_selection] -= 256;
-      }
-      break;
-    case VK_LEFT:
-      selectedcolor[current_selection]--;
-      if (selectedcolor[current_selection] < 0)
-      {
-        selectedcolor[current_selection] += 256;
-      }
-      break;
-    case VK_RIGHT:
-      selectedcolor[current_selection]++;
-      if (selectedcolor[current_selection] > 255)
-      {
-        selectedcolor[current_selection] -= 256;
-      }
-      break;
-    }
-	
-    OnPaint();
+	 switch (nChar)
+	 {
+	 case VK_UP:
+		selectedcolor[current_selection] -= 16;
+		if (selectedcolor[current_selection] < 0)
+		{
+		  selectedcolor[current_selection] += 256;
+		}
+		break;
+	 case VK_DOWN:
+		selectedcolor[current_selection] += 16;
+		if (selectedcolor[current_selection] > 255)
+		{
+		  selectedcolor[current_selection] -= 256;
+		}
+		break;
+	 case VK_LEFT:
+		selectedcolor[current_selection]--;
+		if (selectedcolor[current_selection] < 0)
+		{
+		  selectedcolor[current_selection] += 256;
+		}
+		break;
+	 case VK_RIGHT:
+		selectedcolor[current_selection]++;
+		if (selectedcolor[current_selection] > 255)
+		{
+		  selectedcolor[current_selection] -= 256;
+		}
+		break;
+	 }
+
+	 OnPaint();
 
 	CDialog::OnKeyDown(nChar, nRepCnt, nFlags);
 }
 
-BOOL CSelectColorDialog::PreTranslateMessage(MSG* pMsg) 
+BOOL CSelectColorDialog::PreTranslateMessage(MSG* pMsg)
 {
 	// TODO: Add your specialized code here and/or call the base class
 	if (pMsg->message == WM_KEYDOWN)
-    {
-      int nVirtKey = (int)pMsg->wParam;
+	 {
+		int nVirtKey = (int)pMsg->wParam;
 
-      EraseOutlineRect();
+		EraseOutlineRect();
 
-      switch (nVirtKey)
-      {
-      case VK_UP:
-        selectedcolor[current_selection] -= 16;
-        if (selectedcolor[current_selection] < 0)
-        {
-          selectedcolor[current_selection] += 256;
-        }
-        OnPaint();
-        return TRUE;
-        break;
-      case VK_DOWN:
-        selectedcolor[current_selection] += 16;
-        if (selectedcolor[current_selection] > 255)
-        {
-          selectedcolor[current_selection] -= 256;
-        }
-        OnPaint();
-        return TRUE;
-        break;
-      case VK_LEFT:
-        selectedcolor[current_selection]--;
-        if (selectedcolor[current_selection] < 0)
-        {
-          selectedcolor[current_selection] += 256;
-        }
-        OnPaint();
-        return TRUE;
-        break;
-      case VK_RIGHT:
-        selectedcolor[current_selection]++;
-        if (selectedcolor[current_selection] > 255)
-        {
-          selectedcolor[current_selection] -= 256;
-        }
-        OnPaint();
-        return TRUE;
-        break;
-      }
-    }
+		switch (nVirtKey)
+		{
+		case VK_UP:
+		  selectedcolor[current_selection] -= 16;
+		  if (selectedcolor[current_selection] < 0)
+		  {
+			 selectedcolor[current_selection] += 256;
+		  }
+		  OnPaint();
+		  return TRUE;
+		  break;
+		case VK_DOWN:
+		  selectedcolor[current_selection] += 16;
+		  if (selectedcolor[current_selection] > 255)
+		  {
+			 selectedcolor[current_selection] -= 256;
+		  }
+		  OnPaint();
+		  return TRUE;
+		  break;
+		case VK_LEFT:
+		  selectedcolor[current_selection]--;
+		  if (selectedcolor[current_selection] < 0)
+		  {
+			 selectedcolor[current_selection] += 256;
+		  }
+		  OnPaint();
+		  return TRUE;
+		  break;
+		case VK_RIGHT:
+		  selectedcolor[current_selection]++;
+		  if (selectedcolor[current_selection] > 255)
+		  {
+			 selectedcolor[current_selection] -= 256;
+		  }
+		  OnPaint();
+		  return TRUE;
+		  break;
+		}
+	 }
 
 	return CDialog::PreTranslateMessage(pMsg);
 }
 
-void CSelectColorDialog::OnSelchangeColorselect() 
+void CSelectColorDialog::OnSelchangeColorselect()
 {
   current_selection = ((CComboBox*)GetDlgItem(IDC_COLORSELECT))->GetCurSel();
 }
 
-void CSelectColorDialog::OnColorDefaults() 
+void CSelectColorDialog::OnColorDefaults()
 {
   PALETTEENTRY  color_request;
 

@@ -8,9 +8,9 @@
 //--------------------------------------------------------------
 // FxRenderImage - render image intended for special effects.
 //                 Provides support for facing camera, back-
-//                 facing one sided shapes, and swaping 
+//                 facing one sided shapes, and swaping
 //                 translucent/non-translucent versions of a
-//                 shape depending on, say, current render 
+//                 shape depending on, say, current render
 //                 context.
 
 // Note on swapping translucent and non-translucent shapes:
@@ -35,11 +35,11 @@
 class DLLAPI fxRenderImage: public SimRenderImage
 {
 	Point3F rotationAxis; // if set, faceCamera/direction rotates on this
-	                      // axis...this will be z-axis of shape
+								 // axis...this will be z-axis of shape
 	bool useRotationAxis;
 
-   float axisSpin;
-   bool  useAxisSpin;
+	float axisSpin;
+	bool  useAxisSpin;
 
 	Point3F camAxis;
 	float camDist;
@@ -66,14 +66,14 @@ public:
 	bool testBackfacing(const Point3F & front);
 	void render(TSRenderContext &rc);
 	void setRotationAxis(const Point3F & rotationAxis);
-   void setAxisSpin(const float in_spin);
-   void clearAxisSpin();
+	void setAxisSpin(const float in_spin);
+	void clearAxisSpin();
 	void clearRotationAxis();
-	
+
 	const Point3F & getCameraAxis() { return camAxis; }
 	float getCameraDistance() { return camDist; }
 
-   float findCameraDistance(TSCamera *);
+	float findCameraDistance(TSCamera *);
 	void setSortValue(TSCamera *);
 
 	void setTranslucent(bool nv);

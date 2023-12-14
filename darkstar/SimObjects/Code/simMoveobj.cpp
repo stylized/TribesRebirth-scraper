@@ -1,7 +1,7 @@
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 
 #include <sim.h>
@@ -20,9 +20,9 @@
 
 #define RADIUS			0.5f
 #define FOCALLENGTH	0.1f
-	
 
-//--------------------------------------------------------------------------- 
+
+//---------------------------------------------------------------------------
 
 SimMoveObject::SimMoveObject()
 {
@@ -43,7 +43,7 @@ SimMoveObject::~SimMoveObject()
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 void SimMoveObject::update(SimTime dt)
 {
@@ -73,7 +73,7 @@ void SimMoveObject::update(SimTime dt)
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 const Point3F& SimMoveObject::getPos (void)
 {
@@ -93,11 +93,11 @@ void SimMoveObject::setPos(Point3F pos)
 void SimMoveObject::setActionMap(const char* file)
 {
 	ResourceManager *rm = SimResource::get(manager);
-   actionMap = rm->load(file);
+	actionMap = rm->load(file);
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 bool SimMoveObject::processEvent(const SimEvent* event)
 {
@@ -118,7 +118,7 @@ bool SimMoveObject::processEvent(const SimEvent* event)
 				SimActionHandler::find (manager)->pop(this,actionMap);
 			break;
 		case SimActionEventType: {
-			const SimActionEvent* ep = 
+			const SimActionEvent* ep =
 				static_cast<const SimActionEvent*>(event);
 			switch(ep->action) {
 				case SetSpeed:
@@ -165,7 +165,7 @@ bool SimMoveObject::processEvent(const SimEvent* event)
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 bool SimMoveObject::onAdd()
 {
@@ -176,15 +176,15 @@ bool SimMoveObject::onAdd()
 	addToSet(SimTimerSetId);
 
 	SimContainer* root = NULL;
-   
-   root = findObject(manager,SimRootContainerId,root);
+
+	root = findObject(manager,SimRootContainerId,root);
 	if (root)
 		root->addObject(this);
 	return true;
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 bool SimMoveObject::processQuery(SimQuery* query)
 {
@@ -198,36 +198,36 @@ bool SimMoveObject::processQuery(SimQuery* query)
 			qp->cameraInfo.fov = 0.6f;
 			qp->cameraInfo.nearPlane = FOCALLENGTH;
 			qp->cameraInfo.farPlane = 1.0E7f;
-         qp->cameraInfo.tmat = getTransform();
+			qp->cameraInfo.tmat = getTransform();
 			break;
 		}
 		case SimCollisionImageQueryType: {
 			SimCollisionImageQuery* qp = static_cast<SimCollisionImageQuery*>(query);
-         qp->count = 1;
+			qp->count = 1;
 			qp->image[0] = &collisionImage;
 			collisionImage.transform = getTransform();
 			break;
 		}
-      case SimObjectTransformQueryType: {
+		case SimObjectTransformQueryType: {
 			SimObjectTransformQuery *q = static_cast<SimObjectTransformQuery *>(query);
 			q->tmat = getTransform();
 			break;
-      }
+		}
 		default:
-         return false;
+			return false;
 	}
 	return true;
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 // Old collision stuff
 #if 0
 void SimMoveObject::collide(const SimCollisionInfoList &collisionList)
 {
-   // Go back to the last valid position
+	// Go back to the last valid position
 	float deltaZ = nextMovement.pos.z - movement.pos.z;
-   nextMovement.pos = movement.pos;
+	nextMovement.pos = movement.pos;
 
 	// Build velocity in object space
 	RMat3F mrot;
@@ -281,13 +281,13 @@ void SimMoveObject::collide(const SimCollisionInfoList &collisionList)
 	mrot.inverse();
 
 #else
-	// 
+	//
 	Point3F step(.0f,.0f,.0f);
 	Point3F vertical(.0f,.0f,1.0f);
 	for (int i = 0; i < collisionList.size(); i++) {
 		Point3F vec1 = collisionList[i].normal;
 
-	   // Subtract off along each collision vector.
+		// Subtract off along each collision vector.
 		float dot = m_dot(velocity,vec1);
 		if (dot <= 0.0f) {
 			vec1 *= -dot;

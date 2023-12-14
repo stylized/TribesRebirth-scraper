@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -16,34 +16,33 @@
 
 class SimSoundSource : public SimMarker
 {
-   private:
-      typedef SimMarker Parent;   	
-   
-      Int32 channel;
-      DWORD soundId;
+	private:
+		typedef SimMarker Parent;
 
-   public:
-      SimSoundSource();
-   
-   protected:
-      // default shape for the object
-      Int32 getDefaultShape() { return IDCOMEDIT_SHP_2M_CUBE; }
+		Int32 channel;
+		DWORD soundId;
+
+	public:
+		SimSoundSource();
+
+	protected:
+		// default shape for the object
+		Int32 getDefaultShape() { return IDCOMEDIT_SHP_2M_CUBE; }
 
 		// Query Handlers
-      
+
 		// Event Handlers
-      bool onSimTriggerEvent(const SimTriggerEvent *event);
-      
-   public:
+		bool onSimTriggerEvent(const SimTriggerEvent *event);
+
+	public:
 		bool processEvent(const SimEvent *);
 		void inspectRead(Inspect* inspect);
 		void inspectWrite(Inspect* inspect);
-		
-      // Persistent IO
+
+		// Persistent IO
 		DECLARE_PERSISTENT(SimSoundSource);
 		Error read(StreamIO &, int version, int);
 		Error write(StreamIO &, int version, int);
-};   
+};
 
 #endif //_SIMSOUNDSOURCE_H_
-					 		

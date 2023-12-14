@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -34,13 +34,13 @@
 #define IDC_APPLY	            124
 #define IDC_PROGRESS	         125
 #define IDC_TABCONTROL	      126
-                                
-                                
-#define IDM_MENU	      1000       
-#define IDM_OPEN        1001       
+
+
+#define IDM_MENU	      1000
+#define IDM_OPEN        1001
 #define IDM_SAVE        1002
 #define IDM_SAVE_AS     1003
-#define IDM_OPEN_MAP    1011       
+#define IDM_OPEN_MAP    1011
 #define IDM_SAVE_MAP    1012
 #define IDM_SAVE_AS_MAP 1013
 #define IDM_EXIT        1004
@@ -54,7 +54,7 @@
 #define SHW ((SZ+SP)*19)   // Haze/Shade width in pixels
 #define SHH ((SZ+SP)*16)   // Haze/Shade height in pixels
 #define XOFSS ((SZ+SP)*18)
-#define YOFSS (YOFS) 
+#define YOFSS (YOFS)
 
 
 #endif //_DEFINES_H_

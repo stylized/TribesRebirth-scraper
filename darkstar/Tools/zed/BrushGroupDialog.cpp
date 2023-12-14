@@ -74,7 +74,7 @@ END_MESSAGE_MAP()
 /////////////////////////////////////////////////////////////////////////////
 // CColourButton message handlers
 
-void CColourButton::DrawItem(LPDRAWITEMSTRUCT lpDrawItemStruct) 
+void CColourButton::DrawItem(LPDRAWITEMSTRUCT lpDrawItemStruct)
 {
 	// get a cdc
 	CDC* pDC = CDC::FromHandle(lpDrawItemStruct->hDC );
@@ -111,7 +111,7 @@ void CColourButton::SetColour(COLORREF Colour)
 	RedrawWindow();
 }
 
-void CColourButton::OnClicked() 
+void CColourButton::OnClicked()
 {
 	CColorDialog dlg;
 
@@ -135,7 +135,7 @@ int CBrushGroupDialog::DoDialog(CBrushGroupArray& Array, int CurrentGroup, CThre
 	mGroupArray = &Array;
 	mBrushList = BrushList;
 	mCurrentGroup = CurrentGroup;
-    pDoc = doc;
+	 pDoc = doc;
 
 	// now make the dialog go!!
 	DoModal();
@@ -144,19 +144,19 @@ int CBrushGroupDialog::DoDialog(CBrushGroupArray& Array, int CurrentGroup, CThre
 }
 
 // when we are making the dialog
-BOOL CBrushGroupDialog::OnInitDialog() 
+BOOL CBrushGroupDialog::OnInitDialog()
 {
 	CDialog::OnInitDialog();
-	
+
 	FillInNames();
-	
-    GetDlgItem(IDC_BUTTON_TOBACK)->EnableWindow(0);
-    GetDlgItem(IDC_BUTTON_TOTOP)->EnableWindow(0);
-    GetDlgItem(IDC_BUTTON_TOBOTTOM)->EnableWindow(0);
-    GetDlgItem(IDC_BUTTON_TOFORWARD)->EnableWindow(0);
+
+	 GetDlgItem(IDC_BUTTON_TOBACK)->EnableWindow(0);
+	 GetDlgItem(IDC_BUTTON_TOTOP)->EnableWindow(0);
+	 GetDlgItem(IDC_BUTTON_TOBOTTOM)->EnableWindow(0);
+	 GetDlgItem(IDC_BUTTON_TOFORWARD)->EnableWindow(0);
 
 	return TRUE;  // return TRUE unless you set the focus to a control
-	              // EXCEPTION: OCX Property Pages should return FALSE
+					  // EXCEPTION: OCX Property Pages should return FALSE
 }
 
 // go through the list of groups and fill the names
@@ -166,7 +166,7 @@ void CBrushGroupDialog::FillInNames()
 	m_GroupList.ResetContent();
 	// iterate
 	for(int Group = 0; Group < mGroupArray->GetSize(); Group++)
-    {
+	 {
 		// get the name
 		CString FillName;
 		FillName.Format("%s [%c]", (LPCTSTR)(*mGroupArray)[Group].GetName() ,(*mGroupArray)[Group].IsVisible() ? 'X' : ' ');
@@ -180,9 +180,9 @@ void CBrushGroupDialog::FillInNames()
 
 		// if this is the current group select it
 		if(Group == mCurrentGroup)
-        {
+		  {
 			m_GroupList.SetCurSel(Id);
-        }
+		  }
 	}
 
 	// get the current group
@@ -218,13 +218,13 @@ void CBrushGroupDialog::FillInCurrentGroup()
 	CThredBrush* CurrentBrush = pDoc->mBrushList;
 
 	while(CurrentBrush)
-    {
+	 {
 		if(CurrentBrush->mBrushGroup == mCurrentGroup)
-        {
+		  {
 			// add the string
 			//int Id = m_BrushNameList.AddString(CurrentBrush->mName );
-            char  tmpbuf[16];
-            sprintf(tmpbuf, "%d", CurrentBrush->mBrushId);
+				char  tmpbuf[16];
+				sprintf(tmpbuf, "%d", CurrentBrush->mBrushId);
 			//int Id = m_BrushNameList.AddString(CurrentBrush->mName );
 			int Id = m_BrushNameList.AddString(tmpbuf);
 
@@ -256,7 +256,7 @@ void CBrushGroupDialog::UnfillCurrentGroup()
 
 }
 
-void CBrushGroupDialog::OnDblclkList2() 
+void CBrushGroupDialog::OnDblclkList2()
 {
 	// get the id
 	int Id = m_BrushNameList.GetCurSel();
@@ -268,10 +268,10 @@ void CBrushGroupDialog::OnDblclkList2()
 	CurrentBrush->BrushAttributesDialog(pDoc);
 }
 
-void CBrushGroupDialog::OnSelchangeList1() 
+void CBrushGroupDialog::OnSelchangeList1()
 {
 	// unfill
-	UnfillCurrentGroup();	
+	UnfillCurrentGroup();
 
 	// get the new brush number
 	int Id = m_GroupList.GetCurSel();
@@ -289,7 +289,7 @@ void CBrushGroupDialog::OnSelchangeList1()
 	FillInNames();
 }
 
-void CBrushGroupDialog::OnOK() 
+void CBrushGroupDialog::OnOK()
 {
 	UnfillCurrentGroup();
 	CDialog::OnOK();
@@ -297,18 +297,18 @@ void CBrushGroupDialog::OnOK()
 
 // When they double-click the group we want to change the
 // visibility
-void CBrushGroupDialog::OnDblclkList1() 
+void CBrushGroupDialog::OnDblclkList1()
 {
 	if(m_BrushVisible.GetCheck() )
 		m_BrushVisible.SetCheck(0);
 	else
 		m_BrushVisible.SetCheck(1);
 
-	UnfillCurrentGroup();	
+	UnfillCurrentGroup();
 	FillInNames();
 }
 
-void CBrushGroupDialog::OnButtonToback() 
+void CBrushGroupDialog::OnButtonToback()
 {
   CThredBrush*  tgtbrush;
   CThredBrush*  brush;
@@ -319,7 +319,7 @@ void CBrushGroupDialog::OnButtonToback()
   int id = m_BrushNameList.GetCurSel();
 
   if (id < 0)
-    return;
+	 return;
 
   // get the data
   tgtbrush = (CThredBrush*)m_BrushNameList.GetItemData(id);
@@ -332,29 +332,29 @@ void CBrushGroupDialog::OnButtonToback()
   // Remove brush from its current brush list position
   while(brush)
   {
-    if (brush == tgtbrush)
-    {
-      lastbrush = brush->PrevBrush;
+	 if (brush == tgtbrush)
+	 {
+		lastbrush = brush->PrevBrush;
 
-      if (brush->NextBrush)
-      {
-        brush->NextBrush->PrevBrush = brush->PrevBrush;
-      }
-      if (brush->PrevBrush)
-      {
-        brush->PrevBrush->NextBrush = brush->NextBrush;
-      }
+		if (brush->NextBrush)
+		{
+		  brush->NextBrush->PrevBrush = brush->PrevBrush;
+		}
+		if (brush->PrevBrush)
+		{
+		  brush->PrevBrush->NextBrush = brush->NextBrush;
+		}
 
-      if (brush == pDoc->mBrushList)
-      {
-        // Trying to remove the 1st brush...
-        pDoc->mBrushList = brush->NextBrush;
-      }
+		if (brush == pDoc->mBrushList)
+		{
+		  // Trying to remove the 1st brush...
+		  pDoc->mBrushList = brush->NextBrush;
+		}
 
-      brush = NULL; // Get outta the loop
-    } else {
-      brush = brush->GetNextBrush();
-    }
+		brush = NULL; // Get outta the loop
+	 } else {
+		brush = brush->GetNextBrush();
+	 }
   }
 
   // Reposition brush to its new brush list position
@@ -362,29 +362,29 @@ void CBrushGroupDialog::OnButtonToback()
 
   while(brush)
   {
-    if (brush->mBrushGroup == tgtgroupid)
-    {
-      // Okay, put it before this one...
-      tgtbrush->PrevBrush = brush->PrevBrush;
-      tgtbrush->NextBrush = brush;
+	 if (brush->mBrushGroup == tgtgroupid)
+	 {
+		// Okay, put it before this one...
+		tgtbrush->PrevBrush = brush->PrevBrush;
+		tgtbrush->NextBrush = brush;
 
-      if (brush->PrevBrush)
-      {
-        brush->PrevBrush->NextBrush = tgtbrush;
-      }
+		if (brush->PrevBrush)
+		{
+		  brush->PrevBrush->NextBrush = tgtbrush;
+		}
 
-      brush->PrevBrush = tgtbrush;
+		brush->PrevBrush = tgtbrush;
 
-      if (brush == pDoc->mBrushList)
-      {
-        pDoc->mBrushList = tgtbrush;
-      }
+		if (brush == pDoc->mBrushList)
+		{
+		  pDoc->mBrushList = tgtbrush;
+		}
 
-      // Get outta the loop
-      brush = NULL;
-    } else {
-      brush = brush->PrevBrush;
-    }
+		// Get outta the loop
+		brush = NULL;
+	 } else {
+		brush = brush->PrevBrush;
+	 }
   }
 
   OnSelchangeList1();
@@ -392,7 +392,7 @@ void CBrushGroupDialog::OnButtonToback()
 }
 
 // Move selected brush to bottom of brush list (wrt group)
-void CBrushGroupDialog::OnButtonTobottom() 
+void CBrushGroupDialog::OnButtonTobottom()
 {
   CThredBrush*  tgtbrush;
   CThredBrush*  brush;
@@ -403,7 +403,7 @@ void CBrushGroupDialog::OnButtonTobottom()
   int id = m_BrushNameList.GetCurSel();
 
   if (id < 0)
-    return;
+	 return;
 
   // get the data
   tgtbrush = (CThredBrush*)m_BrushNameList.GetItemData(id);
@@ -416,27 +416,27 @@ void CBrushGroupDialog::OnButtonTobottom()
   // Remove brush from its current brush list position
   while(brush)
   {
-    if (brush == tgtbrush)
-    {
-      if (brush->NextBrush)
-      {
-        brush->NextBrush->PrevBrush = brush->PrevBrush;
-      }
-      if (brush->PrevBrush)
-      {
-        brush->PrevBrush->NextBrush = brush->NextBrush;
-      }
+	 if (brush == tgtbrush)
+	 {
+		if (brush->NextBrush)
+		{
+		  brush->NextBrush->PrevBrush = brush->PrevBrush;
+		}
+		if (brush->PrevBrush)
+		{
+		  brush->PrevBrush->NextBrush = brush->NextBrush;
+		}
 
-      if (brush == pDoc->mBrushList)
-      {
-        // Trying to remove the 1st brush...
-        pDoc->mBrushList = brush->NextBrush;
-      }
+		if (brush == pDoc->mBrushList)
+		{
+		  // Trying to remove the 1st brush...
+		  pDoc->mBrushList = brush->NextBrush;
+		}
 
-      brush = NULL; // Get outta the loop
-    } else {
-      brush = brush->GetNextBrush();
-    }
+		brush = NULL; // Get outta the loop
+	 } else {
+		brush = brush->GetNextBrush();
+	 }
   }
 
   // Reposition brush to its new brush list position
@@ -445,22 +445,22 @@ void CBrushGroupDialog::OnButtonTobottom()
 
   while(brush)
   {
-    if (brush->mBrushGroup == tgtgroupid)
-    {
-      lastbrush = brush;
-    }
-    
-    brush = brush->GetNextBrush();
+	 if (brush->mBrushGroup == tgtgroupid)
+	 {
+		lastbrush = brush;
+	 }
+
+	 brush = brush->GetNextBrush();
   }
 
   // lastbrush should always point to something since
   // we won't do this if there's only 1 brush in the group
   tgtbrush->PrevBrush = lastbrush;
   tgtbrush->NextBrush = lastbrush->NextBrush;
-    
+
   if (lastbrush->NextBrush)
   {
-    lastbrush->NextBrush->PrevBrush = tgtbrush;
+	 lastbrush->NextBrush->PrevBrush = tgtbrush;
   }
 
   lastbrush->NextBrush = tgtbrush;
@@ -470,7 +470,7 @@ void CBrushGroupDialog::OnButtonTobottom()
 }
 
 // Move selected brush to top of brush list (wrt group)
-void CBrushGroupDialog::OnButtonTotop() 
+void CBrushGroupDialog::OnButtonTotop()
 {
   CThredBrush*  tgtbrush;
   CThredBrush*  brush;
@@ -480,7 +480,7 @@ void CBrushGroupDialog::OnButtonTotop()
   int id = m_BrushNameList.GetCurSel();
 
   if (id < 0)
-    return;
+	 return;
 
   // get the data
   tgtbrush = (CThredBrush*)m_BrushNameList.GetItemData(id);
@@ -493,27 +493,27 @@ void CBrushGroupDialog::OnButtonTotop()
   // Remove brush from its current brush list position
   while(brush)
   {
-    if (brush == tgtbrush)
-    {
-      if (brush->NextBrush)
-      {
-        brush->NextBrush->PrevBrush = brush->PrevBrush;
-      }
-      if (brush->PrevBrush)
-      {
-        brush->PrevBrush->NextBrush = brush->NextBrush;
-      }
+	 if (brush == tgtbrush)
+	 {
+		if (brush->NextBrush)
+		{
+		  brush->NextBrush->PrevBrush = brush->PrevBrush;
+		}
+		if (brush->PrevBrush)
+		{
+		  brush->PrevBrush->NextBrush = brush->NextBrush;
+		}
 
-      if (brush == pDoc->mBrushList)
-      {
-        // Trying to remove the 1st brush...
-        pDoc->mBrushList = brush->NextBrush;
-      }
+		if (brush == pDoc->mBrushList)
+		{
+		  // Trying to remove the 1st brush...
+		  pDoc->mBrushList = brush->NextBrush;
+		}
 
-      brush = NULL; // Get outta the loop
-    } else {
-      brush = brush->GetNextBrush();
-    }
+		brush = NULL; // Get outta the loop
+	 } else {
+		brush = brush->GetNextBrush();
+	 }
   }
 
   // Reposition brush to its new brush list position
@@ -521,29 +521,29 @@ void CBrushGroupDialog::OnButtonTotop()
 
   while(brush)
   {
-    if (brush->mBrushGroup == tgtgroupid)
-    {
-      // Okay, put it before this one...
-      tgtbrush->PrevBrush = brush->PrevBrush;
-      tgtbrush->NextBrush = brush;
+	 if (brush->mBrushGroup == tgtgroupid)
+	 {
+		// Okay, put it before this one...
+		tgtbrush->PrevBrush = brush->PrevBrush;
+		tgtbrush->NextBrush = brush;
 
-      if (brush->PrevBrush)
-      {
-        brush->PrevBrush->NextBrush = tgtbrush;
-      }
+		if (brush->PrevBrush)
+		{
+		  brush->PrevBrush->NextBrush = tgtbrush;
+		}
 
-      brush->PrevBrush = tgtbrush;
+		brush->PrevBrush = tgtbrush;
 
-      if (brush == pDoc->mBrushList)
-      {
-        pDoc->mBrushList = tgtbrush;
-      }
+		if (brush == pDoc->mBrushList)
+		{
+		  pDoc->mBrushList = tgtbrush;
+		}
 
-      // Get outta the loop
-      brush = NULL;
-    } else {
-      brush = brush->GetNextBrush();
-    }
+		// Get outta the loop
+		brush = NULL;
+	 } else {
+		brush = brush->GetNextBrush();
+	 }
   }
 
   OnSelchangeList1();
@@ -551,7 +551,7 @@ void CBrushGroupDialog::OnButtonTotop()
 }
 
 // Move selected brush forward one in the brush list (wrt group)
-void CBrushGroupDialog::OnButtonToforward() 
+void CBrushGroupDialog::OnButtonToforward()
 {
   CThredBrush*  tgtbrush;
   CThredBrush*  brush;
@@ -562,7 +562,7 @@ void CBrushGroupDialog::OnButtonToforward()
   int id = m_BrushNameList.GetCurSel();
 
   if (id < 0)
-    return;
+	 return;
 
   // get the data
   tgtbrush = (CThredBrush*)m_BrushNameList.GetItemData(id);
@@ -574,29 +574,29 @@ void CBrushGroupDialog::OnButtonToforward()
   // Remove brush from its current brush list position
   while(brush)
   {
-    if (brush == tgtbrush)
-    {
-      lastbrush = brush->NextBrush;
+	 if (brush == tgtbrush)
+	 {
+		lastbrush = brush->NextBrush;
 
-      if (brush->NextBrush)
-      {
-        brush->NextBrush->PrevBrush = brush->PrevBrush;
-      }
-      if (brush->PrevBrush)
-      {
-        brush->PrevBrush->NextBrush = brush->NextBrush;
-      }
+		if (brush->NextBrush)
+		{
+		  brush->NextBrush->PrevBrush = brush->PrevBrush;
+		}
+		if (brush->PrevBrush)
+		{
+		  brush->PrevBrush->NextBrush = brush->NextBrush;
+		}
 
-      if (brush == pDoc->mBrushList)
-      {
-        // Trying to remove the 1st brush...
-        pDoc->mBrushList = brush->NextBrush;
-      }
+		if (brush == pDoc->mBrushList)
+		{
+		  // Trying to remove the 1st brush...
+		  pDoc->mBrushList = brush->NextBrush;
+		}
 
-      brush = NULL; // Get outta the loop
-    } else {
-      brush = brush->GetNextBrush();
-    }
+		brush = NULL; // Get outta the loop
+	 } else {
+		brush = brush->GetNextBrush();
+	 }
   }
 
   // Reposition brush to its new brush list position
@@ -604,66 +604,66 @@ void CBrushGroupDialog::OnButtonToforward()
 
   while(brush)
   {
-    if (brush->mBrushGroup == tgtgroupid)
-    {
-      // Okay, put it after this one...
-      tgtbrush->PrevBrush = brush;
-      tgtbrush->NextBrush = brush->NextBrush;
+	 if (brush->mBrushGroup == tgtgroupid)
+	 {
+		// Okay, put it after this one...
+		tgtbrush->PrevBrush = brush;
+		tgtbrush->NextBrush = brush->NextBrush;
 
-      if (brush->NextBrush)
-      {
-        brush->NextBrush->PrevBrush = tgtbrush;
-      }
+		if (brush->NextBrush)
+		{
+		  brush->NextBrush->PrevBrush = tgtbrush;
+		}
 
-      brush->NextBrush = tgtbrush;
+		brush->NextBrush = tgtbrush;
 
-      //if (brush == pDoc->mBrushList)
-      //{
-      //  pDoc->mBrushList = tgtbrush;
-      //}
+		//if (brush == pDoc->mBrushList)
+		//{
+		//  pDoc->mBrushList = tgtbrush;
+		//}
 
-      // Get outta the loop
-      brush = NULL;
-    } else {
-      brush = brush->NextBrush;
-    }
+		// Get outta the loop
+		brush = NULL;
+	 } else {
+		brush = brush->NextBrush;
+	 }
   }
 
   OnSelchangeList1();
   OnSelchangeList2();
 }
 
-void CBrushGroupDialog::OnSelchangeList2() 
+void CBrushGroupDialog::OnSelchangeList2()
 {
 	// get the new brush number
 	int Id = m_BrushNameList.GetCurSel();
 
-    GetDlgItem(IDC_BUTTON_TOBACK)->EnableWindow(0);
-    GetDlgItem(IDC_BUTTON_TOTOP)->EnableWindow(0);
-    GetDlgItem(IDC_BUTTON_TOBOTTOM)->EnableWindow(0);
-    GetDlgItem(IDC_BUTTON_TOFORWARD)->EnableWindow(0);
+	 GetDlgItem(IDC_BUTTON_TOBACK)->EnableWindow(0);
+	 GetDlgItem(IDC_BUTTON_TOTOP)->EnableWindow(0);
+	 GetDlgItem(IDC_BUTTON_TOBOTTOM)->EnableWindow(0);
+	 GetDlgItem(IDC_BUTTON_TOFORWARD)->EnableWindow(0);
 
 	// if we have no selection leave
 	if(Id != LB_ERR)
-    {
-      if (Id == 0)
-      {
-        GetDlgItem(IDC_BUTTON_TOBOTTOM)->EnableWindow(1);
-        GetDlgItem(IDC_BUTTON_TOFORWARD)->EnableWindow(1);
-      }
+	 {
+		if (Id == 0)
+		{
+		  GetDlgItem(IDC_BUTTON_TOBOTTOM)->EnableWindow(1);
+		  GetDlgItem(IDC_BUTTON_TOFORWARD)->EnableWindow(1);
+		}
 
-      if (Id == m_BrushNameList.GetCount()-1)
-      {
-        GetDlgItem(IDC_BUTTON_TOBACK)->EnableWindow(1);
-        GetDlgItem(IDC_BUTTON_TOTOP)->EnableWindow(1);
-      }
+		if (Id == m_BrushNameList.GetCount()-1)
+		{
+		  GetDlgItem(IDC_BUTTON_TOBACK)->EnableWindow(1);
+		  GetDlgItem(IDC_BUTTON_TOTOP)->EnableWindow(1);
+		}
 
-      if ((Id > 0) && (Id < m_BrushNameList.GetCount()-1))
-      {
-        GetDlgItem(IDC_BUTTON_TOBACK)->EnableWindow(1);
-        GetDlgItem(IDC_BUTTON_TOTOP)->EnableWindow(1);
-        GetDlgItem(IDC_BUTTON_TOBOTTOM)->EnableWindow(1);
-        GetDlgItem(IDC_BUTTON_TOFORWARD)->EnableWindow(1);
-      }
-    }
+		if ((Id > 0) && (Id < m_BrushNameList.GetCount()-1))
+		{
+		  GetDlgItem(IDC_BUTTON_TOBACK)->EnableWindow(1);
+		  GetDlgItem(IDC_BUTTON_TOTOP)->EnableWindow(1);
+		  GetDlgItem(IDC_BUTTON_TOBOTTOM)->EnableWindow(1);
+		  GetDlgItem(IDC_BUTTON_TOFORWARD)->EnableWindow(1);
+		}
+	 }
 }

@@ -9,9 +9,9 @@ ITRMetricsInfo ITRMetrics;
 
 void ITRMetricsInfo::Render::reset()
 {
-	leafs = surfaces = planes = polys = 
+	leafs = surfaces = planes = polys =
 	outsideBits = textureCache = pixels = 0;
-   surfTransformCacheHits =  surfTransformCacheMisses = 0;
+	surfTransformCacheHits =  surfTransformCacheMisses = 0;
 }
 
 void ITRMetricsInfo::Collision::reset()
@@ -22,6 +22,6 @@ void ITRMetricsInfo::Collision::reset()
 void ITRMetricsInfo::reset()
 {
 	numRenderedInteriors = 0;
-   collision.reset();
-   render.reset();
+	collision.reset();
+	render.reset();
 }

@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -29,55 +29,55 @@ const char* const sg_pProgramVersion = "1.3d";
 void
 usage()
 {
-   cout << "USAGE:\n"
-        << " picaNew [options] @<inputFileName>\n"
-        << " Options:\n"
-        << "  -v%%d   Verbosity level [1] (0: silent, 4: maximal debug msgs)\n"
-        << "\n";
+	cout << "USAGE:\n"
+		  << " picaNew [options] @<inputFileName>\n"
+		  << " Options:\n"
+		  << "  -v%%d   Verbosity level [1] (0: silent, 4: maximal debug msgs)\n"
+		  << "\n";
 }
 
 bool
 processCommandLine(const int   in_argc,
-                   const char* in_argv[])
+						 const char* in_argv[])
 {
-   bool haveValidOptionFile = false;
-   
-   PNGlobalState* pGlobalState = PNGlobalState::getGlobalState();
-   
-   for (int currArg = 1; currArg < in_argc; currArg++) {
-      const char* currArgString = in_argv[currArg];
+	bool haveValidOptionFile = false;
 
-      switch (currArgString[0]) {
-         case '-': {
-            switch (currArgString[1]) {
-               case 'v':
-               case 'V': {
-                  int verbosityLevel = atol(&currArgString[2]);
-                  pGlobalState->setVerbosityLevel(verbosityLevel);
-               }
-               break;
+	PNGlobalState* pGlobalState = PNGlobalState::getGlobalState();
 
-               default:
-                cerr << "Invalid option: " << currArgString << '\n';
-                return false;
-            }
-         }
-         break;
+	for (int currArg = 1; currArg < in_argc; currArg++) {
+		const char* currArgString = in_argv[currArg];
 
-         case '@': {
-            const char* responseFile = &currArgString[1];
-            pGlobalState->setResponseFileName(responseFile);
-            haveValidOptionFile = true;
-         }
-         break;
+		switch (currArgString[0]) {
+			case '-': {
+				switch (currArgString[1]) {
+					case 'v':
+					case 'V': {
+						int verbosityLevel = atol(&currArgString[2]);
+						pGlobalState->setVerbosityLevel(verbosityLevel);
+					}
+					break;
 
-        default:
-         cerr << "Invalid option: " << currArgString << "\n\n";
-         return false;
-      }
-   }
+					default:
+					 cerr << "Invalid option: " << currArgString << '\n';
+					 return false;
+				}
+			}
+			break;
 
-   return haveValidOptionFile;
+			case '@': {
+				const char* responseFile = &currArgString[1];
+				pGlobalState->setResponseFileName(responseFile);
+				haveValidOptionFile = true;
+			}
+			break;
+
+		  default:
+			cerr << "Invalid option: " << currArgString << "\n\n";
+			return false;
+		}
+	}
+
+	return haveValidOptionFile;
 }
 
 }
@@ -86,225 +86,225 @@ processCommandLine(const int   in_argc,
 int
 main(int argc, const char* argv[])
 {
-   PNGlobalState::initGlobalState();
+	PNGlobalState::initGlobalState();
 
-   if (processCommandLine(argc, argv) == false) {
-      cout << "PicaNew v" << sg_pProgramVersion << '\n'
-           << " Based on Pica by Joel Franklin which was\n"
-           << " Based on DynaColor by Rhett Anderson\n"
-           << " Glorious Thanks and Praise to the PNG and ZLib Folks...\n"
-           << " @ Dynamix 1998, Original author Dave Moore\n\n";
-      usage();
-      return EXIT_FAILURE;
-   }
+	if (processCommandLine(argc, argv) == false) {
+		cout << "PicaNew v" << sg_pProgramVersion << '\n'
+			  << " Based on Pica by Joel Franklin which was\n"
+			  << " Based on DynaColor by Rhett Anderson\n"
+			  << " Glorious Thanks and Praise to the PNG and ZLib Folks...\n"
+			  << " @ Dynamix 1998, Original author Dave Moore\n\n";
+		usage();
+		return EXIT_FAILURE;
+	}
 
-   PNGlobalState* pGlobalState = PNGlobalState::getGlobalState();
+	PNGlobalState* pGlobalState = PNGlobalState::getGlobalState();
 
-   PNOptions  instOptions;           // Options for this run
-   PNFileList procFileList;          // List of files to process
+	PNOptions  instOptions;           // Options for this run
+	PNFileList procFileList;          // List of files to process
 
-   if (instOptions.attachResponseFile(pGlobalState->getResponseFileName()) == false) {
-      cerr << "Unable to open response file: "
-           << pGlobalState->getResponseFileName() << '\n'
-           << " - ABORTING - \n";
-      return EXIT_FAILURE;
-   }
+	if (instOptions.attachResponseFile(pGlobalState->getResponseFileName()) == false) {
+		cerr << "Unable to open response file: "
+			  << pGlobalState->getResponseFileName() << '\n'
+			  << " - ABORTING - \n";
+		return EXIT_FAILURE;
+	}
 
-   if (instOptions.validateOptions() == false) {
-      cerr << "Invalid options detected, exiting...\n\n";
-      exit(1);
-   }
+	if (instOptions.validateOptions() == false) {
+		cerr << "Invalid options detected, exiting...\n\n";
+		exit(1);
+	}
 
-   instOptions.processResponseFile(procFileList);
+	instOptions.processResponseFile(procFileList);
 
-   // Whether we are choosing colors or rendering, we need the unquantized images,
-   //  so load them into memory...
-   //
-   PNUQImageFactory& rUQFactory = PNUQImageFactory::getInstance();
-   for (int i = 0; i < procFileList.getNumFiles(); i++) {
-      PNFileEntry& rFileEntry = procFileList.getFile(i);
-      AssertFatal(rFileEntry.pUQImage  == NULL, "Huh?");
-      AssertFatal(rFileEntry.pFileName != NULL, "Huh?");
+	// Whether we are choosing colors or rendering, we need the unquantized images,
+	//  so load them into memory...
+	//
+	PNUQImageFactory& rUQFactory = PNUQImageFactory::getInstance();
+	for (int i = 0; i < procFileList.getNumFiles(); i++) {
+		PNFileEntry& rFileEntry = procFileList.getFile(i);
+		AssertFatal(rFileEntry.pUQImage  == NULL, "Huh?");
+		AssertFatal(rFileEntry.pFileName != NULL, "Huh?");
 
-      rFileEntry.pUQImage = rUQFactory.createUQImage(rFileEntry.pFileName);
+		rFileEntry.pUQImage = rUQFactory.createUQImage(rFileEntry.pFileName);
 
-      if (rFileEntry.pUQImage == NULL) {
-         cerr << "main(): Unable to load file: " << rFileEntry.pFileName << '\n';
-         exit(1);
-      }
-   }
+		if (rFileEntry.pUQImage == NULL) {
+			cerr << "main(): Unable to load file: " << rFileEntry.pFileName << '\n';
+			exit(1);
+		}
+	}
 
-   // We will need an authoritative final palette either way as well...
-   //
-   GFXPalette* pAuthPalette = new GFXPalette;
-   memset(pAuthPalette->palette[0].color, 0, sizeof(PALETTEENTRY) * 256);
-   if (instOptions.hasBasePalette() == true) {
-      const char* pPaletteName = instOptions.getBasePalName();
-      AssertFatal(pPaletteName != NULL, "No base palette name?  Here?");
+	// We will need an authoritative final palette either way as well...
+	//
+	GFXPalette* pAuthPalette = new GFXPalette;
+	memset(pAuthPalette->palette[0].color, 0, sizeof(PALETTEENTRY) * 256);
+	if (instOptions.hasBasePalette() == true) {
+		const char* pPaletteName = instOptions.getBasePalName();
+		AssertFatal(pPaletteName != NULL, "No base palette name?  Here?");
 
-      if (strstr(pPaletteName, ".tap") == NULL &&
-          strstr(pPaletteName, ".TAP") == NULL) {
-         Bool palLoadSuccess = pAuthPalette->read(pPaletteName);
-         if (palLoadSuccess == false) {
-            cerr << "Unable to load base palette: " << pPaletteName << ". Exiting...\n";
-            exit(1);
-         }
-      } else {
-         FILE *fp;
-         if((fp = fopen(pPaletteName, "rb")) == NULL) {
-             cerr << "ERROR - Cannot read Palette from : " << pPaletteName << "\n";
-             exit(0);
-         }
+		if (strstr(pPaletteName, ".tap") == NULL &&
+			 strstr(pPaletteName, ".TAP") == NULL) {
+			Bool palLoadSuccess = pAuthPalette->read(pPaletteName);
+			if (palLoadSuccess == false) {
+				cerr << "Unable to load base palette: " << pPaletteName << ". Exiting...\n";
+				exit(1);
+			}
+		} else {
+			FILE *fp;
+			if((fp = fopen(pPaletteName, "rb")) == NULL) {
+				 cerr << "ERROR - Cannot read Palette from : " << pPaletteName << "\n";
+				 exit(0);
+			}
 
-         for (int i = 0; i < 256; i++) {
-            int red, green, blue, alpha;
-            fscanf(fp, "%d %d %d %d", &red,
-                                      &green,
-                                      &blue,
-                                      &alpha);
-            pAuthPalette->palette[0].color[i].peRed   = UInt8(red);
-            pAuthPalette->palette[0].color[i].peGreen = UInt8(green);
-            pAuthPalette->palette[0].color[i].peBlue  = UInt8(blue);
-            pAuthPalette->palette[0].color[i].peFlags = UInt8(alpha);
-         }
-         fclose(fp);
-      }
-   }
-   // Always, always, always, the first color must be all 0
-   //
-   memset(&(pAuthPalette->palette[0].color[0]), 0, sizeof(PALETTEENTRY));
+			for (int i = 0; i < 256; i++) {
+				int red, green, blue, alpha;
+				fscanf(fp, "%d %d %d %d", &red,
+												  &green,
+												  &blue,
+												  &alpha);
+				pAuthPalette->palette[0].color[i].peRed   = UInt8(red);
+				pAuthPalette->palette[0].color[i].peGreen = UInt8(green);
+				pAuthPalette->palette[0].color[i].peBlue  = UInt8(blue);
+				pAuthPalette->palette[0].color[i].peFlags = UInt8(alpha);
+			}
+			fclose(fp);
+		}
+	}
+	// Always, always, always, the first color must be all 0
+	//
+	memset(&(pAuthPalette->palette[0].color[0]), 0, sizeof(PALETTEENTRY));
 
 
-   // If we are choosing colors, set up the popularity table, and go to it...
-   //
-   if (instOptions.areChoosingColors() == true && procFileList.getNumFiles() != 0) {
-      PNPopularityTable popularityTable(instOptions);
+	// If we are choosing colors, set up the popularity table, and go to it...
+	//
+	if (instOptions.areChoosingColors() == true && procFileList.getNumFiles() != 0) {
+		PNPopularityTable popularityTable(instOptions);
 
-      // Files must register their colors with the popularity table..
-      //
-      PseudoTrace& tracer = PseudoTrace::getTracerObject();
-      tracer.pushVerbosityLevel(1);
-      tracer << "Scanning:  ";
-      
-      for (int i = 0; i < procFileList.getNumFiles(); i++) {
-         PNFileEntry& rFileEntry = procFileList.getFile(i);
-         AssertFatal(rFileEntry.pUQImage != NULL, "Huh?");
+		// Files must register their colors with the popularity table..
+		//
+		PseudoTrace& tracer = PseudoTrace::getTracerObject();
+		tracer.pushVerbosityLevel(1);
+		tracer << "Scanning:  ";
 
-         rFileEntry.pUQImage->registerColors(popularityTable,
-                                             rFileEntry.fileWeight);
-         tracer << '.';
-         tracer.flush();
-      }
-      tracer << " done\n";
-      tracer.popVerbosityLevel();
+		for (int i = 0; i < procFileList.getNumFiles(); i++) {
+			PNFileEntry& rFileEntry = procFileList.getFile(i);
+			AssertFatal(rFileEntry.pUQImage != NULL, "Huh?");
 
-      // Set up any fixed colors that may be required...
-      //
-      popularityTable.prepFixedColors(instOptions, pAuthPalette);
+			rFileEntry.pUQImage->registerColors(popularityTable,
+															rFileEntry.fileWeight);
+			tracer << '.';
+			tracer.flush();
+		}
+		tracer << " done\n";
+		tracer.popVerbosityLevel();
 
-      // And quantize away!
-      //
-      popularityTable.quantizeColors(instOptions, pAuthPalette);
-   }
+		// Set up any fixed colors that may be required...
+		//
+		popularityTable.prepFixedColors(instOptions, pAuthPalette);
 
-   // If we are rendering the bitmaps, set up a color matching ditherer, and
-   //  render away!
-   //
-   if (instOptions.areRenderingBitmaps() == true && procFileList.getNumFiles() != 0) {
-      PNQuantizedRenderer pnRenderer(instOptions, pAuthPalette);
+		// And quantize away!
+		//
+		popularityTable.quantizeColors(instOptions, pAuthPalette);
+	}
 
-      PseudoTrace& tracer = PseudoTrace::getTracerObject();
-      tracer.pushVerbosityLevel(1);
-      tracer << "Rendering: ";
-      
-      for (int i = 0; i < procFileList.getNumFiles(); i++) {
-         PNFileEntry& rFileEntry = procFileList.getFile(i);
-         AssertFatal(rFileEntry.pUQImage != NULL, "Huh?");
+	// If we are rendering the bitmaps, set up a color matching ditherer, and
+	//  render away!
+	//
+	if (instOptions.areRenderingBitmaps() == true && procFileList.getNumFiles() != 0) {
+		PNQuantizedRenderer pnRenderer(instOptions, pAuthPalette);
 
-         pnRenderer.renderUQImage(rFileEntry.pUQImage);
+		PseudoTrace& tracer = PseudoTrace::getTracerObject();
+		tracer.pushVerbosityLevel(1);
+		tracer << "Rendering: ";
 
-         if (instOptions.getExtrudingMipLevels() == false)
-            tracer << '.';
-         else
-            tracer << '*';
-         tracer.flush();
-      }
-      tracer << " done\n";
-      tracer.popVerbosityLevel();
+		for (int i = 0; i < procFileList.getNumFiles(); i++) {
+			PNFileEntry& rFileEntry = procFileList.getFile(i);
+			AssertFatal(rFileEntry.pUQImage != NULL, "Huh?");
 
-      // Store off the computed weights into the Palette...
-      //
-      const UInt32* pChosenFreqs = pnRenderer.getChosenFreqs();
-      if (pAuthPalette->hasQuantizationInfo() == false)
-         pAuthPalette->initQuantizationInfo();
+			pnRenderer.renderUQImage(rFileEntry.pUQImage);
 
-      for (int i = 0; i < 256; i++)
-         pAuthPalette->m_pColorWeights[i] += float(pChosenFreqs[i]);
+			if (instOptions.getExtrudingMipLevels() == false)
+				tracer << '.';
+			else
+				tracer << '*';
+			tracer.flush();
+		}
+		tracer << " done\n";
+		tracer.popVerbosityLevel();
 
-      UInt32 renderStart, renderEnd;
-      instOptions.getRenderRange(renderStart, renderEnd);
-      pAuthPalette->m_usedRangeStart = renderStart;
-      pAuthPalette->m_usedRangeEnd   = renderEnd;
-   }
+		// Store off the computed weights into the Palette...
+		//
+		const UInt32* pChosenFreqs = pnRenderer.getChosenFreqs();
+		if (pAuthPalette->hasQuantizationInfo() == false)
+			pAuthPalette->initQuantizationInfo();
 
-   // Write out the palette, and we're finished!
-   //
-   if (instOptions.getStripQuantizationInfo() == true)
-      pAuthPalette->stripQuantizationInfo();
+		for (int i = 0; i < 256; i++)
+			pAuthPalette->m_pColorWeights[i] += float(pChosenFreqs[i]);
 
-   if (instOptions.areChoosingColors() == true) {
-      // First copy in the unique paletteKey, which we stuff into index 0
-      //
-      pAuthPalette->palette[0].paletteIndex = instOptions.getPaletteKey();
+		UInt32 renderStart, renderEnd;
+		instOptions.getRenderRange(renderStart, renderEnd);
+		pAuthPalette->m_usedRangeStart = renderStart;
+		pAuthPalette->m_usedRangeEnd   = renderEnd;
+	}
 
-      // Now, technically, we're lying a bit about which type of palette this is,
-      //  but the mpMerger tool will fix this up for us...
-      //
-      if (instOptions.getColorSpace() == PNOptions::ColorSpaceAlpha) {
-         pAuthPalette->palette[0].paletteType = GFXPalette::AlphaQuantPaletteType;
-      } else if (instOptions.getColorSpace() == PNOptions::ColorSpaceAdditive) {
-         pAuthPalette->palette[0].paletteType = GFXPalette::AdditiveQuantPaletteType;
-      } else if (instOptions.getColorSpace() == PNOptions::ColorSpaceSubtractive) {
-         pAuthPalette->palette[0].paletteType = GFXPalette::SubtractiveQuantPaletteType;
-      } else {
-         pAuthPalette->palette[0].paletteType = GFXPalette::ColorQuantPaletteType;
-      }
+	// Write out the palette, and we're finished!
+	//
+	if (instOptions.getStripQuantizationInfo() == true)
+		pAuthPalette->stripQuantizationInfo();
 
-      if (instOptions.isStandAlonePalette() == true) {
-         pAuthPalette->palette[0].paletteType = GFXPalette::NoRemapPaletteType;
-      }
+	if (instOptions.areChoosingColors() == true) {
+		// First copy in the unique paletteKey, which we stuff into index 0
+		//
+		pAuthPalette->palette[0].paletteIndex = instOptions.getPaletteKey();
 
-      for (int i = 1; i < 256; i++) {
-         PALETTEENTRY& rPEntry = pAuthPalette->palette[0].color[i];
-         if (rPEntry.peRed   == 0 &&
-             rPEntry.peGreen == 0 &&
-             rPEntry.peBlue  == 0)
-            rPEntry.peBlue = 1;
-      }
+		// Now, technically, we're lying a bit about which type of palette this is,
+		//  but the mpMerger tool will fix this up for us...
+		//
+		if (instOptions.getColorSpace() == PNOptions::ColorSpaceAlpha) {
+			pAuthPalette->palette[0].paletteType = GFXPalette::AlphaQuantPaletteType;
+		} else if (instOptions.getColorSpace() == PNOptions::ColorSpaceAdditive) {
+			pAuthPalette->palette[0].paletteType = GFXPalette::AdditiveQuantPaletteType;
+		} else if (instOptions.getColorSpace() == PNOptions::ColorSpaceSubtractive) {
+			pAuthPalette->palette[0].paletteType = GFXPalette::SubtractiveQuantPaletteType;
+		} else {
+			pAuthPalette->palette[0].paletteType = GFXPalette::ColorQuantPaletteType;
+		}
 
-      // Write out our auth palette to the specified output name...
-      //
-      const char* pPaletteName = instOptions.getOutputPalName();
-      pAuthPalette->write(pPaletteName);
-   } else if (instOptions.areRenderingBitmaps() == true) {
-      // Just write the palette back out to the base palette...
-      //
-      AssertFatal(instOptions.hasBasePalette() == true,
-                  "If we aren't choosing colors, we must have a base palette...");
-      pAuthPalette->write(instOptions.getBasePalName());
-   } else {
-      // Write out our auth palette to the specified output name...
-      //
-      pAuthPalette->palette[0].paletteIndex = instOptions.getPaletteKey();
-      const char* pPaletteName = instOptions.getOutputPalName();
-      if (pPaletteName != NULL)
-         pAuthPalette->write(pPaletteName);
-   }
+		if (instOptions.isStandAlonePalette() == true) {
+			pAuthPalette->palette[0].paletteType = GFXPalette::NoRemapPaletteType;
+		}
 
-   // Cleanup
-   delete pAuthPalette;
-   instOptions.unattachResponseFile();
-   PNGlobalState::shutdownGlobalState();
-   return EXIT_SUCCESS;
+		for (int i = 1; i < 256; i++) {
+			PALETTEENTRY& rPEntry = pAuthPalette->palette[0].color[i];
+			if (rPEntry.peRed   == 0 &&
+				 rPEntry.peGreen == 0 &&
+				 rPEntry.peBlue  == 0)
+				rPEntry.peBlue = 1;
+		}
+
+		// Write out our auth palette to the specified output name...
+		//
+		const char* pPaletteName = instOptions.getOutputPalName();
+		pAuthPalette->write(pPaletteName);
+	} else if (instOptions.areRenderingBitmaps() == true) {
+		// Just write the palette back out to the base palette...
+		//
+		AssertFatal(instOptions.hasBasePalette() == true,
+						"If we aren't choosing colors, we must have a base palette...");
+		pAuthPalette->write(instOptions.getBasePalName());
+	} else {
+		// Write out our auth palette to the specified output name...
+		//
+		pAuthPalette->palette[0].paletteIndex = instOptions.getPaletteKey();
+		const char* pPaletteName = instOptions.getOutputPalName();
+		if (pPaletteName != NULL)
+			pAuthPalette->write(pPaletteName);
+	}
+
+	// Cleanup
+	delete pAuthPalette;
+	instOptions.unattachResponseFile();
+	PNGlobalState::shutdownGlobalState();
+	return EXIT_SUCCESS;
 }
 

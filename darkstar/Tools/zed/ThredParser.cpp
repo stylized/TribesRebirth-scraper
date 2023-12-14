@@ -3,7 +3,7 @@
 
 //********************************************************
 //TODO:  make our constructor so it takes the current
-// type of object being loaded... make it so we don't 
+// type of object being loaded... make it so we don't
 // read past the end of that current object type...
 // this will make it easier to have things skipped.
 
@@ -40,24 +40,24 @@ void CThredParser::WritePolygon(ThredPolygon& Poly)
 	// write out the number of verts
 	WriteInt(CPOLYGONVERTCOUNT, Poly.NumberOfPoints );
 
-   // write the texture scale as an int
-   int tmp;
-   int bits = ITRGeometry::Surface::Constants::textureScaleBits;
-   int signMask = 1 << ( bits - 1 );
-   int valueMask = signMask - 1;
-   
-   if( Poly.mTextureScaleShift & signMask )
-      tmp = -( Poly.mTextureScaleShift & valueMask );
-   else
-      tmp = ( Poly.mTextureScaleShift & valueMask );
-   
-   WriteInt(CPOLYTEXSHIFT, tmp );
-   
-   // write out the ambient flag
-   WriteBool( CPOLYAPPLYAMBIENT, Poly.mApplyAmbient );
+	// write the texture scale as an int
+	int tmp;
+	int bits = ITRGeometry::Surface::Constants::textureScaleBits;
+	int signMask = 1 << ( bits - 1 );
+	int valueMask = signMask - 1;
+
+	if( Poly.mTextureScaleShift & signMask )
+		tmp = -( Poly.mTextureScaleShift & valueMask );
+	else
+		tmp = ( Poly.mTextureScaleShift & valueMask );
+
+	WriteInt(CPOLYTEXSHIFT, tmp );
+
+	// write out the ambient flag
+	WriteBool( CPOLYAPPLYAMBIENT, Poly.mApplyAmbient );
 
 	// write out the verts
-   int Current;
+	int Current;
 	for(Current = 0; Current < Poly.NumberOfPoints; Current++ )
 		WritePoint(CPOLYGONVERT, Poly.Points[Current]);
 
@@ -82,65 +82,65 @@ int CThredParser::ReadPolygon(ThredPolygon& Poly)
 	// get our transaction type
 	GetKeyInt(CPOLYGONVERTCOUNT, Poly.NumberOfPoints );
 
-   int tmp = 0;
-   GetKeyInt(CPOLYTEXSHIFT, tmp );
-   
-   // saving as an integer and not as a bit pattern now - version <= 1.70 had 
-   // 6bits and version 1.74 has 5 bits
-   CTHREDApp * App = ( CTHREDApp * )AfxGetApp();
-   if( ( App->m_fileVersion >> 16 ) == 1 )
-   {
-      int ver = App->m_fileVersion & 0x0000ffff;
+	int tmp = 0;
+	GetKeyInt(CPOLYTEXSHIFT, tmp );
 
-      // 5 bits      
-      if( ver == 74 )
-      {
-         if( tmp & ( 1 << 4 ) )
-            tmp = -( tmp & ( ( 1 << 4 ) - 1 ) );
-         else
-            tmp = ( tmp & ( ( 1 << 4 ) - 1 ) );
-      }
-      
-      // 6 bits
-      if( ver < 74 )
-      {
-         if( tmp & ( 1 << 5 ) )
-            tmp = -( tmp & ( ( 1 << 5 ) - 1 ) );
-         else
-            tmp = ( tmp & ( ( 1 << 5 ) - 1 ) );
-      }
-   }
+	// saving as an integer and not as a bit pattern now - version <= 1.70 had
+	// 6bits and version 1.74 has 5 bits
+	CTHREDApp * App = ( CTHREDApp * )AfxGetApp();
+	if( ( App->m_fileVersion >> 16 ) == 1 )
+	{
+		int ver = App->m_fileVersion & 0x0000ffff;
 
-   int bits = ITRGeometry::Surface::Constants::textureScaleBits;
-   int signMask = 1 << ( bits - 1 );
-   int valueMask = signMask - 1;
-   
-   // convert tmp to a useable mask - check the range
-   if( abs( tmp ) > valueMask )
-      tmp = 0;
-      
-   if( tmp < 0 )
-   {
-      tmp = abs( tmp );
-      Poly.mTextureScaleShift = ( tmp & valueMask ) | signMask;
-   }
-   else
-      Poly.mTextureScaleShift = ( tmp & valueMask );
+		// 5 bits
+		if( ver == 74 )
+		{
+			if( tmp & ( 1 << 4 ) )
+				tmp = -( tmp & ( ( 1 << 4 ) - 1 ) );
+			else
+				tmp = ( tmp & ( ( 1 << 4 ) - 1 ) );
+		}
 
-   // get the ambient flag
-   Poly.mApplyAmbient = true;
-   GetKeyBool( CPOLYAPPLYAMBIENT, Poly.mApplyAmbient );
-   
+		// 6 bits
+		if( ver < 74 )
+		{
+			if( tmp & ( 1 << 5 ) )
+				tmp = -( tmp & ( ( 1 << 5 ) - 1 ) );
+			else
+				tmp = ( tmp & ( ( 1 << 5 ) - 1 ) );
+		}
+	}
+
+	int bits = ITRGeometry::Surface::Constants::textureScaleBits;
+	int signMask = 1 << ( bits - 1 );
+	int valueMask = signMask - 1;
+
+	// convert tmp to a useable mask - check the range
+	if( abs( tmp ) > valueMask )
+		tmp = 0;
+
+	if( tmp < 0 )
+	{
+		tmp = abs( tmp );
+		Poly.mTextureScaleShift = ( tmp & valueMask ) | signMask;
+	}
+	else
+		Poly.mTextureScaleShift = ( tmp & valueMask );
+
+	// get the ambient flag
+	Poly.mApplyAmbient = true;
+	GetKeyBool( CPOLYAPPLYAMBIENT, Poly.mApplyAmbient );
+
 	// read in the verts
-   int Current;
+	int Current;
 	for(Current = 0; Current < Poly.NumberOfPoints; Current++ )
 		GetKeyPoint(CPOLYGONVERT, Poly.Points[Current]);
 
 	// read in the texture verts
 	for(Current = 0; Current < Poly.NumberOfPoints; Current++ )
-    {
+	 {
 		GetKeyPoint2F(CPOLYGONTEXTVERT, Poly.mTextureUV[Current]);
-    }
+	 }
 
 	return 1;
 }
@@ -160,53 +160,53 @@ int CThredParser::ReadMatrix(const char *Key, CTransformMatrix& Matrix )
 	IntString = (OutString.FindOneOf(WhiteSpace )) + (LPCTSTR)OutString;
 
 	// now read the int
-   if(theApp.m_fileVersion < makeVersion(1,93))
-   {
-	   sscanf(IntString, "%lf %lf %lf %lf %lf %lf %lf %lf %lf %lf %lf %lf %lf %lf %lf %lf ", 
-		   &Matrix.M[0][0],
-		   &Matrix.M[0][1],
-		   &Matrix.M[0][2],
-		   &Matrix.M[0][3],
+	if(theApp.m_fileVersion < makeVersion(1,93))
+	{
+		sscanf(IntString, "%lf %lf %lf %lf %lf %lf %lf %lf %lf %lf %lf %lf %lf %lf %lf %lf ",
+			&Matrix.M[0][0],
+			&Matrix.M[0][1],
+			&Matrix.M[0][2],
+			&Matrix.M[0][3],
 
-		   &Matrix.M[1][0],
-		   &Matrix.M[1][1],
-		   &Matrix.M[1][2],
-		   &Matrix.M[1][3],
+			&Matrix.M[1][0],
+			&Matrix.M[1][1],
+			&Matrix.M[1][2],
+			&Matrix.M[1][3],
 
-		   &Matrix.M[2][0],
-		   &Matrix.M[2][1],
-		   &Matrix.M[2][2],
-		   &Matrix.M[2][3],
+			&Matrix.M[2][0],
+			&Matrix.M[2][1],
+			&Matrix.M[2][2],
+			&Matrix.M[2][3],
 
-		   &Matrix.M[3][0],
-		   &Matrix.M[3][1],
-		   &Matrix.M[3][2],
-		   &Matrix.M[3][3] );
-   }
-   else
-   {
-	   sscanf(IntString, "%x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x ", 
-         &Matrix.M[0][0], ((int *)&Matrix.M[0][0]) + 1,
-         &Matrix.M[0][1], ((int *)&Matrix.M[0][1]) + 1,
-         &Matrix.M[0][2], ((int *)&Matrix.M[0][2]) + 1,
-         &Matrix.M[0][3], ((int *)&Matrix.M[0][3]) + 1,
+			&Matrix.M[3][0],
+			&Matrix.M[3][1],
+			&Matrix.M[3][2],
+			&Matrix.M[3][3] );
+	}
+	else
+	{
+		sscanf(IntString, "%x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x ",
+			&Matrix.M[0][0], ((int *)&Matrix.M[0][0]) + 1,
+			&Matrix.M[0][1], ((int *)&Matrix.M[0][1]) + 1,
+			&Matrix.M[0][2], ((int *)&Matrix.M[0][2]) + 1,
+			&Matrix.M[0][3], ((int *)&Matrix.M[0][3]) + 1,
 
-         &Matrix.M[1][0], ((int *)&Matrix.M[1][0]) + 1,
-         &Matrix.M[1][1], ((int *)&Matrix.M[1][1]) + 1,
-         &Matrix.M[1][2], ((int *)&Matrix.M[1][2]) + 1,
-         &Matrix.M[1][3], ((int *)&Matrix.M[1][3]) + 1,
+			&Matrix.M[1][0], ((int *)&Matrix.M[1][0]) + 1,
+			&Matrix.M[1][1], ((int *)&Matrix.M[1][1]) + 1,
+			&Matrix.M[1][2], ((int *)&Matrix.M[1][2]) + 1,
+			&Matrix.M[1][3], ((int *)&Matrix.M[1][3]) + 1,
 
-         &Matrix.M[2][0], ((int *)&Matrix.M[2][0]) + 1,
-         &Matrix.M[2][1], ((int *)&Matrix.M[2][1]) + 1,
-         &Matrix.M[2][2], ((int *)&Matrix.M[2][2]) + 1,
-         &Matrix.M[2][3], ((int *)&Matrix.M[2][3]) + 1,
+			&Matrix.M[2][0], ((int *)&Matrix.M[2][0]) + 1,
+			&Matrix.M[2][1], ((int *)&Matrix.M[2][1]) + 1,
+			&Matrix.M[2][2], ((int *)&Matrix.M[2][2]) + 1,
+			&Matrix.M[2][3], ((int *)&Matrix.M[2][3]) + 1,
 
-         &Matrix.M[3][0], ((int *)&Matrix.M[3][0]) + 1,
-         &Matrix.M[3][1], ((int *)&Matrix.M[3][1]) + 1,
-         &Matrix.M[3][2], ((int *)&Matrix.M[3][2]) + 1,
-         &Matrix.M[3][3], ((int *)&Matrix.M[3][3]) + 1 );
-                                                         
-   }
+			&Matrix.M[3][0], ((int *)&Matrix.M[3][0]) + 1,
+			&Matrix.M[3][1], ((int *)&Matrix.M[3][1]) + 1,
+			&Matrix.M[3][2], ((int *)&Matrix.M[3][2]) + 1,
+			&Matrix.M[3][3], ((int *)&Matrix.M[3][3]) + 1 );
+
+	}
 
 	return 1;
 }
@@ -214,26 +214,26 @@ int CThredParser::ReadMatrix(const char *Key, CTransformMatrix& Matrix )
 int CThredParser::WriteMatrix(const char *String, CTransformMatrix& Matrix )
 {
 	OutString.Format("%s %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x %x\r\n",
-		String, 
-      *((int *)&Matrix.M[0][0]), *(((int *)&Matrix.M[0][0]) + 1),
-      *((int *)&Matrix.M[0][1]), *(((int *)&Matrix.M[0][1]) + 1),
-      *((int *)&Matrix.M[0][2]), *(((int *)&Matrix.M[0][2]) + 1),
-      *((int *)&Matrix.M[0][3]), *(((int *)&Matrix.M[0][3]) + 1),
+		String,
+		*((int *)&Matrix.M[0][0]), *(((int *)&Matrix.M[0][0]) + 1),
+		*((int *)&Matrix.M[0][1]), *(((int *)&Matrix.M[0][1]) + 1),
+		*((int *)&Matrix.M[0][2]), *(((int *)&Matrix.M[0][2]) + 1),
+		*((int *)&Matrix.M[0][3]), *(((int *)&Matrix.M[0][3]) + 1),
 
-      *((int *)&Matrix.M[1][0]), *(((int *)&Matrix.M[1][0]) + 1),
-      *((int *)&Matrix.M[1][1]), *(((int *)&Matrix.M[1][1]) + 1),
-      *((int *)&Matrix.M[1][2]), *(((int *)&Matrix.M[1][2]) + 1),
-      *((int *)&Matrix.M[1][3]), *(((int *)&Matrix.M[1][3]) + 1),
+		*((int *)&Matrix.M[1][0]), *(((int *)&Matrix.M[1][0]) + 1),
+		*((int *)&Matrix.M[1][1]), *(((int *)&Matrix.M[1][1]) + 1),
+		*((int *)&Matrix.M[1][2]), *(((int *)&Matrix.M[1][2]) + 1),
+		*((int *)&Matrix.M[1][3]), *(((int *)&Matrix.M[1][3]) + 1),
 
-      *((int *)&Matrix.M[2][0]), *(((int *)&Matrix.M[2][0]) + 1),
-      *((int *)&Matrix.M[2][1]), *(((int *)&Matrix.M[2][1]) + 1),
-      *((int *)&Matrix.M[2][2]), *(((int *)&Matrix.M[2][2]) + 1),
-      *((int *)&Matrix.M[2][3]), *(((int *)&Matrix.M[2][3]) + 1),
+		*((int *)&Matrix.M[2][0]), *(((int *)&Matrix.M[2][0]) + 1),
+		*((int *)&Matrix.M[2][1]), *(((int *)&Matrix.M[2][1]) + 1),
+		*((int *)&Matrix.M[2][2]), *(((int *)&Matrix.M[2][2]) + 1),
+		*((int *)&Matrix.M[2][3]), *(((int *)&Matrix.M[2][3]) + 1),
 
-      *((int *)&Matrix.M[3][0]), *(((int *)&Matrix.M[3][0]) + 1),
-      *((int *)&Matrix.M[3][1]), *(((int *)&Matrix.M[3][1]) + 1),
-      *((int *)&Matrix.M[3][2]), *(((int *)&Matrix.M[3][2]) + 1),
-      *((int *)&Matrix.M[3][3]), *(((int *)&Matrix.M[3][3]) + 1));
+		*((int *)&Matrix.M[3][0]), *(((int *)&Matrix.M[3][0]) + 1),
+		*((int *)&Matrix.M[3][1]), *(((int *)&Matrix.M[3][1]) + 1),
+		*((int *)&Matrix.M[3][2]), *(((int *)&Matrix.M[3][2]) + 1),
+		*((int *)&Matrix.M[3][3]), *(((int *)&Matrix.M[3][3]) + 1));
 
 	ar->WriteString(OutString);
 

@@ -10,15 +10,15 @@
 class MapViewPlugin : public SimConsolePlugin
 {
 	enum CallbackID {
-      LoadMap,
-      DeleteMap,
-      LoadMapPalette,
+		LoadMap,
+		DeleteMap,
+		LoadMapPalette,
 	};
 
-   GFXPalette *palette;
+	GFXPalette *palette;
 
 public:
-   MapViewPlugin() { palette = NULL; }
+	MapViewPlugin() { palette = NULL; }
 	void init();
 	void startFrame();
 	void endFrame();

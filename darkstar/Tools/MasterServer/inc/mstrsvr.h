@@ -20,20 +20,20 @@
 #define DEFAULT_MAXSERVERS  15        // max servers from one IP address
 
 enum {
-   CONFIG_SND_BUFFER,
-   CONFIG_RCV_BUFFER,
-   CONFIG_TIMEOUT,
-   CONFIG_LOG_FILE,
-   CONFIG_ECHO_FILE,
-   CONFIG_SERVER_LIMIT,
-   CONFIG_DEFAULT_PORT,
-   CONFIG_MASTER_NAME,
-   CONFIG_MASTER_ID,
-   CONFIG_MOTD_STRING,
-   CONFIG_PACKET_SIZE,
-   CONFIG_RELOAD_INT,
-   CONFIG_BAN_ADDRESS,
-   NUM_CONFIG_OPTIONS
+	CONFIG_SND_BUFFER,
+	CONFIG_RCV_BUFFER,
+	CONFIG_TIMEOUT,
+	CONFIG_LOG_FILE,
+	CONFIG_ECHO_FILE,
+	CONFIG_SERVER_LIMIT,
+	CONFIG_DEFAULT_PORT,
+	CONFIG_MASTER_NAME,
+	CONFIG_MASTER_ID,
+	CONFIG_MOTD_STRING,
+	CONFIG_PACKET_SIZE,
+	CONFIG_RELOAD_INT,
+	CONFIG_BAN_ADDRESS,
+	NUM_CONFIG_OPTIONS
 };
 
 // message types between mstrsvr, testgame and testspy
@@ -51,19 +51,19 @@ enum {
 // **** NOTE **** if this structure size is changed, change HEADER_SIZE to match
 struct packet {
 	BYTE version;
-   BYTE type;         // message type
-   BYTE packet_num;   // packet number out of total; starts at 1
-   BYTE packet_tot;   // total packets of info
-   WORD key;          // for verification and id purposes
-   WORD id;           // master server id (read from config file)
-   char data[MAX_PACKET_SIZE - HEADER_SIZE];
+	BYTE type;         // message type
+	BYTE packet_num;   // packet number out of total; starts at 1
+	BYTE packet_tot;   // total packets of info
+	WORD key;          // for verification and id purposes
+	WORD id;           // master server id (read from config file)
+	char data[MAX_PACKET_SIZE - HEADER_SIZE];
 };
 
 
 struct server_address {
-   BYTE           size;   // 6 bytes for the rest of the address
+	BYTE           size;   // 6 bytes for the rest of the address
 	u_short        port;   // port (network order )
-   struct in_addr addr;   // valid address (network order) or INVALID_GAME_SERVER
+	struct in_addr addr;   // valid address (network order) or INVALID_GAME_SERVER
 };
 
 typedef struct server_address serv_addr;

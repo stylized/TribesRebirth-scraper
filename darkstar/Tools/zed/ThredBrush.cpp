@@ -56,7 +56,7 @@ CThredBrush::CThredBrush()
 	mTransformedPolygons = NULL;
 	mNumberOfPolygons = 0;
 	mPolygons = NULL;
-    mTextureID = NULL;
+	 mTextureID = NULL;
 	mBrushPosition[0].X = mBrushPosition[0].Y = mBrushPosition[0].Z = 0;
 	mBrushRotation[0].X = mBrushRotation[0].Y = mBrushRotation[0].Z = 0;
 	mBrushScale[0].X = mBrushScale[0].Y = mBrushScale[0].Z = 1;
@@ -73,14 +73,14 @@ CThredBrush::CThredBrush()
 	mRenderBrushRotation[1] = mBrushRotation[1];
 	pDoc = NULL;
 
-    // DPW
-    mBrushCenter.X = 0.0;
-    mBrushCenter.Y = 0.0;
-    mBrushCenter.Z = 0.0;
+	 // DPW
+	 mBrushCenter.X = 0.0;
+	 mBrushCenter.Y = 0.0;
+	 mBrushCenter.Z = 0.0;
 
-    mBrushRealCenter.X = 0.0;
-    mBrushRealCenter.Y = 0.0;
-    mBrushRealCenter.Z = 0.0;
+	 mBrushRealCenter.X = 0.0;
+	 mBrushRealCenter.Y = 0.0;
+	 mBrushRealCenter.Z = 0.0;
 
 	// our undo arrays
 	//mBrushScaleData.SetSize(0, 20);
@@ -104,16 +104,16 @@ CThredBrush::CThredBrush()
 	// we are active
 	mFlags |= BRUSH_ACTIVE;
 
-    BrushType = UNKNOWN_BRUSH;
+	 BrushType = UNKNOWN_BRUSH;
 
-    // Used to link together selected brushes....
-    NextSelectedBrush = NULL;
-    PrevSelectedBrush = NULL;
+	 // Used to link together selected brushes....
+	 NextSelectedBrush = NULL;
+	 PrevSelectedBrush = NULL;
 
-    mTotalMatrix.ClearMatrix();
+	 mTotalMatrix.ClearMatrix();
 
-    volumestate = 0;
-    m_ShowVolPolys = 0;
+	 volumestate = 0;
+	 m_ShowVolPolys = 0;
 }
 
 
@@ -125,154 +125,154 @@ CThredBrush::CThredBrush()
 CThredBrush& CThredBrush::operator=(CThredBrush& Brush )
 {
 	// copy over our name
-   mName = Brush.mName;
-   mFlags = Brush.mFlags;
-   mBrushGroup = Brush.mBrushGroup;
-   mEntityId = Brush.mEntityId;
-   mMatrix = Brush.mMatrix;
-   mRenderMatrix = Brush.mRenderMatrix;
-   NextSelectedBrush = Brush.NextSelectedBrush;
-   PrevSelectedBrush = Brush.PrevSelectedBrush;
-   volumestate = Brush.volumestate;
-   m_ShowVolPolys = Brush.m_ShowVolPolys;
-   mBoundingBox = Brush.mBoundingBox;
+	mName = Brush.mName;
+	mFlags = Brush.mFlags;
+	mBrushGroup = Brush.mBrushGroup;
+	mEntityId = Brush.mEntityId;
+	mMatrix = Brush.mMatrix;
+	mRenderMatrix = Brush.mRenderMatrix;
+	NextSelectedBrush = Brush.NextSelectedBrush;
+	PrevSelectedBrush = Brush.PrevSelectedBrush;
+	volumestate = Brush.volumestate;
+	m_ShowVolPolys = Brush.m_ShowVolPolys;
+	mBoundingBox = Brush.mBoundingBox;
 
-   // get our positional info
-   mBrushPosition[0] = Brush.mBrushPosition[0];
-   mBrushRotation[0] = Brush.mBrushRotation[0];
-   mBrushScale[0] = Brush.mBrushScale[0];
-   mBrushShear[0] = Brush.mBrushShear[0];
-   mRenderBrushPosition[0] = mBrushPosition[0];
-   mRenderBrushRotation[0] = mBrushRotation[0];
+	// get our positional info
+	mBrushPosition[0] = Brush.mBrushPosition[0];
+	mBrushRotation[0] = Brush.mBrushRotation[0];
+	mBrushScale[0] = Brush.mBrushScale[0];
+	mBrushShear[0] = Brush.mBrushShear[0];
+	mRenderBrushPosition[0] = mBrushPosition[0];
+	mRenderBrushRotation[0] = mBrushRotation[0];
 
-   mBrushPosition[1] = Brush.mBrushPosition[1];
-   mBrushRotation[1] = Brush.mBrushRotation[1];
-   mBrushScale[1] = Brush.mBrushScale[1];
-   mBrushShear[1] = Brush.mBrushShear[1];
-   mRenderBrushPosition[1] = mBrushPosition[1];
-   mRenderBrushRotation[1] = mBrushRotation[1];
+	mBrushPosition[1] = Brush.mBrushPosition[1];
+	mBrushRotation[1] = Brush.mBrushRotation[1];
+	mBrushScale[1] = Brush.mBrushScale[1];
+	mBrushShear[1] = Brush.mBrushShear[1];
+	mRenderBrushPosition[1] = mBrushPosition[1];
+	mRenderBrushRotation[1] = mBrushRotation[1];
 
-   mTotalMatrix = Brush.mTotalMatrix;
+	mTotalMatrix = Brush.mTotalMatrix;
 
-   // get the document
-   pDoc = Brush.pDoc;
+	// get the document
+	pDoc = Brush.pDoc;
 
-   // save our transaction type
-   mTransactionType = Brush.mTransactionType;
+	// save our transaction type
+	mTransactionType = Brush.mTransactionType;
 
-   // allocate ourselves some room for polys
-   AllocateBrushPolygons(Brush.mNumberOfPolygons );
-   AllocateBrushPolyTextures(Brush.mNumberOfPolygons );
+	// allocate ourselves some room for polys
+	AllocateBrushPolygons(Brush.mNumberOfPolygons );
+	AllocateBrushPolyTextures(Brush.mNumberOfPolygons );
 
-   // copy over the gons
-   for(int CurrentPoly = 0; CurrentPoly < mNumberOfPolygons; CurrentPoly++)
-   {
-      mPolygons[CurrentPoly] = Brush.mPolygons[CurrentPoly];
-      mTextureID[CurrentPoly].TextureID = Brush.mTextureID[CurrentPoly].TextureID;
-      mTextureID[CurrentPoly].TextureShift.x = Brush.mTextureID[CurrentPoly].TextureShift.x;
-      mTextureID[CurrentPoly].TextureShift.y = Brush.mTextureID[CurrentPoly].TextureShift.y;
-      mTextureID[CurrentPoly].TextureFlipH = Brush.mTextureID[CurrentPoly].TextureFlipH;
-      mTextureID[CurrentPoly].TextureFlipV = Brush.mTextureID[CurrentPoly].TextureFlipV;
-      mTextureID[CurrentPoly].TextureRotate = Brush.mTextureID[CurrentPoly].TextureRotate;
-      mTextureID[CurrentPoly].TextureScale = Brush.mTextureID[CurrentPoly].TextureScale;
-   }
+	// copy over the gons
+	for(int CurrentPoly = 0; CurrentPoly < mNumberOfPolygons; CurrentPoly++)
+	{
+		mPolygons[CurrentPoly] = Brush.mPolygons[CurrentPoly];
+		mTextureID[CurrentPoly].TextureID = Brush.mTextureID[CurrentPoly].TextureID;
+		mTextureID[CurrentPoly].TextureShift.x = Brush.mTextureID[CurrentPoly].TextureShift.x;
+		mTextureID[CurrentPoly].TextureShift.y = Brush.mTextureID[CurrentPoly].TextureShift.y;
+		mTextureID[CurrentPoly].TextureFlipH = Brush.mTextureID[CurrentPoly].TextureFlipH;
+		mTextureID[CurrentPoly].TextureFlipV = Brush.mTextureID[CurrentPoly].TextureFlipV;
+		mTextureID[CurrentPoly].TextureRotate = Brush.mTextureID[CurrentPoly].TextureRotate;
+		mTextureID[CurrentPoly].TextureScale = Brush.mTextureID[CurrentPoly].TextureScale;
+	}
 
-   // copy over our undo data.  All of these arrays
-   // should be the same size
-   //mBrushScaleData.SetSize(0,20);
-   //mBrushPositionData.SetSize(0,20);
-   //mBrushRotationData.SetSize(0,20);
-   //mBrushShearData.SetSize(0,20);
-   //if(Brush.mBrushScaleData.GetUpperBound() >= 0 )
-   //	for(Index = 0; Index <= Brush.mBrushScaleData.GetUpperBound(); Index++ ) {
-   //		mBrushScaleData.SetAtGrow(Index, Brush.mBrushScaleData[Index]);
-   //		mBrushPositionData.SetAtGrow(Index, Brush.mBrushPositionData[Index]);
-   //		mBrushRotationData.SetAtGrow(Index, Brush.mBrushRotationData[Index]);
-   //		mBrushShearData.SetAtGrow(Index, Brush.mBrushShearData[Index]);
-   //}
-   //mCurrentUndoPosition = Brush.mCurrentUndoPosition;
+	// copy over our undo data.  All of these arrays
+	// should be the same size
+	//mBrushScaleData.SetSize(0,20);
+	//mBrushPositionData.SetSize(0,20);
+	//mBrushRotationData.SetSize(0,20);
+	//mBrushShearData.SetSize(0,20);
+	//if(Brush.mBrushScaleData.GetUpperBound() >= 0 )
+	//	for(Index = 0; Index <= Brush.mBrushScaleData.GetUpperBound(); Index++ ) {
+	//		mBrushScaleData.SetAtGrow(Index, Brush.mBrushScaleData[Index]);
+	//		mBrushPositionData.SetAtGrow(Index, Brush.mBrushPositionData[Index]);
+	//		mBrushRotationData.SetAtGrow(Index, Brush.mBrushRotationData[Index]);
+	//		mBrushShearData.SetAtGrow(Index, Brush.mBrushShearData[Index]);
+	//}
+	//mCurrentUndoPosition = Brush.mCurrentUndoPosition;
 
-   BrushType = Brush.BrushType;
+	BrushType = Brush.BrushType;
 
-   switch (Brush.BrushType)
-   {
-      case UNKNOWN_BRUSH:
-         break;
-      case BOX_BRUSH:
-         BrushSpecifics.box.m_YSize = Brush.BrushSpecifics.box.m_YSize;
-         BrushSpecifics.box.m_Solid = Brush.BrushSpecifics.box.m_Solid;
-         BrushSpecifics.box.m_Thickness = Brush.BrushSpecifics.box.m_Thickness;
-         BrushSpecifics.box.m_XSizeBot = Brush.BrushSpecifics.box.m_XSizeBot;
-         BrushSpecifics.box.m_XSizeTop = Brush.BrushSpecifics.box.m_XSizeTop;
-         BrushSpecifics.box.m_ZSizeBot = Brush.BrushSpecifics.box.m_ZSizeBot;
-         BrushSpecifics.box.m_ZSizeTop = Brush.BrushSpecifics.box.m_ZSizeTop;
-         break;
-      case TRI_BRUSH:
-         BrushSpecifics.triangle.m_Solid = Brush.BrushSpecifics.triangle.m_Solid;
-         BrushSpecifics.triangle.m_Thickness = Brush.BrushSpecifics.triangle.m_Thickness;
-         BrushSpecifics.triangle.m_XSizeBot = Brush.BrushSpecifics.triangle.m_XSizeBot;
-         BrushSpecifics.triangle.m_YSize = Brush.BrushSpecifics.triangle.m_YSize;
-         BrushSpecifics.triangle.m_ZSizeBot = Brush.BrushSpecifics.triangle.m_ZSizeBot;
-         BrushSpecifics.triangle.m_ZSizeTop = Brush.BrushSpecifics.triangle.m_ZSizeTop;
-         break;
-      case CYL_BRUSH:
-         BrushSpecifics.cylinder.m_BotXOffset = Brush.BrushSpecifics.cylinder.m_BotXOffset;
-         BrushSpecifics.cylinder.m_BotXSize = Brush.BrushSpecifics.cylinder.m_BotXSize;
-         BrushSpecifics.cylinder.m_BotZOffset = Brush.BrushSpecifics.cylinder.m_BotZOffset;
-         BrushSpecifics.cylinder.m_BotZSize = Brush.BrushSpecifics.cylinder.m_BotZSize;
-         BrushSpecifics.cylinder.m_Solid = Brush.BrushSpecifics.cylinder.m_Solid;
-         BrushSpecifics.cylinder.m_Thickness = Brush.BrushSpecifics.cylinder.m_Thickness;
-         BrushSpecifics.cylinder.m_TopXOffset = Brush.BrushSpecifics.cylinder.m_TopXOffset;
-         BrushSpecifics.cylinder.m_TopXSize = Brush.BrushSpecifics.cylinder.m_TopXSize;
-         BrushSpecifics.cylinder.m_TopZOffset = Brush.BrushSpecifics.cylinder.m_TopZOffset;
-         BrushSpecifics.cylinder.m_TopZSize = Brush.BrushSpecifics.cylinder.m_TopZSize;
-         BrushSpecifics.cylinder.m_VerticalStripes = Brush.BrushSpecifics.cylinder.m_VerticalStripes;
-         BrushSpecifics.cylinder.m_YSize = Brush.BrushSpecifics.cylinder.m_YSize;
-         BrushSpecifics.cylinder.m_Ring = Brush.BrushSpecifics.cylinder.m_Ring;
-         break;
-      case SPHERE_BRUSH:
-         BrushSpecifics.sphere.m_HorizontalBands = Brush.BrushSpecifics.sphere.m_HorizontalBands;
-         BrushSpecifics.sphere.m_VerticalBands = Brush.BrushSpecifics.sphere.m_VerticalBands;
-         BrushSpecifics.sphere.m_XSize = Brush.BrushSpecifics.sphere.m_XSize;
-         BrushSpecifics.sphere.m_YSize = Brush.BrushSpecifics.sphere.m_YSize;
-         BrushSpecifics.sphere.m_ZSize = Brush.BrushSpecifics.sphere.m_ZSize;
-         BrushSpecifics.sphere.m_Solid = Brush.BrushSpecifics.sphere.m_Solid;
-         BrushSpecifics.sphere.m_Thickness = Brush.BrushSpecifics.sphere.m_Thickness;
-         BrushSpecifics.sphere.m_HalfSphere = Brush.BrushSpecifics.sphere.m_HalfSphere;
-         break;
-      case STAIR_BRUSH:
-         BrushSpecifics.staircase.m_Height = Brush.BrushSpecifics.staircase.m_Height;
-         BrushSpecifics.staircase.m_Length = Brush.BrushSpecifics.staircase.m_Length;
-         BrushSpecifics.staircase.m_NumberOfStairs = Brush.BrushSpecifics.staircase.m_NumberOfStairs;
-         BrushSpecifics.staircase.m_Width = Brush.BrushSpecifics.staircase.m_Width;
-         BrushSpecifics.staircase.m_MakeRamp = Brush.BrushSpecifics.staircase.m_MakeRamp;
-         break;
-         
-   }
+	switch (Brush.BrushType)
+	{
+		case UNKNOWN_BRUSH:
+			break;
+		case BOX_BRUSH:
+			BrushSpecifics.box.m_YSize = Brush.BrushSpecifics.box.m_YSize;
+			BrushSpecifics.box.m_Solid = Brush.BrushSpecifics.box.m_Solid;
+			BrushSpecifics.box.m_Thickness = Brush.BrushSpecifics.box.m_Thickness;
+			BrushSpecifics.box.m_XSizeBot = Brush.BrushSpecifics.box.m_XSizeBot;
+			BrushSpecifics.box.m_XSizeTop = Brush.BrushSpecifics.box.m_XSizeTop;
+			BrushSpecifics.box.m_ZSizeBot = Brush.BrushSpecifics.box.m_ZSizeBot;
+			BrushSpecifics.box.m_ZSizeTop = Brush.BrushSpecifics.box.m_ZSizeTop;
+			break;
+		case TRI_BRUSH:
+			BrushSpecifics.triangle.m_Solid = Brush.BrushSpecifics.triangle.m_Solid;
+			BrushSpecifics.triangle.m_Thickness = Brush.BrushSpecifics.triangle.m_Thickness;
+			BrushSpecifics.triangle.m_XSizeBot = Brush.BrushSpecifics.triangle.m_XSizeBot;
+			BrushSpecifics.triangle.m_YSize = Brush.BrushSpecifics.triangle.m_YSize;
+			BrushSpecifics.triangle.m_ZSizeBot = Brush.BrushSpecifics.triangle.m_ZSizeBot;
+			BrushSpecifics.triangle.m_ZSizeTop = Brush.BrushSpecifics.triangle.m_ZSizeTop;
+			break;
+		case CYL_BRUSH:
+			BrushSpecifics.cylinder.m_BotXOffset = Brush.BrushSpecifics.cylinder.m_BotXOffset;
+			BrushSpecifics.cylinder.m_BotXSize = Brush.BrushSpecifics.cylinder.m_BotXSize;
+			BrushSpecifics.cylinder.m_BotZOffset = Brush.BrushSpecifics.cylinder.m_BotZOffset;
+			BrushSpecifics.cylinder.m_BotZSize = Brush.BrushSpecifics.cylinder.m_BotZSize;
+			BrushSpecifics.cylinder.m_Solid = Brush.BrushSpecifics.cylinder.m_Solid;
+			BrushSpecifics.cylinder.m_Thickness = Brush.BrushSpecifics.cylinder.m_Thickness;
+			BrushSpecifics.cylinder.m_TopXOffset = Brush.BrushSpecifics.cylinder.m_TopXOffset;
+			BrushSpecifics.cylinder.m_TopXSize = Brush.BrushSpecifics.cylinder.m_TopXSize;
+			BrushSpecifics.cylinder.m_TopZOffset = Brush.BrushSpecifics.cylinder.m_TopZOffset;
+			BrushSpecifics.cylinder.m_TopZSize = Brush.BrushSpecifics.cylinder.m_TopZSize;
+			BrushSpecifics.cylinder.m_VerticalStripes = Brush.BrushSpecifics.cylinder.m_VerticalStripes;
+			BrushSpecifics.cylinder.m_YSize = Brush.BrushSpecifics.cylinder.m_YSize;
+			BrushSpecifics.cylinder.m_Ring = Brush.BrushSpecifics.cylinder.m_Ring;
+			break;
+		case SPHERE_BRUSH:
+			BrushSpecifics.sphere.m_HorizontalBands = Brush.BrushSpecifics.sphere.m_HorizontalBands;
+			BrushSpecifics.sphere.m_VerticalBands = Brush.BrushSpecifics.sphere.m_VerticalBands;
+			BrushSpecifics.sphere.m_XSize = Brush.BrushSpecifics.sphere.m_XSize;
+			BrushSpecifics.sphere.m_YSize = Brush.BrushSpecifics.sphere.m_YSize;
+			BrushSpecifics.sphere.m_ZSize = Brush.BrushSpecifics.sphere.m_ZSize;
+			BrushSpecifics.sphere.m_Solid = Brush.BrushSpecifics.sphere.m_Solid;
+			BrushSpecifics.sphere.m_Thickness = Brush.BrushSpecifics.sphere.m_Thickness;
+			BrushSpecifics.sphere.m_HalfSphere = Brush.BrushSpecifics.sphere.m_HalfSphere;
+			break;
+		case STAIR_BRUSH:
+			BrushSpecifics.staircase.m_Height = Brush.BrushSpecifics.staircase.m_Height;
+			BrushSpecifics.staircase.m_Length = Brush.BrushSpecifics.staircase.m_Length;
+			BrushSpecifics.staircase.m_NumberOfStairs = Brush.BrushSpecifics.staircase.m_NumberOfStairs;
+			BrushSpecifics.staircase.m_Width = Brush.BrushSpecifics.staircase.m_Width;
+			BrushSpecifics.staircase.m_MakeRamp = Brush.BrushSpecifics.staircase.m_MakeRamp;
+			break;
 
-   return *this;
+	}
+
+	return *this;
 }
 
 
 CThredBrush::~CThredBrush()
 {
 	if(mTransformedPolygons)
-    {
+	 {
 		delete []mTransformedPolygons;
-        mTransformedPolygons = NULL;
-    }
+		  mTransformedPolygons = NULL;
+	 }
 
-	if(mPolygons) 
+	if(mPolygons)
 	{
 		delete []mPolygons;
-        mPolygons = NULL;
+		  mPolygons = NULL;
 	}
 
-    if (mTextureID)
-    {
-        delete []mTextureID;
-        mTextureID = NULL;
-    }
+	 if (mTextureID)
+	 {
+		  delete []mTextureID;
+		  mTextureID = NULL;
+	 }
 }
 
 //==============================================================
@@ -306,8 +306,8 @@ void CThredBrush::ShowOrigin(CRenderCamera& Camera, COLORREF Colour, TSRenderCon
 //==============================================================
 void CThredBrush::TransformBrushPolygons()
 {
-    Point3F tmpmin(+1.0E20F, +1.0E20F, +1.0E20F);
-    Point3F tmpmax(-1.0E20F, -1.0E20F, -1.0E20F);
+	 Point3F tmpmin(+1.0E20F, +1.0E20F, +1.0E20F);
+	 Point3F tmpmax(-1.0E20F, -1.0E20F, -1.0E20F);
 
 	// they are already good man.. don't mess with a good thing
 	//if(mTransformedPolysValid )
@@ -318,11 +318,11 @@ void CThredBrush::TransformBrushPolygons()
 
 	// check our array and allocate if necessary
 	if(mTransformedPolygons )
-    {
+	 {
 		// if we are allocated with a different number
 		// then delete and re-allocate
 		if(mNumberOfTransformedPolygons != mNumberOfPolygons )
-        {
+		  {
 			delete []mTransformedPolygons;
 			mTransformedPolygons = new ThredPolygon[mNumberOfPolygons];
 			mNumberOfTransformedPolygons = mNumberOfPolygons;
@@ -332,7 +332,7 @@ void CThredBrush::TransformBrushPolygons()
 		mTransformedPolygons = new ThredPolygon[mNumberOfPolygons];
 		mNumberOfTransformedPolygons = mNumberOfPolygons;
 	}
-	
+
 	// clear our bounding box
 	mBoundingBox.ClearBox();
 
@@ -340,18 +340,18 @@ void CThredBrush::TransformBrushPolygons()
 	// each polygon and transform its points to
 	// the proper world coordinates.
 	for(int CurrentPoly = 0; CurrentPoly < mNumberOfPolygons; CurrentPoly++)
-    {
+	 {
 
 		ThredPolygon* pPoly = &mPolygons[CurrentPoly];
 		ThredPolygon* pNewPoly = &mTransformedPolygons[CurrentPoly];
 		pNewPoly->NumberOfPoints = pPoly->NumberOfPoints;
-      pNewPoly->mTextureScaleShift = pPoly->mTextureScaleShift;
-      pNewPoly->mApplyAmbient = pPoly->mApplyAmbient;
+		pNewPoly->mTextureScaleShift = pPoly->mTextureScaleShift;
+		pNewPoly->mApplyAmbient = pPoly->mApplyAmbient;
 		_ASSERTE(pPoly->NumberOfPoints >= 3);
 
 		// go through and transform
 		for(int CurrentVert = 0; CurrentVert < pPoly->NumberOfPoints; CurrentVert++)
-        {
+		  {
 			ThredPoint TranPoint;
 			TranPoint = pPoly->Points[CurrentVert];
 
@@ -362,156 +362,156 @@ void CThredBrush::TransformBrushPolygons()
 			pNewPoly->Points[CurrentVert].Y = TranPoint.Y;
 			pNewPoly->Points[CurrentVert].Z = TranPoint.Z;
 
-         // apply some snapping to the points
+			// apply some snapping to the points
 //         pNewPoly->Points[CurrentVert].Snap( 1.0 );
 
 			// make our bounding box bigger
 			mBoundingBox.AddPoint(pNewPoly->Points[CurrentVert] );
 
-            // DPW
-            pNewPoly->mTextureUV[CurrentVert].x = pPoly->mTextureUV[CurrentVert].x;
-            pNewPoly->mTextureUV[CurrentVert].y = pPoly->mTextureUV[CurrentVert].y;
+				// DPW
+				pNewPoly->mTextureUV[CurrentVert].x = pPoly->mTextureUV[CurrentVert].x;
+				pNewPoly->mTextureUV[CurrentVert].y = pPoly->mTextureUV[CurrentVert].y;
 
-            // DPW - Determine dimensions of MY bounding box...
-            if (pNewPoly->Points[CurrentVert].X < tmpmin.x)
-              tmpmin.x = pNewPoly->Points[CurrentVert].X;
-            if (pNewPoly->Points[CurrentVert].Y < tmpmin.y)
-              tmpmin.y = pNewPoly->Points[CurrentVert].Y;
-            if (pNewPoly->Points[CurrentVert].Z < tmpmin.z)
-              tmpmin.z = pNewPoly->Points[CurrentVert].Z;
+				// DPW - Determine dimensions of MY bounding box...
+				if (pNewPoly->Points[CurrentVert].X < tmpmin.x)
+				  tmpmin.x = pNewPoly->Points[CurrentVert].X;
+				if (pNewPoly->Points[CurrentVert].Y < tmpmin.y)
+				  tmpmin.y = pNewPoly->Points[CurrentVert].Y;
+				if (pNewPoly->Points[CurrentVert].Z < tmpmin.z)
+				  tmpmin.z = pNewPoly->Points[CurrentVert].Z;
 
-            if (pNewPoly->Points[CurrentVert].X > tmpmax.x)
-              tmpmax.x = pNewPoly->Points[CurrentVert].X;
-            if (pNewPoly->Points[CurrentVert].Y > tmpmax.y)
-              tmpmax.y = pNewPoly->Points[CurrentVert].Y;
-            if (pNewPoly->Points[CurrentVert].Z > tmpmax.z)
-              tmpmax.z = pNewPoly->Points[CurrentVert].Z;
-        }
+				if (pNewPoly->Points[CurrentVert].X > tmpmax.x)
+				  tmpmax.x = pNewPoly->Points[CurrentVert].X;
+				if (pNewPoly->Points[CurrentVert].Y > tmpmax.y)
+				  tmpmax.y = pNewPoly->Points[CurrentVert].Y;
+				if (pNewPoly->Points[CurrentVert].Z > tmpmax.z)
+				  tmpmax.z = pNewPoly->Points[CurrentVert].Z;
+		  }
 
-        // DPW
-        pNewPoly->mTextureOffset.x = pPoly->mTextureOffset.x;
-        pNewPoly->mTextureOffset.y = pPoly->mTextureOffset.y;
+		  // DPW
+		  pNewPoly->mTextureOffset.x = pPoly->mTextureOffset.x;
+		  pNewPoly->mTextureOffset.y = pPoly->mTextureOffset.y;
 
-        pNewPoly->mTextureSize.x = pPoly->mTextureSize.x;
-        pNewPoly->mTextureSize.y = pPoly->mTextureSize.y;
+		  pNewPoly->mTextureSize.x = pPoly->mTextureSize.x;
+		  pNewPoly->mTextureSize.y = pPoly->mTextureSize.y;
 	}
 
 	// we just did it tell them it's valid man
 	mTransformedPolysValid = TRUE;
 
-    // DPW - Build MY bounding box...
-    SetBBoxValues (tmpmin, tmpmax);
+	 // DPW - Build MY bounding box...
+	 SetBBoxValues (tmpmin, tmpmax);
 }
 
 
 void CThredBrush::SetBBoxValues(Point3F min, Point3F max)
 {
-    for (int j = 0; j < 6; j++)
-    {
-      BBox[j].NumberOfPoints = 4;
-    }
+	 for (int j = 0; j < 6; j++)
+	 {
+		BBox[j].NumberOfPoints = 4;
+	 }
 
-    // Front
-    BBox[0].Points[0].X = min.x;
-    BBox[0].Points[0].Y = max.y;
-    BBox[0].Points[0].Z = min.z;
+	 // Front
+	 BBox[0].Points[0].X = min.x;
+	 BBox[0].Points[0].Y = max.y;
+	 BBox[0].Points[0].Z = min.z;
 
-    BBox[0].Points[1].X = max.x;
-    BBox[0].Points[1].Y = max.y;
-    BBox[0].Points[1].Z = min.z;
+	 BBox[0].Points[1].X = max.x;
+	 BBox[0].Points[1].Y = max.y;
+	 BBox[0].Points[1].Z = min.z;
 
-    BBox[0].Points[2].X = max.x;
-    BBox[0].Points[2].Y = min.y;
-    BBox[0].Points[2].Z = min.z;
+	 BBox[0].Points[2].X = max.x;
+	 BBox[0].Points[2].Y = min.y;
+	 BBox[0].Points[2].Z = min.z;
 
-    BBox[0].Points[3].X = min.x;
-    BBox[0].Points[3].Y = min.y;
-    BBox[0].Points[3].Z = min.z;
+	 BBox[0].Points[3].X = min.x;
+	 BBox[0].Points[3].Y = min.y;
+	 BBox[0].Points[3].Z = min.z;
 
-    // Back
-    BBox[1].Points[0].X = max.x;
-    BBox[1].Points[0].Y = max.y;
-    BBox[1].Points[0].Z = max.z;
+	 // Back
+	 BBox[1].Points[0].X = max.x;
+	 BBox[1].Points[0].Y = max.y;
+	 BBox[1].Points[0].Z = max.z;
 
-    BBox[1].Points[1].X = min.x;
-    BBox[1].Points[1].Y = max.y;
-    BBox[1].Points[1].Z = max.z;
+	 BBox[1].Points[1].X = min.x;
+	 BBox[1].Points[1].Y = max.y;
+	 BBox[1].Points[1].Z = max.z;
 
-    BBox[1].Points[2].X = min.x;
-    BBox[1].Points[2].Y = min.y;
-    BBox[1].Points[2].Z = max.z;
+	 BBox[1].Points[2].X = min.x;
+	 BBox[1].Points[2].Y = min.y;
+	 BBox[1].Points[2].Z = max.z;
 
-    BBox[1].Points[3].X = max.x;
-    BBox[1].Points[3].Y = min.y;
-    BBox[1].Points[3].Z = max.z;
+	 BBox[1].Points[3].X = max.x;
+	 BBox[1].Points[3].Y = min.y;
+	 BBox[1].Points[3].Z = max.z;
 
-    // Top
-    BBox[2].Points[0].X = min.x;
-    BBox[2].Points[0].Y = max.y;
-    BBox[2].Points[0].Z = min.z;
+	 // Top
+	 BBox[2].Points[0].X = min.x;
+	 BBox[2].Points[0].Y = max.y;
+	 BBox[2].Points[0].Z = min.z;
 
-    BBox[2].Points[1].X = min.x;
-    BBox[2].Points[1].Y = max.y;
-    BBox[2].Points[1].Z = max.z;
+	 BBox[2].Points[1].X = min.x;
+	 BBox[2].Points[1].Y = max.y;
+	 BBox[2].Points[1].Z = max.z;
 
-    BBox[2].Points[2].X = max.x;
-    BBox[2].Points[2].Y = max.y;
-    BBox[2].Points[2].Z = max.z;
+	 BBox[2].Points[2].X = max.x;
+	 BBox[2].Points[2].Y = max.y;
+	 BBox[2].Points[2].Z = max.z;
 
-    BBox[2].Points[3].X = max.x;
-    BBox[2].Points[3].Y = max.y;
-    BBox[2].Points[3].Z = min.z;
+	 BBox[2].Points[3].X = max.x;
+	 BBox[2].Points[3].Y = max.y;
+	 BBox[2].Points[3].Z = min.z;
 
-    // Bottom
-    BBox[3].Points[0].X = min.x;
-    BBox[3].Points[0].Y = min.y;
-    BBox[3].Points[0].Z = min.z;
+	 // Bottom
+	 BBox[3].Points[0].X = min.x;
+	 BBox[3].Points[0].Y = min.y;
+	 BBox[3].Points[0].Z = min.z;
 
-    BBox[3].Points[1].X = max.x;
-    BBox[3].Points[1].Y = min.y;
-    BBox[3].Points[1].Z = min.z;
+	 BBox[3].Points[1].X = max.x;
+	 BBox[3].Points[1].Y = min.y;
+	 BBox[3].Points[1].Z = min.z;
 
-    BBox[3].Points[2].X = max.x;
-    BBox[3].Points[2].Y = min.y;
-    BBox[3].Points[2].Z = max.z;
+	 BBox[3].Points[2].X = max.x;
+	 BBox[3].Points[2].Y = min.y;
+	 BBox[3].Points[2].Z = max.z;
 
-    BBox[3].Points[3].X = min.x;
-    BBox[3].Points[3].Y = min.y;
-    BBox[3].Points[3].Z = max.z;
+	 BBox[3].Points[3].X = min.x;
+	 BBox[3].Points[3].Y = min.y;
+	 BBox[3].Points[3].Z = max.z;
 
-    // Right
-    BBox[4].Points[0].X = max.x;
-    BBox[4].Points[0].Y = max.y;
-    BBox[4].Points[0].Z = min.z;
+	 // Right
+	 BBox[4].Points[0].X = max.x;
+	 BBox[4].Points[0].Y = max.y;
+	 BBox[4].Points[0].Z = min.z;
 
-    BBox[4].Points[1].X = max.x;
-    BBox[4].Points[1].Y = max.y;
-    BBox[4].Points[1].Z = max.z;
+	 BBox[4].Points[1].X = max.x;
+	 BBox[4].Points[1].Y = max.y;
+	 BBox[4].Points[1].Z = max.z;
 
-    BBox[4].Points[2].X = max.x;
-    BBox[4].Points[2].Y = min.y;
-    BBox[4].Points[2].Z = max.z;
+	 BBox[4].Points[2].X = max.x;
+	 BBox[4].Points[2].Y = min.y;
+	 BBox[4].Points[2].Z = max.z;
 
-    BBox[4].Points[3].X = max.x;
-    BBox[4].Points[3].Y = min.y;
-    BBox[4].Points[3].Z = min.z;
+	 BBox[4].Points[3].X = max.x;
+	 BBox[4].Points[3].Y = min.y;
+	 BBox[4].Points[3].Z = min.z;
 
-    // Left
-    BBox[5].Points[0].X = min.x;
-    BBox[5].Points[0].Y = max.y;
-    BBox[5].Points[0].Z = max.z;
+	 // Left
+	 BBox[5].Points[0].X = min.x;
+	 BBox[5].Points[0].Y = max.y;
+	 BBox[5].Points[0].Z = max.z;
 
-    BBox[5].Points[1].X = min.x;
-    BBox[5].Points[1].Y = max.y;
-    BBox[5].Points[1].Z = min.z;
+	 BBox[5].Points[1].X = min.x;
+	 BBox[5].Points[1].Y = max.y;
+	 BBox[5].Points[1].Z = min.z;
 
-    BBox[5].Points[2].X = min.x;
-    BBox[5].Points[2].Y = min.y;
-    BBox[5].Points[2].Z = min.z;
+	 BBox[5].Points[2].X = min.x;
+	 BBox[5].Points[2].Y = min.y;
+	 BBox[5].Points[2].Z = min.z;
 
-    BBox[5].Points[3].X = min.x;
-    BBox[5].Points[3].Y = min.y;
-    BBox[5].Points[3].Z = max.z;
+	 BBox[5].Points[3].X = min.x;
+	 BBox[5].Points[3].Y = min.y;
+	 BBox[5].Points[3].Z = max.z;
 }
 
 
@@ -535,7 +535,7 @@ void CThredBrush::CreateBrushBsp()
 	for(int CurrentGon = 0; CurrentGon < mNumberOfPolygons; CurrentGon++ ) {
 		CBspNode AddPolygon;
 		AddPolygon.AssignPolygon(&mTransformedPolygons[CurrentGon]);
-        AddPolygon.mBrushPtr = this;
+		  AddPolygon.mBrushPtr = this;
 		mBrushBsp.AddPolygonToTree(&AddPolygon);
 	}
 }
@@ -546,7 +546,7 @@ void CThredBrush::CreateBrushBsp()
 void CThredBrush::DeleteBrushPolygons()
 {
 	// delete the polygons
-	if(mPolygons ) 
+	if(mPolygons )
 		delete []mPolygons;
 
 	// set em to none.
@@ -561,7 +561,7 @@ void CThredBrush::DeleteBrushPolygons()
 void CThredBrush::DeleteBrushPolyTextures()
 {
 	// delete the polygon texture ids
-	if(mTextureID ) 
+	if(mTextureID )
 		delete []mTextureID;
 
 	// set it to none.
@@ -581,39 +581,39 @@ void CThredBrush::AllocateBrushPolygons(int NumberOfPolygons)
 		// allocate some room for new gons
 		mPolygons = new ThredPolygon[NumberOfPolygons];
 	}
-   
+
 	mNumberOfPolygons = NumberOfPolygons;
 }
 
 
 void CThredBrush::AllocateBrushPolyTextures (int NumberOfPolygons)
 {
-    if (NumberOfPolygons == 0)
-      return;
+	 if (NumberOfPolygons == 0)
+		return;
 
-    // This function will check for a null pointer so don't worry about it here...
-    DeleteBrushPolyTextures();
+	 // This function will check for a null pointer so don't worry about it here...
+	 DeleteBrushPolyTextures();
 
 	// allocate some room for new gons
 	mTextureID = new Texinfo[NumberOfPolygons];
 
-    for (int i = 0; i < NumberOfPolygons; i++)
-    {
-      mTextureID[i].TextureID = 0;
-      mTextureID[i].TextureShift.x = 0;
-      mTextureID[i].TextureShift.y = 0;
-      mTextureID[i].TextureFlipH = 0;
-      mTextureID[i].TextureFlipV = 0;
-      mTextureID[i].TextureRotate = 0.F;
-      mTextureID[i].TextureScale = theApp.m_texturescale;
-    }
+	 for (int i = 0; i < NumberOfPolygons; i++)
+	 {
+		mTextureID[i].TextureID = 0;
+		mTextureID[i].TextureShift.x = 0;
+		mTextureID[i].TextureShift.y = 0;
+		mTextureID[i].TextureFlipH = 0;
+		mTextureID[i].TextureFlipV = 0;
+		mTextureID[i].TextureRotate = 0.F;
+		mTextureID[i].TextureScale = theApp.m_texturescale;
+	 }
 }
 
 void CThredBrush::ResetBrush(ThredPoint newpos, int MoveType)
 {
-    mBrushPosition[MoveType].X = newpos.X;
-    mBrushPosition[MoveType].Y = newpos.Y;
-    mBrushPosition[MoveType].Z = newpos.Z;
+	 mBrushPosition[MoveType].X = newpos.X;
+	 mBrushPosition[MoveType].Y = newpos.Y;
+	 mBrushPosition[MoveType].Z = newpos.Z;
 
 	mBrushRotation[MoveType].X = mBrushRotation[MoveType].Y = mBrushRotation[MoveType].Z = 0;
 	mBrushScale[MoveType].X = mBrushScale[MoveType].Y = mBrushScale[MoveType].Z = 1;
@@ -621,14 +621,14 @@ void CThredBrush::ResetBrush(ThredPoint newpos, int MoveType)
 	mRenderBrushPosition[MoveType] = mBrushPosition[MoveType];
 	mRenderBrushRotation[MoveType] = mBrushRotation[MoveType];
 
-    // Reset the total transform matrix
-    mTotalMatrix.ClearMatrix();
-    //mTotalMatrix.SetTranslation(newpos.X - mBrushPosition[MoveType].X,
-    //                            newpos.Y - mBrushPosition[MoveType].Y,
-    //                            newpos.Z - mBrushPosition[MoveType].Z);
-    mTotalMatrix.SetTranslation(newpos.X,
-                                newpos.Y,
-                                newpos.Z);
+	 // Reset the total transform matrix
+	 mTotalMatrix.ClearMatrix();
+	 //mTotalMatrix.SetTranslation(newpos.X - mBrushPosition[MoveType].X,
+	 //                            newpos.Y - mBrushPosition[MoveType].Y,
+	 //                            newpos.Z - mBrushPosition[MoveType].Z);
+	 mTotalMatrix.SetTranslation(newpos.X,
+										  newpos.Y,
+										  newpos.Z);
 
 	mTransformedPolysValid = FALSE;
 }
@@ -642,7 +642,7 @@ void CThredBrush::BrushAttributesDialog(CTHREDDoc* doc, int MoveType)
 	CBrushAttributesDialog Dialog;
 
 	// set all of our vars
-	Dialog.m_Position_X = mBrushPosition[MoveType].X; 
+	Dialog.m_Position_X = mBrushPosition[MoveType].X;
 	Dialog.m_Position_Y = mBrushPosition[MoveType].Y;
 	Dialog.m_Position_Z = mBrushPosition[MoveType].Z;
 	Dialog.m_Rotation_Yaw = (mBrushRotation[MoveType].X / M_TOTAL_DEGREES)*360;
@@ -660,42 +660,42 @@ void CThredBrush::BrushAttributesDialog(CTHREDDoc* doc, int MoveType)
 	Dialog.material_list = doc->GetMaterialList();
 	Dialog.palette = doc->GetPalette();
 
-    // DPW
-    Dialog.m_BBoxX = mBoundingBox.mLargest.X - mBoundingBox.mSmallest.X;
-    Dialog.m_BBoxY = mBoundingBox.mLargest.Y - mBoundingBox.mSmallest.Y;
-    Dialog.m_BBoxZ = mBoundingBox.mLargest.Z - mBoundingBox.mSmallest.Z;
+	 // DPW
+	 Dialog.m_BBoxX = mBoundingBox.mLargest.X - mBoundingBox.mSmallest.X;
+	 Dialog.m_BBoxY = mBoundingBox.mLargest.Y - mBoundingBox.mSmallest.Y;
+	 Dialog.m_BBoxZ = mBoundingBox.mLargest.Z - mBoundingBox.mSmallest.Z;
 
-    if (mTransactionType == BRUSH_ADD_TO_WORLD)
-    {
-      Dialog.m_VolumeState = volumestate;
-      Dialog.m_ShowVolPolys = (BOOL)m_ShowVolPolys;
-      if (volumestate)
-      {
-        Dialog.m_Additive = FALSE;
-        Dialog.m_Subtractive = FALSE;
-        Dialog.m_Volume = TRUE;
-      } else {
-        Dialog.m_Additive = TRUE;
-        Dialog.m_Subtractive = FALSE;
-        Dialog.m_Volume = FALSE;
-      }
-    } else {
-      Dialog.m_VolumeState = 0;
-      Dialog.m_Additive = FALSE;
-      Dialog.m_Subtractive = TRUE;
-      Dialog.m_Volume = FALSE;
-    }
+	 if (mTransactionType == BRUSH_ADD_TO_WORLD)
+	 {
+		Dialog.m_VolumeState = volumestate;
+		Dialog.m_ShowVolPolys = (BOOL)m_ShowVolPolys;
+		if (volumestate)
+		{
+		  Dialog.m_Additive = FALSE;
+		  Dialog.m_Subtractive = FALSE;
+		  Dialog.m_Volume = TRUE;
+		} else {
+		  Dialog.m_Additive = TRUE;
+		  Dialog.m_Subtractive = FALSE;
+		  Dialog.m_Volume = FALSE;
+		}
+	 } else {
+		Dialog.m_VolumeState = 0;
+		Dialog.m_Additive = FALSE;
+		Dialog.m_Subtractive = TRUE;
+		Dialog.m_Volume = FALSE;
+	 }
 
-    // Fill in the states into the dropdown
-    //Dialog.m_VolumeDescriptions[0].Format("%2d - %s", 0, "Normal Volume");
-    for (int x = 0; x < TOTAL_VOLUME_STATES; x++)
-    {
-      Dialog.m_VolumeDescriptions[x].Format("%2d - %s", x, doc->m_VolumeDescription[x]);
-    }
+	 // Fill in the states into the dropdown
+	 //Dialog.m_VolumeDescriptions[0].Format("%2d - %s", 0, "Normal Volume");
+	 for (int x = 0; x < TOTAL_VOLUME_STATES; x++)
+	 {
+		Dialog.m_VolumeDescriptions[x].Format("%2d - %s", x, doc->m_VolumeDescription[x]);
+	 }
 
 	// Do the dialog
 	if(Dialog.DoModal() != IDCANCEL )
-    {
+	 {
 		// Get all of our vars
 		mBrushPosition[MoveType].X = Dialog.m_Position_X;
 		mBrushPosition[MoveType].Y = Dialog.m_Position_Y;
@@ -710,41 +710,41 @@ void CThredBrush::BrushAttributesDialog(CTHREDDoc* doc, int MoveType)
 		mBrushShear[MoveType].Y = Dialog.m_YShear;
 		mBrushShear[MoveType].Z = Dialog.m_ZShear;
 
-        // DPW - only update face texture ids if name was changed
-        if (atoi(mName) != Dialog.material_index1)
-        {
-          mName.Format("%d", Dialog.material_index1);
+		  // DPW - only update face texture ids if name was changed
+		  if (atoi(mName) != Dialog.material_index1)
+		  {
+			 mName.Format("%d", Dialog.material_index1);
 
-          for (int i = 0; i < mNumberOfPolygons; i++)
-          {
-            mTextureID[i].TextureID = atoi(mName);
-            mTextureID[i].TextureShift.x = 0;
-            mTextureID[i].TextureShift.y = 0;
-            mTextureID[i].TextureRotate = 0.F;
-            mTextureID[i].TextureFlipH = 0;
-            mTextureID[i].TextureFlipV = 0;
-            mTextureID[i].TextureScale = theApp.m_texturescale;
-          }
-        }
+			 for (int i = 0; i < mNumberOfPolygons; i++)
+			 {
+				mTextureID[i].TextureID = atoi(mName);
+				mTextureID[i].TextureShift.x = 0;
+				mTextureID[i].TextureShift.y = 0;
+				mTextureID[i].TextureRotate = 0.F;
+				mTextureID[i].TextureFlipH = 0;
+				mTextureID[i].TextureFlipV = 0;
+				mTextureID[i].TextureScale = theApp.m_texturescale;
+			 }
+		  }
 
 		mRenderBrushPosition[MoveType] = mBrushPosition[MoveType];
 		mRenderBrushRotation[MoveType] = mBrushRotation[MoveType];
-        m_ShowVolPolys = Dialog.m_ShowVolPolys;
+		  m_ShowVolPolys = Dialog.m_ShowVolPolys;
 
-        if (Dialog.m_Additive)
-        {
-          mTransactionType = BRUSH_ADD_TO_WORLD;
-          volumestate = 0;
-        } else {
-          if (Dialog.m_Subtractive)
-          {
-            mTransactionType = BRUSH_SUBTRACT_FROM_WORLD;
-            volumestate = 0;
-          } else {
-            mTransactionType = BRUSH_ADD_TO_WORLD;
-            volumestate = Dialog.m_VolumeState;
-          }
-        }
+		  if (Dialog.m_Additive)
+		  {
+			 mTransactionType = BRUSH_ADD_TO_WORLD;
+			 volumestate = 0;
+		  } else {
+			 if (Dialog.m_Subtractive)
+			 {
+				mTransactionType = BRUSH_SUBTRACT_FROM_WORLD;
+				volumestate = 0;
+			 } else {
+				mTransactionType = BRUSH_ADD_TO_WORLD;
+				volumestate = Dialog.m_VolumeState;
+			 }
+		  }
 	}
 	mTransformedPolysValid = FALSE;
 }
@@ -803,27 +803,27 @@ void CThredBrush::CreateQuickBrushBsp(CBspNode* Polygon)
 //==============================================================
 void CThredBrush::RenderBrush(CRenderCamera& Camera, COLORREF LineColour, COLORREF PointColour, COLORREF SelectColour, COLORREF BBoxColour, TSRenderContext* rc, bool showbb)
 {
-    int i;
+	 int i;
 
-    // return if not active.
+	 // return if not active.
 	if(!(mFlags & BRUSH_ACTIVE))
 		return;
 
 	// Transform the polygons
-    TransformBrushPolygons();
+	 TransformBrushPolygons();
 
 	// if we are selected
 	if(mFlags & BRUSH_SELECTED)
-    {
+	 {
 		LineColour = SelectColour;
 		PointColour = PointColour;
 	}
 
 	for(i = 0; i < mNumberOfPolygons; i++)
-    {
-        Camera.DrawWireframePolygon(&mTransformedPolygons[i], LineColour, PointColour, rc, FALSE, FALSE);
-    }
-}	
+	 {
+		  Camera.DrawWireframePolygon(&mTransformedPolygons[i], LineColour, PointColour, rc, FALSE, FALSE);
+	 }
+}
 
 //==============================================================
 // This function will check if the passed point is on one
@@ -917,24 +917,24 @@ void CThredBrush::RemoveBrush()
 {
 	// get rid of the brush in the order
 	if(GetNextBrush())
-    {
+	 {
 		NextBrush->PrevBrush = PrevBrush;
-    }
+	 }
 
 	if(PrevBrush)
-    {
+	 {
 		PrevBrush->NextBrush = NextBrush;
-    }
+	 }
 
-    if(PrevSelectedBrush)
-    {
-      PrevSelectedBrush->NextSelectedBrush = NextSelectedBrush;
-    }
+	 if(PrevSelectedBrush)
+	 {
+		PrevSelectedBrush->NextSelectedBrush = NextSelectedBrush;
+	 }
 
-    if(NextSelectedBrush)
-    {
-      NextSelectedBrush->PrevSelectedBrush = PrevBrush;
-    }
+	 if(NextSelectedBrush)
+	 {
+		NextSelectedBrush->PrevSelectedBrush = PrevBrush;
+	 }
 }
 
 CThredBrush* CThredBrush::GetBrushById(int BrushId )
@@ -974,7 +974,7 @@ void CThredBrush::ResetGroupItems()
   out at which point a brush is at all you do is:
   1) make a matrix that represents it's local transformations
   2) concatanate that with a matrix that represents all of its "other"
-  movements.  
+  movements.
   3) transform each point.
 *****************************************************/
 
@@ -985,7 +985,7 @@ void CThredBrush::ResetGroupItems()
 //==============================================================
 void CThredBrush::SetupBrushMatrix()
 {
-    CTransformMatrix  ToMatrix, FromMatrix, TempMatrix;
+	 CTransformMatrix  ToMatrix, FromMatrix, TempMatrix;
 
 	// clear the matrix
 	mBrushMatrix.ClearMatrix();
@@ -998,17 +998,17 @@ void CThredBrush::SetupBrushMatrix()
 	mBrushMatrix.SetScale(mBrushScale[0].X, mBrushScale[0].Y, mBrushScale[0].Z);
 
 	// Create the rotation matrix
-    ToMatrix.ClearMatrix();
-    FromMatrix.ClearMatrix();
-    TempMatrix.ClearMatrix();
-    ////////////////////////////////////
+	 ToMatrix.ClearMatrix();
+	 FromMatrix.ClearMatrix();
+	 TempMatrix.ClearMatrix();
+	 ////////////////////////////////////
 #if 0
-    ToMatrix.SetTranslation(-mBrushCenter.X,
-                            -mBrushCenter.Y,
-                            -mBrushCenter.Z);
-    FromMatrix.SetTranslation(mBrushCenter.X,
-                              mBrushCenter.Y,
-                              mBrushCenter.Z);
+	 ToMatrix.SetTranslation(-mBrushCenter.X,
+									 -mBrushCenter.Y,
+									 -mBrushCenter.Z);
+	 FromMatrix.SetTranslation(mBrushCenter.X,
+										mBrushCenter.Y,
+										mBrushCenter.Z);
 #endif
 //#if 0
 	mBrushMatrix.CreateRotationMatrix(mRenderBrushRotation[0].X, mRenderBrushRotation[0].Y, mRenderBrushRotation[0].Z);
@@ -1016,11 +1016,11 @@ void CThredBrush::SetupBrushMatrix()
 #if 0
 	TempMatrix.CreateRotationMatrix(mRenderBrushRotation[0].X, mRenderBrushRotation[0].Y, mRenderBrushRotation[0].Z);
 
-    mBrushMatrix.MultiplyMatrix(ToMatrix);
-    mBrushMatrix.MultiplyMatrix(TempMatrix);
-    mBrushMatrix.MultiplyMatrix(FromMatrix);
+	 mBrushMatrix.MultiplyMatrix(ToMatrix);
+	 mBrushMatrix.MultiplyMatrix(TempMatrix);
+	 mBrushMatrix.MultiplyMatrix(FromMatrix);
 #endif
-    ///////////////////////////////////
+	 ///////////////////////////////////
 
 	// ALL of the predone stuff
 	mBrushMatrix.MultiplyMatrix(mRenderMatrix);
@@ -1052,11 +1052,11 @@ void CThredBrush::SetGroupPosition(ThredPoint Position)
 // out what's going down.
 void CThredBrush::MoveBrush(double X, double Y, double Z, CTHREDDoc* pDoc, int MoveType)
 {
-    //Point3F     brush_size;
+	 //Point3F     brush_size;
 
-    //brush_size.x = (mBoundingBox.mLargest.X - mBoundingBox.mSmallest.X);
-    //brush_size.y = (mBoundingBox.mLargest.Y - mBoundingBox.mSmallest.Y);
-    //brush_size.z = (mBoundingBox.mLargest.Z - mBoundingBox.mSmallest.Z);
+	 //brush_size.x = (mBoundingBox.mLargest.X - mBoundingBox.mSmallest.X);
+	 //brush_size.y = (mBoundingBox.mLargest.Y - mBoundingBox.mSmallest.Y);
+	 //brush_size.z = (mBoundingBox.mLargest.Z - mBoundingBox.mSmallest.Z);
 
 	MoveType = 0;
 
@@ -1082,11 +1082,11 @@ void CThredBrush::MoveBrush(double X, double Y, double Z, CTHREDDoc* pDoc, int M
 
 	mTransformedPolysValid = FALSE;
 
-    ///////////////////////////////////
-    mTotalMatrix.MultiplyMatrix(mMatrix);
-    ///////////////////////////////////
+	 ///////////////////////////////////
+	 mTotalMatrix.MultiplyMatrix(mMatrix);
+	 ///////////////////////////////////
 
-    //pDoc->UpdateBrushInfo(brush_size, mRenderBrushPosition[0]);
+	 //pDoc->UpdateBrushInfo(brush_size, mRenderBrushPosition[0]);
 }
 
 void CThredBrush::DoneMoveBrushCenter(double GridSize)
@@ -1098,12 +1098,12 @@ void CThredBrush::DoneMoveBrushCenter(double GridSize)
 
 void CThredBrush::MoveBrushCenter(double X, double Y, double Z, CTHREDDoc* pDoc, int MoveType)
 {
-    Point3F     brush_size;
-    ThredPoint  oldcenter;
+	 Point3F     brush_size;
+	 ThredPoint  oldcenter;
 
-    oldcenter.X = mBrushCenter.X;
-    oldcenter.Y = mBrushCenter.Y;
-    oldcenter.Z = mBrushCenter.Z;
+	 oldcenter.X = mBrushCenter.X;
+	 oldcenter.Y = mBrushCenter.Y;
+	 oldcenter.Z = mBrushCenter.Z;
 
 	// change the stuff
 	if(Globals.mAxis & AXIS_X ) {
@@ -1124,7 +1124,7 @@ void CThredBrush::MoveBrushCenter(double X, double Y, double Z, CTHREDDoc* pDoc,
 
 	mTransformedPolysValid = FALSE;
 
-    //pDoc->UpdateBrushInfo(brush_size, mRenderBrushPosition[0]);
+	 //pDoc->UpdateBrushInfo(brush_size, mRenderBrushPosition[0]);
 }
 
 
@@ -1132,12 +1132,12 @@ void CThredBrush::MoveBrushCenter(double X, double Y, double Z, CTHREDDoc* pDoc,
 void CThredBrush::DoneMoveBrush(double GridSize, CTHREDDoc* pDoc, int MoveType)
 {
 	double            XDis, YDis, ZDis;
-    ThredPoint        oldloc;
+	 ThredPoint        oldloc;
 	CTransformMatrix  TempMatrix;
 
 	MoveType = 0;
 
-    oldloc = mRenderBrushPosition[MoveType];
+	 oldloc = mRenderBrushPosition[MoveType];
 
 	// round up the suckers
 	if(Globals.mAxis & AXIS_X)
@@ -1149,16 +1149,16 @@ void CThredBrush::DoneMoveBrush(double GridSize, CTHREDDoc* pDoc, int MoveType)
 
 	// if we are pushing the shift key we want to move only on greatest
 	// on the axis we have the most movement on
-	
+
 	//if(GetAsyncKeyState(VK_SHIFT) & 0x8000)
-    //{
+	 //{
 	//	XDis = (mRenderBrushPosition[MoveType].X - mBrushPosition[MoveType].X);
 	//	YDis = (mRenderBrushPosition[MoveType].Y - mBrushPosition[MoveType].Y);
 	//	ZDis = (mRenderBrushPosition[MoveType].Z - mBrushPosition[MoveType].Z);
 
 	//	if(XDis > YDis )
-    //    {
-	//		if(XDis > ZDis ) 
+	 //    {
+	//		if(XDis > ZDis )
 	//			mBrushPosition[MoveType].X = mRenderBrushPosition[MoveType].X;
 	//		else
 	//			mBrushPosition[MoveType].Z = mRenderBrushPosition[MoveType].Z;
@@ -1178,7 +1178,7 @@ void CThredBrush::DoneMoveBrush(double GridSize, CTHREDDoc* pDoc, int MoveType)
 		//}
 	//	mRenderBrushPosition[MoveType] = mBrushPosition[MoveType];
 	//}
-	//else 
+	//else
 	//{
 			//XDis = (mRenderBrushPosition[MoveType].X - mBrushPosition[MoveType].X);
 			//YDis = (mRenderBrushPosition[MoveType].Y - mBrushPosition[MoveType].Y);
@@ -1190,20 +1190,20 @@ void CThredBrush::DoneMoveBrush(double GridSize, CTHREDDoc* pDoc, int MoveType)
 			//TempMatrix.SetTranslation(XDis, YDis, ZDis);
 			TempMatrix.SetTranslation((XDis), (YDis), (ZDis));
 			//mRenderMatrix.MultiplyMatrix(TempMatrix );
-    ////////////////////////////////////
-    mTotalMatrix.MultiplyMatrix(TempMatrix);
-    ////////////////////////////////////
+	 ////////////////////////////////////
+	 mTotalMatrix.MultiplyMatrix(TempMatrix);
+	 ////////////////////////////////////
 
 		mBrushPosition[MoveType] = mRenderBrushPosition[MoveType];
 	//}
 	mMatrix.ClearMatrix();
 	mTransformedPolysValid = FALSE;
 
-    CalculateBrushCenter(); // DPW
-    //pDoc->UpdateBrushInfo(brush_size, mRenderBrushPosition[0]);
+	 CalculateBrushCenter(); // DPW
+	 //pDoc->UpdateBrushInfo(brush_size, mRenderBrushPosition[0]);
 }
 
-ThredPoint CThredBrush::GetAveragePoint() 
+ThredPoint CThredBrush::GetAveragePoint()
 {
 	ThredPoint TranPoint;
 	CPoint Point;
@@ -1224,9 +1224,9 @@ ThredPoint CThredBrush::GetAveragePoint()
 void CThredBrush::DoneRotateBrush(double RotateSnap, int MoveType)
 {
 	double XDis, YDis, ZDis;
-    ThredPoint  oldangle;
+	 ThredPoint  oldangle;
 
-    oldangle = mRenderBrushRotation[MoveType];
+	 oldangle = mRenderBrushRotation[MoveType];
 
 	// round up the suckers
 	//if(Globals.mAxis & AXIS_X )
@@ -1256,10 +1256,10 @@ void CThredBrush::DoneRotateBrush(double RotateSnap, int MoveType)
 		FromMatrix.ClearMatrix();
 		TempMatrix.ClearMatrix();
 
-		ToMatrix.SetTranslation(-mRenderBrushPosition[MoveType].X, 
+		ToMatrix.SetTranslation(-mRenderBrushPosition[MoveType].X,
 			-mRenderBrushPosition[MoveType].Y, -mRenderBrushPosition[MoveType].Z);
 
-		FromMatrix.SetTranslation(mRenderBrushPosition[MoveType].X, 
+		FromMatrix.SetTranslation(mRenderBrushPosition[MoveType].X,
 			mRenderBrushPosition[MoveType].Y, mRenderBrushPosition[MoveType].Z);
 
 		TempMatrix.CreateRotationMatrix(XDis, YDis, ZDis );
@@ -1269,25 +1269,25 @@ void CThredBrush::DoneRotateBrush(double RotateSnap, int MoveType)
 		mRenderMatrix.MultiplyMatrix(TempMatrix );
 		mRenderMatrix.MultiplyMatrix(FromMatrix );
 
-        ////////////////////////////////////////
-        mTotalMatrix.MultiplyMatrix(ToMatrix);
-        mTotalMatrix.MultiplyMatrix(TempMatrix);
-        mTotalMatrix.MultiplyMatrix(FromMatrix);
-        ////////////////////////////////////////
+		  ////////////////////////////////////////
+		  mTotalMatrix.MultiplyMatrix(ToMatrix);
+		  mTotalMatrix.MultiplyMatrix(TempMatrix);
+		  mTotalMatrix.MultiplyMatrix(FromMatrix);
+		  ////////////////////////////////////////
 
 		mMatrix.ClearMatrix();
 		//ResetGroupItems();
 	}
 	else
 	{
-		if(GetAsyncKeyState(VK_SHIFT) & 0x8000) 
+		if(GetAsyncKeyState(VK_SHIFT) & 0x8000)
 		{
 			XDis = fabs(mRenderBrushRotation[MoveType].X - mBrushRotation[MoveType].X);
 			YDis = fabs(mRenderBrushRotation[MoveType].Y - mBrushRotation[MoveType].Y);
 			ZDis = fabs(mRenderBrushRotation[MoveType].Z - mBrushRotation[MoveType].Z);
 
 			if(XDis > YDis ) {
-				if(XDis > ZDis ) 
+				if(XDis > ZDis )
 					mBrushRotation[MoveType].X = mRenderBrushRotation[MoveType].X;
 				else
 					mBrushRotation[MoveType].Z = mRenderBrushRotation[MoveType].Z;
@@ -1304,7 +1304,7 @@ void CThredBrush::DoneRotateBrush(double RotateSnap, int MoveType)
 			mBrushRotation[MoveType] = mRenderBrushRotation[MoveType];
 	}
 
-    CalculateBrushCenter(); // DPW
+	 CalculateBrushCenter(); // DPW
 
 	mTransformedPolysValid = FALSE;
 }
@@ -1325,9 +1325,9 @@ void CThredBrush::RotateBrushAroundPoint(double Yaw, double Pitch, double Roll, 
 	double YDis = Pitch;
 	double ZDis = Roll;
 
-    mRenderBrushPosition[1].X = point.X;
-    mRenderBrushPosition[1].Y = point.Y;
-    mRenderBrushPosition[1].Z = point.Z;
+	 mRenderBrushPosition[1].X = point.X;
+	 mRenderBrushPosition[1].Y = point.Y;
+	 mRenderBrushPosition[1].Z = point.Z;
 
 	// Create all the matrices we need
 	CTransformMatrix TempMatrix;
@@ -1349,9 +1349,9 @@ void CThredBrush::RotateBrushAroundPoint(double Yaw, double Pitch, double Roll, 
 	mMatrix.MultiplyMatrix(TempMatrix);
 	mMatrix.MultiplyMatrix(FromMatrix);
 
-    ///////////////////////////////////
-    mTotalMatrix.MultiplyMatrix(mMatrix);
-    ///////////////////////////////////
+	 ///////////////////////////////////
+	 mTotalMatrix.MultiplyMatrix(mMatrix);
+	 ///////////////////////////////////
 
 	mTransformedPolysValid = FALSE;
 }
@@ -1380,10 +1380,10 @@ void CThredBrush::RotateBrush(double Yaw, double Pitch, double Roll, int MoveTyp
 		FromMatrix.ClearMatrix();
 		TempMatrix.ClearMatrix();
 
-		ToMatrix.SetTranslation(-mRenderBrushPosition[MoveType].X, 
+		ToMatrix.SetTranslation(-mRenderBrushPosition[MoveType].X,
 			-mRenderBrushPosition[MoveType].Y, -mRenderBrushPosition[MoveType].Z);
 
-		FromMatrix.SetTranslation(mRenderBrushPosition[MoveType].X, 
+		FromMatrix.SetTranslation(mRenderBrushPosition[MoveType].X,
 			mRenderBrushPosition[MoveType].Y, mRenderBrushPosition[MoveType].Z);
 
 		TempMatrix.CreateRotationMatrix(XDis, YDis, ZDis);
@@ -1432,10 +1432,10 @@ void CThredBrush::ScaleBrush(double X, double Y, double Z, int MoveType)
 		FromMatrix.ClearMatrix();
 		TempMatrix.ClearMatrix();
 
-		ToMatrix.SetTranslation(-mRenderBrushPosition[MoveType].X, 
+		ToMatrix.SetTranslation(-mRenderBrushPosition[MoveType].X,
 			-mRenderBrushPosition[MoveType].Y, -mRenderBrushPosition[MoveType].Z);
 
-		FromMatrix.SetTranslation(mRenderBrushPosition[MoveType].X, 
+		FromMatrix.SetTranslation(mRenderBrushPosition[MoveType].X,
 			mRenderBrushPosition[MoveType].Y, mRenderBrushPosition[MoveType].Z);
 
 		// set the scale of the matrix
@@ -1464,10 +1464,10 @@ void CThredBrush::DoneScaleBrush(int MoveType)
 		FromMatrix.ClearMatrix();
 		TempMatrix.ClearMatrix();
 
-		ToMatrix.SetTranslation(-mRenderBrushPosition[MoveType].X, 
+		ToMatrix.SetTranslation(-mRenderBrushPosition[MoveType].X,
 			-mRenderBrushPosition[MoveType].Y, -mRenderBrushPosition[MoveType].Z);
 
-		FromMatrix.SetTranslation(mRenderBrushPosition[MoveType].X, 
+		FromMatrix.SetTranslation(mRenderBrushPosition[MoveType].X,
 			mRenderBrushPosition[MoveType].Y, mRenderBrushPosition[MoveType].Z);
 
 		// set the scale of the matrix
@@ -1505,10 +1505,10 @@ void CThredBrush::ShearBrush(double X, double Y, double Z, int MoveType)
 		FromMatrix.ClearMatrix();
 		TempMatrix.ClearMatrix();
 
-		ToMatrix.SetTranslation(-mRenderBrushPosition[MoveType].X, 
+		ToMatrix.SetTranslation(-mRenderBrushPosition[MoveType].X,
 			-mRenderBrushPosition[MoveType].Y, -mRenderBrushPosition[MoveType].Z);
 
-		FromMatrix.SetTranslation(mRenderBrushPosition[MoveType].X, 
+		FromMatrix.SetTranslation(mRenderBrushPosition[MoveType].X,
 			mRenderBrushPosition[MoveType].Y, mRenderBrushPosition[MoveType].Z);
 
 		// set the scale of the matrix
@@ -1537,10 +1537,10 @@ void CThredBrush::DoneShearBrush(int MoveType )
 		FromMatrix.ClearMatrix();
 		TempMatrix.ClearMatrix();
 
-		ToMatrix.SetTranslation(-mRenderBrushPosition[MoveType].X, 
+		ToMatrix.SetTranslation(-mRenderBrushPosition[MoveType].X,
 			-mRenderBrushPosition[MoveType].Y, -mRenderBrushPosition[MoveType].Z);
 
-		FromMatrix.SetTranslation(mRenderBrushPosition[MoveType].X, 
+		FromMatrix.SetTranslation(mRenderBrushPosition[MoveType].X,
 			mRenderBrushPosition[MoveType].Y, mRenderBrushPosition[MoveType].Z);
 
 		// set the scale of the matrix
@@ -1606,11 +1606,11 @@ void CThredBrush::DoneShearBrush(int MoveType )
 #define ENDBRUSHTYPE          "End CThredBrush"
 void CThredBrush::Serialize(CThredParser& Parser, int maxTextureID )
 {
-    char  tmpbuf[32];
-    CString tmpbuf1;
-    int texture_id; // DPW
-    int texture_shiftx, texture_shifty; // DPW
-    double texture_rotate, texture_scale;
+	 char  tmpbuf[32];
+	 CString tmpbuf1;
+	 int texture_id; // DPW
+	 int texture_shiftx, texture_shifty; // DPW
+	 double texture_rotate, texture_scale;
 
 	//CThredParser Parser(&ar, ENDBRUSHTYPE);
 	int Current, tmpint;
@@ -1619,97 +1619,97 @@ void CThredBrush::Serialize(CThredParser& Parser, int maxTextureID )
 
 	// check if we are storing or loading
 	if(Parser.IsStoring)
-    {
+	 {
 		// we want to write our our transaction type
 		Parser.WriteString(CBRUSHTYPE);
 		Parser.WriteInt(CBRUSHTRANSACTIONTYPE, mTransactionType );
 
-        // Write out which type of brush we have (tri, box, etc.)
-        Parser.WriteInt(CBRUSHDESCRIPTION, (int)BrushType);
+		  // Write out which type of brush we have (tri, box, etc.)
+		  Parser.WriteInt(CBRUSHDESCRIPTION, (int)BrushType);
 
-        // Depending on BrushType, write out the correct information
-        switch (BrushType)
-        {
-        case BOX_BRUSH:
-            sprintf(tmpbuf, "%f", BrushSpecifics.box.m_XSizeBot);
-            Parser.WriteString (CBRUSHXSIZEBOT, tmpbuf);
-            sprintf(tmpbuf, "%f", BrushSpecifics.box.m_XSizeTop);
-            Parser.WriteString (CBRUSHXSIZETOP, tmpbuf);
-            sprintf(tmpbuf, "%f", BrushSpecifics.box.m_YSize);
-            Parser.WriteString (CBRUSHYSIZE, tmpbuf);
-            sprintf(tmpbuf, "%f", BrushSpecifics.box.m_ZSizeBot);
-            Parser.WriteString (CBRUSHZSIZEBOT, tmpbuf);
-            sprintf(tmpbuf, "%f", BrushSpecifics.box.m_ZSizeTop);
-            Parser.WriteString (CBRUSHZSIZETOP, tmpbuf);
-            sprintf(tmpbuf, "%f", BrushSpecifics.box.m_Thickness);
-            Parser.WriteString (CBRUSHTHICKNESS, tmpbuf);
-            Parser.WriteInt(CBRUSHSOLID, BrushSpecifics.box.m_Solid);
-         break;
-        case TRI_BRUSH:
-            sprintf(tmpbuf, "%f", BrushSpecifics.triangle.m_XSizeBot);
-            Parser.WriteString (CBRUSHXSIZEBOT, tmpbuf);
-            sprintf(tmpbuf, "%f", BrushSpecifics.triangle.m_YSize);
-            Parser.WriteString (CBRUSHYSIZE, tmpbuf);
-            sprintf(tmpbuf, "%f", BrushSpecifics.triangle.m_ZSizeBot);
-            Parser.WriteString (CBRUSHZSIZEBOT, tmpbuf);
-            sprintf(tmpbuf, "%f", BrushSpecifics.triangle.m_ZSizeTop);
-            Parser.WriteString (CBRUSHZSIZETOP, tmpbuf);
-            sprintf(tmpbuf, "%f", BrushSpecifics.triangle.m_Thickness);
-            Parser.WriteString (CBRUSHTHICKNESS, tmpbuf);
-            Parser.WriteInt(CBRUSHSOLID, BrushSpecifics.triangle.m_Solid);
-          break;
-        case CYL_BRUSH:
-            sprintf(tmpbuf, "%f", BrushSpecifics.cylinder.m_BotXOffset);
-            Parser.WriteString (CBRUSHXOFFSETBOT, tmpbuf);
-            sprintf(tmpbuf, "%f", BrushSpecifics.cylinder.m_BotXSize);
-            Parser.WriteString (CBRUSHXSIZEBOT, tmpbuf);
-            sprintf(tmpbuf, "%f", BrushSpecifics.cylinder.m_TopXOffset);
-            Parser.WriteString (CBRUSHXOFFSETTOP, tmpbuf);
-            sprintf(tmpbuf, "%f", BrushSpecifics.cylinder.m_TopXSize);
-            Parser.WriteString (CBRUSHXSIZETOP, tmpbuf);
-            sprintf(tmpbuf, "%f", BrushSpecifics.cylinder.m_YSize);
-            Parser.WriteString (CBRUSHYSIZE, tmpbuf);
-            sprintf(tmpbuf, "%f", BrushSpecifics.cylinder.m_BotZOffset);
-            Parser.WriteString (CBRUSHZOFFSETBOT, tmpbuf);
-            sprintf(tmpbuf, "%f", BrushSpecifics.cylinder.m_BotZSize);
-            Parser.WriteString (CBRUSHZSIZEBOT, tmpbuf);
-            sprintf(tmpbuf, "%f", BrushSpecifics.cylinder.m_TopZOffset);
-            Parser.WriteString (CBRUSHZOFFSETTOP, tmpbuf);
-            sprintf(tmpbuf, "%f", BrushSpecifics.cylinder.m_TopZSize);
-            Parser.WriteString (CBRUSHZSIZETOP, tmpbuf);
-            sprintf(tmpbuf, "%f", BrushSpecifics.cylinder.m_VerticalStripes);
-            Parser.WriteString (CBRUSHVSTRIPES, tmpbuf);
-            sprintf(tmpbuf, "%f", BrushSpecifics.cylinder.m_Thickness);
-            Parser.WriteString (CBRUSHTHICKNESS, tmpbuf);
-            Parser.WriteInt(CBRUSHSOLID, BrushSpecifics.cylinder.m_Solid);
-            Parser.WriteInt(CBRUSHRING, BrushSpecifics.cylinder.m_Ring);
-          break;
-        case SPHERE_BRUSH:
-            sprintf(tmpbuf, "%f", BrushSpecifics.sphere.m_XSize);
-            Parser.WriteString (CBRUSHXSIZE, tmpbuf);
-            sprintf(tmpbuf, "%f", BrushSpecifics.sphere.m_YSize);
-            Parser.WriteString (CBRUSHYSIZE, tmpbuf);
-            sprintf(tmpbuf, "%f", BrushSpecifics.sphere.m_ZSize);
-            Parser.WriteString (CBRUSHZSIZE, tmpbuf);
-            Parser.WriteInt(CBRUSHHBANDS, BrushSpecifics.sphere.m_HorizontalBands);
-            Parser.WriteInt(CBRUSHVBANDS, BrushSpecifics.sphere.m_VerticalBands);
-            sprintf(tmpbuf, "%f", BrushSpecifics.sphere.m_Thickness);
-            Parser.WriteString (CBRUSHTHICKNESS, tmpbuf);
-            Parser.WriteInt(CBRUSHSOLID, BrushSpecifics.sphere.m_Solid);
-            Parser.WriteInt(CBRUSHHALFSPHERE, BrushSpecifics.sphere.m_HalfSphere);
-          break;
-        case STAIR_BRUSH:
-            sprintf(tmpbuf, "%f", BrushSpecifics.staircase.m_Height);
-            Parser.WriteString (CBRUSHHEIGHT, tmpbuf);
-            sprintf(tmpbuf, "%f", BrushSpecifics.staircase.m_Width);
-            Parser.WriteString (CBRUSHWIDTH, tmpbuf);
-            sprintf(tmpbuf, "%f", BrushSpecifics.staircase.m_Length);
-            Parser.WriteString (CBRUSHLENGTH, tmpbuf);
-            sprintf(tmpbuf, "%f", BrushSpecifics.staircase.m_NumberOfStairs);
-            Parser.WriteString (CBRUSHNUMSTAIRS, tmpbuf);
-            Parser.WriteInt(CBRUSHMAKERAMP, (int)BrushSpecifics.staircase.m_MakeRamp);
-          break;
-        }
+		  // Depending on BrushType, write out the correct information
+		  switch (BrushType)
+		  {
+		  case BOX_BRUSH:
+				sprintf(tmpbuf, "%f", BrushSpecifics.box.m_XSizeBot);
+				Parser.WriteString (CBRUSHXSIZEBOT, tmpbuf);
+				sprintf(tmpbuf, "%f", BrushSpecifics.box.m_XSizeTop);
+				Parser.WriteString (CBRUSHXSIZETOP, tmpbuf);
+				sprintf(tmpbuf, "%f", BrushSpecifics.box.m_YSize);
+				Parser.WriteString (CBRUSHYSIZE, tmpbuf);
+				sprintf(tmpbuf, "%f", BrushSpecifics.box.m_ZSizeBot);
+				Parser.WriteString (CBRUSHZSIZEBOT, tmpbuf);
+				sprintf(tmpbuf, "%f", BrushSpecifics.box.m_ZSizeTop);
+				Parser.WriteString (CBRUSHZSIZETOP, tmpbuf);
+				sprintf(tmpbuf, "%f", BrushSpecifics.box.m_Thickness);
+				Parser.WriteString (CBRUSHTHICKNESS, tmpbuf);
+				Parser.WriteInt(CBRUSHSOLID, BrushSpecifics.box.m_Solid);
+			break;
+		  case TRI_BRUSH:
+				sprintf(tmpbuf, "%f", BrushSpecifics.triangle.m_XSizeBot);
+				Parser.WriteString (CBRUSHXSIZEBOT, tmpbuf);
+				sprintf(tmpbuf, "%f", BrushSpecifics.triangle.m_YSize);
+				Parser.WriteString (CBRUSHYSIZE, tmpbuf);
+				sprintf(tmpbuf, "%f", BrushSpecifics.triangle.m_ZSizeBot);
+				Parser.WriteString (CBRUSHZSIZEBOT, tmpbuf);
+				sprintf(tmpbuf, "%f", BrushSpecifics.triangle.m_ZSizeTop);
+				Parser.WriteString (CBRUSHZSIZETOP, tmpbuf);
+				sprintf(tmpbuf, "%f", BrushSpecifics.triangle.m_Thickness);
+				Parser.WriteString (CBRUSHTHICKNESS, tmpbuf);
+				Parser.WriteInt(CBRUSHSOLID, BrushSpecifics.triangle.m_Solid);
+			 break;
+		  case CYL_BRUSH:
+				sprintf(tmpbuf, "%f", BrushSpecifics.cylinder.m_BotXOffset);
+				Parser.WriteString (CBRUSHXOFFSETBOT, tmpbuf);
+				sprintf(tmpbuf, "%f", BrushSpecifics.cylinder.m_BotXSize);
+				Parser.WriteString (CBRUSHXSIZEBOT, tmpbuf);
+				sprintf(tmpbuf, "%f", BrushSpecifics.cylinder.m_TopXOffset);
+				Parser.WriteString (CBRUSHXOFFSETTOP, tmpbuf);
+				sprintf(tmpbuf, "%f", BrushSpecifics.cylinder.m_TopXSize);
+				Parser.WriteString (CBRUSHXSIZETOP, tmpbuf);
+				sprintf(tmpbuf, "%f", BrushSpecifics.cylinder.m_YSize);
+				Parser.WriteString (CBRUSHYSIZE, tmpbuf);
+				sprintf(tmpbuf, "%f", BrushSpecifics.cylinder.m_BotZOffset);
+				Parser.WriteString (CBRUSHZOFFSETBOT, tmpbuf);
+				sprintf(tmpbuf, "%f", BrushSpecifics.cylinder.m_BotZSize);
+				Parser.WriteString (CBRUSHZSIZEBOT, tmpbuf);
+				sprintf(tmpbuf, "%f", BrushSpecifics.cylinder.m_TopZOffset);
+				Parser.WriteString (CBRUSHZOFFSETTOP, tmpbuf);
+				sprintf(tmpbuf, "%f", BrushSpecifics.cylinder.m_TopZSize);
+				Parser.WriteString (CBRUSHZSIZETOP, tmpbuf);
+				sprintf(tmpbuf, "%f", BrushSpecifics.cylinder.m_VerticalStripes);
+				Parser.WriteString (CBRUSHVSTRIPES, tmpbuf);
+				sprintf(tmpbuf, "%f", BrushSpecifics.cylinder.m_Thickness);
+				Parser.WriteString (CBRUSHTHICKNESS, tmpbuf);
+				Parser.WriteInt(CBRUSHSOLID, BrushSpecifics.cylinder.m_Solid);
+				Parser.WriteInt(CBRUSHRING, BrushSpecifics.cylinder.m_Ring);
+			 break;
+		  case SPHERE_BRUSH:
+				sprintf(tmpbuf, "%f", BrushSpecifics.sphere.m_XSize);
+				Parser.WriteString (CBRUSHXSIZE, tmpbuf);
+				sprintf(tmpbuf, "%f", BrushSpecifics.sphere.m_YSize);
+				Parser.WriteString (CBRUSHYSIZE, tmpbuf);
+				sprintf(tmpbuf, "%f", BrushSpecifics.sphere.m_ZSize);
+				Parser.WriteString (CBRUSHZSIZE, tmpbuf);
+				Parser.WriteInt(CBRUSHHBANDS, BrushSpecifics.sphere.m_HorizontalBands);
+				Parser.WriteInt(CBRUSHVBANDS, BrushSpecifics.sphere.m_VerticalBands);
+				sprintf(tmpbuf, "%f", BrushSpecifics.sphere.m_Thickness);
+				Parser.WriteString (CBRUSHTHICKNESS, tmpbuf);
+				Parser.WriteInt(CBRUSHSOLID, BrushSpecifics.sphere.m_Solid);
+				Parser.WriteInt(CBRUSHHALFSPHERE, BrushSpecifics.sphere.m_HalfSphere);
+			 break;
+		  case STAIR_BRUSH:
+				sprintf(tmpbuf, "%f", BrushSpecifics.staircase.m_Height);
+				Parser.WriteString (CBRUSHHEIGHT, tmpbuf);
+				sprintf(tmpbuf, "%f", BrushSpecifics.staircase.m_Width);
+				Parser.WriteString (CBRUSHWIDTH, tmpbuf);
+				sprintf(tmpbuf, "%f", BrushSpecifics.staircase.m_Length);
+				Parser.WriteString (CBRUSHLENGTH, tmpbuf);
+				sprintf(tmpbuf, "%f", BrushSpecifics.staircase.m_NumberOfStairs);
+				Parser.WriteString (CBRUSHNUMSTAIRS, tmpbuf);
+				Parser.WriteInt(CBRUSHMAKERAMP, (int)BrushSpecifics.staircase.m_MakeRamp);
+			 break;
+		  }
 
 		// write out the name
 		Parser.WriteString(CBRUSHNAME, mName);
@@ -1719,8 +1719,8 @@ void CThredBrush::Serialize(CThredParser& Parser, int maxTextureID )
 		Parser.WriteInt(CBRUSHSELECTED, mFlags);
 		Parser.WriteInt(CBRUSHENTITY, mEntityId);
 		Parser.WriteInt(CBRUSHID, mBrushId);
-        Parser.WriteLong(CVOLSTATE, volumestate);
-        Parser.WriteInt(CSHOWVOL, m_ShowVolPolys);
+		  Parser.WriteLong(CVOLSTATE, volumestate);
+		  Parser.WriteInt(CSHOWVOL, m_ShowVolPolys);
 
 		// write out our point
 		Parser.WritePoint(CBRUSHPOSITION, mBrushPosition[INDEX_BRUSH]);
@@ -1734,24 +1734,24 @@ void CThredBrush::Serialize(CThredParser& Parser, int maxTextureID )
 
 		// save 'em
 		for(Current = 0; Current < mNumberOfPolygons; Current++)
-        {
+		  {
 			Parser.WritePolygon(mPolygons[Current]);
 		}
 
-        // DPW - save out the face texture names
-        for (Current = 0; Current < mNumberOfPolygons; Current++)
-        {
-            Parser.WriteInt (CFACETEXTUREID, mTextureID[Current].TextureID);
-            Parser.WriteInt (CFACETEXTURESHIFTX, mTextureID[Current].TextureShift.x);
-            Parser.WriteInt (CFACETEXTURESHIFTY, mTextureID[Current].TextureShift.y);
-            Parser.WriteInt (CFACETEXTUREFLIPH, mTextureID[Current].TextureFlipH);
-            Parser.WriteInt (CFACETEXTUREFLIPV, mTextureID[Current].TextureFlipV);
+		  // DPW - save out the face texture names
+		  for (Current = 0; Current < mNumberOfPolygons; Current++)
+		  {
+				Parser.WriteInt (CFACETEXTUREID, mTextureID[Current].TextureID);
+				Parser.WriteInt (CFACETEXTURESHIFTX, mTextureID[Current].TextureShift.x);
+				Parser.WriteInt (CFACETEXTURESHIFTY, mTextureID[Current].TextureShift.y);
+				Parser.WriteInt (CFACETEXTUREFLIPH, mTextureID[Current].TextureFlipH);
+				Parser.WriteInt (CFACETEXTUREFLIPV, mTextureID[Current].TextureFlipV);
 
-            sprintf(tmpbuf, "%f", mTextureID[Current].TextureRotate);
-            Parser.WriteString (CFACETEXTUREROTATE, tmpbuf);
-            sprintf(tmpbuf, "%f", mTextureID[Current].TextureScale);
-            Parser.WriteString (CFACETEXTURESCALE, tmpbuf);
-        }
+				sprintf(tmpbuf, "%f", mTextureID[Current].TextureRotate);
+				Parser.WriteString (CFACETEXTUREROTATE, tmpbuf);
+				sprintf(tmpbuf, "%f", mTextureID[Current].TextureScale);
+				Parser.WriteString (CFACETEXTURESCALE, tmpbuf);
+		  }
 
 		// save the matrix we need
 		//Parser.WriteMatrix(CBRUSHMATRIX, mRenderMatrix);
@@ -1759,10 +1759,10 @@ void CThredBrush::Serialize(CThredParser& Parser, int maxTextureID )
 
 		Parser.WriteString(ENDBRUSHTYPE);
 	} else // reading
-   {
+	{
 		// Getting a brush
 		if(!Parser.GetKey(CBRUSHTYPE))
-        {
+		  {
 			AfxThrowArchiveException(CArchiveException::generic, NULL);
 			return;
 		}
@@ -1770,287 +1770,287 @@ void CThredBrush::Serialize(CThredParser& Parser, int maxTextureID )
 		// get our transaction type
 		Parser.GetKeyInt(CBRUSHTRANSACTIONTYPE, mTransactionType );
 
-        // get which type of brush we have (tri, box, etc.)
-        if (!Parser.GetKeyInt(CBRUSHDESCRIPTION, tmpint))
-        {
-          tmpint = 0;
-        }
+		  // get which type of brush we have (tri, box, etc.)
+		  if (!Parser.GetKeyInt(CBRUSHDESCRIPTION, tmpint))
+		  {
+			 tmpint = 0;
+		  }
 
-        BrushType = (enum TypesOBrush)tmpint;
+		  BrushType = (enum TypesOBrush)tmpint;
 
-        // Depending on BrushType, get the correct information
-        switch (BrushType)
-        {
-        case BOX_BRUSH:
-       		if (!Parser.GetKeyString(CBRUSHXSIZEBOT, tmpbuf1))
-              BrushSpecifics.box.m_XSizeBot = 128.0;
-            else
-              BrushSpecifics.box.m_XSizeBot = atof((LPCTSTR)tmpbuf1);
+		  // Depending on BrushType, get the correct information
+		  switch (BrushType)
+		  {
+		  case BOX_BRUSH:
+		 		if (!Parser.GetKeyString(CBRUSHXSIZEBOT, tmpbuf1))
+				  BrushSpecifics.box.m_XSizeBot = 128.0;
+				else
+				  BrushSpecifics.box.m_XSizeBot = atof((LPCTSTR)tmpbuf1);
 
-       		if (!Parser.GetKeyString(CBRUSHXSIZETOP, tmpbuf1))
-              BrushSpecifics.box.m_XSizeTop = 128.0;
-            else
-              BrushSpecifics.box.m_XSizeTop = atof((LPCTSTR)tmpbuf1);
+		 		if (!Parser.GetKeyString(CBRUSHXSIZETOP, tmpbuf1))
+				  BrushSpecifics.box.m_XSizeTop = 128.0;
+				else
+				  BrushSpecifics.box.m_XSizeTop = atof((LPCTSTR)tmpbuf1);
 
-       		if (!Parser.GetKeyString(CBRUSHYSIZE, tmpbuf1))
-              BrushSpecifics.box.m_YSize = 128.0;
-            else
-              BrushSpecifics.box.m_YSize = atof((LPCTSTR)tmpbuf1);
+		 		if (!Parser.GetKeyString(CBRUSHYSIZE, tmpbuf1))
+				  BrushSpecifics.box.m_YSize = 128.0;
+				else
+				  BrushSpecifics.box.m_YSize = atof((LPCTSTR)tmpbuf1);
 
-       		if (!Parser.GetKeyString(CBRUSHZSIZEBOT, tmpbuf1))
-              BrushSpecifics.box.m_ZSizeBot = 128.0;
-            else
-              BrushSpecifics.box.m_ZSizeBot = atof((LPCTSTR)tmpbuf1);
+		 		if (!Parser.GetKeyString(CBRUSHZSIZEBOT, tmpbuf1))
+				  BrushSpecifics.box.m_ZSizeBot = 128.0;
+				else
+				  BrushSpecifics.box.m_ZSizeBot = atof((LPCTSTR)tmpbuf1);
 
-       		if (!Parser.GetKeyString(CBRUSHZSIZETOP, tmpbuf1))
-              BrushSpecifics.box.m_ZSizeTop = 128.0;
-            else
-              BrushSpecifics.box.m_ZSizeTop = atof((LPCTSTR)tmpbuf1);
+		 		if (!Parser.GetKeyString(CBRUSHZSIZETOP, tmpbuf1))
+				  BrushSpecifics.box.m_ZSizeTop = 128.0;
+				else
+				  BrushSpecifics.box.m_ZSizeTop = atof((LPCTSTR)tmpbuf1);
 
-       		if (!Parser.GetKeyString(CBRUSHTHICKNESS, tmpbuf1))
-              BrushSpecifics.box.m_Thickness = 16.0;
-            else
-              BrushSpecifics.box.m_Thickness = atof((LPCTSTR)tmpbuf1);
+		 		if (!Parser.GetKeyString(CBRUSHTHICKNESS, tmpbuf1))
+				  BrushSpecifics.box.m_Thickness = 16.0;
+				else
+				  BrushSpecifics.box.m_Thickness = atof((LPCTSTR)tmpbuf1);
 
-            if (!Parser.GetKeyInt(CBRUSHSOLID, BrushSpecifics.box.m_Solid))
-              BrushSpecifics.box.m_Solid = 0;
+				if (!Parser.GetKeyInt(CBRUSHSOLID, BrushSpecifics.box.m_Solid))
+				  BrushSpecifics.box.m_Solid = 0;
 #if 0
-          {
-          CCreateBoxDialog  boxdialog;
+			 {
+			 CCreateBoxDialog  boxdialog;
 
-          boxdialog.m_Solid = BrushSpecifics.box.m_Solid;
-          boxdialog.m_Thickness = BrushSpecifics.box.m_Thickness;
-          boxdialog.m_XSizeBot = BrushSpecifics.box.m_XSizeBot;
-          boxdialog.m_XSizeTop = BrushSpecifics.box.m_XSizeTop;
-          boxdialog.m_YSize = BrushSpecifics.box.m_YSize;
-          boxdialog.m_ZSizeBot = BrushSpecifics.box.m_ZSizeBot;
-          boxdialog.m_ZSizeTop = BrushSpecifics.box.m_ZSizeTop;
+			 boxdialog.m_Solid = BrushSpecifics.box.m_Solid;
+			 boxdialog.m_Thickness = BrushSpecifics.box.m_Thickness;
+			 boxdialog.m_XSizeBot = BrushSpecifics.box.m_XSizeBot;
+			 boxdialog.m_XSizeTop = BrushSpecifics.box.m_XSizeTop;
+			 boxdialog.m_YSize = BrushSpecifics.box.m_YSize;
+			 boxdialog.m_ZSizeBot = BrushSpecifics.box.m_ZSizeBot;
+			 boxdialog.m_ZSizeTop = BrushSpecifics.box.m_ZSizeTop;
 
-          boxdialog.CreateBox(this);
-          }
+			 boxdialog.CreateBox(this);
+			 }
 #endif
-         break;
-        case TRI_BRUSH:
-       		if (!Parser.GetKeyString(CBRUSHXSIZEBOT, tmpbuf1))
-              BrushSpecifics.triangle.m_XSizeBot = 128.0;
-            else
-              BrushSpecifics.triangle.m_XSizeBot = atof((LPCTSTR)tmpbuf1);
+			break;
+		  case TRI_BRUSH:
+		 		if (!Parser.GetKeyString(CBRUSHXSIZEBOT, tmpbuf1))
+				  BrushSpecifics.triangle.m_XSizeBot = 128.0;
+				else
+				  BrushSpecifics.triangle.m_XSizeBot = atof((LPCTSTR)tmpbuf1);
 
-       		if (!Parser.GetKeyString(CBRUSHYSIZE, tmpbuf1))
-              BrushSpecifics.triangle.m_YSize = 128.0;
-            else
-              BrushSpecifics.triangle.m_YSize = atof((LPCTSTR)tmpbuf1);
+		 		if (!Parser.GetKeyString(CBRUSHYSIZE, tmpbuf1))
+				  BrushSpecifics.triangle.m_YSize = 128.0;
+				else
+				  BrushSpecifics.triangle.m_YSize = atof((LPCTSTR)tmpbuf1);
 
-       		if (!Parser.GetKeyString(CBRUSHZSIZEBOT, tmpbuf1))
-              BrushSpecifics.triangle.m_ZSizeBot = 128.0;
-            else
-              BrushSpecifics.triangle.m_ZSizeBot = atof((LPCTSTR)tmpbuf1);
+		 		if (!Parser.GetKeyString(CBRUSHZSIZEBOT, tmpbuf1))
+				  BrushSpecifics.triangle.m_ZSizeBot = 128.0;
+				else
+				  BrushSpecifics.triangle.m_ZSizeBot = atof((LPCTSTR)tmpbuf1);
 
-       		if (!Parser.GetKeyString(CBRUSHZSIZETOP, tmpbuf1))
-              BrushSpecifics.triangle.m_ZSizeTop = 128.0;
-            else
-              BrushSpecifics.triangle.m_ZSizeTop = atof((LPCTSTR)tmpbuf1);
+		 		if (!Parser.GetKeyString(CBRUSHZSIZETOP, tmpbuf1))
+				  BrushSpecifics.triangle.m_ZSizeTop = 128.0;
+				else
+				  BrushSpecifics.triangle.m_ZSizeTop = atof((LPCTSTR)tmpbuf1);
 
-       		if (!Parser.GetKeyString(CBRUSHTHICKNESS, tmpbuf1))
-              BrushSpecifics.triangle.m_Thickness = 16.0;
-            else
-              BrushSpecifics.triangle.m_Thickness = atof((LPCTSTR)tmpbuf1);
+		 		if (!Parser.GetKeyString(CBRUSHTHICKNESS, tmpbuf1))
+				  BrushSpecifics.triangle.m_Thickness = 16.0;
+				else
+				  BrushSpecifics.triangle.m_Thickness = atof((LPCTSTR)tmpbuf1);
 
-            if (!Parser.GetKeyInt(CBRUSHSOLID, BrushSpecifics.triangle.m_Solid))
-              BrushSpecifics.triangle.m_Solid = 0;
-              
-            // fix for problem with this not being set on operator=
-            if( BrushSpecifics.triangle.m_Solid & 0xfffffffe )
-               BrushSpecifics.triangle.m_Solid = 0;
+				if (!Parser.GetKeyInt(CBRUSHSOLID, BrushSpecifics.triangle.m_Solid))
+				  BrushSpecifics.triangle.m_Solid = 0;
+
+				// fix for problem with this not being set on operator=
+				if( BrushSpecifics.triangle.m_Solid & 0xfffffffe )
+					BrushSpecifics.triangle.m_Solid = 0;
 #if 0
-          {
-          CCreateTriDialog  tridialog;
+			 {
+			 CCreateTriDialog  tridialog;
 
-          tridialog.m_Solid = BrushSpecifics.triangle.m_Solid;
-          tridialog.m_Thickness = BrushSpecifics.triangle.m_Thickness;
-          tridialog.m_XSizeBot = BrushSpecifics.triangle.m_XSizeBot;
-          tridialog.m_YSize = BrushSpecifics.triangle.m_YSize;
-          tridialog.m_ZSizeBot = BrushSpecifics.triangle.m_ZSizeBot;
-          tridialog.m_ZSizeTop = BrushSpecifics.triangle.m_ZSizeTop;
+			 tridialog.m_Solid = BrushSpecifics.triangle.m_Solid;
+			 tridialog.m_Thickness = BrushSpecifics.triangle.m_Thickness;
+			 tridialog.m_XSizeBot = BrushSpecifics.triangle.m_XSizeBot;
+			 tridialog.m_YSize = BrushSpecifics.triangle.m_YSize;
+			 tridialog.m_ZSizeBot = BrushSpecifics.triangle.m_ZSizeBot;
+			 tridialog.m_ZSizeTop = BrushSpecifics.triangle.m_ZSizeTop;
 
-          tridialog.CreateTriangle(this);
-          }
+			 tridialog.CreateTriangle(this);
+			 }
 #endif
-          break;
-        case CYL_BRUSH:
-       		if (!Parser.GetKeyString(CBRUSHXOFFSETBOT, tmpbuf1))
-              BrushSpecifics.cylinder.m_BotXOffset = 0.0;
-            else
-              BrushSpecifics.cylinder.m_BotXOffset = atof((LPCTSTR)tmpbuf1);
+			 break;
+		  case CYL_BRUSH:
+		 		if (!Parser.GetKeyString(CBRUSHXOFFSETBOT, tmpbuf1))
+				  BrushSpecifics.cylinder.m_BotXOffset = 0.0;
+				else
+				  BrushSpecifics.cylinder.m_BotXOffset = atof((LPCTSTR)tmpbuf1);
 
-       		if (!Parser.GetKeyString(CBRUSHXSIZEBOT, tmpbuf1))
-              BrushSpecifics.cylinder.m_BotXSize = 128.0;
-            else
-              BrushSpecifics.cylinder.m_BotXSize = atof((LPCTSTR)tmpbuf1);
+		 		if (!Parser.GetKeyString(CBRUSHXSIZEBOT, tmpbuf1))
+				  BrushSpecifics.cylinder.m_BotXSize = 128.0;
+				else
+				  BrushSpecifics.cylinder.m_BotXSize = atof((LPCTSTR)tmpbuf1);
 
-       		if (!Parser.GetKeyString(CBRUSHXOFFSETTOP, tmpbuf1))
-              BrushSpecifics.cylinder.m_TopXOffset = 0.0;
-            else
-              BrushSpecifics.cylinder.m_TopXOffset = atof((LPCTSTR)tmpbuf1);
+		 		if (!Parser.GetKeyString(CBRUSHXOFFSETTOP, tmpbuf1))
+				  BrushSpecifics.cylinder.m_TopXOffset = 0.0;
+				else
+				  BrushSpecifics.cylinder.m_TopXOffset = atof((LPCTSTR)tmpbuf1);
 
-       		if (!Parser.GetKeyString(CBRUSHXSIZETOP, tmpbuf1))
-              BrushSpecifics.cylinder.m_TopXSize = 128.0;
-            else
-              BrushSpecifics.cylinder.m_TopXSize = atof((LPCTSTR)tmpbuf1);
+		 		if (!Parser.GetKeyString(CBRUSHXSIZETOP, tmpbuf1))
+				  BrushSpecifics.cylinder.m_TopXSize = 128.0;
+				else
+				  BrushSpecifics.cylinder.m_TopXSize = atof((LPCTSTR)tmpbuf1);
 
-       		if (!Parser.GetKeyString(CBRUSHYSIZE, tmpbuf1))
-              BrushSpecifics.cylinder.m_YSize = 512.0;
-            else
-              BrushSpecifics.cylinder.m_YSize = atof((LPCTSTR)tmpbuf1);
+		 		if (!Parser.GetKeyString(CBRUSHYSIZE, tmpbuf1))
+				  BrushSpecifics.cylinder.m_YSize = 512.0;
+				else
+				  BrushSpecifics.cylinder.m_YSize = atof((LPCTSTR)tmpbuf1);
 
-       		if (!Parser.GetKeyString(CBRUSHZOFFSETBOT, tmpbuf1))
-              BrushSpecifics.cylinder.m_BotZOffset = 0.0;
-            else
-              BrushSpecifics.cylinder.m_BotZOffset = atof((LPCTSTR)tmpbuf1);
+		 		if (!Parser.GetKeyString(CBRUSHZOFFSETBOT, tmpbuf1))
+				  BrushSpecifics.cylinder.m_BotZOffset = 0.0;
+				else
+				  BrushSpecifics.cylinder.m_BotZOffset = atof((LPCTSTR)tmpbuf1);
 
-       		if (!Parser.GetKeyString(CBRUSHZSIZEBOT, tmpbuf1))
-              BrushSpecifics.cylinder.m_BotZSize = 128.0;
-            else
-              BrushSpecifics.cylinder.m_BotZSize = atof((LPCTSTR)tmpbuf1);
+		 		if (!Parser.GetKeyString(CBRUSHZSIZEBOT, tmpbuf1))
+				  BrushSpecifics.cylinder.m_BotZSize = 128.0;
+				else
+				  BrushSpecifics.cylinder.m_BotZSize = atof((LPCTSTR)tmpbuf1);
 
-       		if (!Parser.GetKeyString(CBRUSHZOFFSETTOP, tmpbuf1))
-              BrushSpecifics.cylinder.m_TopZOffset = 0.0;
-            else
-              BrushSpecifics.cylinder.m_TopZOffset = atof((LPCTSTR)tmpbuf1);
+		 		if (!Parser.GetKeyString(CBRUSHZOFFSETTOP, tmpbuf1))
+				  BrushSpecifics.cylinder.m_TopZOffset = 0.0;
+				else
+				  BrushSpecifics.cylinder.m_TopZOffset = atof((LPCTSTR)tmpbuf1);
 
-       		if (!Parser.GetKeyString(CBRUSHZSIZETOP, tmpbuf1))
-              BrushSpecifics.cylinder.m_TopZSize = 128.0;
-            else
-              BrushSpecifics.cylinder.m_TopZSize = atof((LPCTSTR)tmpbuf1);
+		 		if (!Parser.GetKeyString(CBRUSHZSIZETOP, tmpbuf1))
+				  BrushSpecifics.cylinder.m_TopZSize = 128.0;
+				else
+				  BrushSpecifics.cylinder.m_TopZSize = atof((LPCTSTR)tmpbuf1);
 
-       		if (!Parser.GetKeyString(CBRUSHVSTRIPES, tmpbuf1))
-              BrushSpecifics.cylinder.m_VerticalStripes = 6.0;
-            else
-              BrushSpecifics.cylinder.m_VerticalStripes = atof((LPCTSTR)tmpbuf1);
+		 		if (!Parser.GetKeyString(CBRUSHVSTRIPES, tmpbuf1))
+				  BrushSpecifics.cylinder.m_VerticalStripes = 6.0;
+				else
+				  BrushSpecifics.cylinder.m_VerticalStripes = atof((LPCTSTR)tmpbuf1);
 
-       		if (!Parser.GetKeyString(CBRUSHTHICKNESS, tmpbuf1))
-              BrushSpecifics.cylinder.m_Thickness = 16.0;
-            else
-              BrushSpecifics.cylinder.m_Thickness = atof((LPCTSTR)tmpbuf1);
+		 		if (!Parser.GetKeyString(CBRUSHTHICKNESS, tmpbuf1))
+				  BrushSpecifics.cylinder.m_Thickness = 16.0;
+				else
+				  BrushSpecifics.cylinder.m_Thickness = atof((LPCTSTR)tmpbuf1);
 
-            if (!Parser.GetKeyInt(CBRUSHSOLID, BrushSpecifics.cylinder.m_Solid))
-              BrushSpecifics.cylinder.m_Solid = 0;
+				if (!Parser.GetKeyInt(CBRUSHSOLID, BrushSpecifics.cylinder.m_Solid))
+				  BrushSpecifics.cylinder.m_Solid = 0;
 
-            if (!Parser.GetKeyInt(CBRUSHRING, BrushSpecifics.cylinder.m_Ring))
-              BrushSpecifics.cylinder.m_Ring = 0;
+				if (!Parser.GetKeyInt(CBRUSHRING, BrushSpecifics.cylinder.m_Ring))
+				  BrushSpecifics.cylinder.m_Ring = 0;
 #if 0
-          {
-          CCreateCylDialog  cyldialog;
+			 {
+			 CCreateCylDialog  cyldialog;
 
-          cyldialog.m_BotXOffset = BrushSpecifics.cylinder.m_BotXOffset;
-          cyldialog.m_BotXSize = BrushSpecifics.cylinder.m_BotXSize;
-          cyldialog.m_BotZOffset = BrushSpecifics.cylinder.m_BotZOffset;
-          cyldialog.m_BotZSize = BrushSpecifics.cylinder.m_BotZSize;
-          cyldialog.m_Ring = BrushSpecifics.cylinder.m_Ring;
-          cyldialog.m_Solid = BrushSpecifics.cylinder.m_Solid;
-          cyldialog.m_Thickness = BrushSpecifics.cylinder.m_Thickness;
-          cyldialog.m_TopXOffset = BrushSpecifics.cylinder.m_TopXOffset;
-          cyldialog.m_TopXSize = BrushSpecifics.cylinder.m_TopXSize;
-          cyldialog.m_TopZOffset = BrushSpecifics.cylinder.m_TopZOffset;
-          cyldialog.m_TopZSize = BrushSpecifics.cylinder.m_TopZSize;
-          cyldialog.m_VerticalStripes = BrushSpecifics.cylinder.m_VerticalStripes;
-          cyldialog.m_YSize = BrushSpecifics.cylinder.m_YSize;
+			 cyldialog.m_BotXOffset = BrushSpecifics.cylinder.m_BotXOffset;
+			 cyldialog.m_BotXSize = BrushSpecifics.cylinder.m_BotXSize;
+			 cyldialog.m_BotZOffset = BrushSpecifics.cylinder.m_BotZOffset;
+			 cyldialog.m_BotZSize = BrushSpecifics.cylinder.m_BotZSize;
+			 cyldialog.m_Ring = BrushSpecifics.cylinder.m_Ring;
+			 cyldialog.m_Solid = BrushSpecifics.cylinder.m_Solid;
+			 cyldialog.m_Thickness = BrushSpecifics.cylinder.m_Thickness;
+			 cyldialog.m_TopXOffset = BrushSpecifics.cylinder.m_TopXOffset;
+			 cyldialog.m_TopXSize = BrushSpecifics.cylinder.m_TopXSize;
+			 cyldialog.m_TopZOffset = BrushSpecifics.cylinder.m_TopZOffset;
+			 cyldialog.m_TopZSize = BrushSpecifics.cylinder.m_TopZSize;
+			 cyldialog.m_VerticalStripes = BrushSpecifics.cylinder.m_VerticalStripes;
+			 cyldialog.m_YSize = BrushSpecifics.cylinder.m_YSize;
 
-          cyldialog.CreateCyl(this);
-          }
+			 cyldialog.CreateCyl(this);
+			 }
 #endif
-          break;
-        case SPHERE_BRUSH:
-       		if (!Parser.GetKeyString(CBRUSHXSIZE, tmpbuf1))
-              BrushSpecifics.sphere.m_XSize = 256.0;
-            else
-              BrushSpecifics.sphere.m_XSize = atof((LPCTSTR)tmpbuf1);
+			 break;
+		  case SPHERE_BRUSH:
+		 		if (!Parser.GetKeyString(CBRUSHXSIZE, tmpbuf1))
+				  BrushSpecifics.sphere.m_XSize = 256.0;
+				else
+				  BrushSpecifics.sphere.m_XSize = atof((LPCTSTR)tmpbuf1);
 
-       		if (!Parser.GetKeyString(CBRUSHYSIZE, tmpbuf1))
-              BrushSpecifics.sphere.m_YSize = 256.0;
-            else
-              BrushSpecifics.sphere.m_YSize = atof((LPCTSTR)tmpbuf1);
+		 		if (!Parser.GetKeyString(CBRUSHYSIZE, tmpbuf1))
+				  BrushSpecifics.sphere.m_YSize = 256.0;
+				else
+				  BrushSpecifics.sphere.m_YSize = atof((LPCTSTR)tmpbuf1);
 
-       		if (!Parser.GetKeyString(CBRUSHZSIZE, tmpbuf1))
-              BrushSpecifics.sphere.m_ZSize = 256.0;
-            else
-              BrushSpecifics.sphere.m_ZSize = atof((LPCTSTR)tmpbuf1);
+		 		if (!Parser.GetKeyString(CBRUSHZSIZE, tmpbuf1))
+				  BrushSpecifics.sphere.m_ZSize = 256.0;
+				else
+				  BrushSpecifics.sphere.m_ZSize = atof((LPCTSTR)tmpbuf1);
 
-            if (!Parser.GetKeyInt(CBRUSHHBANDS, BrushSpecifics.sphere.m_HorizontalBands))
-              BrushSpecifics.sphere.m_HorizontalBands = 4;
+				if (!Parser.GetKeyInt(CBRUSHHBANDS, BrushSpecifics.sphere.m_HorizontalBands))
+				  BrushSpecifics.sphere.m_HorizontalBands = 4;
 
-            if (!Parser.GetKeyInt(CBRUSHVBANDS, BrushSpecifics.sphere.m_VerticalBands))
-              BrushSpecifics.sphere.m_VerticalBands = 8;
+				if (!Parser.GetKeyInt(CBRUSHVBANDS, BrushSpecifics.sphere.m_VerticalBands))
+				  BrushSpecifics.sphere.m_VerticalBands = 8;
 
-            if (!Parser.GetKeyString(CBRUSHTHICKNESS, tmpbuf1))
-              BrushSpecifics.sphere.m_Thickness = 16.0;
-            else
-              BrushSpecifics.sphere.m_Thickness = atof((LPCTSTR)tmpbuf1);
+				if (!Parser.GetKeyString(CBRUSHTHICKNESS, tmpbuf1))
+				  BrushSpecifics.sphere.m_Thickness = 16.0;
+				else
+				  BrushSpecifics.sphere.m_Thickness = atof((LPCTSTR)tmpbuf1);
 
-            if (!Parser.GetKeyInt(CBRUSHSOLID, BrushSpecifics.sphere.m_Solid))
-              BrushSpecifics.sphere.m_Solid = 0;
+				if (!Parser.GetKeyInt(CBRUSHSOLID, BrushSpecifics.sphere.m_Solid))
+				  BrushSpecifics.sphere.m_Solid = 0;
 
-            if (!Parser.GetKeyInt(CBRUSHHALFSPHERE, BrushSpecifics.sphere.m_HalfSphere))
-              BrushSpecifics.sphere.m_HalfSphere = 0;
+				if (!Parser.GetKeyInt(CBRUSHHALFSPHERE, BrushSpecifics.sphere.m_HalfSphere))
+				  BrushSpecifics.sphere.m_HalfSphere = 0;
 #if 0
-          {
-          CCreateSpheroidDialog spheredialog;
+			 {
+			 CCreateSpheroidDialog spheredialog;
 
-          spheredialog.m_HalfSphere = BrushSpecifics.sphere.m_HalfSphere;
-          spheredialog.m_HorizontalBands = BrushSpecifics.sphere.m_HorizontalBands;
-          spheredialog.m_Solid = BrushSpecifics.sphere.m_Solid;
-          spheredialog.m_Thickness = BrushSpecifics.sphere.m_Thickness;
-          spheredialog.m_VerticalBands = BrushSpecifics.sphere.m_VerticalBands;
-          spheredialog.m_XSize = BrushSpecifics.sphere.m_XSize;
-          spheredialog.m_YSize = BrushSpecifics.sphere.m_YSize;
-          spheredialog.m_ZSize = BrushSpecifics.sphere.m_ZSize;
+			 spheredialog.m_HalfSphere = BrushSpecifics.sphere.m_HalfSphere;
+			 spheredialog.m_HorizontalBands = BrushSpecifics.sphere.m_HorizontalBands;
+			 spheredialog.m_Solid = BrushSpecifics.sphere.m_Solid;
+			 spheredialog.m_Thickness = BrushSpecifics.sphere.m_Thickness;
+			 spheredialog.m_VerticalBands = BrushSpecifics.sphere.m_VerticalBands;
+			 spheredialog.m_XSize = BrushSpecifics.sphere.m_XSize;
+			 spheredialog.m_YSize = BrushSpecifics.sphere.m_YSize;
+			 spheredialog.m_ZSize = BrushSpecifics.sphere.m_ZSize;
 
-          spheredialog.CreateSpheroid(this);
-          }
+			 spheredialog.CreateSpheroid(this);
+			 }
 #endif
-          break;
-        case STAIR_BRUSH:
-       		if (!Parser.GetKeyString(CBRUSHHEIGHT, tmpbuf1))
-              BrushSpecifics.staircase.m_Height = 128.0;
-            else
-              BrushSpecifics.staircase.m_Height = atof((LPCTSTR)tmpbuf1);
+			 break;
+		  case STAIR_BRUSH:
+		 		if (!Parser.GetKeyString(CBRUSHHEIGHT, tmpbuf1))
+				  BrushSpecifics.staircase.m_Height = 128.0;
+				else
+				  BrushSpecifics.staircase.m_Height = atof((LPCTSTR)tmpbuf1);
 
-       		if (!Parser.GetKeyString(CBRUSHWIDTH, tmpbuf1))
-              BrushSpecifics.staircase.m_Width = 64.0;
-            else
-              BrushSpecifics.staircase.m_Width = atof((LPCTSTR)tmpbuf1);
+		 		if (!Parser.GetKeyString(CBRUSHWIDTH, tmpbuf1))
+				  BrushSpecifics.staircase.m_Width = 64.0;
+				else
+				  BrushSpecifics.staircase.m_Width = atof((LPCTSTR)tmpbuf1);
 
-       		if (!Parser.GetKeyString(CBRUSHLENGTH, tmpbuf1))
-              BrushSpecifics.staircase.m_Length = 128.0;
-            else
-              BrushSpecifics.staircase.m_Length = atof((LPCTSTR)tmpbuf1);
+		 		if (!Parser.GetKeyString(CBRUSHLENGTH, tmpbuf1))
+				  BrushSpecifics.staircase.m_Length = 128.0;
+				else
+				  BrushSpecifics.staircase.m_Length = atof((LPCTSTR)tmpbuf1);
 
-       		if (!Parser.GetKeyString(CBRUSHNUMSTAIRS, tmpbuf1))
-              BrushSpecifics.staircase.m_NumberOfStairs = 8.0;
-            else
-              BrushSpecifics.staircase.m_NumberOfStairs = atof((LPCTSTR)tmpbuf1);
+		 		if (!Parser.GetKeyString(CBRUSHNUMSTAIRS, tmpbuf1))
+				  BrushSpecifics.staircase.m_NumberOfStairs = 8.0;
+				else
+				  BrushSpecifics.staircase.m_NumberOfStairs = atof((LPCTSTR)tmpbuf1);
 
-            if (!Parser.GetKeyInt(CBRUSHMAKERAMP, tmpint))
-            {
-              tmpint = 0;
-            }
+				if (!Parser.GetKeyInt(CBRUSHMAKERAMP, tmpint))
+				{
+				  tmpint = 0;
+				}
 
-            BrushSpecifics.staircase.m_MakeRamp = (BOOL)tmpint;
+				BrushSpecifics.staircase.m_MakeRamp = (BOOL)tmpint;
 #if 0
-          {
-          CCreateStaircaseDialog  stairdialog;
+			 {
+			 CCreateStaircaseDialog  stairdialog;
 
-          stairdialog.m_Height = BrushSpecifics.staircase.m_Height;
-          stairdialog.m_Length = BrushSpecifics.staircase.m_Length;
-          stairdialog.m_MakeRamp = BrushSpecifics.staircase.m_MakeRamp;
-          stairdialog.m_NumberOfStairs = BrushSpecifics.staircase.m_NumberOfStairs;
-          stairdialog.m_Width = BrushSpecifics.staircase.m_Width;
+			 stairdialog.m_Height = BrushSpecifics.staircase.m_Height;
+			 stairdialog.m_Length = BrushSpecifics.staircase.m_Length;
+			 stairdialog.m_MakeRamp = BrushSpecifics.staircase.m_MakeRamp;
+			 stairdialog.m_NumberOfStairs = BrushSpecifics.staircase.m_NumberOfStairs;
+			 stairdialog.m_Width = BrushSpecifics.staircase.m_Width;
 
-          stairdialog.MakeBrush(this);
-          }
+			 stairdialog.MakeBrush(this);
+			 }
 #endif
-          break;
-        }
+			 break;
+		  }
 
 		// read in the name
 		Parser.GetKeyString(CBRUSHNAME, mName);
@@ -2062,27 +2062,27 @@ void CThredBrush::Serialize(CThredParser& Parser, int maxTextureID )
 
 		// if we can't get the brushid set it to a default of -1
 		if(!Parser.GetKeyInt(CBRUSHID, mBrushId))
-        {
+		  {
 			mBrushId = -1;
-        }
+		  }
 
-        if(!Parser.GetKeyULong(CVOLSTATE, volumestate))
-        {
-          volumestate = 0;
-        }
+		  if(!Parser.GetKeyULong(CVOLSTATE, volumestate))
+		  {
+			 volumestate = 0;
+		  }
 
-        if(!Parser.GetKeyInt(CSHOWVOL, m_ShowVolPolys))
-        {
-          m_ShowVolPolys = 0;
-        }
+		  if(!Parser.GetKeyInt(CSHOWVOL, m_ShowVolPolys))
+		  {
+			 m_ShowVolPolys = 0;
+		  }
 
 		// get our position rotation etc.
 		// if any are missing it doesn't really matter.
 		Parser.GetKeyPoint(CBRUSHPOSITION, mBrushPosition[INDEX_BRUSH]);
-        if (!Parser.GetKeyPoint(CBRUSHCENTER, mBrushCenter))
-        {
-          mBrushCenter = mBrushPosition[0];
-        }
+		  if (!Parser.GetKeyPoint(CBRUSHCENTER, mBrushCenter))
+		  {
+			 mBrushCenter = mBrushPosition[0];
+		  }
 
 		Parser.GetKeyPoint(CBRUSHROTATION, mBrushRotation[INDEX_BRUSH]);
 		Parser.GetKeyPoint(CBRUSHSCALE, mBrushScale[INDEX_BRUSH]);
@@ -2097,255 +2097,255 @@ void CThredBrush::Serialize(CThredParser& Parser, int maxTextureID )
 		// allocate room for them
 		AllocateBrushPolygons(NumberOfPolygons );
 
-       // DPW - allocate room for the polygon texture names
-        AllocateBrushPolyTextures (NumberOfPolygons );
-		
+		 // DPW - allocate room for the polygon texture names
+		  AllocateBrushPolyTextures (NumberOfPolygons );
+
  		// read our polygons
 		for(Current = 0; Current < mNumberOfPolygons; Current++ ) {
 			Parser.ReadPolygon(mPolygons[Current]);
 		}
 
-        // TEST----------------------------
-        switch (BrushType)
-        {
-        case BOX_BRUSH:
-          {
-          CCreateBoxDialog  boxdialog;
+		  // TEST----------------------------
+		  switch (BrushType)
+		  {
+		  case BOX_BRUSH:
+			 {
+			 CCreateBoxDialog  boxdialog;
 
-          boxdialog.m_Solid = BrushSpecifics.box.m_Solid;
-          boxdialog.m_Thickness = BrushSpecifics.box.m_Thickness;
-          boxdialog.m_XSizeBot = BrushSpecifics.box.m_XSizeBot;
-          boxdialog.m_XSizeTop = BrushSpecifics.box.m_XSizeTop;
-          boxdialog.m_YSize = BrushSpecifics.box.m_YSize;
-          boxdialog.m_ZSizeBot = BrushSpecifics.box.m_ZSizeBot;
-          boxdialog.m_ZSizeTop = BrushSpecifics.box.m_ZSizeTop;
+			 boxdialog.m_Solid = BrushSpecifics.box.m_Solid;
+			 boxdialog.m_Thickness = BrushSpecifics.box.m_Thickness;
+			 boxdialog.m_XSizeBot = BrushSpecifics.box.m_XSizeBot;
+			 boxdialog.m_XSizeTop = BrushSpecifics.box.m_XSizeTop;
+			 boxdialog.m_YSize = BrushSpecifics.box.m_YSize;
+			 boxdialog.m_ZSizeBot = BrushSpecifics.box.m_ZSizeBot;
+			 boxdialog.m_ZSizeTop = BrushSpecifics.box.m_ZSizeTop;
 
-          boxdialog.CreateBox(this);
-          }
-          break;
-        case TRI_BRUSH:
-          {
-          CCreateTriDialog  tridialog;
+			 boxdialog.CreateBox(this);
+			 }
+			 break;
+		  case TRI_BRUSH:
+			 {
+			 CCreateTriDialog  tridialog;
 
-          tridialog.m_Solid = BrushSpecifics.triangle.m_Solid;
-          tridialog.m_Thickness = BrushSpecifics.triangle.m_Thickness;
-          tridialog.m_XSizeBot = BrushSpecifics.triangle.m_XSizeBot;
-          tridialog.m_YSize = BrushSpecifics.triangle.m_YSize;
-          tridialog.m_ZSizeBot = BrushSpecifics.triangle.m_ZSizeBot;
-          tridialog.m_ZSizeTop = BrushSpecifics.triangle.m_ZSizeTop;
+			 tridialog.m_Solid = BrushSpecifics.triangle.m_Solid;
+			 tridialog.m_Thickness = BrushSpecifics.triangle.m_Thickness;
+			 tridialog.m_XSizeBot = BrushSpecifics.triangle.m_XSizeBot;
+			 tridialog.m_YSize = BrushSpecifics.triangle.m_YSize;
+			 tridialog.m_ZSizeBot = BrushSpecifics.triangle.m_ZSizeBot;
+			 tridialog.m_ZSizeTop = BrushSpecifics.triangle.m_ZSizeTop;
 
-          tridialog.CreateTriangle(this);
-          }
-         break;
-        case SPHERE_BRUSH:
-          {
-          CCreateSpheroidDialog spheredialog;
+			 tridialog.CreateTriangle(this);
+			 }
+			break;
+		  case SPHERE_BRUSH:
+			 {
+			 CCreateSpheroidDialog spheredialog;
 
-          spheredialog.m_HalfSphere = BrushSpecifics.sphere.m_HalfSphere;
-          spheredialog.m_HorizontalBands = BrushSpecifics.sphere.m_HorizontalBands;
-          spheredialog.m_Solid = BrushSpecifics.sphere.m_Solid;
-          spheredialog.m_Thickness = BrushSpecifics.sphere.m_Thickness;
-          spheredialog.m_VerticalBands = BrushSpecifics.sphere.m_VerticalBands;
-          spheredialog.m_XSize = BrushSpecifics.sphere.m_XSize;
-          spheredialog.m_YSize = BrushSpecifics.sphere.m_YSize;
-          spheredialog.m_ZSize = BrushSpecifics.sphere.m_ZSize;
+			 spheredialog.m_HalfSphere = BrushSpecifics.sphere.m_HalfSphere;
+			 spheredialog.m_HorizontalBands = BrushSpecifics.sphere.m_HorizontalBands;
+			 spheredialog.m_Solid = BrushSpecifics.sphere.m_Solid;
+			 spheredialog.m_Thickness = BrushSpecifics.sphere.m_Thickness;
+			 spheredialog.m_VerticalBands = BrushSpecifics.sphere.m_VerticalBands;
+			 spheredialog.m_XSize = BrushSpecifics.sphere.m_XSize;
+			 spheredialog.m_YSize = BrushSpecifics.sphere.m_YSize;
+			 spheredialog.m_ZSize = BrushSpecifics.sphere.m_ZSize;
 
-          spheredialog.CreateSpheroid(this);
-          }
-          break;
-        case STAIR_BRUSH:
-          {
-          CCreateStaircaseDialog  stairdialog;
+			 spheredialog.CreateSpheroid(this);
+			 }
+			 break;
+		  case STAIR_BRUSH:
+			 {
+			 CCreateStaircaseDialog  stairdialog;
 
-          stairdialog.m_Height = BrushSpecifics.staircase.m_Height;
-          stairdialog.m_Length = BrushSpecifics.staircase.m_Length;
-          stairdialog.m_MakeRamp = BrushSpecifics.staircase.m_MakeRamp;
-          stairdialog.m_NumberOfStairs = BrushSpecifics.staircase.m_NumberOfStairs;
-          stairdialog.m_Width = BrushSpecifics.staircase.m_Width;
+			 stairdialog.m_Height = BrushSpecifics.staircase.m_Height;
+			 stairdialog.m_Length = BrushSpecifics.staircase.m_Length;
+			 stairdialog.m_MakeRamp = BrushSpecifics.staircase.m_MakeRamp;
+			 stairdialog.m_NumberOfStairs = BrushSpecifics.staircase.m_NumberOfStairs;
+			 stairdialog.m_Width = BrushSpecifics.staircase.m_Width;
 
-          stairdialog.MakeBrush(this);
-          }
-        break;
-        case CYL_BRUSH:
-          {
-          CCreateCylDialog  cyldialog;
+			 stairdialog.MakeBrush(this);
+			 }
+		  break;
+		  case CYL_BRUSH:
+			 {
+			 CCreateCylDialog  cyldialog;
 
-          cyldialog.m_BotXOffset = BrushSpecifics.cylinder.m_BotXOffset;
-          cyldialog.m_BotXSize = BrushSpecifics.cylinder.m_BotXSize;
-          cyldialog.m_BotZOffset = BrushSpecifics.cylinder.m_BotZOffset;
-          cyldialog.m_BotZSize = BrushSpecifics.cylinder.m_BotZSize;
-          cyldialog.m_Ring = BrushSpecifics.cylinder.m_Ring;
-          cyldialog.m_Solid = BrushSpecifics.cylinder.m_Solid;
-          cyldialog.m_Thickness = BrushSpecifics.cylinder.m_Thickness;
-          cyldialog.m_TopXOffset = BrushSpecifics.cylinder.m_TopXOffset;
-          cyldialog.m_TopXSize = BrushSpecifics.cylinder.m_TopXSize;
-          cyldialog.m_TopZOffset = BrushSpecifics.cylinder.m_TopZOffset;
-          cyldialog.m_TopZSize = BrushSpecifics.cylinder.m_TopZSize;
-          cyldialog.m_VerticalStripes = BrushSpecifics.cylinder.m_VerticalStripes;
-          cyldialog.m_YSize = BrushSpecifics.cylinder.m_YSize;
+			 cyldialog.m_BotXOffset = BrushSpecifics.cylinder.m_BotXOffset;
+			 cyldialog.m_BotXSize = BrushSpecifics.cylinder.m_BotXSize;
+			 cyldialog.m_BotZOffset = BrushSpecifics.cylinder.m_BotZOffset;
+			 cyldialog.m_BotZSize = BrushSpecifics.cylinder.m_BotZSize;
+			 cyldialog.m_Ring = BrushSpecifics.cylinder.m_Ring;
+			 cyldialog.m_Solid = BrushSpecifics.cylinder.m_Solid;
+			 cyldialog.m_Thickness = BrushSpecifics.cylinder.m_Thickness;
+			 cyldialog.m_TopXOffset = BrushSpecifics.cylinder.m_TopXOffset;
+			 cyldialog.m_TopXSize = BrushSpecifics.cylinder.m_TopXSize;
+			 cyldialog.m_TopZOffset = BrushSpecifics.cylinder.m_TopZOffset;
+			 cyldialog.m_TopZSize = BrushSpecifics.cylinder.m_TopZSize;
+			 cyldialog.m_VerticalStripes = BrushSpecifics.cylinder.m_VerticalStripes;
+			 cyldialog.m_YSize = BrushSpecifics.cylinder.m_YSize;
 
-          cyldialog.CreateCyl(this);
-          }
-          break;
-        }
-        // TEST----------------------------
+			 cyldialog.CreateCyl(this);
+			 }
+			 break;
+		  }
+		  // TEST----------------------------
 
-        // DPW - read in the face texture names if they're there, if not default to 0
-        for (Current = 0; Current < mNumberOfPolygons; Current++ )
-        {
-            if (!Parser.GetKeyInt (CFACETEXTUREID, texture_id) )
-                texture_id = 0;
-   
-            if( texture_id > maxTextureID )
-            {
+		  // DPW - read in the face texture names if they're there, if not default to 0
+		  for (Current = 0; Current < mNumberOfPolygons; Current++ )
+		  {
+				if (!Parser.GetKeyInt (CFACETEXTUREID, texture_id) )
+					 texture_id = 0;
+
+				if( texture_id > maxTextureID )
+				{
 //               AfxMessageBox(LPCTSTR("Texture set to null" ) );
-               texture_id = 0;
-            }
+					texture_id = 0;
+				}
 
-            // Store it into our array
-            mTextureID[Current].TextureID = texture_id;
+				// Store it into our array
+				mTextureID[Current].TextureID = texture_id;
 
-            if (!Parser.GetKeyInt (CFACETEXTURESHIFTX, texture_shiftx) )
-                texture_shiftx = 0;
+				if (!Parser.GetKeyInt (CFACETEXTURESHIFTX, texture_shiftx) )
+					 texture_shiftx = 0;
 
-            // Store it into our array
-            mTextureID[Current].TextureShift.x = texture_shiftx;
+				// Store it into our array
+				mTextureID[Current].TextureShift.x = texture_shiftx;
 
-            if (!Parser.GetKeyInt (CFACETEXTURESHIFTY, texture_shifty) )
-                texture_shifty = 0;
+				if (!Parser.GetKeyInt (CFACETEXTURESHIFTY, texture_shifty) )
+					 texture_shifty = 0;
 
-            // Store it into our array
-            mTextureID[Current].TextureShift.y = texture_shifty;
+				// Store it into our array
+				mTextureID[Current].TextureShift.y = texture_shifty;
 
-            int texture_flip;
-            if (!Parser.GetKeyInt (CFACETEXTUREFLIPH, texture_flip))
-              texture_flip = 0;
+				int texture_flip;
+				if (!Parser.GetKeyInt (CFACETEXTUREFLIPH, texture_flip))
+				  texture_flip = 0;
 
-            mTextureID[Current].TextureFlipH = texture_flip;
+				mTextureID[Current].TextureFlipH = texture_flip;
 
-            if (!Parser.GetKeyInt (CFACETEXTUREFLIPV, texture_flip))
-              texture_flip = 0;
+				if (!Parser.GetKeyInt (CFACETEXTUREFLIPV, texture_flip))
+				  texture_flip = 0;
 
-            mTextureID[Current].TextureFlipV = texture_flip;
+				mTextureID[Current].TextureFlipV = texture_flip;
 
-            // Get Texture Rotation value
-       		if (!Parser.GetKeyString(CFACETEXTUREROTATE, tmpbuf1))
-              texture_rotate = 0.F;
-            else
-              texture_rotate = atof((LPCTSTR)tmpbuf1);
+				// Get Texture Rotation value
+		 		if (!Parser.GetKeyString(CFACETEXTUREROTATE, tmpbuf1))
+				  texture_rotate = 0.F;
+				else
+				  texture_rotate = atof((LPCTSTR)tmpbuf1);
 
-            mTextureID[Current].TextureRotate = texture_rotate;
+				mTextureID[Current].TextureRotate = texture_rotate;
 
-            // Get Texture Scaling value
-       		if (!Parser.GetKeyString(CFACETEXTURESCALE, tmpbuf1))
-              texture_scale = 1.F;
-            else
-              texture_scale = atof((LPCTSTR)tmpbuf1);
+				// Get Texture Scaling value
+		 		if (!Parser.GetKeyString(CFACETEXTURESCALE, tmpbuf1))
+				  texture_scale = 1.F;
+				else
+				  texture_scale = atof((LPCTSTR)tmpbuf1);
 
-            mTextureID[Current].TextureScale = texture_scale;
-        }
-	
+				mTextureID[Current].TextureScale = texture_scale;
+		  }
+
 		// read the matrix (if we have it)
 		if(!Parser.ReadMatrix(CBRUSHMATRIX, mRenderMatrix) )
 		{
 			// set the position
-			mRenderMatrix.SetTranslation(mRenderBrushPosition[INDEX_BRUSH].X, 
+			mRenderMatrix.SetTranslation(mRenderBrushPosition[INDEX_BRUSH].X,
 				mRenderBrushPosition[INDEX_BRUSH].Y, mRenderBrushPosition[INDEX_BRUSH].Z);
 		}
-	
+
 		// read the total matrix (if we have it)
 		if(!Parser.ReadMatrix(CTOTALMATRIX, mTotalMatrix) )
 		{
 			// Create the total matrix for this brush
-            SetupBrushMatrix();
-            
-            mTotalMatrix = mBrushMatrix;
+				SetupBrushMatrix();
+
+				mTotalMatrix = mBrushMatrix;
 		}
 #if 0
-        // TEST----------------------------
-        switch (BrushType)
-        {
-        case BOX_BRUSH:
-          {
-          CCreateBoxDialog  boxdialog;
+		  // TEST----------------------------
+		  switch (BrushType)
+		  {
+		  case BOX_BRUSH:
+			 {
+			 CCreateBoxDialog  boxdialog;
 
-          boxdialog.m_Solid = BrushSpecifics.box.m_Solid;
-          boxdialog.m_Thickness = BrushSpecifics.box.m_Thickness;
-          boxdialog.m_XSizeBot = BrushSpecifics.box.m_XSizeBot;
-          boxdialog.m_XSizeTop = BrushSpecifics.box.m_XSizeTop;
-          boxdialog.m_YSize = BrushSpecifics.box.m_YSize;
-          boxdialog.m_ZSizeBot = BrushSpecifics.box.m_ZSizeBot;
-          boxdialog.m_ZSizeTop = BrushSpecifics.box.m_ZSizeTop;
+			 boxdialog.m_Solid = BrushSpecifics.box.m_Solid;
+			 boxdialog.m_Thickness = BrushSpecifics.box.m_Thickness;
+			 boxdialog.m_XSizeBot = BrushSpecifics.box.m_XSizeBot;
+			 boxdialog.m_XSizeTop = BrushSpecifics.box.m_XSizeTop;
+			 boxdialog.m_YSize = BrushSpecifics.box.m_YSize;
+			 boxdialog.m_ZSizeBot = BrushSpecifics.box.m_ZSizeBot;
+			 boxdialog.m_ZSizeTop = BrushSpecifics.box.m_ZSizeTop;
 
-          boxdialog.CreateBox(this);
-          }
-          break;
-        case TRI_BRUSH:
-          {
-          CCreateTriDialog  tridialog;
+			 boxdialog.CreateBox(this);
+			 }
+			 break;
+		  case TRI_BRUSH:
+			 {
+			 CCreateTriDialog  tridialog;
 
-          tridialog.m_Solid = BrushSpecifics.triangle.m_Solid;
-          tridialog.m_Thickness = BrushSpecifics.triangle.m_Thickness;
-          tridialog.m_XSizeBot = BrushSpecifics.triangle.m_XSizeBot;
-          tridialog.m_YSize = BrushSpecifics.triangle.m_YSize;
-          tridialog.m_ZSizeBot = BrushSpecifics.triangle.m_ZSizeBot;
-          tridialog.m_ZSizeTop = BrushSpecifics.triangle.m_ZSizeTop;
+			 tridialog.m_Solid = BrushSpecifics.triangle.m_Solid;
+			 tridialog.m_Thickness = BrushSpecifics.triangle.m_Thickness;
+			 tridialog.m_XSizeBot = BrushSpecifics.triangle.m_XSizeBot;
+			 tridialog.m_YSize = BrushSpecifics.triangle.m_YSize;
+			 tridialog.m_ZSizeBot = BrushSpecifics.triangle.m_ZSizeBot;
+			 tridialog.m_ZSizeTop = BrushSpecifics.triangle.m_ZSizeTop;
 
-          tridialog.CreateTriangle(this);
-          }
-         break;
-        case SPHERE_BRUSH:
-          {
-          CCreateSpheroidDialog spheredialog;
+			 tridialog.CreateTriangle(this);
+			 }
+			break;
+		  case SPHERE_BRUSH:
+			 {
+			 CCreateSpheroidDialog spheredialog;
 
-          spheredialog.m_HalfSphere = BrushSpecifics.sphere.m_HalfSphere;
-          spheredialog.m_HorizontalBands = BrushSpecifics.sphere.m_HorizontalBands;
-          spheredialog.m_Solid = BrushSpecifics.sphere.m_Solid;
-          spheredialog.m_Thickness = BrushSpecifics.sphere.m_Thickness;
-          spheredialog.m_VerticalBands = BrushSpecifics.sphere.m_VerticalBands;
-          spheredialog.m_XSize = BrushSpecifics.sphere.m_XSize;
-          spheredialog.m_YSize = BrushSpecifics.sphere.m_YSize;
-          s spheredialog.m_ZSize = BrushSpecifics.sphere.m_ZSize;
+			 spheredialog.m_HalfSphere = BrushSpecifics.sphere.m_HalfSphere;
+			 spheredialog.m_HorizontalBands = BrushSpecifics.sphere.m_HorizontalBands;
+			 spheredialog.m_Solid = BrushSpecifics.sphere.m_Solid;
+			 spheredialog.m_Thickness = BrushSpecifics.sphere.m_Thickness;
+			 spheredialog.m_VerticalBands = BrushSpecifics.sphere.m_VerticalBands;
+			 spheredialog.m_XSize = BrushSpecifics.sphere.m_XSize;
+			 spheredialog.m_YSize = BrushSpecifics.sphere.m_YSize;
+			 s spheredialog.m_ZSize = BrushSpecifics.sphere.m_ZSize;
 
-          spheredialog.CreateSpheroid(this);
-          }
-          break;
-        case STAIR_BRUSH:
-          {
-          CCreateStaircaseDialog  stairdialog;
+			 spheredialog.CreateSpheroid(this);
+			 }
+			 break;
+		  case STAIR_BRUSH:
+			 {
+			 CCreateStaircaseDialog  stairdialog;
 
-          stairdialog.m_Height = BrushSpecifics.staircase.m_Height;
-          stairdialog.m_Length = BrushSpecifics.staircase.m_Length;
-          stairdialog.m_MakeRamp = BrushSpecifics.staircase.m_MakeRamp;
-          stairdialog.m_NumberOfStairs = BrushSpecifics.staircase.m_NumberOfStairs;
-          stairdialog.m_Width = BrushSpecifics.staircase.m_Width;
+			 stairdialog.m_Height = BrushSpecifics.staircase.m_Height;
+			 stairdialog.m_Length = BrushSpecifics.staircase.m_Length;
+			 stairdialog.m_MakeRamp = BrushSpecifics.staircase.m_MakeRamp;
+			 stairdialog.m_NumberOfStairs = BrushSpecifics.staircase.m_NumberOfStairs;
+			 stairdialog.m_Width = BrushSpecifics.staircase.m_Width;
 
-          stairdialog.MakeBrush(this);
-          }
-        break;
-        case CYL_BRUSH:
-          {
-          CCreateCylDialog  cyldialog;
+			 stairdialog.MakeBrush(this);
+			 }
+		  break;
+		  case CYL_BRUSH:
+			 {
+			 CCreateCylDialog  cyldialog;
 
-          cyldialog.m_BotXOffset = BrushSpecifics.cylinder.m_BotXOffset;
-          cyldialog.m_BotXSize = BrushSpecifics.cylinder.m_BotXSize;
-          cyldialog.m_BotZOffset = BrushSpecifics.cylinder.m_BotZOffset;
-          cyldialog.m_BotZSize = BrushSpecifics.cylinder.m_BotZSize;
-          cyldialog.m_Ring = BrushSpecifics.cylinder.m_Ring;
-          cyldialog.m_Solid = BrushSpecifics.cylinder.m_Solid;
-          cyldialog.m_Thickness = BrushSpecifics.cylinder.m_Thickness;
-          cyldialog.m_TopXOffset = BrushSpecifics.cylinder.m_TopXOffset;
-          cyldialog.m_TopXSize = BrushSpecifics.cylinder.m_TopXSize;
-          cyldialog.m_TopZOffset = BrushSpecifics.cylinder.m_TopZOffset;
-          cyldialog.m_TopZSize = BrushSpecifics.cylinder.m_TopZSize;
-          cyldialog.m_VerticalStripes = BrushSpecifics.cylinder.m_VerticalStripes;
-          cyldialog.m_YSize = BrushSpecifics.cylinder.m_YSize;
+			 cyldialog.m_BotXOffset = BrushSpecifics.cylinder.m_BotXOffset;
+			 cyldialog.m_BotXSize = BrushSpecifics.cylinder.m_BotXSize;
+			 cyldialog.m_BotZOffset = BrushSpecifics.cylinder.m_BotZOffset;
+			 cyldialog.m_BotZSize = BrushSpecifics.cylinder.m_BotZSize;
+			 cyldialog.m_Ring = BrushSpecifics.cylinder.m_Ring;
+			 cyldialog.m_Solid = BrushSpecifics.cylinder.m_Solid;
+			 cyldialog.m_Thickness = BrushSpecifics.cylinder.m_Thickness;
+			 cyldialog.m_TopXOffset = BrushSpecifics.cylinder.m_TopXOffset;
+			 cyldialog.m_TopXSize = BrushSpecifics.cylinder.m_TopXSize;
+			 cyldialog.m_TopZOffset = BrushSpecifics.cylinder.m_TopZOffset;
+			 cyldialog.m_TopZSize = BrushSpecifics.cylinder.m_TopZSize;
+			 cyldialog.m_VerticalStripes = BrushSpecifics.cylinder.m_VerticalStripes;
+			 cyldialog.m_YSize = BrushSpecifics.cylinder.m_YSize;
 
-          cyldialog.CreateCyl(this);
-          }
-          break;
-        }
-        // TEST----------------------------
+			 cyldialog.CreateCyl(this);
+			 }
+			 break;
+		  }
+		  // TEST----------------------------
 #endif
 		Parser.GotoEnd();
 	}
@@ -2361,8 +2361,8 @@ Point2F CThredBrush::GetCenterTextureOffsets(int which_face)
   // Find center of rotation
   for (int i = 0; i < mPolygons[which_face].NumberOfPoints; i++)
   {
-    center.x += mPolygons[which_face].mTextureUV[i].x;
-    center.y += mPolygons[which_face].mTextureUV[i].y;
+	 center.x += mPolygons[which_face].mTextureUV[i].x;
+	 center.y += mPolygons[which_face].mTextureUV[i].y;
   }
 
   center.x /= (float)(mPolygons[which_face].NumberOfPoints);
@@ -2385,16 +2385,16 @@ void CThredBrush::RotateFaceTexture(int which_face, double angle)
 
   for (int i = 0; i < mPolygons[which_face].NumberOfPoints; i++)
   {
-    tmp_x = mPolygons[which_face].mTextureUV[i].x - center.x;
-    tmp_y = mPolygons[which_face].mTextureUV[i].y - center.y;
+	 tmp_x = mPolygons[which_face].mTextureUV[i].x - center.x;
+	 tmp_y = mPolygons[which_face].mTextureUV[i].y - center.y;
 
-    mPolygons[which_face].mTextureUV[i].x = center.x +
-        (tmp_x * cos(rotation)) +
-        (tmp_y * sin(rotation));
+	 mPolygons[which_face].mTextureUV[i].x = center.x +
+		  (tmp_x * cos(rotation)) +
+		  (tmp_y * sin(rotation));
 
-    mPolygons[which_face].mTextureUV[i].y = center.y + 
-        (tmp_x * -sin(rotation)) +
-        (tmp_y * cos(rotation));
+	 mPolygons[which_face].mTextureUV[i].y = center.y +
+		  (tmp_x * -sin(rotation)) +
+		  (tmp_y * cos(rotation));
   }
 
   NormalizeTexture (which_face);
@@ -2407,15 +2407,15 @@ void CThredBrush::ShiftFaceTextureU(int which_face, double offset)
   mTextureID[which_face].TextureShift.x = int(offset * 256.0);
 #if 0
   for (int i = 0; i < mPolygons[which_face].NumberOfPoints; i++)
-    if ((mPolygons[which_face].mTextureUV[i].x + (offset*256)) < 0.0)
-      shift = 256.0;
+	 if ((mPolygons[which_face].mTextureUV[i].x + (offset*256)) < 0.0)
+		shift = 256.0;
 
   for (i = 0; i < mPolygons[which_face].NumberOfPoints; i++)
   {
-    mPolygons[which_face].mTextureUV[i].x += ((offset*256) + shift);
+	 mPolygons[which_face].mTextureUV[i].x += ((offset*256) + shift);
 
-    if (mPolygons[which_face].mTextureUV[i].x < 0.0)
-      mPolygons[which_face].mTextureUV[i].x = 0.0;
+	 if (mPolygons[which_face].mTextureUV[i].x < 0.0)
+		mPolygons[which_face].mTextureUV[i].x = 0.0;
   }
 #endif
 }
@@ -2428,15 +2428,15 @@ void CThredBrush::ShiftFaceTextureV(int which_face, double offset)
   mTextureID[which_face].TextureShift.y = int(offset * 256.0);
 #if 0
   for (int i = 0; i < mPolygons[which_face].NumberOfPoints; i++)
-    if ((mPolygons[which_face].mTextureUV[i].y + (offset*256)) < 0.0)
-      shift = 256.0;
+	 if ((mPolygons[which_face].mTextureUV[i].y + (offset*256)) < 0.0)
+		shift = 256.0;
 
   for (i = 0; i < mPolygons[which_face].NumberOfPoints; i++)
   {
-    mPolygons[which_face].mTextureUV[i].y += ((offset*256) + shift);
+	 mPolygons[which_face].mTextureUV[i].y += ((offset*256) + shift);
 
-    if (mPolygons[which_face].mTextureUV[i].y < 0.0)
-      mPolygons[which_face].mTextureUV[i].y = 0.0;
+	 if (mPolygons[which_face].mTextureUV[i].y < 0.0)
+		mPolygons[which_face].mTextureUV[i].y = 0.0;
   }
 #endif
 }
@@ -2455,88 +2455,88 @@ void CThredBrush::BoxMap()
 
   if (mTransformedPolysValid)
   {
-    for (i = 0; i < mNumberOfPolygons; i++)
-    {
-      // Calculate Normal of this polygon
-      Point3F normal;
-      Point3F vect1, vect2;
-      Point2F tmin(+1.0E20f, +1.0E20f);
-      Point2F tmax(-1.0E20F, -1.0E20F);
-      int     numpoints = mTransformedPolygons[i].NumberOfPoints;
+	 for (i = 0; i < mNumberOfPolygons; i++)
+	 {
+		// Calculate Normal of this polygon
+		Point3F normal;
+		Point3F vect1, vect2;
+		Point2F tmin(+1.0E20f, +1.0E20f);
+		Point2F tmax(-1.0E20F, -1.0E20F);
+		int     numpoints = mTransformedPolygons[i].NumberOfPoints;
 
-      vect1.x = mTransformedPolygons[i].Points[1].X - mTransformedPolygons[i].Points[0].X;
-      vect1.y = mTransformedPolygons[i].Points[1].Z - mTransformedPolygons[i].Points[0].Z;
-      vect1.z = mTransformedPolygons[i].Points[1].Y - mTransformedPolygons[i].Points[0].Y;
+		vect1.x = mTransformedPolygons[i].Points[1].X - mTransformedPolygons[i].Points[0].X;
+		vect1.y = mTransformedPolygons[i].Points[1].Z - mTransformedPolygons[i].Points[0].Z;
+		vect1.z = mTransformedPolygons[i].Points[1].Y - mTransformedPolygons[i].Points[0].Y;
 
-      vect2.x = mTransformedPolygons[i].Points[numpoints-1].X - mTransformedPolygons[i].Points[0].X;
-      vect2.y = mTransformedPolygons[i].Points[numpoints-1].Z - mTransformedPolygons[i].Points[0].Z;
-      vect2.z = mTransformedPolygons[i].Points[numpoints-1].Y - mTransformedPolygons[i].Points[0].Y;
+		vect2.x = mTransformedPolygons[i].Points[numpoints-1].X - mTransformedPolygons[i].Points[0].X;
+		vect2.y = mTransformedPolygons[i].Points[numpoints-1].Z - mTransformedPolygons[i].Points[0].Z;
+		vect2.z = mTransformedPolygons[i].Points[numpoints-1].Y - mTransformedPolygons[i].Points[0].Y;
 
-      m_cross(vect1, vect2, &normal);
+		m_cross(vect1, vect2, &normal);
 
-      // Select the proper box face
-      if (fabs(normal.x) > fabs(normal.y))
-        mapping = ((fabs(normal.x) > fabs(normal.z)) ? BOX_YZ : BOX_XY);
-      else
-        mapping = ((fabs(normal.y) > fabs(normal.z)) ? BOX_XZ : BOX_XY);
+		// Select the proper box face
+		if (fabs(normal.x) > fabs(normal.y))
+		  mapping = ((fabs(normal.x) > fabs(normal.z)) ? BOX_YZ : BOX_XY);
+		else
+		  mapping = ((fabs(normal.y) > fabs(normal.z)) ? BOX_XZ : BOX_XY);
 
-      // Map the vertices to the box face
-      for (j = 0; j < numpoints; j++)
-      {
-        switch (mapping)
-        {
-          // DPW - note that the y values should be (-) for the new 3space stuff
-        case BOX_YZ:
-          mPolygons[i].mTextureUV[j].x = mTransformedPolygons[i].Points[j].Z;   // y in 3space
-          mPolygons[i].mTextureUV[j].y = -mTransformedPolygons[i].Points[j].Y;  // -z in 3space
-          break;
-        case BOX_XY:
-          mPolygons[i].mTextureUV[j].x = mTransformedPolygons[i].Points[j].X;   // x in 3space
-          mPolygons[i].mTextureUV[j].y = -mTransformedPolygons[i].Points[j].Z;  // -y in 3space
-          break;
-        case BOX_XZ:
-          mPolygons[i].mTextureUV[j].x = mTransformedPolygons[i].Points[j].X;   // x in 3space
-          mPolygons[i].mTextureUV[j].y = -mTransformedPolygons[i].Points[j].Y;  // -z in 3space
-          break;
-        } // end switch
+		// Map the vertices to the box face
+		for (j = 0; j < numpoints; j++)
+		{
+		  switch (mapping)
+		  {
+			 // DPW - note that the y values should be (-) for the new 3space stuff
+		  case BOX_YZ:
+			 mPolygons[i].mTextureUV[j].x = mTransformedPolygons[i].Points[j].Z;   // y in 3space
+			 mPolygons[i].mTextureUV[j].y = -mTransformedPolygons[i].Points[j].Y;  // -z in 3space
+			 break;
+		  case BOX_XY:
+			 mPolygons[i].mTextureUV[j].x = mTransformedPolygons[i].Points[j].X;   // x in 3space
+			 mPolygons[i].mTextureUV[j].y = -mTransformedPolygons[i].Points[j].Z;  // -y in 3space
+			 break;
+		  case BOX_XZ:
+			 mPolygons[i].mTextureUV[j].x = mTransformedPolygons[i].Points[j].X;   // x in 3space
+			 mPolygons[i].mTextureUV[j].y = -mTransformedPolygons[i].Points[j].Y;  // -z in 3space
+			 break;
+		  } // end switch
 
-        mPolygons[i].mTextureUV[j].x *= mTextureID[i].TextureScale;//theApp.m_texturescale;
-        mPolygons[i].mTextureUV[j].y *= mTextureID[i].TextureScale;//theApp.m_texturescale;
+		  mPolygons[i].mTextureUV[j].x *= mTextureID[i].TextureScale;//theApp.m_texturescale;
+		  mPolygons[i].mTextureUV[j].y *= mTextureID[i].TextureScale;//theApp.m_texturescale;
 
-        if (mPolygons[i].mTextureUV[j].x < tmin.x)
-          tmin.x = mPolygons[i].mTextureUV[j].x;
+		  if (mPolygons[i].mTextureUV[j].x < tmin.x)
+			 tmin.x = mPolygons[i].mTextureUV[j].x;
 
-        if (mPolygons[i].mTextureUV[j].y < tmin.y)
-          tmin.y = mPolygons[i].mTextureUV[j].y;
+		  if (mPolygons[i].mTextureUV[j].y < tmin.y)
+			 tmin.y = mPolygons[i].mTextureUV[j].y;
 
-        if (mPolygons[i].mTextureUV[j].x > tmax.x)
-          tmax.x = mPolygons[i].mTextureUV[j].x;
+		  if (mPolygons[i].mTextureUV[j].x > tmax.x)
+			 tmax.x = mPolygons[i].mTextureUV[j].x;
 
-        if (mPolygons[i].mTextureUV[j].y > tmax.y)
-          tmax.y = mPolygons[i].mTextureUV[j].y;
-      } // end loop thru vertices
+		  if (mPolygons[i].mTextureUV[j].y > tmax.y)
+			 tmax.y = mPolygons[i].mTextureUV[j].y;
+		} // end loop thru vertices
 
-      // Min/Max must be whole numbers
-      tmin.x = floor(tmin.x); tmin.y = floor(tmin.y);
-      tmax.x = ceil(tmax.x);  tmax.y = ceil(tmax.y);
+		// Min/Max must be whole numbers
+		tmin.x = floor(tmin.x); tmin.y = floor(tmin.y);
+		tmax.x = ceil(tmax.x);  tmax.y = ceil(tmax.y);
 
-      mPolygons[i].mTextureSize.x = int(tmax.x - tmin.x);
-      mPolygons[i].mTextureSize.y = int(tmax.y - tmin.y);
+		mPolygons[i].mTextureSize.x = int(tmax.x - tmin.x);
+		mPolygons[i].mTextureSize.y = int(tmax.y - tmin.y);
 
-      if ((mPolygons[i].mTextureSize.x < 1) || (mPolygons[i].mTextureSize.y < 1))
-        return;
+		if ((mPolygons[i].mTextureSize.x < 1) || (mPolygons[i].mTextureSize.y < 1))
+		  return;
 
-      // Calculate texture offsets
-      mPolygons[i].mTextureOffset.x = 0;//int(tmin.x) & MAX_TEXTURE_MASK;
-      mPolygons[i].mTextureOffset.y = 0;//int(tmin.y) & MAX_TEXTURE_MASK;
+		// Calculate texture offsets
+		mPolygons[i].mTextureOffset.x = 0;//int(tmin.x) & MAX_TEXTURE_MASK;
+		mPolygons[i].mTextureOffset.y = 0;//int(tmin.y) & MAX_TEXTURE_MASK;
 
-      // Translate coordinates so they fit on the texture
-      for (j = 0; j < numpoints; j++)
-      {
-        mPolygons[i].mTextureUV[j].x -= tmin.x;
-        mPolygons[i].mTextureUV[j].y -= tmin.y;
-      }
-    } // end loop thru polygons
+		// Translate coordinates so they fit on the texture
+		for (j = 0; j < numpoints; j++)
+		{
+		  mPolygons[i].mTextureUV[j].x -= tmin.x;
+		  mPolygons[i].mTextureUV[j].y -= tmin.y;
+		}
+	 } // end loop thru polygons
   }
 }
 
@@ -2551,17 +2551,17 @@ void CThredBrush::NormalizeTexture(int which_poly)
 
   for (j = 0; j < numpoints; j++)
   {
-      if (mPolygons[which_poly].mTextureUV[j].x < tmin.x)
-        tmin.x = mPolygons[which_poly].mTextureUV[j].x;
+		if (mPolygons[which_poly].mTextureUV[j].x < tmin.x)
+		  tmin.x = mPolygons[which_poly].mTextureUV[j].x;
 
-      if (mPolygons[which_poly].mTextureUV[j].y < tmin.y)
-        tmin.y = mPolygons[which_poly].mTextureUV[j].y;
+		if (mPolygons[which_poly].mTextureUV[j].y < tmin.y)
+		  tmin.y = mPolygons[which_poly].mTextureUV[j].y;
 
-      if (mPolygons[which_poly].mTextureUV[j].x > tmax.x)
-        tmax.x = mPolygons[which_poly].mTextureUV[j].x;
+		if (mPolygons[which_poly].mTextureUV[j].x > tmax.x)
+		  tmax.x = mPolygons[which_poly].mTextureUV[j].x;
 
-      if (mPolygons[which_poly].mTextureUV[j].y > tmax.y)
-        tmax.y = mPolygons[which_poly].mTextureUV[j].y;
+		if (mPolygons[which_poly].mTextureUV[j].y > tmax.y)
+		  tmax.y = mPolygons[which_poly].mTextureUV[j].y;
   } // end loop thru vertices
 
   // Min/Max must be whole numbers
@@ -2572,7 +2572,7 @@ void CThredBrush::NormalizeTexture(int which_poly)
   mPolygons[which_poly].mTextureSize.y = int(tmax.y - tmin.y);
 
   if ((mPolygons[which_poly].mTextureSize.x < 1) || (mPolygons[which_poly].mTextureSize.y < 1))
-    return;
+	 return;
 
   // Calculate texture offsets
   mPolygons[which_poly].mTextureOffset.x = int(tmin.x) & MAX_TEXTURE_MASK;
@@ -2581,8 +2581,8 @@ void CThredBrush::NormalizeTexture(int which_poly)
   // Translate coordinates so they fit on the texture
   for (j = 0; j < numpoints; j++)
   {
-      mPolygons[which_poly].mTextureUV[j].x -= tmin.x;
-      mPolygons[which_poly].mTextureUV[j].y -= tmin.y;
+		mPolygons[which_poly].mTextureUV[j].x -= tmin.x;
+		mPolygons[which_poly].mTextureUV[j].y -= tmin.y;
   }
 }
 
@@ -2599,65 +2599,65 @@ void CThredBrush::Resize(Point3F* minbound, Point3F* delta, CTHREDDoc* pDoc, Thr
 
   if (delta->x != 0.0)
   {
-    oldsize = BoundingBox->mLargest.X - BoundingBox->mSmallest.X;
-    newsize = floor(((oldsize + delta->x) * 10.0) + 0.5) / 10.0;
+	 oldsize = BoundingBox->mLargest.X - BoundingBox->mSmallest.X;
+	 newsize = floor(((oldsize + delta->x) * 10.0) + 0.5) / 10.0;
 
-    if (pDoc->mUseGrid)
-    {
-      if (newsize < pDoc->mGridSize)
-      {
-        newsize = pDoc->mGridSize;
-      }
-    } else {
-      if (newsize < 2.0)
-      {
-        newsize = 2.0;
-      }
-    }
+	 if (pDoc->mUseGrid)
+	 {
+		if (newsize < pDoc->mGridSize)
+		{
+		  newsize = pDoc->mGridSize;
+		}
+	 } else {
+		if (newsize < 2.0)
+		{
+		  newsize = 2.0;
+		}
+	 }
 
-    scaleamount.X = newsize / oldsize;
+	 scaleamount.X = newsize / oldsize;
   }
 
   if (delta->y != 0.0)
   {
-    oldsize = BoundingBox->mLargest.Y - BoundingBox->mSmallest.Y;
-    newsize = floor(((oldsize + delta->y) * 10.0) + 0.5) / 10.0;
+	 oldsize = BoundingBox->mLargest.Y - BoundingBox->mSmallest.Y;
+	 newsize = floor(((oldsize + delta->y) * 10.0) + 0.5) / 10.0;
 
-    if (pDoc->mUseGrid)
-    {
-      if (newsize < pDoc->mGridSize)
-      {
-        newsize = pDoc->mGridSize;
-      }
-    } else {
-      if (newsize < 2.0)
-      {
-        newsize = 2.0;
-      }
-    }
+	 if (pDoc->mUseGrid)
+	 {
+		if (newsize < pDoc->mGridSize)
+		{
+		  newsize = pDoc->mGridSize;
+		}
+	 } else {
+		if (newsize < 2.0)
+		{
+		  newsize = 2.0;
+		}
+	 }
 
-    scaleamount.Y = newsize / oldsize;
+	 scaleamount.Y = newsize / oldsize;
   }
 
   if (delta->z != 0.0)
   {
-    oldsize = BoundingBox->mLargest.Z - BoundingBox->mSmallest.Z;
-    newsize = floor(((oldsize + delta->z) * 10.0) + 0.5) / 10.0;
+	 oldsize = BoundingBox->mLargest.Z - BoundingBox->mSmallest.Z;
+	 newsize = floor(((oldsize + delta->z) * 10.0) + 0.5) / 10.0;
 
-    if (pDoc->mUseGrid)
-    {
-      if (newsize < pDoc->mGridSize)
-      {
-        newsize = pDoc->mGridSize;
-      }
-    } else {
-      if (newsize < 2.0)
-      {
-        newsize = 2.0;
-      }
-    }
+	 if (pDoc->mUseGrid)
+	 {
+		if (newsize < pDoc->mGridSize)
+		{
+		  newsize = pDoc->mGridSize;
+		}
+	 } else {
+		if (newsize < 2.0)
+		{
+		  newsize = 2.0;
+		}
+	 }
 
-    scaleamount.Z = newsize / oldsize;
+	 scaleamount.Z = newsize / oldsize;
   }
   ToMatrix.ClearMatrix();
   FromMatrix.ClearMatrix();
@@ -2701,23 +2701,23 @@ void CThredBrush::Shear(Point3F* minbound, Point3F* delta, CTHREDDoc* pDoc, Thre
   switch (wrt)
   {
   case XY_SHEAR:
-    TempMatrix.SetXYShear(shearval.x);
-    break;
+	 TempMatrix.SetXYShear(shearval.x);
+	 break;
   case XZ_SHEAR:
-    TempMatrix.SetXZShear(shearval.x);
-    break;
+	 TempMatrix.SetXZShear(shearval.x);
+	 break;
   case YX_SHEAR:
-    TempMatrix.SetYXShear(shearval.y);
-    break;
+	 TempMatrix.SetYXShear(shearval.y);
+	 break;
   case YZ_SHEAR:
-    TempMatrix.SetYZShear(shearval.y);
-    break;
+	 TempMatrix.SetYZShear(shearval.y);
+	 break;
   case ZX_SHEAR:
-    TempMatrix.SetZXShear(shearval.z);
-    break;
+	 TempMatrix.SetZXShear(shearval.z);
+	 break;
   case ZY_SHEAR:
-    TempMatrix.SetZYShear(shearval.z);
-    break;
+	 TempMatrix.SetZYShear(shearval.z);
+	 break;
   }
 
   ////////////////////////////////////////
@@ -2740,13 +2740,13 @@ void CThredBrush::DoneResize(double GridSize)
 
   for (curr_poly = 0; curr_poly < mNumberOfTransformedPolygons; curr_poly++)
   {
-    for (curr_vertex = 0; curr_vertex < mTransformedPolygons[curr_poly].NumberOfPoints; curr_vertex++)
-    {
-      summed_values.x += mPolygons[curr_poly].Points[curr_vertex].X;
-      summed_values.y += mPolygons[curr_poly].Points[curr_vertex].Y;
-      summed_values.z += mPolygons[curr_poly].Points[curr_vertex].Z;
-      total_vertices++;
-    }
+	 for (curr_vertex = 0; curr_vertex < mTransformedPolygons[curr_poly].NumberOfPoints; curr_vertex++)
+	 {
+		summed_values.x += mPolygons[curr_poly].Points[curr_vertex].X;
+		summed_values.y += mPolygons[curr_poly].Points[curr_vertex].Y;
+		summed_values.z += mPolygons[curr_poly].Points[curr_vertex].Z;
+		total_vertices++;
+	 }
   }
 
   mBrushCenter.X = summed_values.x / total_vertices;
@@ -2766,14 +2766,14 @@ Point3F CThredBrush::GetBrushFaceCenter(int whichface)
   int     curr_vertex;
   int     total_vertices = 0;
   Point3F summed_values(0.0, 0.0, 0.0);
-  
+
 
   for (curr_vertex = 0; curr_vertex < mTransformedPolygons[whichface].NumberOfPoints; curr_vertex++)
   {
-    summed_values.x += mTransformedPolygons[whichface].Points[curr_vertex].X;
-    summed_values.y += mTransformedPolygons[whichface].Points[curr_vertex].Y;
-    summed_values.z += mTransformedPolygons[whichface].Points[curr_vertex].Z;
-    total_vertices++;
+	 summed_values.x += mTransformedPolygons[whichface].Points[curr_vertex].X;
+	 summed_values.y += mTransformedPolygons[whichface].Points[curr_vertex].Y;
+	 summed_values.z += mTransformedPolygons[whichface].Points[curr_vertex].Z;
+	 total_vertices++;
   }
 
   summed_values.x = summed_values.x / (double)total_vertices;
@@ -2790,13 +2790,13 @@ void CThredBrush::CalculateBrushCenter()
 
   for (curr_poly = 0; curr_poly < mNumberOfTransformedPolygons; curr_poly++)
   {
-    for (curr_vertex = 0; curr_vertex < mTransformedPolygons[curr_poly].NumberOfPoints; curr_vertex++)
-    {
-      summed_values.x += mPolygons[curr_poly].Points[curr_vertex].X;
-      summed_values.y += mPolygons[curr_poly].Points[curr_vertex].Y;
-      summed_values.z += mPolygons[curr_poly].Points[curr_vertex].Z;
-      total_vertices++;
-    }
+	 for (curr_vertex = 0; curr_vertex < mTransformedPolygons[curr_poly].NumberOfPoints; curr_vertex++)
+	 {
+		summed_values.x += mPolygons[curr_poly].Points[curr_vertex].X;
+		summed_values.y += mPolygons[curr_poly].Points[curr_vertex].Y;
+		summed_values.z += mPolygons[curr_poly].Points[curr_vertex].Z;
+		total_vertices++;
+	 }
   }
 
   mBrushRealCenter.X = (summed_values.x / total_vertices) + mBrushPosition[0].X;
@@ -2807,290 +2807,290 @@ void CThredBrush::CalculateBrushCenter()
 
 void CThredBrush::BeginTextureChange( CThredBrush::BrushTextureChange type )
 {
-   int     i, j;
-   int     mapping;
+	int     i, j;
+	int     mapping;
 
-   for (i = 0; i < mNumberOfPolygons; i++)
-   {
-      // Calculate Normal of this polygon
-      Point3F normal;
-      Point3F vect1, vect2;
-      Point2F tmin(+1.0E20f, +1.0E20f);
-      Point2F tmax(-1.0E20F, -1.0E20F);
-      int numpoints = mTransformedPolygons[i].NumberOfPoints;
+	for (i = 0; i < mNumberOfPolygons; i++)
+	{
+		// Calculate Normal of this polygon
+		Point3F normal;
+		Point3F vect1, vect2;
+		Point2F tmin(+1.0E20f, +1.0E20f);
+		Point2F tmax(-1.0E20F, -1.0E20F);
+		int numpoints = mTransformedPolygons[i].NumberOfPoints;
 
-      vect1.x = mTransformedPolygons[i].Points[1].X - mTransformedPolygons[i].Points[0].X;
-      vect1.y = mTransformedPolygons[i].Points[1].Z - mTransformedPolygons[i].Points[0].Z;
-      vect1.z = mTransformedPolygons[i].Points[1].Y - mTransformedPolygons[i].Points[0].Y;
+		vect1.x = mTransformedPolygons[i].Points[1].X - mTransformedPolygons[i].Points[0].X;
+		vect1.y = mTransformedPolygons[i].Points[1].Z - mTransformedPolygons[i].Points[0].Z;
+		vect1.z = mTransformedPolygons[i].Points[1].Y - mTransformedPolygons[i].Points[0].Y;
 
-      vect2.x = mTransformedPolygons[i].Points[numpoints-1].X - mTransformedPolygons[i].Points[0].X;
-      vect2.y = mTransformedPolygons[i].Points[numpoints-1].Z - mTransformedPolygons[i].Points[0].Z;
-      vect2.z = mTransformedPolygons[i].Points[numpoints-1].Y - mTransformedPolygons[i].Points[0].Y;
+		vect2.x = mTransformedPolygons[i].Points[numpoints-1].X - mTransformedPolygons[i].Points[0].X;
+		vect2.y = mTransformedPolygons[i].Points[numpoints-1].Z - mTransformedPolygons[i].Points[0].Z;
+		vect2.z = mTransformedPolygons[i].Points[numpoints-1].Y - mTransformedPolygons[i].Points[0].Y;
 
-      m_cross(vect1, vect2, &normal);
+		m_cross(vect1, vect2, &normal);
 
-      // Select the proper box face
-      if (fabs(normal.x) > fabs(normal.y))
-         mapping = ((fabs(normal.x) > fabs(normal.z)) ? BOX_YZ : BOX_XY);
-      else
-         mapping = ((fabs(normal.y) > fabs(normal.z)) ? BOX_XZ : BOX_XY);
+		// Select the proper box face
+		if (fabs(normal.x) > fabs(normal.y))
+			mapping = ((fabs(normal.x) > fabs(normal.z)) ? BOX_YZ : BOX_XY);
+		else
+			mapping = ((fabs(normal.y) > fabs(normal.z)) ? BOX_XZ : BOX_XY);
 
-      // Map the vertices to the box face
-      for (j = 0; j < numpoints; j++)
-      {
-         switch (mapping)
-         {
-            // DPW - note that the y values should be (-) for the new 3space stuff
-            case BOX_YZ:
-               mPolygons[i].mTextureUV[j].x = mTransformedPolygons[i].Points[j].Z;   // y in 3space
-               mPolygons[i].mTextureUV[j].y = -mTransformedPolygons[i].Points[j].Y;  // -z in 3space
-               break;
-            case BOX_XY:
-               mPolygons[i].mTextureUV[j].x = mTransformedPolygons[i].Points[j].X;   // x in 3space
-               mPolygons[i].mTextureUV[j].y = -mTransformedPolygons[i].Points[j].Z;  // -y in 3space
-               break;
-            case BOX_XZ:
-               mPolygons[i].mTextureUV[j].x = mTransformedPolygons[i].Points[j].X;   // x in 3space
-               mPolygons[i].mTextureUV[j].y = -mTransformedPolygons[i].Points[j].Y;  // -z in 3space
-               break;
-         } 
+		// Map the vertices to the box face
+		for (j = 0; j < numpoints; j++)
+		{
+			switch (mapping)
+			{
+				// DPW - note that the y values should be (-) for the new 3space stuff
+				case BOX_YZ:
+					mPolygons[i].mTextureUV[j].x = mTransformedPolygons[i].Points[j].Z;   // y in 3space
+					mPolygons[i].mTextureUV[j].y = -mTransformedPolygons[i].Points[j].Y;  // -z in 3space
+					break;
+				case BOX_XY:
+					mPolygons[i].mTextureUV[j].x = mTransformedPolygons[i].Points[j].X;   // x in 3space
+					mPolygons[i].mTextureUV[j].y = -mTransformedPolygons[i].Points[j].Z;  // -y in 3space
+					break;
+				case BOX_XZ:
+					mPolygons[i].mTextureUV[j].x = mTransformedPolygons[i].Points[j].X;   // x in 3space
+					mPolygons[i].mTextureUV[j].y = -mTransformedPolygons[i].Points[j].Y;  // -z in 3space
+					break;
+			}
 
-         // adjust the texture scale
-         float TextureScale;
-         
-         int bits = ITRGeometry::Surface::Constants::textureScaleBits;
-         
-         int signMask = 1 << ( bits - 1 );
-         int valueMask = signMask - 1;
-         
-         if( mTransformedPolygons[i].mTextureScaleShift & signMask )
-         {
-            TextureScale = mTextureID[i].TextureScale / 
-               ( 1 << ( mTransformedPolygons[i].mTextureScaleShift & valueMask ) );
-         }
-         else
-         {
-            TextureScale = mTextureID[i].TextureScale *
-               ( 1 << ( mTransformedPolygons[i].mTextureScaleShift & valueMask ) );
-         }
-         
-         mPolygons[i].mTextureUV[j].x *= TextureScale;
-         mPolygons[i].mTextureUV[j].y *= TextureScale;
+			// adjust the texture scale
+			float TextureScale;
 
-         if (mPolygons[i].mTextureUV[j].x < tmin.x)
-            tmin.x = mPolygons[i].mTextureUV[j].x;
+			int bits = ITRGeometry::Surface::Constants::textureScaleBits;
 
-         if (mPolygons[i].mTextureUV[j].y < tmin.y)
-            tmin.y = mPolygons[i].mTextureUV[j].y;
+			int signMask = 1 << ( bits - 1 );
+			int valueMask = signMask - 1;
 
-         if (mPolygons[i].mTextureUV[j].x > tmax.x)
-            tmax.x = mPolygons[i].mTextureUV[j].x;
+			if( mTransformedPolygons[i].mTextureScaleShift & signMask )
+			{
+				TextureScale = mTextureID[i].TextureScale /
+					( 1 << ( mTransformedPolygons[i].mTextureScaleShift & valueMask ) );
+			}
+			else
+			{
+				TextureScale = mTextureID[i].TextureScale *
+					( 1 << ( mTransformedPolygons[i].mTextureScaleShift & valueMask ) );
+			}
 
-         if (mPolygons[i].mTextureUV[j].y > tmax.y)
-            tmax.y = mPolygons[i].mTextureUV[j].y;
-      }
+			mPolygons[i].mTextureUV[j].x *= TextureScale;
+			mPolygons[i].mTextureUV[j].y *= TextureScale;
 
-      // Min/Max must be whole numbers
-      tmin.x = floor(tmin.x); tmin.y = floor(tmin.y);
-      tmax.x = ceil(tmax.x);  tmax.y = ceil(tmax.y);
+			if (mPolygons[i].mTextureUV[j].x < tmin.x)
+				tmin.x = mPolygons[i].mTextureUV[j].x;
 
-      mPolygons[i].mTextureSize.x = int(tmax.x - tmin.x);
-      mPolygons[i].mTextureSize.y = int(tmax.y - tmin.y);
+			if (mPolygons[i].mTextureUV[j].y < tmin.y)
+				tmin.y = mPolygons[i].mTextureUV[j].y;
 
-      if( ( mPolygons[i].mTextureSize.x < 1) || ( mPolygons[i].mTextureSize.y < 1) )
-         return;
+			if (mPolygons[i].mTextureUV[j].x > tmax.x)
+				tmax.x = mPolygons[i].mTextureUV[j].x;
 
-      // Calculate texture offsets
-      mPolygons[i].mTextureOffset.x = 0;
-      mPolygons[i].mTextureOffset.y = 0;
+			if (mPolygons[i].mTextureUV[j].y > tmax.y)
+				tmax.y = mPolygons[i].mTextureUV[j].y;
+		}
 
-      // do the rotation
-      Point2F tmpPnt;
-      float angle;
-      tmpPnt.x = mPolygons[i].mTextureUV[1].x - mPolygons[i].mTextureUV[0].x;
-      tmpPnt.y = mPolygons[i].mTextureUV[1].y - mPolygons[i].mTextureUV[0].y;
+		// Min/Max must be whole numbers
+		tmin.x = floor(tmin.x); tmin.y = floor(tmin.y);
+		tmax.x = ceil(tmax.x);  tmax.y = ceil(tmax.y);
 
-      angle = 0.0;
-      
-      if( !( ( tmpPnt.x == 0.0 ) && ( tmpPnt.y == 0.0 ) ) )
-      {
-         angle = acos( fabs( tmpPnt.y / tmpPnt.len() ) );
+		mPolygons[i].mTextureSize.x = int(tmax.x - tmin.x);
+		mPolygons[i].mTextureSize.y = int(tmax.y - tmin.y);
 
-         // convert to degrees
-         angle = ( 180 * angle ) / M_PI_VALUE;
-         if( angle > 360.0 )
-            angle -= 360.0;
-      }
-         
-      // store this pseudo angle
-      mTextureID[i].LastTextureRotate = angle;
-      
-      // store the pseudo shift value
-      mTextureID[i].LastTextureShift.x = 256 - ( int(tmin.x) & MAX_TEXTURE_MASK );
-      mTextureID[i].LastTextureShift.y = 256 - ( int(tmin.y) & MAX_TEXTURE_MASK );
+		if( ( mPolygons[i].mTextureSize.x < 1) || ( mPolygons[i].mTextureSize.y < 1) )
+			return;
 
-      // Translate coordinates so they fit on the texture
-      for (j = 0; j < numpoints; j++)
-      {
-         mPolygons[i].mTextureUV[j].x -= tmin.x;
-         mPolygons[i].mTextureUV[j].y -= tmin.y;
-      }
-   }
+		// Calculate texture offsets
+		mPolygons[i].mTextureOffset.x = 0;
+		mPolygons[i].mTextureOffset.y = 0;
+
+		// do the rotation
+		Point2F tmpPnt;
+		float angle;
+		tmpPnt.x = mPolygons[i].mTextureUV[1].x - mPolygons[i].mTextureUV[0].x;
+		tmpPnt.y = mPolygons[i].mTextureUV[1].y - mPolygons[i].mTextureUV[0].y;
+
+		angle = 0.0;
+
+		if( !( ( tmpPnt.x == 0.0 ) && ( tmpPnt.y == 0.0 ) ) )
+		{
+			angle = acos( fabs( tmpPnt.y / tmpPnt.len() ) );
+
+			// convert to degrees
+			angle = ( 180 * angle ) / M_PI_VALUE;
+			if( angle > 360.0 )
+				angle -= 360.0;
+		}
+
+		// store this pseudo angle
+		mTextureID[i].LastTextureRotate = angle;
+
+		// store the pseudo shift value
+		mTextureID[i].LastTextureShift.x = 256 - ( int(tmin.x) & MAX_TEXTURE_MASK );
+		mTextureID[i].LastTextureShift.y = 256 - ( int(tmin.y) & MAX_TEXTURE_MASK );
+
+		// Translate coordinates so they fit on the texture
+		for (j = 0; j < numpoints; j++)
+		{
+			mPolygons[i].mTextureUV[j].x -= tmin.x;
+			mPolygons[i].mTextureUV[j].y -= tmin.y;
+		}
+	}
 }
 
 void CThredBrush::EndTextureChange( CThredBrush::BrushTextureChange type )
 {
-   int     i, j;
-   int     mapping;
+	int     i, j;
+	int     mapping;
 
-   if( type == TEX_ROTATE )
-      return;
-   for (i = 0; i < mNumberOfPolygons; i++)
-   {
-      // Calculate Normal of this polygon
-      Point3F normal;
-      Point3F vect1, vect2;
-      Point2F tmin(+1.0E20f, +1.0E20f);
-      Point2F tmax(-1.0E20F, -1.0E20F);
-      int numpoints = mTransformedPolygons[i].NumberOfPoints;
+	if( type == TEX_ROTATE )
+		return;
+	for (i = 0; i < mNumberOfPolygons; i++)
+	{
+		// Calculate Normal of this polygon
+		Point3F normal;
+		Point3F vect1, vect2;
+		Point2F tmin(+1.0E20f, +1.0E20f);
+		Point2F tmax(-1.0E20F, -1.0E20F);
+		int numpoints = mTransformedPolygons[i].NumberOfPoints;
 
-      vect1.x = mTransformedPolygons[i].Points[1].X - mTransformedPolygons[i].Points[0].X;
-      vect1.y = mTransformedPolygons[i].Points[1].Z - mTransformedPolygons[i].Points[0].Z;
-      vect1.z = mTransformedPolygons[i].Points[1].Y - mTransformedPolygons[i].Points[0].Y;
+		vect1.x = mTransformedPolygons[i].Points[1].X - mTransformedPolygons[i].Points[0].X;
+		vect1.y = mTransformedPolygons[i].Points[1].Z - mTransformedPolygons[i].Points[0].Z;
+		vect1.z = mTransformedPolygons[i].Points[1].Y - mTransformedPolygons[i].Points[0].Y;
 
-      vect2.x = mTransformedPolygons[i].Points[numpoints-1].X - mTransformedPolygons[i].Points[0].X;
-      vect2.y = mTransformedPolygons[i].Points[numpoints-1].Z - mTransformedPolygons[i].Points[0].Z;
-      vect2.z = mTransformedPolygons[i].Points[numpoints-1].Y - mTransformedPolygons[i].Points[0].Y;
+		vect2.x = mTransformedPolygons[i].Points[numpoints-1].X - mTransformedPolygons[i].Points[0].X;
+		vect2.y = mTransformedPolygons[i].Points[numpoints-1].Z - mTransformedPolygons[i].Points[0].Z;
+		vect2.z = mTransformedPolygons[i].Points[numpoints-1].Y - mTransformedPolygons[i].Points[0].Y;
 
-      m_cross(vect1, vect2, &normal);
+		m_cross(vect1, vect2, &normal);
 
-      // Select the proper box face
-      if (fabs(normal.x) > fabs(normal.y))
-         mapping = ((fabs(normal.x) > fabs(normal.z)) ? BOX_YZ : BOX_XY);
-      else
-         mapping = ((fabs(normal.y) > fabs(normal.z)) ? BOX_XZ : BOX_XY);
+		// Select the proper box face
+		if (fabs(normal.x) > fabs(normal.y))
+			mapping = ((fabs(normal.x) > fabs(normal.z)) ? BOX_YZ : BOX_XY);
+		else
+			mapping = ((fabs(normal.y) > fabs(normal.z)) ? BOX_XZ : BOX_XY);
 
-      // Map the vertices to the box face
-      for (j = 0; j < numpoints; j++)
-      {
-         switch (mapping)
-         {
-            // DPW - note that the y values should be (-) for the new 3space stuff
-            case BOX_YZ:
-               mPolygons[i].mTextureUV[j].x = mTransformedPolygons[i].Points[j].Z;   // y in 3space
-               mPolygons[i].mTextureUV[j].y = -mTransformedPolygons[i].Points[j].Y;  // -z in 3space
-               break;
-            case BOX_XY:
-               mPolygons[i].mTextureUV[j].x = mTransformedPolygons[i].Points[j].X;   // x in 3space
-               mPolygons[i].mTextureUV[j].y = -mTransformedPolygons[i].Points[j].Z;  // -y in 3space
-               break;
-            case BOX_XZ:
-               mPolygons[i].mTextureUV[j].x = mTransformedPolygons[i].Points[j].X;   // x in 3space
-               mPolygons[i].mTextureUV[j].y = -mTransformedPolygons[i].Points[j].Y;  // -z in 3space
-               break;
-         } 
+		// Map the vertices to the box face
+		for (j = 0; j < numpoints; j++)
+		{
+			switch (mapping)
+			{
+				// DPW - note that the y values should be (-) for the new 3space stuff
+				case BOX_YZ:
+					mPolygons[i].mTextureUV[j].x = mTransformedPolygons[i].Points[j].Z;   // y in 3space
+					mPolygons[i].mTextureUV[j].y = -mTransformedPolygons[i].Points[j].Y;  // -z in 3space
+					break;
+				case BOX_XY:
+					mPolygons[i].mTextureUV[j].x = mTransformedPolygons[i].Points[j].X;   // x in 3space
+					mPolygons[i].mTextureUV[j].y = -mTransformedPolygons[i].Points[j].Z;  // -y in 3space
+					break;
+				case BOX_XZ:
+					mPolygons[i].mTextureUV[j].x = mTransformedPolygons[i].Points[j].X;   // x in 3space
+					mPolygons[i].mTextureUV[j].y = -mTransformedPolygons[i].Points[j].Y;  // -z in 3space
+					break;
+			}
 
-         // adjust the texture scale
-         float TextureScale;
-         int bits = ITRGeometry::Surface::Constants::textureScaleBits;
-         int signMask = 1 << ( bits - 1 );
-         int valueMask = signMask - 1;
-         
-         if( mTransformedPolygons[i].mTextureScaleShift & signMask )
-         {
-            TextureScale = mTextureID[i].TextureScale / 
-               ( 1 << ( mTransformedPolygons[i].mTextureScaleShift & valueMask ) );
-         }
-         else
-         {
-            TextureScale = mTextureID[i].TextureScale *
-               ( 1 << ( mTransformedPolygons[i].mTextureScaleShift & valueMask ) );
-         }
-         
-         mPolygons[i].mTextureUV[j].x *= TextureScale;
-         mPolygons[i].mTextureUV[j].y *= TextureScale;
+			// adjust the texture scale
+			float TextureScale;
+			int bits = ITRGeometry::Surface::Constants::textureScaleBits;
+			int signMask = 1 << ( bits - 1 );
+			int valueMask = signMask - 1;
 
-         if (mPolygons[i].mTextureUV[j].x < tmin.x)
-            tmin.x = mPolygons[i].mTextureUV[j].x;
+			if( mTransformedPolygons[i].mTextureScaleShift & signMask )
+			{
+				TextureScale = mTextureID[i].TextureScale /
+					( 1 << ( mTransformedPolygons[i].mTextureScaleShift & valueMask ) );
+			}
+			else
+			{
+				TextureScale = mTextureID[i].TextureScale *
+					( 1 << ( mTransformedPolygons[i].mTextureScaleShift & valueMask ) );
+			}
 
-         if (mPolygons[i].mTextureUV[j].y < tmin.y)
-            tmin.y = mPolygons[i].mTextureUV[j].y;
+			mPolygons[i].mTextureUV[j].x *= TextureScale;
+			mPolygons[i].mTextureUV[j].y *= TextureScale;
 
-         if (mPolygons[i].mTextureUV[j].x > tmax.x)
-            tmax.x = mPolygons[i].mTextureUV[j].x;
+			if (mPolygons[i].mTextureUV[j].x < tmin.x)
+				tmin.x = mPolygons[i].mTextureUV[j].x;
 
-         if (mPolygons[i].mTextureUV[j].y > tmax.y)
-            tmax.y = mPolygons[i].mTextureUV[j].y;
-      }
+			if (mPolygons[i].mTextureUV[j].y < tmin.y)
+				tmin.y = mPolygons[i].mTextureUV[j].y;
 
-      // Min/Max must be whole numbers
-      tmin.x = floor(tmin.x); tmin.y = floor(tmin.y);
-      tmax.x = ceil(tmax.x);  tmax.y = ceil(tmax.y);
+			if (mPolygons[i].mTextureUV[j].x > tmax.x)
+				tmax.x = mPolygons[i].mTextureUV[j].x;
 
-      mPolygons[i].mTextureSize.x = int(tmax.x - tmin.x);
-      mPolygons[i].mTextureSize.y = int(tmax.y - tmin.y);
+			if (mPolygons[i].mTextureUV[j].y > tmax.y)
+				tmax.y = mPolygons[i].mTextureUV[j].y;
+		}
 
-      if( ( mPolygons[i].mTextureSize.x < 1) || ( mPolygons[i].mTextureSize.y < 1) )
-         return;
+		// Min/Max must be whole numbers
+		tmin.x = floor(tmin.x); tmin.y = floor(tmin.y);
+		tmax.x = ceil(tmax.x);  tmax.y = ceil(tmax.y);
 
-      // Calculate texture offsets
-      mPolygons[i].mTextureOffset.x = 0;
-      mPolygons[i].mTextureOffset.y = 0;
+		mPolygons[i].mTextureSize.x = int(tmax.x - tmin.x);
+		mPolygons[i].mTextureSize.y = int(tmax.y - tmin.y);
 
-      if( type == TEX_ROTATE )
-      {
-         // do the rotation
-         Point2F tmpPnt;
-         float angle;
-         tmpPnt.x = mPolygons[i].mTextureUV[1].x - mPolygons[i].mTextureUV[0].x;
-         tmpPnt.y = mPolygons[i].mTextureUV[1].y - mPolygons[i].mTextureUV[0].y;
+		if( ( mPolygons[i].mTextureSize.x < 1) || ( mPolygons[i].mTextureSize.y < 1) )
+			return;
 
-         angle = 0.0;
-         
-         if( !( ( tmpPnt.x == 0.0 ) && ( tmpPnt.y == 0.0 ) ) )
-         {
-            angle = acos( fabs( tmpPnt.y / tmpPnt.len() ) );
+		// Calculate texture offsets
+		mPolygons[i].mTextureOffset.x = 0;
+		mPolygons[i].mTextureOffset.y = 0;
 
-            // convert to degrees
-            angle = ( 180 * angle ) / M_PI_VALUE;
-            if( angle > 360.0 )
-               angle -= 360.0;
+		if( type == TEX_ROTATE )
+		{
+			// do the rotation
+			Point2F tmpPnt;
+			float angle;
+			tmpPnt.x = mPolygons[i].mTextureUV[1].x - mPolygons[i].mTextureUV[0].x;
+			tmpPnt.y = mPolygons[i].mTextureUV[1].y - mPolygons[i].mTextureUV[0].y;
 
-            angle = angle - mTextureID[i].LastTextureRotate;
-         }
+			angle = 0.0;
 
-         mTextureID[i].TextureRotate += angle;
-         if( mTextureID[i].TextureRotate >= 360.F )
-            mTextureID[i].TextureRotate -= 360.F;
-         if( mTextureID[i].TextureRotate <= 0.f )
-            mTextureID[i].TextureRotate += 360.f;
-      }
-         
-      // Translate coordinates so they fit on the texture
-      if( type == TEX_MOVE )
-      {
-         Point2I tmpPnt;
-         
-         // get the shift values
-         tmpPnt.x = 256 - ( int(tmin.x) & MAX_TEXTURE_MASK );
-         tmpPnt.y = 256 - ( int(tmin.y) & MAX_TEXTURE_MASK );
-         
-         tmpPnt.x -= mTextureID[i].LastTextureShift.x;
-         tmpPnt.y -= mTextureID[i].LastTextureShift.y;
-         
-         mTextureID[i].TextureShift.x += tmpPnt.x;
-         mTextureID[i].TextureShift.y += tmpPnt.y;
+			if( !( ( tmpPnt.x == 0.0 ) && ( tmpPnt.y == 0.0 ) ) )
+			{
+				angle = acos( fabs( tmpPnt.y / tmpPnt.len() ) );
 
-         // adjust
-         if( mTextureID[i].TextureShift.x < 0 )
-            mTextureID[i].TextureShift.x = 256 - ( abs( mTextureID[i].TextureShift.x ) & MAX_TEXTURE_MASK );
-         else
-            mTextureID[i].TextureShift.x &= MAX_TEXTURE_MASK;
-         if( mTextureID[i].TextureShift.y < 0 )
-            mTextureID[i].TextureShift.y = 256 - ( abs( mTextureID[i].TextureShift.y ) & MAX_TEXTURE_MASK );
-         else
-            mTextureID[i].TextureShift.y &= MAX_TEXTURE_MASK;
-            
+				// convert to degrees
+				angle = ( 180 * angle ) / M_PI_VALUE;
+				if( angle > 360.0 )
+					angle -= 360.0;
+
+				angle = angle - mTextureID[i].LastTextureRotate;
+			}
+
+			mTextureID[i].TextureRotate += angle;
+			if( mTextureID[i].TextureRotate >= 360.F )
+				mTextureID[i].TextureRotate -= 360.F;
+			if( mTextureID[i].TextureRotate <= 0.f )
+				mTextureID[i].TextureRotate += 360.f;
+		}
+
+		// Translate coordinates so they fit on the texture
+		if( type == TEX_MOVE )
+		{
+			Point2I tmpPnt;
+
+			// get the shift values
+			tmpPnt.x = 256 - ( int(tmin.x) & MAX_TEXTURE_MASK );
+			tmpPnt.y = 256 - ( int(tmin.y) & MAX_TEXTURE_MASK );
+
+			tmpPnt.x -= mTextureID[i].LastTextureShift.x;
+			tmpPnt.y -= mTextureID[i].LastTextureShift.y;
+
+			mTextureID[i].TextureShift.x += tmpPnt.x;
+			mTextureID[i].TextureShift.y += tmpPnt.y;
+
+			// adjust
+			if( mTextureID[i].TextureShift.x < 0 )
+				mTextureID[i].TextureShift.x = 256 - ( abs( mTextureID[i].TextureShift.x ) & MAX_TEXTURE_MASK );
+			else
+				mTextureID[i].TextureShift.x &= MAX_TEXTURE_MASK;
+			if( mTextureID[i].TextureShift.y < 0 )
+				mTextureID[i].TextureShift.y = 256 - ( abs( mTextureID[i].TextureShift.y ) & MAX_TEXTURE_MASK );
+			else
+				mTextureID[i].TextureShift.y &= MAX_TEXTURE_MASK;
+
 //         if( mTextureID[i].TextureShift.x >= 256 )
 //            mTextureID[i].TextureShift.x -= 256;
 //         if( mTextureID[i].TextureShift.x < 0 )
@@ -3099,12 +3099,12 @@ void CThredBrush::EndTextureChange( CThredBrush::BrushTextureChange type )
 //            mTextureID[i].TextureShift.y -= 256;
 //         if( mTextureID[i].TextureShift.y < 0 )
 //            mTextureID[i].TextureShift.y += 256;
-      }
-      
-      for (j = 0; j < numpoints; j++)
-      {
-         mPolygons[i].mTextureUV[j].x -= tmin.x;
-         mPolygons[i].mTextureUV[j].y -= tmin.y;
-      }
-   }
+		}
+
+		for (j = 0; j < numpoints; j++)
+		{
+			mPolygons[i].mTextureUV[j].x -= tmin.x;
+			mPolygons[i].mTextureUV[j].y -= tmin.y;
+		}
+	}
 }

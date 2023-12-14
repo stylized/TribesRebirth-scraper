@@ -1,7 +1,7 @@
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 #ifdef _BORLANDC_
 #pragma warn -inl
@@ -41,18 +41,18 @@ bool TeamGroup::onAdd (void)
 	// to the manager and the teamId needs to be set
 	// before this happens.
 
-   char nameBuf[10] = "teamX";
-   
-	PlayerManager *playerManager = 
+	char nameBuf[10] = "teamX";
+
+	PlayerManager *playerManager =
 		(PlayerManager*)(manager->findObject(PlayerManagerId));
 
-   teamId = playerManager->getNumTeams();
-   nameBuf[4] = '0' + teamId;
-   SimObject::assignName(nameBuf);
+	teamId = playerManager->getNumTeams();
+	nameBuf[4] = '0' + teamId;
+	SimObject::assignName(nameBuf);
 
 	playerManager->teamAdded (teamId);
 
-   return Parent::onAdd();
+	return Parent::onAdd();
 }
 
 

@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -25,46 +25,46 @@
 class GFXTextureCacheEntry
 {
 public:
-   enum Flags {
-      needsRecache      = 1 << 0,
-      isCallbackTexture = 1 << 1
-   };
-   
-   GFXTextureHandle handle;
-   DWORD            flags;
-   
-   GFXTextureCacheEntry *hashLink;  // link for chaining in hash buckets.
-   GFXTextureCacheEntry *next;      // links for lists.
-   GFXTextureCacheEntry *prev;
+	enum Flags {
+		needsRecache      = 1 << 0,
+		isCallbackTexture = 1 << 1
+	};
 
-   // Size in the cache = size[XY] >> mipLevel.
-   //  boundary...
-   //
-   int csizeX, csizeY;
+	GFXTextureHandle handle;
+	DWORD            flags;
 
-   const GFXBitmap *bmp;   // source texture
-   GFXCacheCallback cb;
-   GFXTextureCache::CacheFunction cf;
-   int sizeX;
-   int sizeY;
-   int offsetX;
-   int offsetY;
-   int mipLevel;
+	GFXTextureCacheEntry *hashLink;  // link for chaining in hash buckets.
+	GFXTextureCacheEntry *next;      // links for lists.
+	GFXTextureCacheEntry *prev;
 
-   BYTE *dataPtr; // pointer to the data in the cache
-   int wrapCount; // wrap count when this texture was added to the cache - used
-               // to determine if the texture is still valid.
+	// Size in the cache = size[XY] >> mipLevel.
+	//  boundary...
+	//
+	int csizeX, csizeY;
 
-   int lightScale;
-   GFXLightMap *lMap;   // light map for the surface
+	const GFXBitmap *bmp;   // source texture
+	GFXCacheCallback cb;
+	GFXTextureCache::CacheFunction cf;
+	int sizeX;
+	int sizeY;
+	int offsetX;
+	int offsetY;
+	int mipLevel;
+
+	BYTE *dataPtr; // pointer to the data in the cache
+	int wrapCount; // wrap count when this texture was added to the cache - used
+					// to determine if the texture is still valid.
+
+	int lightScale;
+	GFXLightMap *lMap;   // light map for the surface
 
 #ifdef DEBUG
-   UInt32 frameUsed;
+	UInt32 frameUsed;
 #endif
 
-   inline void setFlag(const Flags in_flag)        { flags |= in_flag; }
-   inline void clearFlag(const Flags in_flag)      { flags &= ~in_flag; }
-   inline Bool testFlag(const Flags in_flag) const { return ((flags & in_flag) != 0); }
+	inline void setFlag(const Flags in_flag)        { flags |= in_flag; }
+	inline void clearFlag(const Flags in_flag)      { flags &= ~in_flag; }
+	inline Bool testFlag(const Flags in_flag) const { return ((flags & in_flag) != 0); }
 };
 
 #ifdef __BORLANDC__

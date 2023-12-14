@@ -7,20 +7,20 @@
 //  Description: Some prototypes for the functions in makepal.cpp. The only one
 //               actually called by main is RemakeFixedColors, the other 3 functions
 //               are helpers. They are called only by RemakeFixedColors.
-//               
-//               
-//               
-//               
-//               
-//
-//               
-//               
-//               
-//               
-//               
 //
 //
-//  Author     : Joel Franklin 
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//  Author     : Joel Franklin
 //
 //
 //  Date       : Friday 13th 1997
@@ -36,7 +36,7 @@
 
 
 void RemakeFixedColors(PALETTEENTRY *, PALETTEENTRY *,
-                               COUNTER, COUNTER,COUNTER,COUNTER);
+										 COUNTER, COUNTER,COUNTER,COUNTER);
 ULONG ColorDifference(PALETTEENTRY *, PALETTEENTRY *);
 UBYTE FindClosestMatch(PALETTEENTRY *, PALETTEENTRY *);
 #ifndef MSVC

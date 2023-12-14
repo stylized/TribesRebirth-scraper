@@ -1,11 +1,11 @@
 //================================================================
-//   
+//
 // $Workfile:   streamio.cpp  $
 // $Version$
 // $Revision:   1.2  $
-//   
+//
 // DESCRIPTION:
-//   
+//
 // (c) Copyright Dynamix Inc.   All rights reserved.
 //================================================================
 
@@ -22,27 +22,27 @@
 
 StreamIO::StreamIO()
 {
-   lastBytes   = 0;
-   strm_status = STRM_OK;
+	lastBytes   = 0;
+	strm_status = STRM_OK;
 }
 
 StreamIO::~StreamIO()
 {
-   flush();
+	flush();
 }
 
 
-StreamStatus 
+StreamStatus
 StreamIO::getStatus() const
 {
-   return strm_status;
+	return strm_status;
 }
 
-UInt32 
+UInt32
 StreamIO::getLastSize() const
 {
-   return (lastBytes);
-}   
+	return (lastBytes);
+}
 
 
 //---------------------------------------------------------------------------
@@ -88,56 +88,56 @@ Bool StreamIO::read(int, void*)
 
 void* StreamIO::lock()
 {
-   return (NULL);
-}   
-
-
-Bool 
-StreamIO::write(const String& in_rStr)
-{
-   UInt32 strLen;
-   if (in_rStr.empty() == true) {
-      // Note: string returns empty on NULL and "".  On depersist, both map
-      //  to ""
-      //
-      if (in_rStr.c_str() == NULL) {
-         return write(UInt32(0));
-      } else {
-         write(UInt32(1));
-         return write(1, in_rStr.c_str());
-      }
-   } else {
-      strLen = in_rStr.length() + 1;
-      if (write(strLen) == false) return false;
-      return write(strLen, in_rStr.c_str());
-   }
+	return (NULL);
 }
 
 
-Bool 
+Bool
+StreamIO::write(const String& in_rStr)
+{
+	UInt32 strLen;
+	if (in_rStr.empty() == true) {
+		// Note: string returns empty on NULL and "".  On depersist, both map
+		//  to ""
+		//
+		if (in_rStr.c_str() == NULL) {
+			return write(UInt32(0));
+		} else {
+			write(UInt32(1));
+			return write(1, in_rStr.c_str());
+		}
+	} else {
+		strLen = in_rStr.length() + 1;
+		if (write(strLen) == false) return false;
+		return write(strLen, in_rStr.c_str());
+	}
+}
+
+
+Bool
 StreamIO::read(String* out_pStr)
 {
-   UInt32 strLen;
-   if (read(&strLen) == false)
-      return false;
+	UInt32 strLen;
+	if (read(&strLen) == false)
+		return false;
 
-   if (strLen != 0) {
-      char* temp = new char[strLen];
+	if (strLen != 0) {
+		char* temp = new char[strLen];
 
-      if (read(strLen, temp) == false) {
-         delete [] temp;
-         return false;
-      }
-      *out_pStr = temp;
+		if (read(strLen, temp) == false) {
+			delete [] temp;
+			return false;
+		}
+		*out_pStr = temp;
 
-      delete [] temp;
-   } else {
-      // Empty string
-      //
-      *out_pStr = NULL;
-   }
+		delete [] temp;
+	} else {
+		// Empty string
+		//
+		*out_pStr = NULL;
+	}
 
-   return true;
+	return true;
 }
 
 
@@ -145,29 +145,29 @@ StreamIO::read(String* out_pStr)
 
 void StreamIO::writeString(const char *string, int maxLen)
 {
-   int len = string ? strlen(string) : 0;
-   AssertWarn(len < 256, "String too long in StreamIO::writeString");
-   if(len > maxLen)
-      len = maxLen;
+	int len = string ? strlen(string) : 0;
+	AssertWarn(len < 256, "String too long in StreamIO::writeString");
+	if(len > maxLen)
+		len = maxLen;
 
-   write(BYTE(len));
-   if(len)
-      write(len, string);
+	write(BYTE(len));
+	if(len)
+		write(len, string);
 }
 
 void StreamIO::readString(char buf[256])
 {
-   BYTE len;
-   read(&len);
-   read(int(len), buf);
-   buf[len] = 0;
+	BYTE len;
+	read(&len);
+	read(int(len), buf);
+	buf[len] = 0;
 }
 
 const char *StreamIO::readSTString(bool casesens)
 {
-   char buf[256];
-   readString(buf);
-   return stringTable.insert(buf, casesens);
+	char buf[256];
+	readString(buf);
+	return stringTable.insert(buf, casesens);
 }
 
 //---------------------------------------------------------------------------

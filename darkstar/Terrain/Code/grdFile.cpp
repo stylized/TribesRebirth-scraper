@@ -22,12 +22,12 @@ GridFile::GridFile()
 	heightRange.fMin = 1.0E20f;
 	heightRange.fMax = -1.0E20f;
 
-   //persistent related stuff
-   matListName = NULL;
-   materialList = NULL;
-   resManager = 0;
-   blockListSize = 0;
-   blockPattern = OneBlockMapsToAll;
+	//persistent related stuff
+	matListName = NULL;
+	materialList = NULL;
+	resManager = 0;
+	blockListSize = 0;
+	blockPattern = OneBlockMapsToAll;
 }
 
 GridFile::~GridFile()
@@ -51,7 +51,7 @@ char* GridFile::fixName(const char *fname, const char *extn)
 {
 	if (fname)
 	{
-      int count=0;
+		int count=0;
 		int len = strlen(fname);
 		if (extn) {
 			char *ext = (char*)fname + len-1;
@@ -90,12 +90,12 @@ const char* GridFile::stripPath(const char* fname)
 // build the names of the gridBlocks during file I/O
 void GridFile::setFileName(const char *fname)
 {
-   blockList.setFileName(fname);
+	blockList.setFileName(fname);
 }
 
 const char *GridFile::getFileName()
 {
-   return blockList.getFileName();
+	return blockList.getFileName();
 }
 
 
@@ -113,59 +113,59 @@ void GridFile::setMaterialListName(const char *mListName)
 bool GridFile::setResourceManager(ResourceManager* rm)
 {
 	// sets the resource manager for the file
-   resManager = rm;
-   blockList.setResourceManager(rm);
-   return ( true );
+	resManager = rm;
+	blockList.setResourceManager(rm);
+	return ( true );
 }
 
 //---------------------------------------------------------------------------
 // Saves the GridFile and all the blocks in to the current volume.
 bool GridFile::save(const char *volumeName)
 {
-   AssertFatal(resManager, "GridFile::save: resource manager not set");
+	AssertFatal(resManager, "GridFile::save: resource manager not set");
 
-   // we're doing something bad here...
-   // closing the volume out from under the resource manager
-   // this is why no mem-mapped files in terrain volumes
+	// we're doing something bad here...
+	// closing the volume out from under the resource manager
+	// this is why no mem-mapped files in terrain volumes
 
-   // Write out the data to a temporary volume
-   VolumeRWStream ioVol;
-   ioVol.openVolume( TMPVOLNAME );
-   bool success = false;
+	// Write out the data to a temporary volume
+	VolumeRWStream ioVol;
+	ioVol.openVolume( TMPVOLNAME );
+	bool success = false;
 
-   // update the height ranges prior to saving
-   updateHeightRange();
-   
-   if (ioVol.open(blockList.getFileName(), STRM_COMPRESS_NONE, 0)) {
-      //write the gridFile and blockList
-	   if (store(ioVol) == Persistent::Base::Ok) {
+	// update the height ranges prior to saving
+	updateHeightRange();
+
+	if (ioVol.open(blockList.getFileName(), STRM_COMPRESS_NONE, 0)) {
+		//write the gridFile and blockList
+		if (store(ioVol) == Persistent::Base::Ok) {
 			ioVol.close();
-         blockList.setVolume(&ioVol);
-         success = blockList.save(); //save the blocks
-	   }
-   }
+			blockList.setVolume(&ioVol);
+			success = blockList.save(); //save the blocks
+		}
+	}
 
 	// Transfer over to new volume
-   resManager->removeVolume(volumeName);
+	resManager->removeVolume(volumeName);
 	if (success) {
 		if( !DeleteFile( volumeName ) )
-      {
-         // check that the file is new or not...
-         FileRStream tmp( volumeName );
-         if( tmp.getStatus() == STRM_OK )
-            success = false;
-      }
+		{
+			// check that the file is new or not...
+			FileRStream tmp( volumeName );
+			if( tmp.getStatus() == STRM_OK )
+				success = false;
+		}
 		ioVol.compactVolume( volumeName );
 	}
 
-   ioVol.closeVolume();
-      
+	ioVol.closeVolume();
+
 	DeleteFile( TMPVOLNAME );
-	
-   if (success) {
-      resManager->addVolume(volumeName);
-   }
-   return success;
+
+	if (success) {
+		resManager->addVolume(volumeName);
+	}
+	return success;
 }
 
 //---------------------------------------------------------------------------
@@ -179,96 +179,96 @@ int GridFile::version()
 //reads a length, then reads a string into newly allocated storage
 char *GridFile::readString(StreamIO& sio)
 {
-   int len;
-   char *str;
-   if (sio.read(&len) && len)
-   {
-      str = new char[len+1];
-      if (sio.read(len,(void*)str)) {
+	int len;
+	char *str;
+	if (sio.read(&len) && len)
+	{
+		str = new char[len+1];
+		if (sio.read(len,(void*)str)) {
 			str[len] = '\0';
-	      return ( str );
-      }
-   }
-   return ( NULL );
+			return ( str );
+		}
+	}
+	return ( NULL );
 }
 
 //---------------------------------------------------------------------------
 //always writes a length, then writes a string if len > 0
 void GridFile::writeString(const char *str, StreamIO& sio)
 {
-   int len= str ? strlen(str) : 0;
-   sio.write(len);
-   if ( len )
-      sio.write(len, (void*)str);
+	int len= str ? strlen(str) : 0;
+	sio.write(len);
+	if ( len )
+		sio.write(len, (void*)str);
 }
 
 //---------------------------------------------------------------------------
 Persistent::Base::Error GridFile::read(StreamIO& sio, int ver, int)
 {
-   //read matListName
-   char *mlname = readString(sio);
-   setMaterialListName(mlname);
-   delete [] mlname;
+	//read matListName
+	char *mlname = readString(sio);
+	setMaterialListName(mlname);
+	delete [] mlname;
 
-   //read persistent vars
-   sio.read(&lastBlockId);
-   sio.read(&detailCount);
-   sio.read(&scale);
+	//read persistent vars
+	sio.read(&lastBlockId);
+	sio.read(&detailCount);
+	sio.read(&scale);
 
-   sio.read(sizeof(bounds), (void*) &bounds);
-   sio.read(sizeof(origin), (void*) &origin);
-   sio.read(sizeof(GridRange<float>), (void*)&heightRange);
+	sio.read(sizeof(bounds), (void*) &bounds);
+	sio.read(sizeof(origin), (void*) &origin);
+	sio.read(sizeof(GridRange<float>), (void*)&heightRange);
 
-   if (!sio.read(sizeof(size), (void*)&size))
-      return (ReadError);        //we can't continue
+	if (!sio.read(sizeof(size), (void*)&size))
+		return (ReadError);        //we can't continue
 
-   AssertWarn( ver, "GridFile::read:  Old terrain version, using default block pattern.");
+	AssertWarn( ver, "GridFile::read:  Old terrain version, using default block pattern.");
 
-   if ( ver == 1 )
-      sio.read(sizeof(GBPatternMap),&blockPattern);
+	if ( ver == 1 )
+		sio.read(sizeof(GBPatternMap),&blockPattern);
 
-   //now read the map of Block IDs
-   if ( blockMap )               delete [] blockMap;
-   blockMap = new Block[size.x*size.y];          
-   sio.read(size.x*size.y*sizeof(GridFile::Block), (void*)blockMap);
+	//now read the map of Block IDs
+	if ( blockMap )               delete [] blockMap;
+	blockMap = new Block[size.x*size.y];
+	sio.read(size.x*size.y*sizeof(GridFile::Block), (void*)blockMap);
 
-   return ( (!blockList.read(sio) || (sio.getStatus() != STRM_OK)))?
-             ReadError: Ok;
+	return ( (!blockList.read(sio) || (sio.getStatus() != STRM_OK)))?
+				 ReadError: Ok;
 }
 
 //---------------------------------------------------------------------------
 Persistent::Base::Error GridFile::write(StreamIO& sio, int, int)
 {
-   writeString(matListName, sio);
+	writeString(matListName, sio);
 
-   //write persistent vars
-   sio.write(lastBlockId);
-   sio.write(detailCount);
-   sio.write(scale);
+	//write persistent vars
+	sio.write(lastBlockId);
+	sio.write(detailCount);
+	sio.write(scale);
 
-   sio.write(sizeof(bounds), (void*) &bounds);
-   sio.write(sizeof(origin), (void*) &origin);
-   sio.write(sizeof(GridRange<float>), (void*)&heightRange);
-   sio.write(sizeof(size), (void*) &size);
-   sio.write(sizeof(GBPatternMap), (void*)&blockPattern);
+	sio.write(sizeof(bounds), (void*) &bounds);
+	sio.write(sizeof(origin), (void*) &origin);
+	sio.write(sizeof(GridRange<float>), (void*)&heightRange);
+	sio.write(sizeof(size), (void*) &size);
+	sio.write(sizeof(GBPatternMap), (void*)&blockPattern);
 
-   int blocklen = size.x*size.y;
-   if ( !blockMap )
-   {
+	int blocklen = size.x*size.y;
+	if ( !blockMap )
+	{
 	  //partial check of blockMap integrity
-      if ( blocklen )
-         return ( WriteError );
-   }
-   else
-   {
-	   //now write the map of Block IDs
+		if ( blocklen )
+			return ( WriteError );
+	}
+	else
+	{
+		//now write the map of Block IDs
 		sio.write(blocklen*sizeof(GridFile::Block), (void*)blockMap);
-   }
+	}
 
-   return ( !(blockList.write(sio) || (sio.getStatus() != STRM_OK)))?
-          WriteError: Ok;
-}  
- 
+	return ( !(blockList.write(sio) || (sio.getStatus() != STRM_OK)))?
+			 WriteError: Ok;
+}
+
 //---------------------------------------------------------------------------
 
 GridFile::Block* GridFile::getBlockMap(const Point2I& pos)
@@ -282,32 +282,32 @@ GridFile::Block* GridFile::getBlockMap(const Point2I& pos)
 //searches through the blockMap and zeroes any Id corresponding to theId
 void GridFile::invalidateId(GridBlock::Id theId)
 {
-   for ( int y=0; y<size.y; y++ )
-      for ( int x=0; x<size.x; x++ )
-      {
-         GridFile::Block *blk = getBlockMap( Point2I(x,y) );
-         if ( blk && (blk->blockId==theId) )
-            blk->blockId = 0;
-      }
+	for ( int y=0; y<size.y; y++ )
+		for ( int x=0; x<size.x; x++ )
+		{
+			GridFile::Block *blk = getBlockMap( Point2I(x,y) );
+			if ( blk && (blk->blockId==theId) )
+				blk->blockId = 0;
+		}
 }
 
 //---------------------------------------------------------------------------
 // assigns the block's id to a position in the blockMap
 bool GridFile::positionBlock(const Point2I& pos, GridBlock* block)
 {
-   Block* blk = getBlockMap(pos);
-   if ( blk && block )
-   {
-      blk->blockId = block->getId();
-      return ( true );
-   }
-   return ( false );
+	Block* blk = getBlockMap(pos);
+	if ( blk && block )
+	{
+		blk->blockId = block->getId();
+		return ( true );
+	}
+	return ( false );
 }
 
 //---------------------------------------------------------------------------
 void GridFile::setMaterialList(Resource<TSMaterialList>& mlist)
 {
-   materialHandle = mlist;
+	materialHandle = mlist;
 	materialList = materialHandle;
 }
 
@@ -318,39 +318,39 @@ void GridFile::setScale(int ss)
 }
 
 //---------------------------------------------------------------------------
-void GridFile::setSize(Point2I ss)                
-{                                                 
-  Block* newMap = new Block[ss.x*ss.y];          
-  if ( !newMap )                                 
-     return;                                     
-  memset(newMap, 0, ss.x*ss.y*sizeof(Block));    
-                                                 
-  if ( blockMap )                                
-  {                                              
-   for ( int y=0; y < min(ss.y, size.y); y++ )   
-     for ( int x=0; x< min(ss.x, size.x); x++ )  
-       newMap[y*ss.y+x] = blockMap[y*size.y+x]; 
-  }                                              
-                                                 
-  delete [] blockMap;                            
-  size = ss;                                     
-  blockMap = newMap; 
-}                                                 
+void GridFile::setSize(Point2I ss)
+{
+  Block* newMap = new Block[ss.x*ss.y];
+  if ( !newMap )
+	  return;
+  memset(newMap, 0, ss.x*ss.y*sizeof(Block));
+
+  if ( blockMap )
+  {
+	for ( int y=0; y < min(ss.y, size.y); y++ )
+	  for ( int x=0; x< min(ss.x, size.x); x++ )
+		 newMap[y*ss.y+x] = blockMap[y*size.y+x];
+  }
+
+  delete [] blockMap;
+  size = ss;
+  blockMap = newMap;
+}
 
 //---------------------------------------------------------------------------
 void GridFile::addBlock(GridBlock* blk)
 {
-   if ( blk )
-   {
-      AssertFatal(!blockList.findBlock(blk), "GridFile::addBlock: block has"
-            " already been added.");
+	if ( blk )
+	{
+		AssertFatal(!blockList.findBlock(blk), "GridFile::addBlock: block has"
+				" already been added.");
 
-   	blk->id = lastBlockId++;
-   	detailCount = max(detailCount,blk->detailCount);
-   	heightRange.fMin = min(heightRange.fMin,blk->heightRange.fMin);
-   	heightRange.fMax = max(heightRange.fMax,blk->heightRange.fMax);
-   	blockList.addBlock(blk);
-   }
+		blk->id = lastBlockId++;
+		detailCount = max(detailCount,blk->detailCount);
+		heightRange.fMin = min(heightRange.fMin,blk->heightRange.fMin);
+		heightRange.fMax = max(heightRange.fMax,blk->heightRange.fMax);
+		blockList.addBlock(blk);
+	}
 }
 
 GridBlock* GridFile::getBlock(const Point2I& pos)
@@ -360,25 +360,25 @@ GridBlock* GridFile::getBlock(const Point2I& pos)
 
 void GridFile::loadAllBlocks()
 {
-   Point2I pos;
-   for (int i= 0; i < size.x; i++)
-      for (int j = 0; j < size.y; j++)
-         getBlock(pos.set(i,j));
-}   
+	Point2I pos;
+	for (int i= 0; i < size.x; i++)
+		for (int j = 0; j < size.y; j++)
+			getBlock(pos.set(i,j));
+}
 
 void GridFile::markLoadedBlocksAsDirty()
 {
-   getBlockList()->markLoadedBlocksAsDirty();      
-}   
+	getBlockList()->markLoadedBlocksAsDirty();
+}
 
 
 //---------------------------------------------------------------------------
 
 void GridFile::updateHeightRange()
 {
-   // update the block's height's
-   blockList.updateHeightRange();
-   
+	// update the block's height's
+	blockList.updateHeightRange();
+
 	// Scan through the height map and update the height range.
 	heightRange.fMin = +1.0E20f;
 	heightRange.fMax = -1.0E20f;
@@ -397,7 +397,7 @@ void GridFile::updateHeightRange()
 bool GridFile::pinSquare(int detail, const Point2F& pos)
 {
 	if (detail >= 1 && detail < detailCount) {
-	   GridBlock* block;
+		GridBlock* block;
 		Point2I bpos;
 		int groundShift = (detailCount - 1) + scale;
 		bpos.x = int(pos.x) >> groundShift;
@@ -424,7 +424,7 @@ bool GridFile::pinSquare(int detail, const Point2F& pos)
 
 bool GridFile::getSurfaceInfo(const Point2F& pos,CollisionSurface* info)
 {
-   GridBlock* block;
+	GridBlock* block;
 	Point2I bpos;
 	int groundShift = (detailCount - 1) + scale;
 	bpos.x = int(pos.x) >> groundShift;
@@ -452,7 +452,7 @@ bool GridFile::getSurfaceInfo(const Point2F& pos,CollisionSurface* info)
 
 bool GridFile::getSurfaceHeight(const Point2F& pos, float* height, bool ignoreEmptyTiles)
 {
-   GridBlock* block;
+	GridBlock* block;
 	Point2I bpos;
 	int groundShift = (detailCount - 1) + scale;
 	bpos.x = int(pos.x) >> groundShift;
@@ -474,7 +474,7 @@ bool GridFile::getSurfaceHeight(const Point2F& pos, float* height, bool ignoreEm
 
 GridBlock::Material *GridFile::getMaterial(const Point2F& pos)
 {
-   GridBlock* block;
+	GridBlock* block;
 	Point2I bpos;
 	int groundShift = (detailCount - 1) + scale;
 	bpos.x = int(pos.x) >> groundShift;
@@ -487,7 +487,7 @@ GridBlock::Material *GridFile::getMaterial(const Point2F& pos)
 			Point2F spos;
 			spos.x = pos.x - float(bpos.x << groundShift);
 			spos.y = pos.y - float(bpos.y << groundShift);
-         return block->getMaterial(scale, 0, spos);
+			return block->getMaterial(scale, 0, spos);
 		}
 	return NULL;
 }
@@ -516,7 +516,7 @@ bool GridFile::getBlockInfo(const Point2F& pos,GridBlockInfo* info)
 
 bool GridFile::getLighting(const Point2F& pos, UInt16 & lighting)
 {
-   GridBlock* block;
+	GridBlock* block;
 	Point2I bpos;
 	int groundShift = (detailCount - 1) + scale;
 	bpos.x = int(pos.x) >> groundShift;
@@ -554,7 +554,7 @@ bool GridFile::getLighting(const Point2F& pos, UInt16 & lighting)
 
 			// get lightmap
 			int index = (lpos.y + (spos.y << block->lightScale)) * block->getLightMapWidth() +
-			            (lpos.x + (spos.x << block->lightScale));
+							(lpos.x + (spos.x << block->lightScale));
 			UInt16 * lmap = &block->lightMap[index];
 
 			// lmap now points to lower-left corner of lightmap grid location around our point
@@ -612,26 +612,26 @@ void GridFile::getPolys(const Box2F& box, const TMat3F & transBack, TS::PolyList
 	bposMax.y = int (box.fMax.y) >> groundShift;
 
 	GridBlock * block;
-   for (bpos.x=bposMin.x; bpos.x <= bposMax.x; bpos.x++)
-      for (bpos.y=bposMin.y; bpos.y <= bposMax.y; bpos.y++)
-      {
-      	if (bpos.x>=0 && bpos.x<size.x &&
-             bpos.y>=0 && bpos.y<size.y &&
-             (block=getBlock(bpos))!=0)
-      	{
-		      Point2F blockOffset;
-   	   	blockOffset.x = float(bpos.x << groundShift);
-	   	   blockOffset.y = float(bpos.y << groundShift);
+	for (bpos.x=bposMin.x; bpos.x <= bposMax.x; bpos.x++)
+		for (bpos.y=bposMin.y; bpos.y <= bposMax.y; bpos.y++)
+		{
+			if (bpos.x>=0 && bpos.x<size.x &&
+				 bpos.y>=0 && bpos.y<size.y &&
+				 (block=getBlock(bpos))!=0)
+			{
+				Point2F blockOffset;
+				blockOffset.x = float(bpos.x << groundShift);
+				blockOffset.y = float(bpos.y << groundShift);
 
-      		Box2F offsetBox = box;
-	      	offsetBox.fMin -= blockOffset;
-		      offsetBox.fMax -= blockOffset;
+				Box2F offsetBox = box;
+				offsetBox.fMin -= blockOffset;
+				offsetBox.fMax -= blockOffset;
 
-      		block->getPolys(scale,offsetBox,blockOffset,transBack,pl,maxPolys);
+				block->getPolys(scale,offsetBox,blockOffset,transBack,pl,maxPolys);
 
-            if (pl.size()>=maxPolys)
-               return;
-      	}
-      }
+				if (pl.size()>=maxPolys)
+					return;
+			}
+		}
 }
 

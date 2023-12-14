@@ -35,7 +35,7 @@ void __cdecl main(int argc,char *argv[])
 	// to recognize.
 
 	TSInit();
-   //ANInit();
+	//ANInit();
 
 	// Check arguments, should have at least one.
 
@@ -78,7 +78,7 @@ void __cdecl main(int argc,char *argv[])
 			if(ClassItem::getTableEntry(header.type) != 0)
 			{
 				// Load the whole thing as one block and create
-				// a memory stream (much faster than using the 
+				// a memory stream (much faster than using the
 				// current FileRWStream).
 
 				Int32 size = ClassItem::classItemSize(&header);

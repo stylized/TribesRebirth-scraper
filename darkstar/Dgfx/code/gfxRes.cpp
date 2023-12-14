@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -15,9 +15,9 @@
 #include "g_font.h"
 
 
-//NOTE: this variable is referencced in FileIO/ResManager.cpp 
+//NOTE: this variable is referencced in FileIO/ResManager.cpp
 //to force the linker to link this module
-int gfxResTypes = 0;		
+int gfxResTypes = 0;
 
 // MS formats supported by GFX
 static ResourceTypeGFXBitmap 			_resdib(".dib");
@@ -34,57 +34,57 @@ static ResourceTypeGFXFont				_resfnt(".pft");
 
 
 //-------------------------------------- GFXBitmap
-void* 
+void*
 ResourceTypeGFXBitmap::construct(StreamIO *stream, int)
 {
-   // Force load the palette associated with this BMP (if any)
-   return (void*)GFXBitmap::load(stream, BMF_INCLUDE_PALETTE);
+	// Force load the palette associated with this BMP (if any)
+	return (void*)GFXBitmap::load(stream, BMF_INCLUDE_PALETTE);
 }
 
-void 
+void
 ResourceTypeGFXBitmap::destruct(void *p)
 {
-   delete (GFXBitmap*)p;
+	delete (GFXBitmap*)p;
 }
 
 
 //-------------------------------------- GFXBitmapArray
-void* 
+void*
 ResourceTypeGFXBitmapArray::construct(StreamIO *stream, int)
 {
-   return (void*)GFXBitmapArray::load(stream,0);
+	return (void*)GFXBitmapArray::load(stream,0);
 }
 
-void 
+void
 ResourceTypeGFXBitmapArray::destruct(void *p)
 {
-   delete (GFXBitmapArray*)p;
+	delete (GFXBitmapArray*)p;
 }
 
 
 //-------------------------------------- GFXPalette
-void* 
+void*
 ResourceTypeGFXPalette::construct(StreamIO *stream, int)
 {
-   return (void*)GFXPalette::load(stream);
+	return (void*)GFXPalette::load(stream);
 }
 
-void 
+void
 ResourceTypeGFXPalette::destruct(void *p)
 {
-   delete (GFXPalette*)p;
+	delete (GFXPalette*)p;
 }
 
 
 //-------------------------------------- GFXFont
-void* 
+void*
 ResourceTypeGFXFont::construct(StreamIO *stream, int)
 {
-   return (void*)GFXFont::load(stream);
+	return (void*)GFXFont::load(stream);
 }
 
-void 
+void
 ResourceTypeGFXFont::destruct(void *p)
 {
-   delete (GFXFont*)p;
+	delete (GFXFont*)p;
 }

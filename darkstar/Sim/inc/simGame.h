@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -35,146 +35,146 @@ class SimGuiConsolePlugin;
 class SimGame: public CMDConsole, public SimObject
 {
 public:
-   enum WorldType
-   {
-      FOCUSED = 0,
-      SERVER,
-      CLIENT,        // could easily add 'n' clients :) !!!
-      CLIENT2,
-      N_WORLDS
-   };
+	enum WorldType
+	{
+		FOCUSED = 0,
+		SERVER,
+		CLIENT,        // could easily add 'n' clients :) !!!
+		CLIENT2,
+		N_WORLDS
+	};
 
-   static bool isPlayback;
-   static bool isRecording;
+	static bool isPlayback;
+	static bool isRecording;
 
 protected:
-   SimGuiConsolePlugin *sgcp;
-   static SimGame *theGame;
-   SimWorld    *world[N_WORLDS];
-   SimManager  *manager;
-   SimResource resourceObject;
-   SimInputManager *inputManager;
-   Resource<SimActionMap> gameActionMap;
+	SimGuiConsolePlugin *sgcp;
+	static SimGame *theGame;
+	SimWorld    *world[N_WORLDS];
+	SimManager  *manager;
+	SimResource resourceObject;
+	SimInputManager *inputManager;
+	Resource<SimActionMap> gameActionMap;
 
-   GUID guid;
-   Vector<SimConsolePlugin*> plugins;
-   VectorPtr<ActionName*> actionList;
-   char* buildPath(SimObject *object, char *path);
-   
-   char buffer[128]; // for returning strings
+	GUID guid;
+	Vector<SimConsolePlugin*> plugins;
+	VectorPtr<ActionName*> actionList;
+	char* buildPath(SimObject *object, char *path);
 
-   enum CallbackID
-   {
-      // Vars.
-      DefaultSearchPath = 100,      //must start after internal CMDConsole id's
-      TimeScale,
-      // Commands
-      LoadObject,
-      StoreObject,
-      DeleteObject,
-      IsObject,
-      IsFile,
-      LoadPalette,
-      LoadTagDictionary,
-      LoadVolume,
-      ListVolumes,
-      ListObjects,
-      NewCanvas,
-      NewCamera,
-      NewSet,
-      NewObject,
-      AddToSet,
-      PostAction,
-      Focus,
-      Unfocus,
-      PurgeResources,
-      FocusClient,
-      FocusServer,
-      NewClient,
-      NewServer,
-      DeleteClient,
-      DeleteServer,
-      RemoteEval,
-      InspectObject,
-      RenameObject,
-      GetSimTime,
-      SetObjectId,
-      Schedule,
-      SetWindowTitle,
-      GetPathOf,
-      GetGroup,
-      IsMember,
-      GetNextObject,
-      MAX_SIMGAME_CONSOLE_ID,
-   };
-   const char *consoleCallback(CMDConsole*,int id,int argc, const char *argv[]);
+	char buffer[128]; // for returning strings
 
-   Timer timer;
-   double frameStart;
-   double absFrameStart;
-   double avgSPF;
-   double timeOffset;
-   double timeScale;
-   int    fpsDelay;
+	enum CallbackID
+	{
+		// Vars.
+		DefaultSearchPath = 100,      //must start after internal CMDConsole id's
+		TimeScale,
+		// Commands
+		LoadObject,
+		StoreObject,
+		DeleteObject,
+		IsObject,
+		IsFile,
+		LoadPalette,
+		LoadTagDictionary,
+		LoadVolume,
+		ListVolumes,
+		ListObjects,
+		NewCanvas,
+		NewCamera,
+		NewSet,
+		NewObject,
+		AddToSet,
+		PostAction,
+		Focus,
+		Unfocus,
+		PurgeResources,
+		FocusClient,
+		FocusServer,
+		NewClient,
+		NewServer,
+		DeleteClient,
+		DeleteServer,
+		RemoteEval,
+		InspectObject,
+		RenameObject,
+		GetSimTime,
+		SetObjectId,
+		Schedule,
+		SetWindowTitle,
+		GetPathOf,
+		GetGroup,
+		IsMember,
+		GetNextObject,
+		MAX_SIMGAME_CONSOLE_ID,
+	};
+	const char *consoleCallback(CMDConsole*,int id,int argc, const char *argv[]);
+
+	Timer timer;
+	double frameStart;
+	double absFrameStart;
+	double avgSPF;
+	double timeOffset;
+	double timeScale;
+	int    fpsDelay;
 
 public:
-   SimGame();   
-   ~SimGame();   
+	SimGame();
+	~SimGame();
 
-   void  setGameGuid(const GUID &gameGuid);
-   GUID& getGameGuid();
+	void  setGameGuid(const GUID &gameGuid);
+	GUID& getGameGuid();
 
-   double getTime();
+	double getTime();
 
-   void init();
-   SimGuiConsolePlugin *getConsole();
+	void init();
+	SimGuiConsolePlugin *getConsole();
 
-   virtual void startFrame();
-   virtual void endFrame();
-   virtual void advanceToTime(double delta);
-   virtual void render();
+	virtual void startFrame();
+	virtual void endFrame();
+	virtual void advanceToTime(double delta);
+	virtual void render();
 
-   //-------------------------------------- 
-   void registerPlugin(SimConsolePlugin* pl);
-   void registerActionList( ActionName *, int numEntries);
+	//--------------------------------------
+	void registerPlugin(SimConsolePlugin* pl);
+	void registerActionList( ActionName *, int numEntries);
 
-   void        focus(SimManager *manager);
-   void        focus(WorldType w);
-   void        setWorld(WorldType w, SimWorld *world);
-   SimWorld*   getWorld(WorldType w=FOCUSED);
-   SimManager* getManager(WorldType w=FOCUSED);
-   SimInputManager* getInputManager();
-   void        destroy();
+	void        focus(SimManager *manager);
+	void        focus(WorldType w);
+	void        setWorld(WorldType w, SimWorld *world);
+	SimWorld*   getWorld(WorldType w=FOCUSED);
+	SimManager* getManager(WorldType w=FOCUSED);
+	SimInputManager* getInputManager();
+	void        destroy();
 
-   const char* parseManagerName(const char* name,SimManager** manager);
-   void        setDefaultSearchPath( const char *name, const char *ext=NULL );
+	const char* parseManagerName(const char* name,SimManager** manager);
+	void        setDefaultSearchPath( const char *name, const char *ext=NULL );
 
-   static SimGame* get();
-   void setTime(double newTime);
-   void forceSetTime(double newTime);
-   bool processQuery(SimQuery*);
-   bool processEvent(const SimEvent *evt);
-};   
+	static SimGame* get();
+	void setTime(double newTime);
+	void forceSetTime(double newTime);
+	bool processQuery(SimQuery*);
+	bool processEvent(const SimEvent *evt);
+};
 
 
 
 //------------------------------------------------------------------------------
 inline double SimGame::getTime()
 {
-   return ( frameStart );   
+	return ( frameStart );
 }
 
 
 inline GUID& SimGame::getGameGuid()
 {
-   return ( guid );
+	return ( guid );
 }
 
 
 inline SimInputManager* SimGame::getInputManager()
 {
-   return (inputManager);      
-}   
+	return (inputManager);
+}
 
 
 //------------------------------------------------------------------------------
@@ -182,39 +182,39 @@ inline SimInputManager* SimGame::getInputManager()
 //User actions should start at ID = 0
 
 enum GameAction
-{ 
-   None       = ApplicationActions,
-   Pause,         
-   Fire,      
-   StartFire,     
-   EndFire, 
-   SelectWeapon, 
-   MoveYaw,       
-   MovePitch, 
-   MoveRoll,      
-   MoveForward,
-   MoveBackward, 
-   MoveLeft,      
-   MoveRight, 
-   MoveUp,        
-   MoveDown,
-   ViewYaw,      
-   ViewPitch,     
-   ViewRoll,  
-   IncreaseSpeed, 
-   DecreaseSpeed,
-   SetSpeed,     
-   SetDetailLevel, 
-   MoveX,
-   MoveY,
-   MoveZ,
-   MoveR,
-   MoveU,
-   MoveV,
-   Button0,
-   Button1,
-   Button2,
-   Button3,
+{
+	None       = ApplicationActions,
+	Pause,
+	Fire,
+	StartFire,
+	EndFire,
+	SelectWeapon,
+	MoveYaw,
+	MovePitch,
+	MoveRoll,
+	MoveForward,
+	MoveBackward,
+	MoveLeft,
+	MoveRight,
+	MoveUp,
+	MoveDown,
+	ViewYaw,
+	ViewPitch,
+	ViewRoll,
+	IncreaseSpeed,
+	DecreaseSpeed,
+	SetSpeed,
+	SetDetailLevel,
+	MoveX,
+	MoveY,
+	MoveZ,
+	MoveR,
+	MoveU,
+	MoveV,
+	Button0,
+	Button1,
+	Button2,
+	Button3,
 };
 
 

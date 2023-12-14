@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -23,18 +23,18 @@
 
 class PNPNGUQImage : public PNUnquantizedImage {
 
-   PALETTEENTRY* m_pFinalPixels;
-   bool          m_hasAlpha;
+	PALETTEENTRY* m_pFinalPixels;
+	bool          m_hasAlpha;
 
   public:
-   PNPNGUQImage();
-   ~PNPNGUQImage();
+	PNPNGUQImage();
+	~PNPNGUQImage();
 
-   const PALETTEENTRY* getFinalPixels() const;
+	const PALETTEENTRY* getFinalPixels() const;
 
-   void registerColors(PNPopularityTable& in_rPopTable,
-                       const UInt32       in_weight);
-   bool loadFile(const char* in_pFileName);
+	void registerColors(PNPopularityTable& in_rPopTable,
+							  const UInt32       in_weight);
+	bool loadFile(const char* in_pFileName);
 };
 
 #ifdef __BORLANDC__

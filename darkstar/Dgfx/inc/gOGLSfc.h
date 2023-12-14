@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -40,242 +40,242 @@ class HandleCache;
 //                                        implementations
 //
 class Surface : public GFXSurface {
-   // Internal interfaces...
+	// Internal interfaces...
   public:
-   class TextureCache;
-   friend class TextureCache;
+	class TextureCache;
+	friend class TextureCache;
 
-   // WGL variables
+	// WGL variables
   private:
-   HWND  m_hWnd;
-   HDC   m_hDC;
+	HWND  m_hWnd;
+	HDC   m_hDC;
 
-   HGLRC m_hGLRC;
-   bool  m_glrcMadeCurrent;
+	HGLRC m_hGLRC;
+	bool  m_glrcMadeCurrent;
 
-   int   m_oldPixelFormat;
-   PIXELFORMATDESCRIPTOR m_oldPixelFormatDescriptor;
+	int   m_oldPixelFormat;
+	PIXELFORMATDESCRIPTOR m_oldPixelFormatDescriptor;
 
-   RECT  m_oldWindowRect;
-   bool  m_windowStyleChanged;
+	RECT  m_oldWindowRect;
+	bool  m_windowStyleChanged;
 
-   char* m_pVendorString;
-   char* m_pRendererString;
-   char* m_pVersionString;
-   char* m_pExtensionsString;
+	char* m_pVendorString;
+	char* m_pRendererString;
+	char* m_pVersionString;
+	char* m_pExtensionsString;
 
-   // These variables are for the use of functions in gOGLFn.cpp ONLY
+	// These variables are for the use of functions in gOGLFn.cpp ONLY
   public:
-   // dGFX renderstate information
-   //
-   ColorF m_fillColor;
-   int    m_fillColorIndex;
-   DWORD  m_currPaletteIndex;
-   ColorF m_hazeColor;
+	// dGFX renderstate information
+	//
+	ColorF m_fillColor;
+	int    m_fillColorIndex;
+	DWORD  m_currPaletteIndex;
+	ColorF m_hazeColor;
 
-   ColorF m_constantShadeColor;
-   float  m_constantHaze;
-   float  m_constantAlpha;
+	ColorF m_constantShadeColor;
+	float  m_constantHaze;
+	float  m_constantAlpha;
 
-   bool   m_transparencyEnabled;
-   bool   m_perspectiveCorrect;
+	bool   m_transparencyEnabled;
+	bool   m_perspectiveCorrect;
 
-   float  m_nearClipPlane;
-   float  m_farClipPlane;
+	float  m_nearClipPlane;
+	float  m_farClipPlane;
 
-   GFXFillMode    m_fillMode;
-   GFXShadeSource m_shadeSource;
-   GFXHazeSource  m_hazeSource;
-   GFXAlphaSource m_alphaSource;
-   GFXZBufferMode m_zTest;
-
-  protected:
-   static int sm_maxNumVertices;
-   int        m_currVertexIndex;
+	GFXFillMode    m_fillMode;
+	GFXShadeSource m_shadeSource;
+	GFXHazeSource  m_hazeSource;
+	GFXAlphaSource m_alphaSource;
+	GFXZBufferMode m_zTest;
 
   protected:
-   float  m_alphaBlend;
-   ColorF m_alphaColor;
-   float  m_flareBlend;
-   ColorF m_flareColor;
-   void setSurfaceAlphaBlend(ColorF *color, float alpha);
+	static int sm_maxNumVertices;
+	int        m_currVertexIndex;
+
+  protected:
+	float  m_alphaBlend;
+	ColorF m_alphaColor;
+	float  m_flareBlend;
+	ColorF m_flareColor;
+	void setSurfaceAlphaBlend(ColorF *color, float alpha);
 
   public:
-   void setSurfaceFlareBlend(ColorF* color, float alpha);
+	void setSurfaceFlareBlend(ColorF* color, float alpha);
 
-   DGLVertex4F*   m_pVertexArray;
-   DGLTexCoord4F* m_pTexCoord0Array;
-   DGLHazeCoordF* m_pHazeStoreArray;
-   DGLColor4F*    m_pColorArray;
+	DGLVertex4F*   m_pVertexArray;
+	DGLTexCoord4F* m_pTexCoord0Array;
+	DGLHazeCoordF* m_pHazeStoreArray;
+	DGLColor4F*    m_pColorArray;
 
-   bool m_colorEnabled;
-   bool m_disableBilinear;
+	bool m_colorEnabled;
+	bool m_disableBilinear;
 
-   bool m_in3dmode;
+	bool m_in3dmode;
 
   protected:
-   TextureCache*  m_pTextureCache;
-   HandleCache*   m_pHandleCache;
+	TextureCache*  m_pTextureCache;
+	HandleCache*   m_pHandleCache;
 //   TriCache*      m_pTriCache;
 
   public:
-   DGLVertex4F*   getCurrentVertex();
-   DGLColor4F*    getCurrentColor();
-   DGLTexCoord4F* getCurrentTexCoord0();
-   DGLHazeCoordF* getCurrentHazeCoord();
-   void incCurrVertexIndex();
-   int  getCurrVertexIndex();
-   void clearCurrVertexIndex();
+	DGLVertex4F*   getCurrentVertex();
+	DGLColor4F*    getCurrentColor();
+	DGLTexCoord4F* getCurrentTexCoord0();
+	DGLHazeCoordF* getCurrentHazeCoord();
+	void incCurrVertexIndex();
+	int  getCurrVertexIndex();
+	void clearCurrVertexIndex();
 
-   // Protected pure virtuals from GFXSurface
+	// Protected pure virtuals from GFXSurface
   protected:
-   Bool _setPalette(GFXPalette* lpPalette,
-                    Int32       in_start,
-                    Int32       in_count,
-                    Bool        in_rsvPal);
-   void _setGamma();
+	Bool _setPalette(GFXPalette* lpPalette,
+						  Int32       in_start,
+						  Int32       in_count,
+						  Bool        in_rsvPal);
+	void _setGamma();
 	void _lock(const GFXLockMode in_lockMode);
 	void _unlock();
 
-   // Prevent direct creation of a Surface
+	// Prevent direct creation of a Surface
   protected:
-   Surface();
-   bool choosePixelFormat(int&                   out_rPixelFormat,
-                          PIXELFORMATDESCRIPTOR& out_rPFD,
-                          HWND                   io_hWnd,
-                          HDC                    io_hDC);
+	Surface();
+	bool choosePixelFormat(int&                   out_rPixelFormat,
+								  PIXELFORMATDESCRIPTOR& out_rPFD,
+								  HWND                   io_hWnd,
+								  HDC                    io_hDC);
   public:
-   ~Surface();
- 
-   // Only OGLDevice should call these...
-  public:
-   static bool init(HWND);
-   static void shutdown();
+	~Surface();
 
-   // Public pure virtuals from GFXSurface
+	// Only OGLDevice should call these...
+  public:
+	static bool init(HWND);
+	static void shutdown();
+
+	// Public pure virtuals from GFXSurface
   public:
  	void flip();
 	void drawSurface(GFXSurface*    lpSourceSurface,
-                    const RectI*   in_subRegion,
-	                 const Point2I* in_at);
+						  const RectI*   in_subRegion,
+						  const Point2I* in_at);
 
 
   public:
-   void setFogDists(float, float);
+	void setFogDists(float, float);
 
-   // Surface Creation functions
+	// Surface Creation functions
   public:
-   static Surface* create(HWND        io_clientWnd,
-                          const Int32 in_width,
-                          const Int32 in_height);
-   // misc
+	static Surface* create(HWND        io_clientWnd,
+								  const Int32 in_width,
+								  const Int32 in_height);
+	// misc
   public:
-   TextureCache* getTextureCache() { return m_pTextureCache; }
-   HandleCache*  getHandleCache()  { return m_pHandleCache;  }
+	TextureCache* getTextureCache() { return m_pTextureCache; }
+	HandleCache*  getHandleCache()  { return m_pHandleCache;  }
 //   TriCache*     getTriCache()     { return m_pTriCache;     }
 
-   void processMessage(int argc, const char* argv[]);
+	void processMessage(int argc, const char* argv[]);
 	void drawSurfaceToBitmap(GFXBitmap *bmp);
 
-   DWORD getCaps();
+	DWORD getCaps();
 
-   // user? preference functions...
+	// user? preference functions...
   public:
-   static GLenum getPrefMinFilter(const bool in_mipMap);
-   static GLenum getPrefMagFilter();
-   static int    getMaxTextureDetailLevel();
+	static GLenum getPrefMinFilter(const bool in_mipMap);
+	static GLenum getPrefMagFilter();
+	static int    getMaxTextureDetailLevel();
 };
 
 
 //-------------------------------------- Vertex array structs and helper inlines...
 struct DGLVertex4F {
-   GLfloat x;
-   GLfloat y;
-   GLfloat z;
-   GLfloat w;
+	GLfloat x;
+	GLfloat y;
+	GLfloat z;
+	GLfloat w;
 };
 
 struct DGLColor4F {
-   GLfloat r;
-   GLfloat g;
-   GLfloat b;
-   GLfloat a;
+	GLfloat r;
+	GLfloat g;
+	GLfloat b;
+	GLfloat a;
 };
 
 struct DGLTexCoord4F {
-   GLfloat s;
-   GLfloat t;
-   GLfloat r;
-   GLfloat q;
+	GLfloat s;
+	GLfloat t;
+	GLfloat r;
+	GLfloat q;
 };
 
 struct DGLHazeCoordF {
-   GLfloat h;
+	GLfloat h;
 };
 
 inline DGLVertex4F*
 Surface::getCurrentVertex()
 {
-   return &m_pVertexArray[m_currVertexIndex];
+	return &m_pVertexArray[m_currVertexIndex];
 }
 
 inline DGLColor4F*
 Surface::getCurrentColor()
 {
-   return &m_pColorArray[m_currVertexIndex];
+	return &m_pColorArray[m_currVertexIndex];
 }
 
 inline DGLTexCoord4F*
 Surface::getCurrentTexCoord0()
 {
-   return &m_pTexCoord0Array[m_currVertexIndex];
+	return &m_pTexCoord0Array[m_currVertexIndex];
 }
 
 inline DGLHazeCoordF*
 Surface::getCurrentHazeCoord()
 {
-   return &m_pHazeStoreArray[m_currVertexIndex];
+	return &m_pHazeStoreArray[m_currVertexIndex];
 }
 
 inline void
 Surface::incCurrVertexIndex()
 {
-   m_currVertexIndex++;
-   AssertFatal(m_currVertexIndex < sm_maxNumVertices, "Vertex count exceeded max");
+	m_currVertexIndex++;
+	AssertFatal(m_currVertexIndex < sm_maxNumVertices, "Vertex count exceeded max");
 }
 
 inline int
 Surface::getCurrVertexIndex()
 {
-   return m_currVertexIndex;
+	return m_currVertexIndex;
 }
 
 inline void
 Surface::clearCurrVertexIndex()
 {
-   m_currVertexIndex = 0;
+	m_currVertexIndex = 0;
 }
 
 
 inline GLenum
 Surface::getPrefMinFilter(const bool in_mipMap)
 {
-   if (in_mipMap == false)
-      return GL_LINEAR;
-   else
-      return GL_NEAREST_MIPMAP_LINEAR;
+	if (in_mipMap == false)
+		return GL_LINEAR;
+	else
+		return GL_NEAREST_MIPMAP_LINEAR;
 }
 
 inline GLenum
 Surface::getPrefMagFilter()
 {
-   return GL_LINEAR;
+	return GL_LINEAR;
 }
 
 inline int
 Surface::getMaxTextureDetailLevel()
 {
-   return 1;
+	return 1;
 }
 
 //------------------------------------------------------------------------------

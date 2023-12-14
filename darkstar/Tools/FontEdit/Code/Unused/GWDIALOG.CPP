@@ -16,7 +16,7 @@
 #pragma argsused
 #endif
 BOOL CALLBACK DlgProc(HWND hDlg, UINT message, WPARAM wParam,
-                                 LPARAM lParam)
+											LPARAM lParam)
 {
 	// Under 3.1 ?  These messages are passed directly to this
 	// function, and not sent through SendMessage.
@@ -54,7 +54,7 @@ bool GWDialog::create(int id,GWWindow* parent)
 
 LRESULT GWDialog::windowProc(UINT message, WPARAM wParam, LPARAM lParam)
 {
-    switch (message) {
+	 switch (message) {
 		case WM_SETFONT:
 		case WM_INITDIALOG:
 			// Should not pass these on the default handler

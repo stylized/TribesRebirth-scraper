@@ -36,25 +36,25 @@
 //================================================================
 
 void GFXDrawRect2d(
-   GFXSurface     *io_pSurface,
-   const RectI     *in_rect,
-   DWORD          in_color )
+	GFXSurface     *io_pSurface,
+	const RectI     *in_rect,
+	DWORD          in_color )
 {
-   if (  (in_rect->upperL.y == in_rect->lowerR.y)
-      || (in_rect->upperL.x == in_rect->lowerR.x) )
-      GFXDrawLine2d(io_pSurface, &in_rect->upperL, &in_rect->lowerR, in_color);
-   else
-   {
-      Point2I a;
+	if (  (in_rect->upperL.y == in_rect->lowerR.y)
+		|| (in_rect->upperL.x == in_rect->lowerR.x) )
+		GFXDrawLine2d(io_pSurface, &in_rect->upperL, &in_rect->lowerR, in_color);
+	else
+	{
+		Point2I a;
 
-      a(in_rect->lowerR.x, in_rect->upperL.y);
-      GFXDrawLine2d(io_pSurface, &in_rect->upperL, &a, in_color);       //top
-      GFXDrawLine2d(io_pSurface, &a, &in_rect->lowerR, in_color);       //right
+		a(in_rect->lowerR.x, in_rect->upperL.y);
+		GFXDrawLine2d(io_pSurface, &in_rect->upperL, &a, in_color);       //top
+		GFXDrawLine2d(io_pSurface, &a, &in_rect->lowerR, in_color);       //right
 
-      a(in_rect->upperL.x, in_rect->lowerR.y);
-      GFXDrawLine2d(io_pSurface, &in_rect->upperL, &a, in_color);       //left
-      GFXDrawLine2d(io_pSurface, &a, &in_rect->lowerR, in_color);       //bottom
-   }
+		a(in_rect->upperL.x, in_rect->lowerR.y);
+		GFXDrawLine2d(io_pSurface, &in_rect->upperL, &a, in_color);       //left
+		GFXDrawLine2d(io_pSurface, &a, &in_rect->lowerR, in_color);       //bottom
+	}
 }
 
 //================================================================
@@ -76,7 +76,7 @@ void GFXDrawRect2d(
 //       rectangle will be drawn with translucency.  Because of
 //       the GFXSurface API, this is currently the only way to
 //       indicate that you want translucency without passing flags.
-   //
+	//
 //================================================================
 
 extern "C" void __cdecl GFXRenderSpan();
@@ -85,8 +85,8 @@ extern "C" void __cdecl RasterizeRect(int x, int cnt);
 
 void GFXDrawRect2d_f(GFXSurface *io_pSurface, const RectI *in_rect, float w, DWORD in_color)
 {
-   w;    // unused parameter
-        RectI src = *in_rect;
+	w;    // unused parameter
+		  RectI src = *in_rect;
 	if(!rectClip(&src, io_pSurface->getClipRect()))
 		return;
 	gfxPDC.color = in_color;

@@ -22,8 +22,8 @@ protected:
 	bool alarmCollision;
 	int collisionMask;
 	Box3F boundingBox;
-   bool boundingBoxRotate;
-   
+	bool boundingBoxRotate;
+
 	//
 	SimCollisionImage* getImage(SimObject*);
 	bool getIntersectionList(Point3F&,SimContainerList*);
@@ -36,9 +36,9 @@ public:
 	~SimCollideable();
 
 	//
-   bool setPosition(TMat3F pos,SimCollisionInfoList*,bool force = false);
-   bool movePosition(TMat3F& pos,SimCollisionInfoList*);
-   const TMat3F& getTransform()  { return transform; }
+	bool setPosition(TMat3F pos,SimCollisionInfoList*,bool force = false);
+	bool movePosition(TMat3F& pos,SimCollisionInfoList*);
+	const TMat3F& getTransform()  { return transform; }
 	// Queries:
 	// Return image
 };

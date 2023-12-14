@@ -26,28 +26,28 @@ public:
 	HTREEITEM		m_hSelItem;
 	HTREEITEM		m_hDropItem;
 
-   BOOL Rebuild( CItemBase * root );
-   void verifyInspect();
-   CItemBase blank;
+	BOOL Rebuild( CItemBase * root );
+	void verifyInspect();
+	CItemBase blank;
 	CLightViewTree();
 
 	// Generated message map functions
 protected:
 	//{{AFX_MSG(CLightViewTree)
-   afx_msg void OnPaint();
-   afx_msg void OnItemexpanding(NMHDR* pNMHDR, LRESULT* pResult);
-   afx_msg void OnSelchanging(NMHDR* pNMHDR, LRESULT* pResult);
-   afx_msg void OnSelchanged(NMHDR* pNMHDR, LRESULT* pResult);
-   afx_msg void OnEndlabeledit(NMHDR* pNMHDR, LRESULT* pResult);
-   afx_msg void OnBeginlabeledit(NMHDR* pNMHDR, LRESULT* pResult);
-   afx_msg void OnGetdispinfo(NMHDR* pNMHDR, LRESULT* pResult );
-   afx_msg void OnBegindrag( NMHDR* pNMHDR, LRESULT* pResult );
-   afx_msg void OnLButtonUp( UINT nFlags, CPoint point );
-   afx_msg void OnRButtonDown( UINT nFlags, CPoint point );
-   afx_msg void OnMouseMove( UINT nFlags, CPoint point );
-   afx_msg void OnKeyDown( UINT nChar, UINT nRepCnt, UINT nFlags );
-   afx_msg void OnCaptureChanged( CWnd* pWnd );
-   afx_msg void OnLButtonDblClk( UINT nFlags, CPoint point );
+	afx_msg void OnPaint();
+	afx_msg void OnItemexpanding(NMHDR* pNMHDR, LRESULT* pResult);
+	afx_msg void OnSelchanging(NMHDR* pNMHDR, LRESULT* pResult);
+	afx_msg void OnSelchanged(NMHDR* pNMHDR, LRESULT* pResult);
+	afx_msg void OnEndlabeledit(NMHDR* pNMHDR, LRESULT* pResult);
+	afx_msg void OnBeginlabeledit(NMHDR* pNMHDR, LRESULT* pResult);
+	afx_msg void OnGetdispinfo(NMHDR* pNMHDR, LRESULT* pResult );
+	afx_msg void OnBegindrag( NMHDR* pNMHDR, LRESULT* pResult );
+	afx_msg void OnLButtonUp( UINT nFlags, CPoint point );
+	afx_msg void OnRButtonDown( UINT nFlags, CPoint point );
+	afx_msg void OnMouseMove( UINT nFlags, CPoint point );
+	afx_msg void OnKeyDown( UINT nChar, UINT nRepCnt, UINT nFlags );
+	afx_msg void OnCaptureChanged( CWnd* pWnd );
+	afx_msg void OnLButtonDblClk( UINT nFlags, CPoint point );
 	//}}AFX_MSG
 
 	DECLARE_MESSAGE_MAP()
@@ -76,17 +76,17 @@ public:
 	BOOL UseDropTarget( HTREEITEM hTarget );
 	BOOL Rebuild( CTHREDDoc * pDoc, CLightArray & lightArray );
 
-   // edit fuctions
-   void copyCurrent();
-   void pasteCurrent();
-   void cutCurrent();
-   void removeCurrent();
+	// edit fuctions
+	void copyCurrent();
+	void pasteCurrent();
+	void cutCurrent();
+	void removeCurrent();
 
-   bool IsOpen();
-   bool IsActive();
-   
+	bool IsOpen();
+	bool IsActive();
+
 protected:
-	
+
 // Construction
 public:
 	CLightView();
@@ -112,7 +112,7 @@ protected:
 	//{{AFX_MSG(CLightView)
 	afx_msg void OnPaint();
 	afx_msg void OnWindowPosChanged( WINDOWPOS* lpwndpos );
-   afx_msg void OnKeyDown( UINT nChar, UINT nRepCnt, UINT nFlags );
+	afx_msg void OnKeyDown( UINT nChar, UINT nRepCnt, UINT nFlags );
 	//}}AFX_MSG
 
 	DECLARE_MESSAGE_MAP()

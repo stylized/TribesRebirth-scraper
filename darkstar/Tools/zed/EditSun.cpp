@@ -42,19 +42,19 @@ END_MESSAGE_MAP()
 /////////////////////////////////////////////////////////////////////////////
 // EditSun message handlers
 
-void EditSun::OnChangeEdit() 
+void EditSun::OnChangeEdit()
 {
-   CString string;
-   
-   GetDlgItem(IDC_EDIT)->GetWindowText( string );
-   
-   Vector.x = 0.0;
-   Vector.y = 0.0;
-   Vector.z = 0.0;
-   sscanf( LPCTSTR( string ), "%f %f %f", &Vector.x, &Vector.y, &Vector.z );
+	CString string;
+
+	GetDlgItem(IDC_EDIT)->GetWindowText( string );
+
+	Vector.x = 0.0;
+	Vector.y = 0.0;
+	Vector.z = 0.0;
+	sscanf( LPCTSTR( string ), "%f %f %f", &Vector.x, &Vector.y, &Vector.z );
 }
 
-void EditSun::OnOK() 
+void EditSun::OnOK()
 {
 	CDialog::OnOK();
 }

@@ -60,15 +60,15 @@ END_MESSAGE_MAP()
 // palEditDlg message handlers
 
 void
-palEditDlg::OnPalLightingsmooth() 
+palEditDlg::OnPalLightingsmooth()
 {
 	m_lightingFlat.SetCheck(0);
 	m_lightingUnlit.SetCheck(0);
-	m_lightingType = TS::Material::ShadingSmooth;	
+	m_lightingType = TS::Material::ShadingSmooth;
 }
 
 void
-palEditDlg::OnPalLightingflat() 
+palEditDlg::OnPalLightingflat()
 {
 	m_lightingSmooth.SetCheck(0);
 	m_lightingUnlit.SetCheck(0);
@@ -76,15 +76,15 @@ palEditDlg::OnPalLightingflat()
 }
 
 void
-palEditDlg::OnPalLightingunlit() 
+palEditDlg::OnPalLightingunlit()
 {
 	m_lightingSmooth.SetCheck(0);
 	m_lightingFlat.SetCheck(0);
-	m_lightingType = TS::Material::ShadingNone;	
+	m_lightingType = TS::Material::ShadingNone;
 }
 
 int
-palEditDlg::DoModal(UInt32 *io_palIndex, TS::Material::ShadingType *io_lightingType) 
+palEditDlg::DoModal(UInt32 *io_palIndex, TS::Material::ShadingType *io_lightingType)
 {
 	m_selectedColor = *io_palIndex;
 	m_lightingType  = *io_lightingType;
@@ -98,11 +98,11 @@ palEditDlg::DoModal(UInt32 *io_palIndex, TS::Material::ShadingType *io_lightingT
 }
 
 BOOL
-palEditDlg::OnInitDialog() 
+palEditDlg::OnInitDialog()
 {
 	CDialog::OnInitDialog();
-	
-   InitCommonProps();	
+
+	InitCommonProps();
 
 	switch(m_lightingType) {
 	case TS::Material::ShadingSmooth:
@@ -118,9 +118,9 @@ palEditDlg::OnInitDialog()
 		break;
 	}
 
-	
 
-	
+
+
 	// Set up the selection box...
 	//
 	RECT listRect;
@@ -132,7 +132,7 @@ palEditDlg::OnInitDialog()
 
 	m_palListBox.SetItemHeight(0, nHeight);
 	m_palListBox.SetColumnWidth(nWidth);
-		
+
 	//get the system palette
 	PALETTEENTRY pal[256];
 	CWnd* pWnd = GetDlgItem( ID_PAL_LIST );
@@ -151,30 +151,30 @@ palEditDlg::OnInitDialog()
 	}
 
 	return TRUE;  // return TRUE unless you set the focus to a control
-	              // EXCEPTION: OCX Property Pages should return FALSE
+					  // EXCEPTION: OCX Property Pages should return FALSE
 }
 
 
-void palEditDlg::OnDblclkPalList() 
+void palEditDlg::OnDblclkPalList()
 {
 	m_selectedColor = m_palListBox.GetCurSel();
-	OnOK();	
+	OnOK();
 }
 
-void palEditDlg::OnOK() 
+void palEditDlg::OnOK()
 {
 	m_selectedColor = m_palListBox.GetCurSel();
 	CDialog::OnOK();
 }
 
 
-BOOL palEditDlg::OnQueryNewPalette() 
+BOOL palEditDlg::OnQueryNewPalette()
 {
-	CClientDC dc(this);	
+	CClientDC dc(this);
 	return RealizeSysPalette( dc );
 }
 
-void palEditDlg::OnPaletteChanged(CWnd* pFocusWnd) 
+void palEditDlg::OnPaletteChanged(CWnd* pFocusWnd)
 {
 	if (pFocusWnd == this || IsChild(pFocusWnd))
 		return;

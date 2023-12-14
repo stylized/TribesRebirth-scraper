@@ -1,7 +1,7 @@
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 #ifndef _myGuy_H_
 #define _myGuy_H_
@@ -22,7 +22,7 @@
 
 
 #define COREAPI
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 class myGuyRenderImage: public SimRenderImage
 {
@@ -30,7 +30,7 @@ class myGuyRenderImage: public SimRenderImage
 	int maxDetail;
 	int currentDetail;
 public:
-	myGuyRenderImage() 
+	myGuyRenderImage()
 		{ minDetail=-1;currentDetail=0; maxDetail=1000; castShadowTerr=false; castShadowItr=false; }
 	void setTerrain( const TMat3F & shapeToWorld, const TMat3F & worldToShape );
 	// void setItr( const TMat3F & shapeToWorld, const TMat3F & worldToShape );
@@ -45,30 +45,30 @@ public:
 	bool castShadowTerr;
 	bool castShadowItr;
 	// total number of detail levels
-   int numDetailLevels() { return shape->getShape().fDetails.size(); }
+	int numDetailLevels() { return shape->getShape().fDetails.size(); }
 	// current detail levels
 	int getDetailLevel() { return currentDetail; }
 	// force a range, but determines level during each render
-   void setDetailLevel(int mind,int maxd)
-   	{ minDetail=mind; maxDetail=maxd; }
-   // force a single value
+	void setDetailLevel(int mind,int maxd)
+		{ minDetail=mind; maxDetail=maxd; }
+	// force a single value
 	void setDetailLevel(int newDetailLevel)
 		{ minDetail=newDetailLevel; maxDetail=newDetailLevel; }
 	int numAnimSeq()
 		{ return shape->getShape().fSequences.size(); }
 	static bool renderBounds;
-   void renderBoundingBox(TSRenderContext& rc);
+	void renderBoundingBox(TSRenderContext& rc);
 	void render(TSRenderContext &rc);
 };
 
 class myGuy: public SimObject
 {
-   typedef SimObject ObjParent;
-   
+	typedef SimObject ObjParent;
+
 protected:
 	// the shape goes here
 	myGuyRenderImage image;
-   Resource<SimActionMap> eventMap;
+	Resource<SimActionMap> eventMap;
 
 	// variables for animation
 	TS::ShapeInstance::Thread *animThreads[maxThreads];
@@ -86,11 +86,11 @@ protected:
 	moverHelper mover;
 
 	// ghosting variables
-   char *ghost_name;		// object name to pass on to ghost
+	char *ghost_name;		// object name to pass on to ghost
 	char *shape_name;		// our resource to load
-   int managerId;			// manager we came from
-   int groupId;			// group to add to when added to manager
-   int ghostGroupId;		// group ghost should add itself to when added
+	int managerId;			// manager we came from
+	int groupId;			// group to add to when added to manager
+	int ghostGroupId;		// group ghost should add itself to when added
 
 	// scale stuff
 	bool isScaled;
@@ -98,21 +98,21 @@ protected:
 
 	void update(SimTime time);
 //   void setEventMap();
-   void init();
+	void init();
 	void loadResources ();
 
 public:
 	myGuy(const char* shapename, const char *ghost_name = 0,
-              int manager_id = -1, int ghost_group_id = 0,
-              int group_id = 0 );
+				  int manager_id = -1, int ghost_group_id = 0,
+				  int group_id = 0 );
 	myGuy();
 	~myGuy();
 	void setPos(Point3F pos);
 	void setPosVel(Point3F pos);
 	void setRot(EulerF pos);
 	void setRotVel(EulerF pos);
-   const Point3F *getPos() { return &mover.getPos(); }
-   const EulerF *getRot() { return (EulerF *)&mover.getRot(); }
+	const Point3F *getPos() { return &mover.getPos(); }
+	const EulerF *getRot() { return (EulerF *)&mover.getRot(); }
 
 	int numDetailLevels();
 	int getDetailLevel();
@@ -152,7 +152,7 @@ public:
 	void setVisible(bool v) { visible=v; }
 	void invalidateSList() { animThreads[curThread]->invalidateSubscriberList(); }
 
-	Vector<TSShape::Transition> const & getTransitionList() 
+	Vector<TSShape::Transition> const & getTransitionList()
 		{ return (image.shape->getShape().fTransitions); }
 	void setTransition(int transNum) { animThreads[curThread]->SetTransition(
 		&(getTransitionList()[transNum]) ); }
@@ -180,8 +180,8 @@ public:
 	bool COREAPI processEvent(const SimEvent*);
 	bool COREAPI processQuery(SimQuery*);
 
-   bool shape() { return(image.shape); }   // used for load error check
-   bool onAdd();
+	bool shape() { return(image.shape); }   // used for load error check
+	bool onAdd();
 
 	// Persistent IO
 	DECLARE_PERSISTENT(myGuy);

@@ -13,10 +13,10 @@ class CCreateTriDialog : public CDialog
 // Construction
 public:
 	CCreateTriDialog(CWnd* pParent = NULL);   // standard constructor
-    ~CCreateTriDialog();
+	 ~CCreateTriDialog();
 
-    void DoDialog(CThredBrush* Brush);
-    void CreateTriangle(CThredBrush* Brush);
+	 void DoDialog(CThredBrush* Brush);
+	 void CreateTriangle(CThredBrush* Brush);
 
 // Dialog Data
 	//{{AFX_DATA(CCreateTriDialog)
@@ -55,8 +55,8 @@ protected:
 
 	CBitmap mHollowBitmap, mSolidBitmap;
 
-    double  xtextureratio;
-    double  ytextureratio;
-    double  ztextureratio;
+	 double  xtextureratio;
+	 double  ytextureratio;
+	 double  ztextureratio;
 
 };

@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -20,17 +20,17 @@ namespace FearGui
 
 void FGCurrentCommand::clear(void)
 {
-   setText("");
-   messageSiblings(IDSYS_SIBLING_DISABLE);
+	setText("");
+	messageSiblings(IDSYS_SIBLING_DISABLE);
 }
 
 void FGCurrentCommand::onRender(GFXSurface *sfc, Point2I offset, const Box2I &)
 {
-   GFXFont *font = (! mLowRes ? hFont : hFontHL);
-   if (font)
-   {
-      sfc->drawText_p(font, &Point2I(offset.x, (!mLowRes ? offset.y : offset.y - 2)), text);
-   }
+	GFXFont *font = (! mLowRes ? hFont : hFontHL);
+	if (font)
+	{
+		sfc->drawText_p(font, &Point2I(offset.x, (!mLowRes ? offset.y : offset.y - 2)), text);
+	}
 }
 
 

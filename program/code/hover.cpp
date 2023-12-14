@@ -26,8 +26,8 @@ Hover::Hover()
 
 bool Hover::initResources(GameBase::GameBaseData *in_data)
 {
-   if(!Parent::initResources(in_data))
-      return false;
+	if(!Parent::initResources(in_data))
+		return false;
 
 	data = dynamic_cast<HoverData *>(in_data);
 
@@ -71,27 +71,27 @@ void Hover::clientProcess (DWORD curTime)
 //      savedPosition = temp;
 //   }
 
-   while (lastProcessTime < curTime)
-	   {
-	      DWORD endTick = (lastProcessTime + 32) & ~0x1F;
+	while (lastProcessTime < curTime)
+		{
+			DWORD endTick = (lastProcessTime + 32) & ~0x1F;
 			if(endTick > curTime)
-	         endTick = curTime;
+				endTick = curTime;
 
-	      PlayerMove *pm;
+			PlayerMove *pm;
 
-	      if (pilot)
-		      {
-		         pm = cg.psc->getClientMove(lastProcessTime);
-		         if(pm)
+			if (pilot)
+				{
+					pm = cg.psc->getClientMove(lastProcessTime);
+					if(pm)
 						{
 							lastPlayerMove = *pm;
 							updateMove (pm, 0.001 * (endTick - lastProcessTime));
 						}
-		      }
+				}
 			else
 				updateMove (NULL, 0.001 * (endTick - lastProcessTime));
 
-	      lastProcessTime = endTick;
+			lastProcessTime = endTick;
 		}
 }
 
@@ -106,14 +106,14 @@ void Hover::serverProcess (DWORD)
 void Hover::setDesiredZ (float /* adjust */)
 {
 	Point3F pos = getPos();
-	
+
 //	bounce += bounceDir * adjust;
 //	if (bounce > 0.15 || bounce < -0.15)
 //		bounceDir = -bounceDir;
 
-   // look for the terrain z
+	// look for the terrain z
 	SimContainer *container = getContainer ();
-   SimContainer *root = findObject(manager, SimRootContainerId, root);
+	SimContainer *root = findObject(manager, SimRootContainerId, root);
 
 	while (container != root && !(container->getType () & SimTerrainObjectType))
 		container = container->getContainer();
@@ -122,29 +122,29 @@ void Hover::setDesiredZ (float /* adjust */)
 	if (container->getType () & SimTerrainObjectType)
 		{
 			SimTerrain *terrain = (SimTerrain *)container;
-		   CollisionSurface collisionSurface;
-		   if (terrain->getSurfaceInfo(Point2F(pos.x, pos.y), &collisionSurface))
-	      	terrainHeight = collisionSurface.position.z;
+			CollisionSurface collisionSurface;
+			if (terrain->getSurfaceInfo(Point2F(pos.x, pos.y), &collisionSurface))
+				terrainHeight = collisionSurface.position.z;
 		}
 
-   // look for the zed z
-   SimCollisionInfo info;
-   SimContainerQuery query;
-   query.id = -1;
-   query.type = -1;
-   query.mask = SimInteriorObjectType;
-   query.box.fMax.set(pos.x, pos.y, pos.z - 5.0);
-   query.box.fMin.set(pos.x, pos.y, pos.z + 5.0);
-   float zedHeight = terrainHeight;
-   if (root->findLOS(query, &info))
+	// look for the zed z
+	SimCollisionInfo info;
+	SimContainerQuery query;
+	query.id = -1;
+	query.type = -1;
+	query.mask = SimInteriorObjectType;
+	query.box.fMax.set(pos.x, pos.y, pos.z - 5.0);
+	query.box.fMin.set(pos.x, pos.y, pos.z + 5.0);
+	float zedHeight = terrainHeight;
+	if (root->findLOS(query, &info))
 		{
-	      Point3F p;
-	      m_mul(info.surfaces[0].position, info.surfaces.tWorld, &p);
-	      zedHeight = p.z;
-	   }
-	
+			Point3F p;
+			m_mul(info.surfaces[0].position, info.surfaces.tWorld, &p);
+			zedHeight = p.z;
+		}
+
 	float newZ = zedHeight > terrainHeight ? zedHeight : terrainHeight;
-	
+
 	newZ += data->hoverHeight + bounce;
 
 	pos.z = newZ;
@@ -189,15 +189,15 @@ void Hover::dynamics (float adjust)
 	Point3F temp;
 	m_mul (Point3F (0, speed * adjust, 0), rmat, &temp);
 	velocity += temp;
-	
+
 //	if (velocity.x < data->maxSpeed && velocity.x > -data->maxSpeed)
 //		velocity.x += temp.x;
-//		
+//
 //	if (velocity.y < data->maxSpeed && velocity.y > -data->maxSpeed)
 //		velocity.y += temp.y;
-		
+
 	velocity.z = 0;
-		
+
 	setLinearVelocity (velocity);
 	onGround = false;
 }
@@ -206,17 +206,17 @@ bool Hover::updateMove(PlayerMove *move, float interval)
 {
 	if (!Parent::updateMove (move, interval))
 		return false;
-		
+
 	float adjust = interval / 0.032;
 	float turn = 0;
 	float oldDS = desiredSpeed;
 	float oldS = speed;
-	
+
 	if (move)
 		{
 			pitch += move->pitch * 0.25 * adjust;
 			turn = move->turnRot * 0.25 * adjust;
-	
+
 //			if (move->triggerCount != triggerCount)
 //				{
 //					triggerCount = move->triggerCount;
@@ -228,7 +228,7 @@ bool Hover::updateMove(PlayerMove *move, float interval)
 //					playerLoseControl ();
 					return false;
 				}
-		
+
 			if (move->jetting || move->forwardAction)
 				desiredSpeed = data->maxSpeed;
 			else
@@ -241,7 +241,7 @@ bool Hover::updateMove(PlayerMove *move, float interval)
 		if (!pilot)
 			if (desiredSpeed)
 				desiredSpeed = 0;
-		
+
 //	if(lastProcessTime == interpDoneTime)
 //		{
 //			TMat3F tm = getTransform();
@@ -251,14 +251,14 @@ bool Hover::updateMove(PlayerMove *move, float interval)
 
 	if (desiredSpeed < data->minSpeed)	// -7
 		desiredSpeed = data->minSpeed;
-		
+
 	if (desiredSpeed > data->maxSpeed)	// 10
 		desiredSpeed = data->maxSpeed;
-	
+
 	setDesiredZ (adjust);
 	Point3F oldPos = getPos();
 	Point3F rot = getRot();
-	
+
 	if (speed > desiredSpeed)
 		{
 			speed -= 0.25 * adjust;
@@ -266,26 +266,26 @@ bool Hover::updateMove(PlayerMove *move, float interval)
 			if (speed < desiredSpeed)
 				speed = desiredSpeed;
 		}
-		
+
 	if (speed < desiredSpeed)
 		{
 			speed += 0.3 * adjust;
-			
+
 			if (speed > desiredSpeed)
 				speed = desiredSpeed;
 		}
-	
+
 	rot.z += turn / 2;
-	
+
 //	if(lastProcessTime < interpDoneTime)
 //		{
 //			TMat3F tmat;
 //		   updatePosition(savedVelocity, &tmat);
-//			
+//
 //			// Rotation into the tmat
 //			const Point3F &rotation = getRot();
 //			((RMat3F *) &tmat)->set(EulerF(rotation.x, rotation.y, rotation.z));
-//			
+//
 //			setTransform (tmat);
 //		}
 //	else
@@ -294,7 +294,7 @@ bool Hover::updateMove(PlayerMove *move, float interval)
 			dynamics (adjust);
 			updateMovement ();
 		}
-	
+
 	if (!isGhost())
 		{
 			if (oldPos != getPos() || turn)
@@ -303,7 +303,7 @@ bool Hover::updateMove(PlayerMove *move, float interval)
 			if (oldDS != desiredSpeed || oldS != speed)
 				setMaskBits (StatusMask);
 		}
-		
+
 	return true;
 }
 
@@ -313,10 +313,10 @@ bool Hover::processCollision(SimMovementInfo *info)
 	for (int i = 0; i < info->collisionList.size(); i++)
 		{
 			if (lastPilot && info->collisionList[i].object == lastPilot)
-		      {
+				{
 					info->collidedList.push_back(info->collisionList[i].object);
-		         info->collisionList.erase(i);
-		      }
+					info->collisionList.erase(i);
+				}
 		}
 
 	return ShapeBase::processCollision (info);
@@ -328,9 +328,9 @@ bool Hover::processCollision(SimMovementInfo *info)
 Persistent::Base::Error Hover::read(StreamIO &sio, int, int)
 {
 	Parent::read (sio, 0, 0);
-	
-   DWORD vers;
-   sio.read(&vers);
+
+	DWORD vers;
+	sio.read(&vers);
 
 	return (sio.getStatus() == STRM_OK)? Ok: ReadError;
 }
@@ -338,10 +338,10 @@ Persistent::Base::Error Hover::read(StreamIO &sio, int, int)
 
 Persistent::Base::Error Hover::write(StreamIO &sio, int, int)
 {
-   Parent::write(sio, 0, 0);
-	
-   sio.write(DWORD(0));
-	
+	Parent::write(sio, 0, 0);
+
+	sio.write(DWORD(0));
+
 	return (sio.getStatus() == STRM_OK)? Ok: ReadError;
 }
 
@@ -350,22 +350,22 @@ Persistent::Base::Error Hover::write(StreamIO &sio, int, int)
 
 int Hover::getDatGroup()
 {
-   return DataBlockManager::HoverDataType;
+	return DataBlockManager::HoverDataType;
 }
 
 //----------------------------------------------------------------------------
 
 void Hover::HoverData::pack(BitStream *stream)
 {
-   Vehicle::VehicleData::pack(stream);
-	
-   stream->write(hoverHeight);
+	Vehicle::VehicleData::pack(stream);
+
+	stream->write(hoverHeight);
 }
 
 void Hover::HoverData::unpack(BitStream *stream)
 {
-   Vehicle::VehicleData::unpack(stream);
-	
-   stream->read(&hoverHeight);
+	Vehicle::VehicleData::unpack(stream);
+
+	stream->read(&hoverHeight);
 }
 

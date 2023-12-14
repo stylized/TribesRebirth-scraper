@@ -31,26 +31,26 @@ public:
 		Vector<int>	celKeyTimes;
 
 		Sequence( int name, int start, int end )
-		{	
+		{
 			fName = name;
-			fStartTime = start; 
-			fEndTime = end; 
+			fStartTime = start;
+			fEndTime = end;
 			fPriority = 0x1000;
 			fCyclic = TRUE;
 			fNumFrameTriggers = fFirstFrameTrigger = 0;
 			fForcevis = fVisOnly = fUseCelRate = FALSE;
 		}
-      void SetCyclic( Bool cyclic ) { fCyclic = cyclic; }
+		void SetCyclic( Bool cyclic ) { fCyclic = cyclic; }
 		void SetForceVis( Bool forcevis ) { fForcevis = forcevis; }
 		void SetVisOnly( Bool visonly ) { fVisOnly = visonly; }
 		void SetUseCelRate( Bool useCel ) { fUseCelRate = useCel; }
 		void AddCelKeyTime( int time )
-		{ 
-			celKeyTimes.push_back( time ); 
+		{
+			celKeyTimes.push_back( time );
 		}
 		void GetCelTimes( int start, int end, Vector<int> * pTimes ) const
 		{
-			for( Vector<int>::const_iterator ti = celKeyTimes.begin(); 
+			for( Vector<int>::const_iterator ti = celKeyTimes.begin();
 				ti != celKeyTimes.end(); ti++ )
 				if( *ti >= start && *ti <= end )
 					pTimes->push_back( *ti );
@@ -131,30 +131,30 @@ public:
 			sb.subsequences.push_back( ss );
 		}
 	};
-   
-   class Statistics 
-   {
-      public:
-         int      num_sequences;
-         int      num_transitions;
-         int      num_subsequences;
-         int      num_nodes;
-         int      num_transforms;
-         int      num_keyframes;
-         int      num_names;
-         int      num_meshes;
-         int      num_materials;
-         int      num_details;
-         int      num_frameTriggers;
-   };
 
-      // Vectors of exporter-specific structures which converted to 3Space 
-      // format on export. 
+	class Statistics
+	{
+		public:
+			int      num_sequences;
+			int      num_transitions;
+			int      num_subsequences;
+			int      num_nodes;
+			int      num_transforms;
+			int      num_keyframes;
+			int      num_names;
+			int      num_meshes;
+			int      num_materials;
+			int      num_details;
+			int      num_frameTriggers;
+	};
+
+		// Vectors of exporter-specific structures which converted to 3Space
+		// format on export.
 	VectorPtr<Sequence*> sequences;
 	VectorPtr<Transition*> transitions;
 	VectorPtr<Node*> nodes;
 	Vector<MeshBuilder*> meshes;
-      // These vectors just use the straight 3Space RTL format.  
+		// These vectors just use the straight 3Space RTL format.
 	Vector<TS::Shape::SubSequence> subsequences;
 	Vector<TS::Transform> transforms;
 	Vector<TS::Shape::Keyframe> keyframes;
@@ -164,11 +164,11 @@ public:
 	Vector<TS::Shape::Detail> details;
 	Vector<TS::Shape::FrameTrigger> frameTriggers;
 	TS::MaterialList materialList;
-   
+
 	Point3F	   fCenter;
 	RealF		   fRadius;
-   Box3F       fBounds;       // version 8 addition
-   Point3F     boundsBoxOffset;    //   hack save offset for bounds node offset problem. 
+	Box3F       fBounds;       // version 8 addition
+	Point3F     boundsBoxOffset;    //   hack save offset for bounds node offset problem.
 	FILE *fp;
 	int 			alwaysNode;
 
@@ -176,10 +176,10 @@ public:
 	int AddName( char *name );
 	int FindName( char *name );
 
-   int AddFrameTrigger( float pos, int val, Bool forward )
-   {
-      TS::Shape::FrameTrigger ft( pos, val, forward );
-      frameTriggers.push_back( ft );
+	int AddFrameTrigger( float pos, int val, Bool forward )
+	{
+		TS::Shape::FrameTrigger ft( pos, val, forward );
+		frameTriggers.push_back( ft );
 		return frameTriggers.size() - 1;
 	}
 	Sequence * AddSequence( char *name, int startTime, int endTime );
@@ -192,7 +192,7 @@ public:
 	Vector<int> * GetCelTimes( int start, int end )
 	{
 		Vector<int> * pTimes = new Vector<int>;
-		for( VectorPtr<Sequence*>::iterator si = sequences.begin(); 
+		for( VectorPtr<Sequence*>::iterator si = sequences.begin();
 			si != sequences.end(); si++ )
 			(*si)->GetCelTimes( start, end, pTimes );
 		return pTimes;
@@ -211,16 +211,16 @@ public:
 	int consider_mat( int mat_index, IFL_INFO *inf );
 
 	void AddDetail( TS::Shape::Detail const & det );
-   
-   void dumpStatistics(const char * textStr = NULL);
-   void captureStats( Statistics & stats );
-   void getStatsDifference( Statistics & stats ) ;
-   void dumpStats ( const Statistics & stats, const char * txt ) ;
+
+	void dumpStatistics(const char * textStr = NULL);
+	void captureStats( Statistics & stats );
+	void getStatsDifference( Statistics & stats ) ;
+	void dumpStats ( const Statistics & stats, const char * txt ) ;
 
 	reset();
 
 	ShapeBuilder();
-   ~ShapeBuilder();
+	~ShapeBuilder();
 };
 
 StdMat *getStdMaterial( INode * pNode, int mtlIndex );

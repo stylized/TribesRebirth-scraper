@@ -8,57 +8,57 @@ class HuffmanProcessor;
 
 class DLLAPI BitStream : public StreamIO
 {
-   BYTE *dataPtr;
-   int bitNum;
-   int bufSize;
-   bool error;
-   int maxReadBitNum;
-   int maxWriteBitNum;
+	BYTE *dataPtr;
+	int bitNum;
+	int bufSize;
+	bool error;
+	int maxReadBitNum;
+	int maxWriteBitNum;
 
-   friend HuffmanProcessor;
+	friend HuffmanProcessor;
 public:
 
-   void setBuffer(void *bufPtr, int bufSize, int maxSize = 0);
-   BYTE *getBytePtr();
+	void setBuffer(void *bufPtr, int bufSize, int maxSize = 0);
+	BYTE *getBytePtr();
 
-   int  getCurPos() const;
-   void setCurPos(const UInt32);
+	int  getCurPos() const;
+	void setCurPos(const UInt32);
 
-   BitStream(void *bufPtr, int bufSize, int maxSize = 0) { setBuffer(bufPtr, bufSize,maxSize); }
-   void clear();
-   
-   void writeInt(int value, int bitCount);
-   int readInt(int bitCount);
+	BitStream(void *bufPtr, int bufSize, int maxSize = 0) { setBuffer(bufPtr, bufSize,maxSize); }
+	void clear();
 
-   void writeSignedInt(int value, int bitCount);
-   int readSignedInt(int bitCount);
+	void writeInt(int value, int bitCount);
+	int readInt(int bitCount);
 
-   // read and write floats... floats are 0 to 1 inclusive, signed floats are -1 to 1 inclusive
+	void writeSignedInt(int value, int bitCount);
+	int readSignedInt(int bitCount);
 
-   float readFloat(int bitCount);
-   float readSignedFloat(int bitCount);
+	// read and write floats... floats are 0 to 1 inclusive, signed floats are -1 to 1 inclusive
 
-   void writeFloat(float f, int bitCount);
-   void writeSignedFloat(float f, int bitCount);
+	float readFloat(int bitCount);
+	float readSignedFloat(int bitCount);
 
-   // writes a normalized vector
-   void writeNormalVector(Point3F *vec, int bitCount);
-   void readNormalVector(Point3F *vec, int bitCount);
-   
-   // writes a normalized vector using alternate method
-   void writeNormalVector(Point3F *vec, int angleBitCount, int zBitCount);
-   void readNormalVector(Point3F *vec, int angleBitCount, int zBitCount);
-   
-   void writeBits(int bitCount, const void *bitPtr);
-   void readBits(int bitCount, void *bitPtr);
-   bool writeFlag(bool val);
-   bool readFlag();
+	void writeFloat(float f, int bitCount);
+	void writeSignedFloat(float f, int bitCount);
 
-   void setBit(int bitCount, bool set);
-   bool testBit(int bitCount);
+	// writes a normalized vector
+	void writeNormalVector(Point3F *vec, int bitCount);
+	void readNormalVector(Point3F *vec, int bitCount);
 
-   bool isFull() { return bitNum > (bufSize << 3); }
-   bool isValid() { return !error; }
+	// writes a normalized vector using alternate method
+	void writeNormalVector(Point3F *vec, int angleBitCount, int zBitCount);
+	void readNormalVector(Point3F *vec, int angleBitCount, int zBitCount);
+
+	void writeBits(int bitCount, const void *bitPtr);
+	void readBits(int bitCount, void *bitPtr);
+	bool writeFlag(bool val);
+	bool readFlag();
+
+	void setBit(int bitCount, bool set);
+	bool testBit(int bitCount);
+
+	bool isFull() { return bitNum > (bufSize << 3); }
+	bool isValid() { return !error; }
 
 	using StreamIO::write;
 	using StreamIO::read;
@@ -66,8 +66,8 @@ public:
 	Bool    write(int size,const void* d);
 	Bool    read (int size,void* d);
 
-   void readString(char stringBuf[256]);
-   void writeString(const char *stringBuf, int maxLen=255);
+	void readString(char stringBuf[256]);
+	void writeString(const char *stringBuf, int maxLen=255);
 };
 
 
@@ -77,29 +77,29 @@ public:
 inline int
 BitStream::getCurPos() const
 {
-   return bitNum;
+	return bitNum;
 }
 
 inline void
 BitStream::setCurPos(const UInt32 in_position)
 {
-   AssertFatal(in_position < (UInt32)(bufSize << 3), "Out of range bitposition");
-   bitNum = in_position;
+	AssertFatal(in_position < (UInt32)(bufSize << 3), "Out of range bitposition");
+	bitNum = in_position;
 }
 
 inline bool
 BitStream::readFlag()
 {
-   if(bitNum > maxReadBitNum)
-   {
-      error = true;
-      AssertFatal(false, "Out of range read");
-      return false;
-   }
-   int mask = 1 << (bitNum & 0x7);
-   bool ret = (*(dataPtr + (bitNum >> 3)) & mask) != 0;
-   bitNum++;
-   return ret;
+	if(bitNum > maxReadBitNum)
+	{
+		error = true;
+		AssertFatal(false, "Out of range read");
+		return false;
+	}
+	int mask = 1 << (bitNum & 0x7);
+	bool ret = (*(dataPtr + (bitNum >> 3)) & mask) != 0;
+	bitNum++;
+	return ret;
 }
 
 #endif

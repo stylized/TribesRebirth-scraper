@@ -144,20 +144,20 @@ void LSStampInstance::unloadResources()
 
 bool LSStampInstance::onAdd()
 {
-   if (Parent::onAdd() == false)
-      return false;
-   
-   SimSet *set = (SimSet*) manager->findObject( LSStampSetId );
-   if ( set ) {
-   	set->addObject( this );
-   } else {
-   	// create the group
-   	set = (SimSet*) manager->addObject( new SimSet, LSStampSetId );
-   	AssertFatal(set,"LSStampInst::processEvent:  could not add stamp group");
-   	set->addObject( this );
-   }
+	if (Parent::onAdd() == false)
+		return false;
 
-   return true;
+	SimSet *set = (SimSet*) manager->findObject( LSStampSetId );
+	if ( set ) {
+		set->addObject( this );
+	} else {
+		// create the group
+		set = (SimSet*) manager->addObject( new SimSet, LSStampSetId );
+		AssertFatal(set,"LSStampInst::processEvent:  could not add stamp group");
+		set->addObject( this );
+	}
+
+	return true;
 }
 
 
@@ -172,7 +172,7 @@ bool LSStampInstance::processEvent(const SimEvent *event)
 			Point3F tmpP;
 			m_mul(Point3F(0.0f,1.0f,0.0f),e->tmat,&tmpP);
 			rotation = convertVectorToRotation(tmpP);
-	      return true;
+			return true;
 		}
 		default:
 			return Parent::processEvent(event);
@@ -190,8 +190,8 @@ bool LSStampInstance::processQuery(SimQuery *query)
 			convertRotationToEuler(rotation,euler);
 			q->tmat.set( euler, origin );
 			q->centerOffset.set(0);
-			
-         return true;
+
+			return true;
 		}
 		default:
 			return Parent::processQuery(query);
@@ -208,7 +208,7 @@ LSStampInstance::~LSStampInstance()
 	unloadResources();
 }
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 IMPLEMENT_PERSISTENT_TAG(LSStampInstance,FOURCC('L','S','S','I'));
 
@@ -220,7 +220,7 @@ Persistent::Base::Error LSStampInstance::write(StreamIO &sio, int, int)
 	if (!sio.write(sizeof(rotation),&rotation))		return Persistent::Base::WriteError;
 	if (!sio.write(stampID))								return Persistent::Base::WriteError;
 
-	return Persistent::Base::Ok;   
+	return Persistent::Base::Ok;
 }
 
 Persistent::Base::Error LSStampInstance::read(StreamIO &sio, int, int)
@@ -232,7 +232,7 @@ Persistent::Base::Error LSStampInstance::read(StreamIO &sio, int, int)
 	hasResources=useID=true;
 	resourcesLoaded=false;
 
-	return Persistent::Base::Ok;   
-}   
+	return Persistent::Base::Ok;
+}
 
 

@@ -80,16 +80,16 @@ void CCreateStaircaseDialog::MakeBrush(CThredBrush* Brush)
 		Brush->AllocateBrushPolygons(NumberOfPolygons );
 		Brush->AllocateBrushPolyTextures(NumberOfPolygons );
 
-        // DPW - init texture ids...
-        for (int i = 0; i < NumberOfPolygons; i++)
-        {
-          Brush->mTextureID[i].TextureID = atoi(Brush->mName);
-          Brush->mTextureID[i].TextureShift.x = 0;
-          Brush->mTextureID[i].TextureShift.y = 0;
-          Brush->mTextureID[i].TextureFlipH = 0;
-          Brush->mTextureID[i].TextureFlipV = 0;
-          Brush->mTextureID[i].TextureRotate = 0.F;
-        }
+		  // DPW - init texture ids...
+		  for (int i = 0; i < NumberOfPolygons; i++)
+		  {
+			 Brush->mTextureID[i].TextureID = atoi(Brush->mName);
+			 Brush->mTextureID[i].TextureShift.x = 0;
+			 Brush->mTextureID[i].TextureShift.y = 0;
+			 Brush->mTextureID[i].TextureFlipH = 0;
+			 Brush->mTextureID[i].TextureFlipV = 0;
+			 Brush->mTextureID[i].TextureRotate = 0.F;
+		  }
 
 		// now we have to make the back of the staircase
 		Brush->mPolygons[0].NumberOfPoints = 4;
@@ -180,14 +180,14 @@ void CCreateStaircaseDialog::MakeBrush(CThredBrush* Brush)
 		Brush->AllocateBrushPolygons(NumberOfPolygons );
 		Brush->AllocateBrushPolyTextures(NumberOfPolygons );
 
-        // DPW - init texture ids...
-        for (int i = 0; i < NumberOfPolygons; i++)
-        {
-          Brush->mTextureID[i].TextureID = 0;
-          Brush->mTextureID[i].TextureShift.x = 0;
-          Brush->mTextureID[i].TextureShift.y = 0;
-          Brush->mTextureID[i].TextureRotate = 0.F;
-        }
+		  // DPW - init texture ids...
+		  for (int i = 0; i < NumberOfPolygons; i++)
+		  {
+			 Brush->mTextureID[i].TextureID = 0;
+			 Brush->mTextureID[i].TextureShift.x = 0;
+			 Brush->mTextureID[i].TextureShift.y = 0;
+			 Brush->mTextureID[i].TextureRotate = 0.F;
+		  }
 
 		// now we have to make the back of the staircase
 		Brush->mPolygons[0].NumberOfPoints = 4;
@@ -314,7 +314,7 @@ void CCreateStaircaseDialog::MakeBrush(CThredBrush* Brush)
 
 	}
 
-    Brush->BrushType = CThredBrush::STAIR_BRUSH;
+	 Brush->BrushType = CThredBrush::STAIR_BRUSH;
   	Brush->BrushSpecifics.staircase.m_Height = m_Height;
 	Brush->BrushSpecifics.staircase.m_Length = m_Length;
 	Brush->BrushSpecifics.staircase.m_NumberOfStairs = m_NumberOfStairs;
@@ -322,60 +322,60 @@ void CCreateStaircaseDialog::MakeBrush(CThredBrush* Brush)
 	Brush->BrushSpecifics.staircase.m_MakeRamp = m_MakeRamp;
 }
 
-void CCreateStaircaseDialog::OnOK() 
+void CCreateStaircaseDialog::OnOK()
 {
 	CString strMessage;
-    char    data[10];
-    double   val;
+	 char    data[10];
+	 double   val;
 
 	// Verify that none of the sizes are < 1
-    ((CEdit*)GetDlgItem(IDC_HEIGHT))->GetLine(0, data, 10); 
-    val = atof(data);
+	 ((CEdit*)GetDlgItem(IDC_HEIGHT))->GetLine(0, data, 10);
+	 val = atof(data);
 
-    if (val <= 0.0)
-    {
-      strMessage.Format("Height Must Be > 0");
-      AfxMessageBox(strMessage, MB_OK, 0);
+	 if (val <= 0.0)
+	 {
+		strMessage.Format("Height Must Be > 0");
+		AfxMessageBox(strMessage, MB_OK, 0);
 	  ((CEdit*)GetDlgItem(IDC_HEIGHT))->SetFocus();
 	  ((CEdit*)GetDlgItem(IDC_HEIGHT))->SetSel(0, -1, FALSE);
-      return;
-    }
+		return;
+	 }
 
-    ((CEdit*)GetDlgItem(IDC_WIDTH))->GetLine(0, data, 10); 
-    val = atof(data);
+	 ((CEdit*)GetDlgItem(IDC_WIDTH))->GetLine(0, data, 10);
+	 val = atof(data);
 
-    if (val <= 0.0)
-    {
-      strMessage.Format("Width Must Be > 0");
-      AfxMessageBox(strMessage, MB_OK, 0);
+	 if (val <= 0.0)
+	 {
+		strMessage.Format("Width Must Be > 0");
+		AfxMessageBox(strMessage, MB_OK, 0);
 	  ((CEdit*)GetDlgItem(IDC_WIDTH))->SetFocus();
 	  ((CEdit*)GetDlgItem(IDC_WIDTH))->SetSel(0, -1, FALSE);
-      return;
-    }
+		return;
+	 }
 
-    ((CEdit*)GetDlgItem(IDC_LENGTH))->GetLine(0, data, 10); 
-    val = atof(data);
+	 ((CEdit*)GetDlgItem(IDC_LENGTH))->GetLine(0, data, 10);
+	 val = atof(data);
 
-    if (val <= 0.0)
-    {
-      strMessage.Format("Length Must Be > 0");
-      AfxMessageBox(strMessage, MB_OK, 0);
+	 if (val <= 0.0)
+	 {
+		strMessage.Format("Length Must Be > 0");
+		AfxMessageBox(strMessage, MB_OK, 0);
 	  ((CEdit*)GetDlgItem(IDC_LENGTH))->SetFocus();
 	  ((CEdit*)GetDlgItem(IDC_LENGTH))->SetSel(0, -1, FALSE);
-      return;
-    }
+		return;
+	 }
 
-    ((CEdit*)GetDlgItem(IDC_NUMBEROFSTAIRS))->GetLine(0, data, 10); 
-    val = atof(data);
+	 ((CEdit*)GetDlgItem(IDC_NUMBEROFSTAIRS))->GetLine(0, data, 10);
+	 val = atof(data);
 
-    if (val <= 0.0)
-    {
-      strMessage.Format("Number Of Stairs Must Be > 0");
-      AfxMessageBox(strMessage, MB_OK, 0);
+	 if (val <= 0.0)
+	 {
+		strMessage.Format("Number Of Stairs Must Be > 0");
+		AfxMessageBox(strMessage, MB_OK, 0);
 	  ((CEdit*)GetDlgItem(IDC_NUMBEROFSTAIRS))->SetFocus();
 	  ((CEdit*)GetDlgItem(IDC_NUMBEROFSTAIRS))->SetSel(0, -1, FALSE);
-      return;
-    }
-	
+		return;
+	 }
+
 	CDialog::OnOK();
 }

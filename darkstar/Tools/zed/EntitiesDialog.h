@@ -22,7 +22,7 @@ public:
 	int EditEntity(CEntityArray& Entities, int CurrentEntity, CTHREDDoc* Doc);
 	CEntitiesDialog(CWnd* pParent = NULL);   // standard constructor
 
-    double  min_intensity;
+	 double  min_intensity;
 
 // Dialog Data
 	//{{AFX_DATA(CEntitiesDialog)

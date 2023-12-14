@@ -1,48 +1,48 @@
-//±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
-//±±   
-//±±  $Workfile:   LSTest.cpp  $
-//±±  $Version$
-//±±  $Revision:   1.00  $
-//±±    
-//±±  DESCRIPTION:
-//±±        Program to exercise the LandScape library
-//±±        
-//±±  (c) Copyright 1996, Dynamix Inc.   All rights reserved.
-//±± 
-//±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+//ï¿½ï¿½
+//ï¿½ï¿½  $Workfile:   LSTest.cpp  $
+//ï¿½ï¿½  $Version$
+//ï¿½ï¿½  $Revision:   1.00  $
+//ï¿½ï¿½
+//ï¿½ï¿½  DESCRIPTION:
+//ï¿½ï¿½        Program to exercise the LandScape library
+//ï¿½ï¿½
+//ï¿½ï¿½  (c) Copyright 1996, Dynamix Inc.   All rights reserved.
+//ï¿½ï¿½
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
 #include "LSEditor.h"
 #include "simterrain.h"
 
-//±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
 int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance,	LPSTR lpszCmdLine, int nCmdShow )
 {
-   hPrevInstance;
-   lpszCmdLine;
-   nCmdShow;
+	hPrevInstance;
+	lpszCmdLine;
+	nCmdShow;
 
 	MSG   msg;
-   bool  notify;
+	bool  notify;
 
 	GWWindow::setHInstance(hInstance);
-   LandScape *pLS = new LandScape(256);
-   LSEditor *pLSE = new LSEditor();
-   pLSE->create( NULL, NULL, pLS, true );
+	LandScape *pLS = new LandScape(256);
+	LSEditor *pLSE = new LSEditor();
+	pLSE->create( NULL, NULL, pLS, true );
 
 	while(1)
-   {
-      GetMessage(&msg, NULL, 0, 0);
-      if( msg.message == WM_QUIT ) return (0);
+	{
+		GetMessage(&msg, NULL, 0, 0);
+		if( msg.message == WM_QUIT ) return (0);
 
-      // Dialog boxes need to have their messages translated differently.
-      GWWindow* win = GWMap::getWindow(msg.hwnd);
-      if (win && dynamic_cast<GWDialog*>(win))
-         if (IsDialogMessage(msg.hwnd,&msg))
-            continue;
+		// Dialog boxes need to have their messages translated differently.
+		GWWindow* win = GWMap::getWindow(msg.hwnd);
+		if (win && dynamic_cast<GWDialog*>(win))
+			if (IsDialogMessage(msg.hwnd,&msg))
+				continue;
 
-      TranslateMessage(&msg);
-      DispatchMessage(&msg);
-   }
+		TranslateMessage(&msg);
+		DispatchMessage(&msg);
+	}
 }
 

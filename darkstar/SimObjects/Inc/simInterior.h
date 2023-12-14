@@ -41,99 +41,99 @@ class SimTimerEvent;
 class SimInterior: public SimContainer
 {
 	typedef SimContainer Parent;
-   friend class InteriorCollideable;
-   friend class MissionLighting;
-      
-   static const int sm_fileVersion;
+	friend class InteriorCollideable;
+	friend class MissionLighting;
+
+	static const int sm_fileVersion;
 
   protected:
-   enum NetMaskFlags {
-      FileNameMask      = 1 << 0,
-      TransformMask     = 1 << 1,
-      InteriorStateMask = 1 << 2,
-      InitMask          = 1 << 31
-   };
+	enum NetMaskFlags {
+		FileNameMask      = 1 << 0,
+		TransformMask     = 1 << 1,
+		InteriorStateMask = 1 << 2,
+		InitMask          = 1 << 31
+	};
 
 	class RenderImage: public SimRenderImage {
 	  public:
-      SimInterior* pSimInterior;    // We need to send link messages to the interior
-      
+		SimInterior* pSimInterior;    // We need to send link messages to the interior
+
 		ITRRender    rend;
 		ITRInstance* instance;
 		TMat3F       transform;
 		TMat3F       inverseTransform;
 
-      void render( TSRenderContext &rc );
+		void render( TSRenderContext &rc );
 	};
-   friend class RenderImage;
+	friend class RenderImage;
 
-   
-   //-------------------------------------- Persistent Data members
-   //
-   const char*    m_pFilename;
 
-   //-------------------------------------- Transient Data members
-   //
-   UInt32               m_currentState;
-   UInt32               m_currentLightState;
-   
-   RenderImage          renderImage;
-   SimCollisionItrImage collisionImage;
+	//-------------------------------------- Persistent Data members
+	//
+	const char*    m_pFilename;
 
-   // For state-lights
-   Vector<int> animatingLights;
+	//-------------------------------------- Transient Data members
+	//
+	UInt32               m_currentState;
+	UInt32               m_currentLightState;
+
+	RenderImage          renderImage;
+	SimCollisionItrImage collisionImage;
+
+	// For state-lights
+	Vector<int> animatingLights;
 
 	//
 	bool setFilename(const char* files);
-   void unloadResources();
+	void unloadResources();
 
 	void  updateBoundingBox();
 
-   bool onAdd();
-   void inspectRead(Inspect*);
-   void inspectWrite(Inspect*);
+	bool onAdd();
+	void inspectRead(Inspect*);
+	void inspectWrite(Inspect*);
 
-   bool onSimTimerEvent(const SimTimerEvent* event);
-   bool onSimObjectTransformEvent(const SimObjectTransformEvent *);
+	bool onSimTimerEvent(const SimTimerEvent* event);
+	bool onSimObjectTransformEvent(const SimObjectTransformEvent *);
 
 	bool onSimRenderQueryImage(SimRenderQueryImage* query);
 	bool onSimCollisionImageQuery(SimCollisionImageQuery* query);
-   bool onSimObjectTransformQuery(SimObjectTransformQuery *query);
-   bool missionLitName();
+	bool onSimObjectTransformQuery(SimObjectTransformQuery *query);
+	bool missionLitName();
 
   public:
 	SimInterior();
 	~SimInterior();
 
 	bool loadShape(const char *fileName);
-   bool processArguments(int argc, const char **argv);
+	bool processArguments(int argc, const char **argv);
 
-   void getBaseFilename( String & str );
-   const char * getFilename() { return( m_pFilename ); }
+	void getBaseFilename( String & str );
+	const char * getFilename() { return( m_pFilename ); }
 	const TMat3F& getTransform()    const { return renderImage.transform; }
 	const TMat3F& getInvTransform() const { return renderImage.inverseTransform; }
 	ITRInstance*  getInstance()     const { return renderImage.instance; }
 
-   int  getLightId(const char* in_pLightName);
-   bool animateLight(const int   in_lightId,
-                     const Int32 in_loopCount);
-   bool deanimateLight(const int     in_lightId);
-   bool resetLight(const int     in_lightId);
-   
+	int  getLightId(const char* in_pLightName);
+	bool animateLight(const int   in_lightId,
+							const Int32 in_loopCount);
+	bool deanimateLight(const int     in_lightId);
+	bool resetLight(const int     in_lightId);
+
 	void set(const TMat3F& mat, bool force = false);
 	void set(const EulerF&,const Point3F&);
-   bool setState(const UInt32 in_state);
-   bool setLightState(const UInt32 in_lightState);
+	bool setState(const UInt32 in_state);
+	bool setLightState(const UInt32 in_lightState);
 
 	bool processEvent(const SimEvent*);
 	bool processQuery(SimQuery*);
 
-   DWORD packUpdate(Net::GhostManager *gm, DWORD mask, BitStream *stream);
-   void  unpackUpdate(Net::GhostManager *gm, BitStream *stream);
-   static void initPersistFields();
+	DWORD packUpdate(Net::GhostManager *gm, DWORD mask, BitStream *stream);
+	void  unpackUpdate(Net::GhostManager *gm, BitStream *stream);
+	static void initPersistFields();
 	Persistent::Base::Error read(StreamIO &, int version, int user);
-	Persistent::Base::Error write(StreamIO &, int version, int user); 
-   int version();
+	Persistent::Base::Error write(StreamIO &, int version, int user);
+	int version();
 	DECLARE_PERSISTENT(SimInterior);
 };
 

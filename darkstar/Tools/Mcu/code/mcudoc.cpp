@@ -28,13 +28,13 @@ END_MESSAGE_MAP()
 
 CMcuDoc::CMcuDoc()
 {
-   pDL = new DetailList();
-   pDL->fpDoc = this;
+	pDL = new DetailList();
+	pDL->fpDoc = this;
 }
 
 CMcuDoc::~CMcuDoc()
 {
-   delete pDL;
+	delete pDL;
 }
 
 BOOL CMcuDoc::OnNewDocument()
@@ -50,9 +50,9 @@ BOOL CMcuDoc::OnNewDocument()
 
 void CMcuDoc::Build()
 {
- 	if( !IsModified() || 
+ 	if( !IsModified() ||
  	    DoFileSave() )
-   pDL->BuildShape();
+	pDL->BuildShape();
 }
 
 /////////////////////////////////////////////////////////////////////////////
@@ -67,24 +67,24 @@ void CMcuDoc::Serialize(CArchive& ar)
 		}
 	else
 		{
-      FileRStream ist( (HANDLE)(ar.GetFile()->m_hFile) );
+		FileRStream ist( (HANDLE)(ar.GetFile()->m_hFile) );
 		if( ist.getStatus() == STRM_OK )
 			{
 			ClassHeader ch;
 			if( ClassItem::peekItem(ist, &ch) )
 				{
 				if( ch.type != CLS_DetailList &&
-                ch.type != CLS_DetailListOld )
+					 ch.type != CLS_DetailListOld )
 					MessageBox( NULL, "Not a DetailList", "Error!", MB_OK|MB_ICONERROR );
 				else
 					{
-					delete pDL; 
+					delete pDL;
 					pDL = (DetailList*)ClassItem::loadItem( ist );
 					pDL->fpDoc = this;
 					}
 				}
 			}
-      }
+		}
 }
 
 /////////////////////////////////////////////////////////////////////////////

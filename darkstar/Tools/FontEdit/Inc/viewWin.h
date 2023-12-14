@@ -16,12 +16,12 @@ class FontViewWindow : public GWCanvas
 	int                 selectedIndex;
 	int                 columns, rows, viewVerticalSize;
 	int                 vScrollbarMax, vScrollbarPos, vScrollbarPage;
-	GFXFontEdit        *fontEdit;    
-    FontEditMainWindow *parent;
-		
+	GFXFontEdit        *fontEdit;
+	 FontEditMainWindow *parent;
+
   public:
-    FontViewWindow(FontEditMainWindow *p);
-    ~FontViewWindow();
+	 FontViewWindow(FontEditMainWindow *p);
+	 ~FontViewWindow();
 
 	bool create(Point2I pos, Point2I size);
 	void setPalette(GFXPalette *p) { getSurface()->setPalette(p, false); }
@@ -29,9 +29,9 @@ class FontViewWindow : public GWCanvas
 	void setSelectedIndex(int newSelectedIndex);
 	void move(int x, int y, int w, int h);
 	void setFont(GFXFontEdit *f);
-	
+
 	void refreshVScrollbar();
-	
+
 	void render();
 	void onLButtonDown(BOOL, int x, int y, UINT);
 	void onVScroll(HWND, UINT code, int pos);

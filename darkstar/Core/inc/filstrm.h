@@ -35,18 +35,18 @@
 
 class DLLAPI FileRWStream: public StreamIO
 {
-   mutable HANDLE hFile;   // Current file handle
+	mutable HANDLE hFile;   // Current file handle
 	Bool		isMine;        // Did I open this file ?
-   bool assertIsv;
+	bool assertIsv;
 	// Methods:
 
-   Bool setStatus();
+	Bool setStatus();
 
 public:
 
-   FileRWStream(bool assertIfInvalid = true);
-   FileRWStream(HANDLE in_hFile, bool assertIfInvalid = true);
-   FileRWStream(const char* in_filename, bool assertIfInvalid = true);
+	FileRWStream(bool assertIfInvalid = true);
+	FileRWStream(HANDLE in_hFile, bool assertIfInvalid = true);
+	FileRWStream(const char* in_filename, bool assertIfInvalid = true);
 
 	Bool 	open(const char* in_filename, bool readOnly=FALSE);
 	void 	close();
@@ -56,11 +56,11 @@ public:
 
 	// Virtual methods:
 
-   ~FileRWStream();
+	~FileRWStream();
 	Int32  getPosition() const;
 	Bool   setPosition(Int32 pos);
 	Int32	 getCapabilities(StreamCap) const;
-   Bool   flush();
+	Bool   flush();
 
 	using StreamIO::write;
 	using StreamIO::read;
@@ -71,7 +71,7 @@ public:
 };
 
 
-inline HANDLE 
+inline HANDLE
 FileRWStream::getHandle() const
 {
 	return hFile;
@@ -84,23 +84,23 @@ FileRWStream::getHandle() const
 
 class DLLAPI FileRStream: public StreamIO
 {
-   UInt8    buffer[STRM_BUFFER_SIZE];
-   Int32    buffHead;
-   Int32    buffTail;
-   Int32    buffPos;
-   mutable HANDLE   hFile;    // Current file.
+	UInt8    buffer[STRM_BUFFER_SIZE];
+	Int32    buffHead;
+	Int32    buffTail;
+	Int32    buffPos;
+	mutable HANDLE   hFile;    // Current file.
 	Bool		isMine;			   // Did I open this file ?
 
 	// Methods:
 
-   Bool fillCache(int in_newHead);
-   Bool setStatus();
+	Bool fillCache(int in_newHead);
+	Bool setStatus();
 
 public:
 
-   FileRStream();
-   FileRStream(HANDLE in_hFile);
-   FileRStream(const char* in_filename);
+	FileRStream();
+	FileRStream(HANDLE in_hFile);
+	FileRStream(const char* in_filename);
 
 	Bool 	open(const char* in_filename);
 	void 	close();
@@ -110,11 +110,11 @@ public:
 
 	// Virtual methods:
 
-   ~FileRStream();
+	~FileRStream();
 	Int32  getPosition() const;
 	Bool   setPosition(Int32 pos);
 	Int32		getCapabilities(StreamCap) const;
-   Bool   flush();
+	Bool   flush();
 
 	using StreamIO::write;
 	using StreamIO::read;
@@ -125,7 +125,7 @@ public:
 };
 
 
-inline HANDLE 
+inline HANDLE
 FileRStream::getHandle() const
 {
 	return hFile;
@@ -140,20 +140,20 @@ FileRStream::getHandle() const
 
 class DLLAPI FileWStream : public StreamIO
 {
-   mutable HANDLE hFile;   // Current file.
+	mutable HANDLE hFile;   // Current file.
 	Bool		isMine;			// Did I open this file ?
-   char     strm_buf;
+	char     strm_buf;
 
 	// Methods:
 
-   Bool setStatus();
-   bool assertIsv;
+	Bool setStatus();
+	bool assertIsv;
 
 public:
 
-   FileWStream(bool assertIfInvalid = true);
-   FileWStream(HANDLE in_hFile, bool assertIfInvalid = true);
-   FileWStream(const char* in_filename, bool assertIfInvalid = true);
+	FileWStream(bool assertIfInvalid = true);
+	FileWStream(HANDLE in_hFile, bool assertIfInvalid = true);
+	FileWStream(const char* in_filename, bool assertIfInvalid = true);
 
 	Bool 	open(const char* in_filename);
 	void 	close();
@@ -163,11 +163,11 @@ public:
 
 	// Virtual methods:
 
-   ~FileWStream();
+	~FileWStream();
 	Int32  getPosition() const;
 	Bool   setPosition(Int32 pos);
 	Int32		getCapabilities(StreamCap) const;
-   Bool   flush();
+	Bool   flush();
 
 	using StreamIO::write;
 	using StreamIO::read;
@@ -178,7 +178,7 @@ public:
 };
 
 
-inline HANDLE 
+inline HANDLE
 FileWStream::getHandle() const
 {
 	return hFile;

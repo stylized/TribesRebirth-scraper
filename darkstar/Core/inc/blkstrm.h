@@ -1,5 +1,5 @@
 //================================================================
-//   
+//
 //	$Workfile:   blkstrm.h  $
 //	$Version$
 //	$Revision:   1.2  $
@@ -70,7 +70,7 @@ public:
 	virtual Bool  setPosition(Int32);
 	virtual Bool  flush();
 
-   virtual void* lock();
+	virtual void* lock();
 
 	// close the stream and reposition where we originally opened it
 	void undoOpen();
@@ -87,10 +87,10 @@ public:
 
 inline Int32 BlockStream::alignSize(Int32 size, Bool alignDword) const
 {
-   if ( alignDword )
-	   return ( (size + 3) & (~3) );    //DWORD Align
-   else
-	   return ( (size + 1) & (~1) );    //WORD Align
+	if ( alignDword )
+		return ( (size + 3) & (~3) );    //DWORD Align
+	else
+		return ( (size + 1) & (~1) );    //WORD Align
 }
 
 
@@ -102,16 +102,16 @@ inline Int32 BlockStream::getID() const
 
 inline Int32 BlockStream::getDataSize() const
 {
-   return ( header.size & ~ALIGN_DWORD);
+	return ( header.size & ~ALIGN_DWORD);
 }
 
 
 inline Int32 BlockStream::getBlockSize() const
 {
-   if ( header.size & ALIGN_DWORD )
-	   return ( alignSize(getDataSize(), true) + sizeof(Header) );    //DWORD Align
-   else
-	   return ( alignSize(getDataSize(), false)+ sizeof(Header) );    //WORD Align
+	if ( header.size & ALIGN_DWORD )
+		return ( alignSize(getDataSize(), true) + sizeof(Header) );    //DWORD Align
+	else
+		return ( alignSize(getDataSize(), false)+ sizeof(Header) );    //WORD Align
 }
 
 

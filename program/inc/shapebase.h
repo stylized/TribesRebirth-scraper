@@ -326,11 +326,11 @@ public:
 
 	float getDamageLevel() override
 	{
-	   float returnVal = (damageLevel / data->maxDamage);
-	   if(returnVal > 1)
-	      returnVal = 1;
-	   if(returnVal < 0)
-	      returnVal = 0;
+		float returnVal = (damageLevel / data->maxDamage);
+		if(returnVal > 1)
+			returnVal = 1;
+		if(returnVal < 0)
+			returnVal = 0;
 		return returnVal;
 	}
 	float getEnergyLevel() override;

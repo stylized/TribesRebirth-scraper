@@ -1,11 +1,11 @@
 //========================================================================
-//   
+//
 // $Workfile:$
 // $Version$
 // $Revision:$
-//   
+//
 // DESCRIPTION:   GFX Font Class Member Functions
-//   
+//
 // (c) Copyright 1995, Dynamix Inc.   All rights reserved.
 //
 //========================================================================
@@ -39,8 +39,8 @@ struct Header
 //the old reader.
 #define GFXFONT_VERSION 0x00000000
 
-static inline UInt8 max_UInt8(UInt8 v0, UInt8 v1) 
-{ 
+static inline UInt8 max_UInt8(UInt8 v0, UInt8 v1)
+{
 	if (v0 > v1) return(v0);
 	else         return(v1);
 }
@@ -66,9 +66,9 @@ GFXFont::GFXFont( void )
 
 GFXFont::~GFXFont()                    // deletes this font
 {
-	if (charTable)       
+	if (charTable)
 		delete [] charTable;
-	if (charTableLookup) 
+	if (charTableLookup)
 		delete [] charTableLookup;
 	if (missing)
 		delete missing;
@@ -92,7 +92,7 @@ void GFXFont::dump()
 //   Gets character information and bitmap for ASCII code denoted by
 //   the index parameter.
 //
-//   This function should be used for getting character specifiec 
+//   This function should be used for getting character specifiec
 //   information, and/or the bitmap assiciated with a character.
 //
 // Arguments:
@@ -110,13 +110,13 @@ void GFXFont::getCharInfo(int index, const GFXBitmap **bmp, RectI *in_subRegion,
 
 	// Lookup char info and create a sub-bitmap for drawing this font
 	int lookupTableIndex;
-   if (fi.flags & FONT_LOWERCAPS) lookupTableIndex = toupper(char(index)) - charTableLookupOffset;
-   else lookupTableIndex = index - charTableLookupOffset;
+	if (fi.flags & FONT_LOWERCAPS) lookupTableIndex = toupper(char(index)) - charTableLookupOffset;
+	else lookupTableIndex = index - charTableLookupOffset;
 	int charTableIndex;
 
-	if ((lookupTableIndex < 0) || 
-	    (lookupTableIndex > charTableLookupSize) ||
-        ((charTableIndex = charTableLookup[lookupTableIndex]) == -1))
+	if ((lookupTableIndex < 0) ||
+		 (lookupTableIndex > charTableLookupSize) ||
+		  ((charTableIndex = charTableLookup[lookupTableIndex]) == -1))
 	{
 		// The requested index is not in the character set, create a
 		// "missing" bitmap (pink box) and return that instead.
@@ -135,7 +135,7 @@ void GFXFont::getCharInfo(int index, const GFXBitmap **bmp, RectI *in_subRegion,
 			{
 				delete missing;
 				missing = GFXBitmap::create(missingInfo.width, missingInfo.height);
-				memset(missing->pBits, 253, missing->getStride()*missing->getHeight()); //fill with hot pink! 
+				memset(missing->pBits, 253, missing->getStride()*missing->getHeight()); //fill with hot pink!
 			}
 			// can't call bitmap.free(), so we have to do it manually...
 			if (bitmap.pBits && (bitmap.attribute & BMA_OWN_MEM))
@@ -155,7 +155,7 @@ void GFXFont::getCharInfo(int index, const GFXBitmap **bmp, RectI *in_subRegion,
 		}
 		if (charInfo)
 			*charInfo = &missingInfo;
-    }
+	 }
 	else
 	{
 		GFXCharInfo *cInfo = &(charTable[charTableIndex]);
@@ -166,45 +166,45 @@ void GFXFont::getCharInfo(int index, const GFXBitmap **bmp, RectI *in_subRegion,
 		if (bmp)
 		{
 			// The client wants the bitmap, cut it out of the bitmap sheet
-			*in_subRegion = RectI(cInfo->x, cInfo->y, 
-			            cInfo->x + cInfo->width - 1,
+			*in_subRegion = RectI(cInfo->x, cInfo->y,
+							cInfo->x + cInfo->width - 1,
 						cInfo->y + cInfo->height - 1);
 			GFXBitmap *bitmapSheet = *(bma.array + cInfo->bitmapNo);
 
 			//bitmap.makeSubBitmap(bitmapSheet, &bound);
 			//bitmap.attribute     |= (bitmapSheet->attribute & (BMA_TRANSPARENT | BMA_TRANSLUCENT));
 			//*bmp = &bitmap;
-         *bmp = bitmapSheet;
+			*bmp = bitmapSheet;
 		}
 	}
 }
 
 //========================================================================
-//   
+//
 // NAME  GFXFont::getStrWidth
-//   
+//
 // DESCRIPTION
 //         Returns length of string in pixels
-//       
-// ARGUMENTS 
+//
+// ARGUMENTS
 //       char *in_str   - pointer to character string
-//       
-// RETURNS 
+//
+// RETURNS
 //       Width of character string in pixels
-//       
-// NOTES 
-//       
+//
+// NOTES
+//
 //========================================================================
 
-Int32 GFXFont::getStrWidth(const void *in_string) 
+Int32 GFXFont::getStrWidth(const void *in_string)
 {
-   AssertFatal(in_string,"GFXFont::getStrWidth:  null string");
+	AssertFatal(in_string,"GFXFont::getStrWidth:  null string");
 
 	Int32  totalWidth = 0;
 	UInt32 index;
 
 	GFXCharInfo *cInfo;
-   RectI rect;
+	RectI rect;
 
 	const void *cptr = in_string;
 
@@ -240,46 +240,46 @@ Int32 GFXFont::getStrWidth(const void *in_string)
 }
 
 //========================================================================
-//   
+//
 // NAME  GFXFont::getWordWidth
-//   
+//
 // DESCRIPTION
-//         Returns length of the first word in pixels.  A word is a 
-//         token separated by space characters.   
-//       
-// ARGUMENTS 
+//         Returns length of the first word in pixels.  A word is a
+//         token separated by space characters.
+//
+// ARGUMENTS
 //       char *in_string - pointer to character string
-//       
-// RETURNS 
+//
+// RETURNS
 //       Width of first word within *in_string in pixels
-//       
-// NOTES 
-//       
+//
+// NOTES
+//
 //========================================================================
 
-Int32 GFXFont::getWordWidth(const void *in_string) 
+Int32 GFXFont::getWordWidth(const void *in_string)
 {
 	Int32  totalWidth = 0;
 	UInt32 index;
 
 	GFXCharInfo *cInfo;
-   RectI rect;
+	RectI rect;
 
 	const void *cptr = in_string;
 
-   // ignore space characters at start of string
-   if (fi.flags & FONT_UNICODE)
-   {
-      index = (UInt32)(*(WORD *)cptr);
-      while (index && iswspace(index))
-         cptr  = (const char *) (((const WORD *)cptr) + 1);  
-   }
-   else
-   {
-      index = (UInt32)(*(BYTE *)cptr);
-      while (index && isspace(index))
-         cptr = ((const char *)cptr) + 1;
-   }
+	// ignore space characters at start of string
+	if (fi.flags & FONT_UNICODE)
+	{
+		index = (UInt32)(*(WORD *)cptr);
+		while (index && iswspace(index))
+			cptr  = (const char *) (((const WORD *)cptr) + 1);
+	}
+	else
+	{
+		index = (UInt32)(*(BYTE *)cptr);
+		while (index && isspace(index))
+			cptr = ((const char *)cptr) + 1;
+	}
 
 	while (index)
 	{
@@ -296,15 +296,15 @@ Int32 GFXFont::getWordWidth(const void *in_string)
 		{
 			cptr  = (const char *) (((const WORD *)cptr) + 1);
 			index = (UInt32)(*(WORD *)cptr);
-         if (iswspace(index))
-            break;
+			if (iswspace(index))
+				break;
 		}
 		else
 		{
 			cptr = ((const char *)cptr) + 1;
 			index = (UInt32)(*(BYTE *)cptr);
-         if (isspace(index))
-            break;
+			if (isspace(index))
+				break;
 		}
 	}
 
@@ -312,26 +312,26 @@ Int32 GFXFont::getWordWidth(const void *in_string)
 }
 
 //========================================================================
-//   
+//
 // NAME  GFXFont::getStrHeight
-//   
+//
 // DESCRIPTION
 //         Returns height of string in pixels
-//       
-// ARGUMENTS 
+//
+// ARGUMENTS
 //       char *in_char  - pointer to string of characters
-//       
-// RETURNS 
+//
+// RETURNS
 //       Height of tallest character in string
-//       
-// NOTES 
+//
+// NOTES
 //       *** WARNING ***  You are more likely to use the fontHeight
 //       parameter in the GFXFontInfo structure in the font.  This
 //       contains the maximum height of the font and will ensure that
 //       words are aligned in a sentence.  This function only returns
 //       the maximum height of a character within a single string.
 //       Use with caution.
-//       
+//
 //========================================================================
 
 Int32 GFXFont::getStrHeight( const void *in_string)
@@ -340,7 +340,7 @@ Int32 GFXFont::getStrHeight( const void *in_string)
 	Int32  height;
 	UInt32 index;
 	GFXCharInfo *cInfo;
-   RectI rect;
+	RectI rect;
 
 	const void *cptr = in_string;
 
@@ -368,137 +368,137 @@ Int32 GFXFont::getStrHeight( const void *in_string)
 		}
 	}
 
-   return((maxHeight * fi.scale.y) >> 16 );
+	return((maxHeight * fi.scale.y) >> 16 );
 }
 
 //========================================================================
-//   
+//
 // NAME  GFXFont::remapColors
-//   
+//
 // DESCRIPTION
 //         Remap font's bits to current palette
-//       
-// ARGUMENTS 
+//
+// ARGUMENTS
 //       *in_pal - Pointer to palette to remap to
 //       or remapTable[256] - array of new indices
-//       
-// RETURNS 
+//
+// RETURNS
 //       Nothing
-//       
-// NOTES 
-//       This function maps the font's bits to the current palette.  It 
+//
+// NOTES
+//       This function maps the font's bits to the current palette.  It
 //       does this by finding the color in the current palette that most
 //       closely matches the font's bit color.
-//       
+//
 //========================================================================
 
 static void RemapBitmap(GFXBitmap *bmp, BYTE remapTable[256])
 {
-   BYTE  *bPtr;      // bit pointer
+	BYTE  *bPtr;      // bit pointer
 
-   bPtr = bmp->pBits;  // get pointer to bitmaps bits
+	bPtr = bmp->pBits;  // get pointer to bitmaps bits
 
-   for ( int i=0; i<bmp->imageSize; i++)
-   {
-      *bPtr = remapTable[*bPtr];
-      bPtr++;
-   }
+	for ( int i=0; i<bmp->imageSize; i++)
+	{
+		*bPtr = remapTable[*bPtr];
+		bPtr++;
+	}
 }
 
 void  GFXFont::remapColors(BYTE remapTable[256])
 {
-   int i;
-   fi.backColor = 0;
-   for(i = 0; i < bma.numBitmaps; i++)
-      RemapBitmap(bma.array[i], remapTable);
+	int i;
+	fi.backColor = 0;
+	for(i = 0; i < bma.numBitmaps; i++)
+		RemapBitmap(bma.array[i], remapTable);
 }
 
 void   GFXFont::remapColors( GFXPalette *in_pal )
 {
-   if ( in_pal )
-      fi.backColor = 0;
+	if ( in_pal )
+		fi.backColor = 0;
 }
 
 //========================================================================
-//   
+//
 // NAME  GFXFont::shadeColors
-//   
+//
 // DESCRIPTION
 //         Performs a 1-to-1 remap of the fonts bits to the specified palette
-//       
-// ARGUMENTS 
+//
+// ARGUMENTS
 //       *in_pal  - pointer to the target shade palette
-//       
-// RETURNS 
+//
+// RETURNS
 //       Nothing
-//       
-// NOTES 
+//
+// NOTES
 //       This function performs a remap of the fonts bits to the color
-//       index specified in the shade palette.  
-//       
+//       index specified in the shade palette.
+//
 //========================================================================
 
 void     GFXFont::shadeColors( GFXPalette *in_pal)
 {
-   if ( in_pal )
-      fi.backColor = 0;
+	if ( in_pal )
+		fi.backColor = 0;
 }
 
 //========================================================================
-//   
+//
 // NAME  GFXFont::setForeColor
-//   
+//
 // DESCRIPTION
 //         For mono fonts, remaps all non-background colors to new color
-//       
-// ARGUMENTS 
+//
+// ARGUMENTS
 //       *in_color  - new foreground color
-//       
-// RETURNS 
+//
+// RETURNS
 //       Nothing
-//       
-// NOTES 
+//
+// NOTES
 //       Any color that is not a background color is mapped to the
 //       new color.  non-mono fonts are not affected.
-//       
+//
 //========================================================================
 
 void GFXFont::setForeColor( Int32 in_color )
 {
-   if (fi.flags & FONT_MONO )
-   {
-      for ( int i=0; i<bma.numBitmaps; i++ )
-         SetMonoBits( bma.array[i], NULL, in_color, NULL, TRANSLATE_FOREGROUND );
-      fi.foreColor = in_color;
-   }
+	if (fi.flags & FONT_MONO )
+	{
+		for ( int i=0; i<bma.numBitmaps; i++ )
+			SetMonoBits( bma.array[i], NULL, in_color, NULL, TRANSLATE_FOREGROUND );
+		fi.foreColor = in_color;
+	}
 }
 
 //========================================================================
-//   
+//
 // NAME  GFXFont::setBackColor
-//   
+//
 // DESCRIPTION
 //       remaps background color to new color
-//       
-// ARGUMENTS 
+//
+// ARGUMENTS
 //       *in_color  - new background color
-//       
-// RETURNS 
+//
+// RETURNS
 //       Nothing
-//       
-// NOTES 
+//
+// NOTES
 //       All fonts are affected
-//       
+//
 //========================================================================
 
 void GFXFont::setBackColor( Int32 in_color )
 {
-   if (fi.flags & FONT_MONO )
-   {
-      for ( int i=0; i<bma.numBitmaps; i++ )
-         SetMonoBits( bma.array[i], fi.backColor, NULL, in_color, TRANSLATE_BACKGROUND );
-      fi.backColor = in_color;
-   }
+	if (fi.flags & FONT_MONO )
+	{
+		for ( int i=0; i<bma.numBitmaps; i++ )
+			SetMonoBits( bma.array[i], fi.backColor, NULL, in_color, TRANSLATE_BACKGROUND );
+		fi.backColor = in_color;
+	}
 }
 
 //========================================================================
@@ -510,9 +510,9 @@ Persistent::Base::Error GFXFont::read(StreamIO &stream, int, int)
 		return(ReadError);
 
 	// Read the char lookup table characteristics
-	if (!stream.read((DWORD)sizeof(Int16), (BYTE *)&charTableLookupSize))   
+	if (!stream.read((DWORD)sizeof(Int16), (BYTE *)&charTableLookupSize))
 		return(ReadError);
-	if (!stream.read((DWORD)sizeof(Int16), (BYTE *)&charTableLookupOffset)) 
+	if (!stream.read((DWORD)sizeof(Int16), (BYTE *)&charTableLookupOffset))
 		return(ReadError);
 
 	// Allocate and then read the char lookup table
@@ -520,7 +520,7 @@ Persistent::Base::Error GFXFont::read(StreamIO &stream, int, int)
 	if (!charTableLookup)
 		return(ReadError);
 	if (!stream.read((DWORD)charTableLookupSize*sizeof(Int16),
-	                 (BYTE *)charTableLookup))
+						  (BYTE *)charTableLookup))
 		return(ReadError);
 
 	// Allocate and then read the char info table
@@ -533,7 +533,7 @@ Persistent::Base::Error GFXFont::read(StreamIO &stream, int, int)
 	}
 
 	if (!stream.read(fi.numChars*sizeof(GFXCharInfo),
-	                 (BYTE *)charTable))
+						  (BYTE *)charTable))
 	{
 		delete [] charTableLookup;
 		charTableLookup = NULL;
@@ -566,33 +566,33 @@ Persistent::Base::Error GFXFont::read(StreamIO &stream, int, int)
 }
 
 //========================================================================
-//   
+//
 // NAME  GFXFont::load
 //
-// DESCRIPTION    
+// DESCRIPTION
 //       loads a font from a file
-//       
-// ARGUMENTS 
+//
+// ARGUMENTS
 //       char *in_name - Filename of font to be loaded.
-//       
-// RETURNS 
+//
+// RETURNS
 //       If successful, a pointer to the font object.  Otherwise, NULL
-//       
-// NOTES 
-//       This is a static function so that you can attempt to load the 
+//
+// NOTES
+//       This is a static function so that you can attempt to load the
 //       font before you actually instantiate a class object.
-//       
+//
 //========================================================================
 
 GFXFont* GFXFont::load(const char *in_name)
 {
 	HANDLE fileHandle = CreateFile(in_name,
-                                   GENERIC_READ,
-                                   FILE_SHARE_READ,
-                                   NULL,
-                                   OPEN_EXISTING,
-                                   FILE_ATTRIBUTE_NORMAL,
-                                   NULL);
+											  GENERIC_READ,
+											  FILE_SHARE_READ,
+											  NULL,
+											  OPEN_EXISTING,
+											  FILE_ATTRIBUTE_NORMAL,
+											  NULL);
 	if ( fileHandle == INVALID_HANDLE_VALUE )
 	{
 		AssertWarn(0, avar("GFXFont::load: Unable to load font %s, CreateFile for reading failed.", in_name));
@@ -607,22 +607,22 @@ GFXFont* GFXFont::load(const char *in_name)
 }
 
 //========================================================================
-//   
+//
 // NAME  GFXFont::load
 //
-// DESCRIPTION    
+// DESCRIPTION
 //       loads a font from a stream
-//       
-// ARGUMENTS 
+//
+// ARGUMENTS
 //       char *in_stream   - StreamIO stream to load
-//       
-// RETURNS 
+//
+// RETURNS
 //       If successful, a pointer to the font object.  Otherwise, NULL
-//       
-// NOTES 
-//       This is a static function so that you can attempt to load the 
+//
+// NOTES
+//       This is a static function so that you can attempt to load the
 //       font before you actually instantiate a class object.
-//       
+//
 //========================================================================
 
 GFXFont* GFXFont::load(StreamIO *in_stream)
@@ -641,75 +641,75 @@ GFXFont* GFXFont::load(StreamIO *in_stream)
 }
 
 //========================================================================
-//   
+//
 // NAME  GFXFont::read
 //
-// DESCRIPTION    
+// DESCRIPTION
 //       reads a font from a file
-//       
-// ARGUMENTS 
+//
+// ARGUMENTS
 //       char *in_name - Filename of font to be loaded.
-//       
-// RETURNS 
+//
+// RETURNS
 //       TRUE if successful, otherwise FALSE
-//       
-// NOTES 
-//       
+//
+// NOTES
+//
 //========================================================================
 
 // generic read(char *) is no longer supported, Base::load() should
-// be used instead.  
+// be used instead.
 
 #if 0
 Bool GFXFont::read( const char *in_name )
 {
-   Bool           success;
-   HANDLE         fileHandle;    // handle of opened file
+	Bool           success;
+	HANDLE         fileHandle;    // handle of opened file
 
-   fileHandle = CreateFile(in_name,
-                           GENERIC_READ,
-                           FILE_SHARE_READ,
-                           NULL,
-                           OPEN_EXISTING,
-                           FILE_ATTRIBUTE_NORMAL,
-                           NULL
-                           );
-   if ( fileHandle == INVALID_HANDLE_VALUE )
-   {
-      AssertWarn(0, avar("GFXFont::load: Unable to load font %s, CreateFile for reading failed.", in_name));
-      return FALSE;
-   }
+	fileHandle = CreateFile(in_name,
+									GENERIC_READ,
+									FILE_SHARE_READ,
+									NULL,
+									OPEN_EXISTING,
+									FILE_ATTRIBUTE_NORMAL,
+									NULL
+									);
+	if ( fileHandle == INVALID_HANDLE_VALUE )
+	{
+		AssertWarn(0, avar("GFXFont::load: Unable to load font %s, CreateFile for reading failed.", in_name));
+		return FALSE;
+	}
 
-   FileRStream frs(fileHandle);
-   success = read( &frs );
-   frs.close();
-   CloseHandle( fileHandle );
+	FileRStream frs(fileHandle);
+	success = read( &frs );
+	frs.close();
+	CloseHandle( fileHandle );
 
-   if ( success )
-      return TRUE;
-   else
-   {
-      AssertWarn(0, avar("GFXFont::load: Unable to load font %s, StreamIO for reading failed.", in_name));
-      return FALSE;
-   }
+	if ( success )
+		return TRUE;
+	else
+	{
+		AssertWarn(0, avar("GFXFont::load: Unable to load font %s, StreamIO for reading failed.", in_name));
+		return FALSE;
+	}
 }
 #endif
 
 //========================================================================
-//   
+//
 // NAME  GFXFont::read
 //
-// DESCRIPTION    
+// DESCRIPTION
 //       reads a font from a file stream
-//       
-// ARGUMENTS 
+//
+// ARGUMENTS
 //       in_stream - file stream to open RIFF font file
-//       
-// RETURNS 
+//
+// RETURNS
 //       TRUE if successful, otherwise FALSE
-//       
-// NOTES 
-//       
+//
+// NOTES
+//
 //========================================================================
 #if 0
 Bool GFXFont::read( StreamIO *in_stream )
@@ -730,87 +730,87 @@ Persistent::Base::Error GFXFont::write(StreamIO &stream, int, int)
 	stream.write((DWORD)sizeof(Int16), (BYTE *)&charTableLookupOffset);
 
 	// Write the char lookup table data
-	stream.write((DWORD)charTableLookupSize*sizeof(Int16), 
-	                 (BYTE *)charTableLookup);
+	stream.write((DWORD)charTableLookupSize*sizeof(Int16),
+						  (BYTE *)charTableLookup);
 
 	// Write the char info table data
 	stream.write((DWORD)fi.numChars*sizeof(GFXCharInfo),
-	              (BYTE *)charTable);
+					  (BYTE *)charTable);
 
 	// Write the bitmap array
-	bma.write(&stream, NULL); 
+	bma.write(&stream, NULL);
 
 	// Write (conditionally) the palette
 	if (pPal)
 	{
 		stream.write((DWORD)true);      // palette is attached
-		pPal->write(&stream);  
+		pPal->write(&stream);
 	}
 	else
 		stream.write((DWORD)false);     // palette is NOT attached
-   
+
 	return(Ok);
 }
 
-int 
+int
 GFXFont::version()
 {
-   return (2);
+	return (2);
 }
 
 
 //========================================================================
-//   
+//
 // NAME  GFXFont::write
 //
-// DESCRIPTION    
+// DESCRIPTION
 //       writes a font to a file
-//       
-// ARGUMENTS 
+//
+// ARGUMENTS
 //       char *in_name - Filename of font to be saved.
-//       
-// RETURNS 
+//
+// RETURNS
 //       TRUE if successful
-//       
-// NOTES 
-//       
+//
+// NOTES
+//
 //========================================================================
 
 Bool GFXFont::write( const char *in_name )
 {
-   FileWStream fws;
-   if (fws.open(in_name) == false) {
-      AssertWarn(0, avar("GFXFont::write: Unable to write font %s, CreateFile for writing failed.", in_name));
-      return false;
-   }
+	FileWStream fws;
+	if (fws.open(in_name) == false) {
+		AssertWarn(0, avar("GFXFont::write: Unable to write font %s, CreateFile for writing failed.", in_name));
+		return false;
+	}
 
-   Bool result = write(&fws);
-   fws.close();
+	Bool result = write(&fws);
+	fws.close();
 
-   if ( result )
-      return TRUE;
-   else
-   {
-      AssertWarn(0, avar("GFXFont::write: Unable to write font %s, StreamIO for writing failed.", in_name));
-      return FALSE;
-   }
+	if ( result )
+		return TRUE;
+	else
+	{
+		AssertWarn(0, avar("GFXFont::write: Unable to write font %s, StreamIO for writing failed.", in_name));
+		return FALSE;
+	}
 }
 
 //========================================================================
-//   
+//
 // NAME  GFXFont::write
 //
-// DESCRIPTION    
+// DESCRIPTION
 //       writes a font to a file stream
-//       
-// ARGUMENTS 
+//
+// ARGUMENTS
 //       in_stream - file stream to open RIFF font file
-//       
-// RETURNS 
+//
+// RETURNS
 //       TRUE if successful, otherwise FALSE
-//       
-// NOTES 
-//       
+//
+// NOTES
+//
 //========================================================================
 
 Bool GFXFont::write( StreamIO *in_stream )
@@ -819,19 +819,19 @@ Bool GFXFont::write( StreamIO *in_stream )
 }
 
 //========================================================================
-//   
+//
 // NAME  GFXFont::getSaveSize
 //
-// DESCRIPTION    
+// DESCRIPTION
 //       Gets a block image size for a font
-//       
-// ARGUMENTS 
-//       
-// RETURNS 
+//
+// ARGUMENTS
+//
+// RETURNS
 //       size of PFNT block, otherwise NULL
-//       
-// NOTES 
-//       
+//
+// NOTES
+//
 //========================================================================
 
 DWORD GFXFont::getSaveSize( void )
@@ -863,93 +863,93 @@ DWORD GFXFont::getSaveSize( void )
 	return(size);
 }
 
-//±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
-//±
-//± NAME
-//±   SetMonoBits( pBitmap, oldBackColor, newForeColor, newBackColor, flags)
-//±   
-//± DESCRIPTION
-//±   This function translates foreground and background colors in a mono
-//±   font to their new values.  Any color that is not a background color
-//±   is considered to be a foreground color and is converted.
-//±   
-//±   flags are either TRANSLATE_FOREGROUND or TRANSLATE_BACKGROUND
-//±   
-//±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+//ï¿½
+//ï¿½ NAME
+//ï¿½   SetMonoBits( pBitmap, oldBackColor, newForeColor, newBackColor, flags)
+//ï¿½
+//ï¿½ DESCRIPTION
+//ï¿½   This function translates foreground and background colors in a mono
+//ï¿½   font to their new values.  Any color that is not a background color
+//ï¿½   is considered to be a foreground color and is converted.
+//ï¿½
+//ï¿½   flags are either TRANSLATE_FOREGROUND or TRANSLATE_BACKGROUND
+//ï¿½
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
 void SetMonoBits( GFXBitmap *pBitmap, UInt32 obgc, UInt32 nfgc, UInt32 nbgc, Int32 flags )
 {
-   BYTE  *bPtr;      // bit pointer
+	BYTE  *bPtr;      // bit pointer
 
-   bPtr = pBitmap->pBits;  // get pointer to bitmaps bits
+	bPtr = pBitmap->pBits;  // get pointer to bitmaps bits
 
-   for ( int i=0; i<pBitmap->imageSize; i++)
-   {
-      if ( (flags&TRANSLATE_BACKGROUND) && (UInt32(*bPtr) == obgc) ) // if color is old background color, set to new color
-         *bPtr = (BYTE) nbgc;
-      else if ( (flags&TRANSLATE_FOREGROUND) && (UInt32(*bPtr) != obgc) )
-         *bPtr = (BYTE) nfgc;     // else set it to new foreground color
-      bPtr++;
-   }
+	for ( int i=0; i<pBitmap->imageSize; i++)
+	{
+		if ( (flags&TRANSLATE_BACKGROUND) && (UInt32(*bPtr) == obgc) ) // if color is old background color, set to new color
+			*bPtr = (BYTE) nbgc;
+		else if ( (flags&TRANSLATE_FOREGROUND) && (UInt32(*bPtr) != obgc) )
+			*bPtr = (BYTE) nfgc;     // else set it to new foreground color
+		bPtr++;
+	}
 }
 
 //========================================================================
-//   
+//
 // NAME  GFXFont::wrapStr
 //
 // DESCRIPTION
 //       modifies *str so that it will word wrap within the
 //       specified width.  Carriage returns are removed
 //       and replaced with spaces or spaces are removed and
-//       replaced by carriage returns.    
-//       
-// ARGUMENTS 
+//       replaced by carriage returns.
+//
+// ARGUMENTS
 //       str   - String to be modified
 //       width - wrapping width in pixels
-// RETURNS 
-//       
-// NOTES 
+// RETURNS
+//
+// NOTES
 //       Tabs are not supported.
-//       
+//
 //========================================================================
 void GFXFont::wrapStr(char *str, Int32 width)
 {
-   Int32 spaceLen; // length of a space character
-   Int32 lineLen;  // length of current line
-   Int32 wordLen;  // length of current word
-   char *lastSpace;
-      
-   spaceLen = getWidth(' ') + getSpacing();
+	Int32 spaceLen; // length of a space character
+	Int32 lineLen;  // length of current line
+	Int32 wordLen;  // length of current word
+	char *lastSpace;
 
-   lineLen = 0;
-   lastSpace = NULL;
-   while (*str)
-   {
-      // convert spaces
-      if (isspace(*str))
-      {
-         lineLen += spaceLen;
-         *str = ' ';
-         lastSpace = str;
-         str++;
-      }
-      else 
-      {
-         wordLen = getWordWidth((void *)str);
-         if ((lineLen + wordLen) > width)
-         {
-            if (lastSpace)
-            {
-               *lastSpace = '\n';
-               lastSpace = NULL;
-               lineLen = 0;
-            }  
-         }
-         lineLen += wordLen;
-         while (*str && (! isspace(*str)) )
-            str++;
-      }           
-   }
+	spaceLen = getWidth(' ') + getSpacing();
+
+	lineLen = 0;
+	lastSpace = NULL;
+	while (*str)
+	{
+		// convert spaces
+		if (isspace(*str))
+		{
+			lineLen += spaceLen;
+			*str = ' ';
+			lastSpace = str;
+			str++;
+		}
+		else
+		{
+			wordLen = getWordWidth((void *)str);
+			if ((lineLen + wordLen) > width)
+			{
+				if (lastSpace)
+				{
+					*lastSpace = '\n';
+					lastSpace = NULL;
+					lineLen = 0;
+				}
+			}
+			lineLen += wordLen;
+			while (*str && (! isspace(*str)) )
+				str++;
+		}
+	}
 }
 
 
@@ -968,10 +968,10 @@ class GFXObsoleteFont : public Persistent::VersionedBase
 	DECLARE_PERSISTENT(GFXObsoleteFont);
 	Persistent::Base::Error read(StreamIO &, int version, int user);
 	Persistent::Base::Error write(StreamIO &, int version, int user);
-   void dump();
+	void dump();
 	int  version();
 };
- 
+
 IMPLEMENT_PERSISTENT_TAG(GFXObsoleteFont, FOURCC('P','F','N','T'));
 Persistent::Base::Error GFXObsoleteFont::read(StreamIO &, int, int)
 {
@@ -979,21 +979,21 @@ Persistent::Base::Error GFXObsoleteFont::read(StreamIO &, int, int)
 	return(WriteError);
 }
 
-int 
+int
 GFXObsoleteFont::version()
 {
-   return(0);
+	return(0);
 }
 
-Persistent::Base::Error 
+Persistent::Base::Error
 GFXObsoleteFont::write(StreamIO &, int /*version*/, int /*user*/)
 {
-   return(WriteError);
+	return(WriteError);
 }
 
-void 
+void
 GFXObsoleteFont::dump()
 {
-   //
+	//
 }
 

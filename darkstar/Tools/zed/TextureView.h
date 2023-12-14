@@ -22,11 +22,11 @@ class CTextureListBox : public CListBox
 		class CTextureView * m_TextureView;
 
 	public:
-		void MeasureItem( LPMEASUREITEMSTRUCT lpMeasureItemStruct );		
+		void MeasureItem( LPMEASUREITEMSTRUCT lpMeasureItemStruct );
 		void DrawItem( LPDRAWITEMSTRUCT lpDrawItemStruct );
 		CTextureListBox( class CTextureView * TextureView );
-      
-   	GFXSurface*          pBuffer;
+
+		GFXSurface*          pBuffer;
 
 public:
 	virtual ~CTextureListBox();
@@ -36,7 +36,7 @@ protected:
 	//{{AFX_MSG(CTextureListBox)
 	afx_msg void OnDrawItem( int nIDCtl, LPDRAWITEMSTRUCT lpDrawItemStruct );
 	afx_msg void OnKeyDown( UINT nChar, UINT nRepCnt, UINT nFlags );
-   afx_msg UINT OnGetDlgCode();
+	afx_msg UINT OnGetDlgCode();
 	//}}AFX_MSG
 
 	DECLARE_MESSAGE_MAP()
@@ -49,23 +49,23 @@ class CTextureView : public CControlBar
 {
 public:
 	void OnUpdateCmdUI( CFrameWnd * pFrame, BOOL fDisable );
-   	CSize CalcDynamicLayout( int nLength, DWORD dwMode );
+		CSize CalcDynamicLayout( int nLength, DWORD dwMode );
 	void Attach( TSMaterialList * pList, GFXPalette * pPalette );
 	void Detatch( void );
 	CSize CurrentSize;
 	int	CaptionSize;
 	CTextureListBox m_ListWnd;
-   
+
 	int	            m_materialIndex;
 	int	            m_materialCount;
 	GFXPalette*       m_palette;
 	TSMaterialList*   m_materialList;
 	CMatCanvas*	      m_pFrame;
-   int               m_ItemHeight;
-   int               m_ItemWidth;
+	int               m_ItemHeight;
+	int               m_ItemWidth;
 
 protected:
-	
+
 // Construction
 public:
 	CTextureView();
@@ -85,14 +85,14 @@ public:
 // Implementation
 public:
 	virtual ~CTextureView();
-      int getMaterialIndex();
+		int getMaterialIndex();
 
 	// Generated message map functions
 protected:
 	//{{AFX_MSG(CTextureView)
 	afx_msg void OnPaint();
 	afx_msg void OnWindowPosChanged( WINDOWPOS* lpwndpos );
-   afx_msg void OnDblClk(NMHDR * pNotify, LRESULT * result);
+	afx_msg void OnDblClk(NMHDR * pNotify, LRESULT * result);
 	//}}AFX_MSG
 
 	DECLARE_MESSAGE_MAP()

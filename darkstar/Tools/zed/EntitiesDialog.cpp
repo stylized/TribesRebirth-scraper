@@ -79,22 +79,22 @@ int CEntitiesDialog::DoDialog(CEntityArray& Entities, CTHREDDoc* Doc)
 	return mCurrentEntity;
 }
 
-BOOL CEntitiesDialog::OnInitDialog() 
+BOOL CEntitiesDialog::OnInitDialog()
 {
 	// do some stuff
 	CDialog::OnInitDialog();
-	
-    // Insert min_intensity value...
-    char str_val[40];
+
+	 // Insert min_intensity value...
+	 char str_val[40];
 	sprintf(str_val, "%lf", min_intensity);
-    ((CEdit*)GetDlgItem(IDC_MININTENSITY))->ReplaceSel((LPCTSTR)str_val, FALSE);
+	 ((CEdit*)GetDlgItem(IDC_MININTENSITY))->ReplaceSel((LPCTSTR)str_val, FALSE);
 
 	// we have to go through and setup all of our
 	// stuff!!!
 	FillInDialog();
 
 	return TRUE;  // return TRUE unless you set the focus to a control
-	              // EXCEPTION: OCX Property Pages should return FALSE
+					  // EXCEPTION: OCX Property Pages should return FALSE
 }
 
 //============================================================
@@ -112,7 +112,7 @@ void CEntitiesDialog::FillInDialog()
 	// clear our main stuff
 	m_EntityList.ResetContent();
 
-    RealIndex = -1;
+	 RealIndex = -1;
 
 	// go through the array of entities
 	for(CurrentEnt = 0; CurrentEnt < NumberOfEnts; CurrentEnt++ ) {
@@ -130,10 +130,10 @@ void CEntitiesDialog::FillInDialog()
 	}
 
 	// set the current selection to what it should be in the listbox
-    if (RealIndex >= 0)
-    {
+	 if (RealIndex >= 0)
+	 {
 	  m_EntityList.SetCurSel(RealIndex );
-    }
+	 }
 
 	// if we have no entities set to nothing.
 	if(!NumberOfEnts )
@@ -183,7 +183,7 @@ void CEntitiesDialog::FillInKeyValuePairs(int Selection)
 }
 
 // When this is called we want to add a new entity....
-void CEntitiesDialog::OnNewentity() 
+void CEntitiesDialog::OnNewentity()
 {
 	CSelectClassname dlg;
 	char **ClassnameList;
@@ -192,13 +192,13 @@ void CEntitiesDialog::OnNewentity()
 	NewEntity(ClassnameList);
 }
 
-void CEntitiesDialog::OnNewlight() 
+void CEntitiesDialog::OnNewlight()
 {
 	char *LightList[] = { "classname", "light", "State", " ", "pos", "1 1 1", "color", "0.7 0.7 0.7", "distance", "0.0 0.0007 0.0", "" };
 	NewEntity(LightList );
 }
-							
-void CEntitiesDialog::OnSelchangePairs() 
+
+void CEntitiesDialog::OnSelchangePairs()
 {
 	CString CurSelText;
 
@@ -206,17 +206,17 @@ void CEntitiesDialog::OnSelchangePairs()
 	mCurrentKey = m_Pairs.GetCurSel();
 
 	if(mCurrentKey != LB_ERR)
-    {
+	 {
 		// stick it in the edit boxes
 		m_KeyEdit.SetWindowText((*mEntityArray)[mCurrentEntity].mKeyArray[mCurrentKey]);
 		m_ValueEdit.SetWindowText((*mEntityArray)[mCurrentEntity].mValueArray[mCurrentKey]);
 
-        if (!strcmp( (*mEntityArray)[mCurrentEntity].mKeyArray[mCurrentKey], "color"))
-        {
-          GetDlgItem(IDC_COLORBUTTON)->EnableWindow(1);
-        } else {
-          GetDlgItem(IDC_COLORBUTTON)->EnableWindow(0);
-        }
+		  if (!strcmp( (*mEntityArray)[mCurrentEntity].mKeyArray[mCurrentKey], "color"))
+		  {
+			 GetDlgItem(IDC_COLORBUTTON)->EnableWindow(1);
+		  } else {
+			 GetDlgItem(IDC_COLORBUTTON)->EnableWindow(0);
+		  }
 	} else {
 		// stick it in the edit boxes
 		m_KeyEdit.SetWindowText("");
@@ -225,7 +225,7 @@ void CEntitiesDialog::OnSelchangePairs()
 }
 
 // we have to get our next text in here
-void CEntitiesDialog::OnKillfocusKeyEdit() 
+void CEntitiesDialog::OnKillfocusKeyEdit()
 {
 	CString Text;
 
@@ -243,7 +243,7 @@ void CEntitiesDialog::OnKillfocusKeyEdit()
 }
 
 // we have to get our next text in here
-void CEntitiesDialog::OnKillfocusValueEdit() 
+void CEntitiesDialog::OnKillfocusValueEdit()
 {
 	CString Text;
 
@@ -265,7 +265,7 @@ void CEntitiesDialog::OnKillfocusValueEdit()
 	FillInKeyValuePairs(mCurrentKey);
 }
 
-void CEntitiesDialog::OnNewkeyvalue() 
+void CEntitiesDialog::OnNewkeyvalue()
 {
 	if(mCurrentEntity == LB_ERR )
 		return;
@@ -281,7 +281,7 @@ void CEntitiesDialog::OnNewkeyvalue()
 	GotoDlgCtrl(&m_KeyEdit);
 }
 
-void CEntitiesDialog::OnSelchangeEntitylist() 
+void CEntitiesDialog::OnSelchangeEntitylist()
 {
 	// get the current selection from the entity list
 	int CurrentSelection = m_EntityList.GetCurSel();
@@ -298,7 +298,7 @@ void CEntitiesDialog::OnSelchangeEntitylist()
 	FillInKeyValuePairs();
 }
 
-void CEntitiesDialog::OnDeleteentity() 
+void CEntitiesDialog::OnDeleteentity()
 {
 	if(mCurrentEntity == LB_ERR )
 		return;
@@ -311,7 +311,7 @@ void CEntitiesDialog::OnDeleteentity()
 	FillInDialog();
 }
 
-void CEntitiesDialog::OnDeletekeyvalue() 
+void CEntitiesDialog::OnDeletekeyvalue()
 {
 	if(mCurrentKey == LB_ERR )
 		return;
@@ -327,7 +327,7 @@ void CEntitiesDialog::OnDeletekeyvalue()
 // go through all of the brushes that are selected and associate
 // them with this entity
 // the brush inherites the current group of the current entity
-void CEntitiesDialog::OnAssociateSelectedbrush() 
+void CEntitiesDialog::OnAssociateSelectedbrush()
 {
 	// go through the brushes
 	CThredBrush* CurrentBrush = pDoc->mBrushList;
@@ -349,7 +349,7 @@ void CEntitiesDialog::OnAssociateSelectedbrush()
 // go through and associate the brushes of the current
 // group to this entity.
 // the entity inherits the brushes group.
-void CEntitiesDialog::OnAssociategroup() 
+void CEntitiesDialog::OnAssociategroup()
 {
 	// go through the brushes
 	CThredBrush* CurrentBrush = pDoc->mBrushList;
@@ -371,7 +371,7 @@ void CEntitiesDialog::OnAssociategroup()
 	pDoc->UpdateBrushInformation();
 }
 
-void CEntitiesDialog::OnDisassociate() 
+void CEntitiesDialog::OnDisassociate()
 {
 	// go through the brushes
 	CThredBrush* CurrentBrush = pDoc->mBrushList;
@@ -419,61 +419,61 @@ void CEntitiesDialog::NewEntity(char** ClassnameList)
 	FillInDialog();
 }
 
-void CEntitiesDialog::OnChangeMinintensity() 
+void CEntitiesDialog::OnChangeMinintensity()
 {
 	CString string;
 
 //	((CEdit*)GetDlgItem(IDC_MININTENSITY))->GetLine(0, (LPTSTR)str_val);
-   ((CEdit*)GetDlgItem( IDC_MININTENSITY ) )->GetWindowText( string );
-   
-   float tmp;
-   sscanf( LPCTSTR( string ), "%f", &tmp );
-   min_intensity = double( tmp );
+	((CEdit*)GetDlgItem( IDC_MININTENSITY ) )->GetWindowText( string );
+
+	float tmp;
+	sscanf( LPCTSTR( string ), "%f", &tmp );
+	min_intensity = double( tmp );
 }
 
-void CEntitiesDialog::OnOK() 
+void CEntitiesDialog::OnOK()
 {
 	CString strMessage;
 
-    if (min_intensity <= 0.0)
-    {
-      strMessage.Format("Minimum Intensity Value Must Be > 0");
-      AfxMessageBox(strMessage, MB_OK, 0);
+	 if (min_intensity <= 0.0)
+	 {
+		strMessage.Format("Minimum Intensity Value Must Be > 0");
+		AfxMessageBox(strMessage, MB_OK, 0);
 	  ((CEdit*)GetDlgItem(IDC_MININTENSITY))->SetFocus();
 	  ((CEdit*)GetDlgItem(IDC_MININTENSITY))->SetSel(0, -1, FALSE);
-      return;
-    }
+		return;
+	 }
 
 	CDialog::OnOK();
 }
 
-void CEntitiesDialog::OnColorbutton() 
+void CEntitiesDialog::OnColorbutton()
 {
 	CColorDialog  dialog;
 
-    dialog.m_cc.lStructSize = sizeof(CHOOSECOLOR);
-    dialog.m_cc.Flags = CC_FULLOPEN | CC_ENABLEHOOK;
-    //dialog.m_cc.hwndOwner = NULL;
-    //dialog.m_cc.rgbResult = 0;
-    //dialog.m_cc.lpCustColors = NULL;
-    //dialog.m_cc.lpfnHook = CCHookProc;
-	
-    if (dialog.DoModal() == IDOK)
-    {
-      COLORREF  cval = dialog.GetColor();
+	 dialog.m_cc.lStructSize = sizeof(CHOOSECOLOR);
+	 dialog.m_cc.Flags = CC_FULLOPEN | CC_ENABLEHOOK;
+	 //dialog.m_cc.hwndOwner = NULL;
+	 //dialog.m_cc.rgbResult = 0;
+	 //dialog.m_cc.lpCustColors = NULL;
+	 //dialog.m_cc.lpfnHook = CCHookProc;
 
-      float blue, green, red;
+	 if (dialog.DoModal() == IDOK)
+	 {
+		COLORREF  cval = dialog.GetColor();
 
-      red = float(cval & 0xFF) / 255.F;
-      green = float((cval>>8) & 0xFF) / 255.F;
-      blue = float((cval>>16) & 0xFF) / 255.F;
+		float blue, green, red;
 
-      char  buf[32];
-      sprintf(buf, "%f, %f, %f", red, green, blue);
-      ((*mEntityArray)[mCurrentEntity].mValueArray[mCurrentKey]).Format("%f, %f, %f", red, green, blue);
+		red = float(cval & 0xFF) / 255.F;
+		green = float((cval>>8) & 0xFF) / 255.F;
+		blue = float((cval>>16) & 0xFF) / 255.F;
 
-      m_ValueEdit.SetWindowText((*mEntityArray)[mCurrentEntity].mValueArray[mCurrentKey]);
-      FillInKeyValuePairs(mCurrentEntity);
-    }
+		char  buf[32];
+		sprintf(buf, "%f, %f, %f", red, green, blue);
+		((*mEntityArray)[mCurrentEntity].mValueArray[mCurrentKey]).Format("%f, %f, %f", red, green, blue);
+
+		m_ValueEdit.SetWindowText((*mEntityArray)[mCurrentEntity].mValueArray[mCurrentKey]);
+		FillInKeyValuePairs(mCurrentEntity);
+	 }
 }
 

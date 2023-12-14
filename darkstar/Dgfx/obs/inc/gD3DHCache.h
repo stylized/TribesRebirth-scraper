@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -24,82 +24,82 @@
 namespace Direct3D {
 
 struct HandleCacheEntry {
-   bool inUse;
+	bool inUse;
 
-   DWORD            key;
-   GFXTextureHandle handle;
-   DWORD            flags;
-   
-   const GFXBitmap *bmp;
-   GFXLightMap     *lMap;
+	DWORD            key;
+	GFXTextureHandle handle;
+	DWORD            flags;
 
-   // For callback textures, the size of one side.
-   Int32 size;
+	const GFXBitmap *bmp;
+	GFXLightMap     *lMap;
 
-   Point2F texScale,  texOffset;
-   Point2F lMapScale, lMapOffset;
-   Point2I lMapSize;
-   
-   GFXCacheCallback cb;   // if it has one of these, we have to regen
-                          //  the bitmap when it's recached.
-   bool clamp;
+	// For callback textures, the size of one side.
+	Int32 size;
 
-   HandleCacheEntry *hashLink;
-   HandleCacheEntry *freePrev, *freeNext;
+	Point2F texScale,  texOffset;
+	Point2F lMapScale, lMapOffset;
+	Point2I lMapSize;
+
+	GFXCacheCallback cb;   // if it has one of these, we have to regen
+								  //  the bitmap when it's recached.
+	bool clamp;
+
+	HandleCacheEntry *hashLink;
+	HandleCacheEntry *freePrev, *freeNext;
 };
 
 class Surface;
 
 class HandleCache {
   private:
-   Surface* pSurface;
+	Surface* pSurface;
 
-   enum { hashTableSize = 512 };
-   Int32 numHandles;
+	enum { hashTableSize = 512 };
+	Int32 numHandles;
 
-   DWORD currCBKey;
-   
+	DWORD currCBKey;
+
 //   // For touch marks...
 //   bool *touchArray;
-   
-   // Not to be touched except by destructor
-   HandleCacheEntry* allocArray;
 
-   // Head and tail sentries for the free list
-   HandleCacheEntry*  freeHead;
-   HandleCacheEntry*  freeTail;
-   
-   // Hash table
-   HandleCacheEntry** hashArray;
-   
-   // obv.
-   HandleCacheEntry* currentEntry;
-   
-   UInt16 hashHandle(const GFXTextureHandle& in_handle);
-   void   touchEntry(HandleCacheEntry* io_pEntry);
-   bool   isHandleEqual(const GFXTextureHandle,
-                                const GFXTextureHandle) const;
-   void   removeFromHashTable(HandleCacheEntry* io_pEntry);
+	// Not to be touched except by destructor
+	HandleCacheEntry* allocArray;
+
+	// Head and tail sentries for the free list
+	HandleCacheEntry*  freeHead;
+	HandleCacheEntry*  freeTail;
+
+	// Hash table
+	HandleCacheEntry** hashArray;
+
+	// obv.
+	HandleCacheEntry* currentEntry;
+
+	UInt16 hashHandle(const GFXTextureHandle& in_handle);
+	void   touchEntry(HandleCacheEntry* io_pEntry);
+	bool   isHandleEqual(const GFXTextureHandle,
+										  const GFXTextureHandle) const;
+	void   removeFromHashTable(HandleCacheEntry* io_pEntry);
   public:
-   HandleCache(const Int32 in_numHandles,
-                          Surface*    io_pSurface);
-   ~HandleCache();
+	HandleCache(const Int32 in_numHandles,
+								  Surface*    io_pSurface);
+	~HandleCache();
 
-   void  hashInsert(HandleCacheEntry* io_pEntry);
-   DWORD getNextCBKey() { DWORD temp = currCBKey; currCBKey += 4; return temp; }
+	void  hashInsert(HandleCacheEntry* io_pEntry);
+	DWORD getNextCBKey() { DWORD temp = currCBKey; currCBKey += 4; return temp; }
 
-   HandleCacheEntry* getFreeEntry();
-   HandleCacheEntry* getCurrEntry() { return currentEntry; }
+	HandleCacheEntry* getFreeEntry();
+	HandleCacheEntry* getCurrEntry() { return currentEntry; }
 
-   Bool setTextureHandle(const GFXTextureHandle& tex);
-   void markCurrentEntry();
+	Bool setTextureHandle(const GFXTextureHandle& tex);
+	void markCurrentEntry();
 
-   void handleSetTextureMap(const GFXBitmap* in_pTexture);
-   void handleSetLightMap(GFXLightMap* in_pLMap);
+	void handleSetTextureMap(const GFXBitmap* in_pTexture);
+	void handleSetLightMap(GFXLightMap* in_pLMap);
 
 //   void clearTouchMarks();
 
-   void flush();
+	void flush();
 };
 
 

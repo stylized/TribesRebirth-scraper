@@ -33,7 +33,7 @@ CCreateSpheroidDialog::CCreateSpheroidDialog(CWnd* pParent /*=NULL*/)
 	mSolidSphere.LoadBitmap(IDB_SOLIDSPHERE);
 	mHollowSphere.LoadBitmap(IDB_HOLLOWSPHERE);
 
-    m_HalfSphere = FALSE;
+	 m_HalfSphere = FALSE;
 }
 
 CCreateSpheroidDialog::~CCreateSpheroidDialog()
@@ -86,34 +86,34 @@ void CCreateSpheroidDialog::DoDialog(CThredBrush* Brush)
 }
 
 
-void CCreateSpheroidDialog::OnHollow() 
+void CCreateSpheroidDialog::OnHollow()
 {
 	m_Picture.SetBitmap(mHollowSphere );
 }
 
-void CCreateSpheroidDialog::OnSolid() 
+void CCreateSpheroidDialog::OnSolid()
 {
 	m_Picture.SetBitmap(mSolidSphere );
 }
 
-BOOL CCreateSpheroidDialog::OnInitDialog() 
+BOOL CCreateSpheroidDialog::OnInitDialog()
 {
 	CDialog::OnInitDialog();
-	
+
 	if(m_Solid == 0 )
 		m_Picture.SetBitmap(mSolidSphere);
 	else
 		m_Picture.SetBitmap(mHollowSphere);
 
-    if (m_HalfSphere)
-    {
-      ((CButton*)GetDlgItem(IDC_HALFSPHERERADIO))->SetCheck(1);
-    } else {
-      ((CButton*)GetDlgItem(IDC_HALFSPHERERADIO))->SetCheck(0);
-    }
-	
+	 if (m_HalfSphere)
+	 {
+		((CButton*)GetDlgItem(IDC_HALFSPHERERADIO))->SetCheck(1);
+	 } else {
+		((CButton*)GetDlgItem(IDC_HALFSPHERERADIO))->SetCheck(0);
+	 }
+
 	return TRUE;  // return TRUE unless you set the focus to a control
-	              // EXCEPTION: OCX Property Pages should return FALSE
+					  // EXCEPTION: OCX Property Pages should return FALSE
 }
 
 void CCreateSpheroidDialog::CreateSpheroid(CThredBrush* Brush)
@@ -131,7 +131,7 @@ void CCreateSpheroidDialog::CreateSpheroid(CThredBrush* Brush)
 	int HBand, VBand;
 	double CurrentWidth, CurrentDepth;
 	double EllipseZ;
-    double  internalval;
+	 double  internalval;
 
 	// Make sure we have enough bands
 	if(m_HorizontalBands < 2 || m_VerticalBands < 3)
@@ -139,7 +139,7 @@ void CCreateSpheroidDialog::CreateSpheroid(CThredBrush* Brush)
 
 	// make sure one is more than the other
 	if(m_VerticalBands < m_HorizontalBands)
-    {
+	 {
 		AfxMessageBox("There must be more vertical bands!");
 		DoDialog(Brush);
 		return;
@@ -149,17 +149,17 @@ void CCreateSpheroidDialog::CreateSpheroid(CThredBrush* Brush)
 	NumberOfVerts = 2 + ((m_HorizontalBands - 1) * m_VerticalBands);
 	//NumberOfPolygons = (2 * m_VerticalBands) + (((m_HorizontalBands - 2) * m_VerticalBands));
 	NumberOfPolygons = m_HorizontalBands * m_VerticalBands;
-    if (m_HalfSphere)
-    {
-      //NumberOfPolygons /= 2;
-      NumberOfPolygons = ((m_HorizontalBands)/2) * m_VerticalBands;
-      NumberOfPolygons++;
-    }
+	 if (m_HalfSphere)
+	 {
+		//NumberOfPolygons /= 2;
+		NumberOfPolygons = ((m_HorizontalBands)/2) * m_VerticalBands;
+		NumberOfPolygons++;
+	 }
 
 	// If we are doing a HOLLOW sphere then we have to double
 	// the amount of verts and polys
 	if(m_Solid != 0)
-    {
+	 {
 		NumberOfVerts *= 2;
 		NumberOfPolygons *= 2;
 	}
@@ -167,24 +167,24 @@ void CCreateSpheroidDialog::CreateSpheroid(CThredBrush* Brush)
 	// allocate the number of verts we need
 	Verts = new ThredPoint[NumberOfVerts];
 	if(!Verts)
-    {
+	 {
 	  return;
-    }
+	 }
 
 	// allocate the number of gons that we need
 	Brush->AllocateBrushPolygons(NumberOfPolygons );
 	Brush->AllocateBrushPolyTextures(NumberOfPolygons );
 
-    // DPW - init texture ids...
-    for (int i = 0; i < NumberOfPolygons; i++)
-    {
-      Brush->mTextureID[i].TextureID = atoi(Brush->mName);
-      Brush->mTextureID[i].TextureShift.x = 0;
-      Brush->mTextureID[i].TextureShift.y = 0;
-      Brush->mTextureID[i].TextureFlipH = 0;
-      Brush->mTextureID[i].TextureFlipV = 0;
-      Brush->mTextureID[i].TextureRotate = 0.F;
-    }
+	 // DPW - init texture ids...
+	 for (int i = 0; i < NumberOfPolygons; i++)
+	 {
+		Brush->mTextureID[i].TextureID = atoi(Brush->mName);
+		Brush->mTextureID[i].TextureShift.x = 0;
+		Brush->mTextureID[i].TextureShift.y = 0;
+		Brush->mTextureID[i].TextureFlipH = 0;
+		Brush->mTextureID[i].TextureFlipV = 0;
+		Brush->mTextureID[i].TextureRotate = 0.F;
+	 }
 
 	// get our pointer
 	Polygons = Brush->mPolygons;
@@ -200,29 +200,29 @@ void CCreateSpheroidDialog::CreateSpheroid(CThredBrush* Brush)
 	Current.Y = ( m_YSize / 2 );
 	Current.Z = 0;
 
-   ThredPoint origPoint;
-   ThredPoint offset;
-   double rotation;
-   
-   origPoint.X = ( m_XSize / 2 );
-   origPoint.Y = ( m_YSize / 2 );
-   origPoint.Z = ( m_ZSize / 2 );
-   
-    // ----------------- LENGTH = Y ---------------------
+	ThredPoint origPoint;
+	ThredPoint offset;
+	double rotation;
+
+	origPoint.X = ( m_XSize / 2 );
+	origPoint.Y = ( m_YSize / 2 );
+	origPoint.Z = ( m_ZSize / 2 );
+
+	 // ----------------- LENGTH = Y ---------------------
 
 	// Store the peak of the sphere
 	Verts[VertexCount++] = Current;
 
 	for(HBand = 1;HBand < m_HorizontalBands; HBand++)
-   {
-      // calculate the offsets for this band
-      rotation = ( ( 2.0 * M_PI_VALUE ) / ( m_HorizontalBands * 2 ) ) * HBand;
-      
-      offset.Y = origPoint.Y * cos( rotation );
-      offset.X = origPoint.X * sin( rotation );
-      offset.Z = origPoint.Z * sin( rotation );
+	{
+		// calculate the offsets for this band
+		rotation = ( ( 2.0 * M_PI_VALUE ) / ( m_HorizontalBands * 2 ) ) * HBand;
 
-//         // calc the x coord         
+		offset.Y = origPoint.Y * cos( rotation );
+		offset.X = origPoint.X * sin( rotation );
+		offset.Z = origPoint.Z * sin( rotation );
+
+//         // calc the x coord
 //		// Rotate the point around the Z first to get the next horizontal band
 //		ZRotation.ApplyMatrix(Current );
 //
@@ -248,8 +248,8 @@ void CCreateSpheroidDialog::CreateSpheroid(CThredBrush* Brush)
 //		// Get the current X value on the band's ellipse
 //		Final.X = CurrentWidth / 2;
 
-		for(VBand = 0;VBand < m_VerticalBands;VBand++) 
-      {
+		for(VBand = 0;VBand < m_VerticalBands;VBand++)
+		{
 //			// Get the elliptical Z value
 //			// (x^2/a^2) + (z^2/b^2) = 1
 //			// z = sqrt(b^2(1 - x^2/a^2))
@@ -280,14 +280,14 @@ void CCreateSpheroidDialog::CreateSpheroid(CThredBrush* Brush)
 //			Verts[VertexCount].Y = Final.Y;
 //			Verts[VertexCount].Z = EllipseZ;
 
-         // get the rotation
-         rotation = ( ( 2.0 * M_PI_VALUE ) / m_VerticalBands ) * VBand;
+			// get the rotation
+			rotation = ( ( 2.0 * M_PI_VALUE ) / m_VerticalBands ) * VBand;
 
-         // calculate the start point to rotate around the axis
-         Verts[ VertexCount ].X = offset.X * cos( rotation );
-         Verts[ VertexCount ].Y = offset.Y;
-         Verts[ VertexCount ].Z = offset.Z * sin( rotation );
-      
+			// calculate the start point to rotate around the axis
+			Verts[ VertexCount ].X = offset.X * cos( rotation );
+			Verts[ VertexCount ].Y = offset.Y;
+			Verts[ VertexCount ].Z = offset.Z * sin( rotation );
+
 			VertexCount++;
 
 //			// Rotate the point around the Y to get the next vertical band
@@ -306,7 +306,7 @@ void CCreateSpheroidDialog::CreateSpheroid(CThredBrush* Brush)
 	// Generate the polygons-------------------------------------
 	// Start with the top
 	for(VBand = 0;VBand < m_VerticalBands;VBand++)
-    {
+	 {
 		Polygons[PolygonCount].NumberOfPoints = 3;
 		Polygons[PolygonCount].Points[0] = Verts[0];
 		Polygons[PolygonCount].Points[1] = Verts[((1 + VBand) % m_VerticalBands) + 1];
@@ -316,11 +316,11 @@ void CCreateSpheroidDialog::CreateSpheroid(CThredBrush* Brush)
 
 	// Do the interior
 	for(HBand = 1;HBand < (m_HorizontalBands - 1);HBand++)
-    {
-      if (((m_HalfSphere) && (HBand < (m_HorizontalBands /2))) || (!m_HalfSphere))
-      {
+	 {
+		if (((m_HalfSphere) && (HBand < (m_HorizontalBands /2))) || (!m_HalfSphere))
+		{
 		for(VBand = 0;VBand < m_VerticalBands;VBand++)
-        {
+		  {
 			Polygons[PolygonCount].NumberOfPoints = 4;
 			Polygons[PolygonCount].Points[0]
 				= Verts[(((HBand - 1) * m_VerticalBands) + 1) + VBand];
@@ -332,14 +332,14 @@ void CCreateSpheroidDialog::CreateSpheroid(CThredBrush* Brush)
 				= Verts[((HBand * m_VerticalBands) + 1) + VBand];
 			PolygonCount++;
 		}
-      }
+		}
 	}
 
-    if (!m_HalfSphere)
-    {
+	 if (!m_HalfSphere)
+	 {
 	  // Now do the bottom
 	  for(VBand = 0;VBand < m_VerticalBands;VBand++)
-      {
+		{
 		  Polygons[PolygonCount].NumberOfPoints = 3;
 		  Polygons[PolygonCount].Points[0]
 			  = Verts[1 + ((m_HorizontalBands-2) * m_VerticalBands) + VBand];
@@ -350,21 +350,21 @@ void CCreateSpheroidDialog::CreateSpheroid(CThredBrush* Brush)
 			  = Verts[((m_HorizontalBands - 1) * m_VerticalBands) + 1];
 		  PolygonCount++;
 	  }
-    } else {
-      // Do the bottom of the half-sphere
-      Polygons[PolygonCount].NumberOfPoints = m_VerticalBands;
+	 } else {
+		// Do the bottom of the half-sphere
+		Polygons[PolygonCount].NumberOfPoints = m_VerticalBands;
 
-      for (int basevert = 0; basevert < m_VerticalBands; basevert++)
-      {
-        Polygons[PolygonCount].Points[basevert] = Verts[((((m_HorizontalBands)/2)*m_VerticalBands)+1) - m_VerticalBands + basevert];
-      }
+		for (int basevert = 0; basevert < m_VerticalBands; basevert++)
+		{
+		  Polygons[PolygonCount].Points[basevert] = Verts[((((m_HorizontalBands)/2)*m_VerticalBands)+1) - m_VerticalBands + basevert];
+		}
 
-      PolygonCount++;
-    }
+		PolygonCount++;
+	 }
 
 	// If we are doing a hollow sphere generate this second sphere
 	if(m_Solid != 0)
-    {
+	 {
 		// need the wallwidth
 		double WallWidth = m_Thickness*2;
 
@@ -377,28 +377,28 @@ void CCreateSpheroidDialog::CreateSpheroid(CThredBrush* Brush)
 
 		// ----------------- LENGTH = Y ---------------------
 
-      if( ( m_Thickness >= ( m_XSize / 2 ) ) ||
-         ( m_Thickness >= ( m_YSize / 2 ) ) ||
-         ( m_Thickness >= ( m_ZSize / 2 ) ) )
-         return;
-         
-      origPoint.X = ( m_XSize / 2 ) - m_Thickness;
-      origPoint.Y = ( m_YSize / 2 ) - m_Thickness;
-      origPoint.Z = ( m_ZSize / 2 ) - m_Thickness;
-   
+		if( ( m_Thickness >= ( m_XSize / 2 ) ) ||
+			( m_Thickness >= ( m_YSize / 2 ) ) ||
+			( m_Thickness >= ( m_ZSize / 2 ) ) )
+			return;
+
+		origPoint.X = ( m_XSize / 2 ) - m_Thickness;
+		origPoint.Y = ( m_YSize / 2 ) - m_Thickness;
+		origPoint.Z = ( m_ZSize / 2 ) - m_Thickness;
+
 		// Store the top of the sphere
 		Verts[VertexCount++] = Current;
 
-		for(HBand = 1;HBand < m_HorizontalBands; HBand++) 
-      {
+		for(HBand = 1;HBand < m_HorizontalBands; HBand++)
+		{
 
-         // calculate the offsets for this band
-         rotation = ( ( 2.0 * M_PI_VALUE ) / ( m_HorizontalBands * 2 ) ) * HBand;
-         
-         offset.Y = origPoint.Y * cos( rotation );
-         offset.X = origPoint.X * sin( rotation );
-         offset.Z = origPoint.Z * sin( rotation );
-      
+			// calculate the offsets for this band
+			rotation = ( ( 2.0 * M_PI_VALUE ) / ( m_HorizontalBands * 2 ) ) * HBand;
+
+			offset.Y = origPoint.Y * cos( rotation );
+			offset.X = origPoint.X * sin( rotation );
+			offset.Z = origPoint.Z * sin( rotation );
+
 //			// Rotate the point around the Z first to get the next horizontal band
 //			ZRotation.ApplyMatrix(Current );
 //
@@ -435,7 +435,7 @@ void CCreateSpheroidDialog::CreateSpheroid(CThredBrush* Brush)
 //			Final.X = CurrentWidth / 2;
 
 			for(VBand = 0;VBand < m_VerticalBands;VBand++)
-         {
+			{
 //              if (CurrentWidth == 0)
 //              {
 //                internalval = 0.0;
@@ -466,14 +466,14 @@ void CCreateSpheroidDialog::CreateSpheroid(CThredBrush* Brush)
 //				Verts[VertexCount].Y = Final.Y;
 //				Verts[VertexCount].Z = EllipseZ;
 
-            // get the rotation
-            rotation = ( ( 2.0 * M_PI_VALUE ) / m_VerticalBands ) * VBand;
+				// get the rotation
+				rotation = ( ( 2.0 * M_PI_VALUE ) / m_VerticalBands ) * VBand;
 
-            // calculate the start point to rotate around the axis
-            Verts[ VertexCount ].X = offset.X * cos( rotation );
-            Verts[ VertexCount ].Y = offset.Y;
-            Verts[ VertexCount ].Z = offset.Z * sin( rotation );
-         
+				// calculate the start point to rotate around the axis
+				Verts[ VertexCount ].X = offset.X * cos( rotation );
+				Verts[ VertexCount ].Y = offset.Y;
+				Verts[ VertexCount ].Z = offset.Z * sin( rotation );
+
 				VertexCount++;
 
 //				// Rotate the point around the Y to get the next vertical band
@@ -489,22 +489,22 @@ void CCreateSpheroidDialog::CreateSpheroid(CThredBrush* Brush)
 		// Store the bottom of the sphere
 		Verts[VertexCount++] = Current;
 
-        // DPW ---------------------------
-        if (m_HalfSphere)
-        {
-          for (int ibasevert = 0; ibasevert < m_VerticalBands; ibasevert++)
-          {
-            Verts2[((((m_HorizontalBands)/2)*m_VerticalBands)+1) - m_VerticalBands + ibasevert].Y = 
-                Verts[((((m_HorizontalBands)/2)*m_VerticalBands)+1) - m_VerticalBands + ibasevert].Y + m_Thickness; 
-          }
-        }
-        // DPW ---------------------------
+		  // DPW ---------------------------
+		  if (m_HalfSphere)
+		  {
+			 for (int ibasevert = 0; ibasevert < m_VerticalBands; ibasevert++)
+			 {
+				Verts2[((((m_HorizontalBands)/2)*m_VerticalBands)+1) - m_VerticalBands + ibasevert].Y =
+					 Verts[((((m_HorizontalBands)/2)*m_VerticalBands)+1) - m_VerticalBands + ibasevert].Y + m_Thickness;
+			 }
+		  }
+		  // DPW ---------------------------
 
 		// Generate the polygons
 
 		// Start with the top
 		for(VBand = 0;VBand < m_VerticalBands;VBand++)
-        {
+		  {
 			Polygons[PolygonCount].NumberOfPoints = 3;
 			Polygons[PolygonCount].Points[2] = Verts2[0];
 			Polygons[PolygonCount].Points[1] = Verts2[((1 + VBand) % m_VerticalBands) + 1];
@@ -514,11 +514,11 @@ void CCreateSpheroidDialog::CreateSpheroid(CThredBrush* Brush)
 
 		// Do the interior
 		for(HBand = 1;HBand < (m_HorizontalBands - 1);HBand++)
-        {
-          if (((m_HalfSphere) && (HBand < (m_HorizontalBands /2))) || (!m_HalfSphere))
-          {
+		  {
+			 if (((m_HalfSphere) && (HBand < (m_HorizontalBands /2))) || (!m_HalfSphere))
+			 {
 			for(VBand = 0;VBand < m_VerticalBands;VBand++)
-            {
+				{
 				Polygons[PolygonCount].NumberOfPoints = 4;
 				Polygons[PolygonCount].Points[3]
 					= Verts2[(((HBand - 1) * m_VerticalBands) + 1) + VBand];
@@ -530,14 +530,14 @@ void CCreateSpheroidDialog::CreateSpheroid(CThredBrush* Brush)
 					= Verts2[((HBand * m_VerticalBands) + 1) + VBand];
 				PolygonCount++;
 			}
-          }
+			 }
 		}
 
-        if (!m_HalfSphere)
-        {
+		  if (!m_HalfSphere)
+		  {
 		  // Now do the bottom
 		  for(VBand = 0;VBand < m_VerticalBands;VBand++)
-          {
+			 {
 			  Polygons[PolygonCount].NumberOfPoints = 3;
 			  Polygons[PolygonCount].Points[2]
 				  = Verts2[1 + ((m_HorizontalBands-2) * m_VerticalBands) + VBand];
@@ -548,17 +548,17 @@ void CCreateSpheroidDialog::CreateSpheroid(CThredBrush* Brush)
 				  = Verts2[((m_HorizontalBands - 1) * m_VerticalBands) + 1];
 			  PolygonCount++;
 		  }
-        } else {
-          // Do the bottom of the half-sphere
-          Polygons[PolygonCount].NumberOfPoints = m_VerticalBands;
+		  } else {
+			 // Do the bottom of the half-sphere
+			 Polygons[PolygonCount].NumberOfPoints = m_VerticalBands;
 
-          for (int ibasevert = 0; ibasevert < m_VerticalBands; ibasevert++)
-          {
-            Polygons[PolygonCount].Points[m_VerticalBands - 1 - ibasevert] = Verts2[((((m_HorizontalBands)/2)*m_VerticalBands)+1) - m_VerticalBands + ibasevert];
-          }
+			 for (int ibasevert = 0; ibasevert < m_VerticalBands; ibasevert++)
+			 {
+				Polygons[PolygonCount].Points[m_VerticalBands - 1 - ibasevert] = Verts2[((((m_HorizontalBands)/2)*m_VerticalBands)+1) - m_VerticalBands + ibasevert];
+			 }
 
-          PolygonCount++;
-        }
+			 PolygonCount++;
+		  }
 	} // End hollow part...
 
 	delete []Verts;
@@ -567,7 +567,7 @@ void CCreateSpheroidDialog::CreateSpheroid(CThredBrush* Brush)
 	_ASSERTE(PolygonCount == NumberOfPolygons );
 	_ASSERTE(VertexCount == NumberOfVerts );
 
-    Brush->BrushType = CThredBrush::SPHERE_BRUSH;
+	 Brush->BrushType = CThredBrush::SPHERE_BRUSH;
   	Brush->BrushSpecifics.sphere.m_HorizontalBands = m_HorizontalBands;
 	Brush->BrushSpecifics.sphere.m_VerticalBands = m_VerticalBands;
 	Brush->BrushSpecifics.sphere.m_XSize = m_XSize;
@@ -576,12 +576,12 @@ void CCreateSpheroidDialog::CreateSpheroid(CThredBrush* Brush)
 	Brush->BrushSpecifics.sphere.m_Solid = m_Solid;
 	Brush->BrushSpecifics.sphere.m_Thickness = m_Thickness;
 	Brush->BrushSpecifics.sphere.m_HalfSphere = m_HalfSphere;
-   
+
 #endif
 }
 
 
-void CCreateSpheroidDialog::Serialize(CArchive& ar) 
+void CCreateSpheroidDialog::Serialize(CArchive& ar)
 {
 	if (ar.IsStoring())
 	{	// storing code
@@ -605,7 +605,7 @@ void CCreateSpheroidDialog::Serialize(CArchive& ar)
 	}
 }
 
-void CCreateSpheroidDialog::OnDefaults() 
+void CCreateSpheroidDialog::OnDefaults()
 {
 	m_HorizontalBands = 4;
 	m_VerticalBands = 8;
@@ -618,61 +618,61 @@ void CCreateSpheroidDialog::OnDefaults()
 	m_Picture.SetBitmap(mSolidSphere );
 }
 
-void CCreateSpheroidDialog::OnOK() 
+void CCreateSpheroidDialog::OnOK()
 {
 	CString strMessage;
-    char    data[10];
-    double   val;
+	 char    data[10];
+	 double   val;
 
 	// Verify that none of the sizes are < 1
-    ((CEdit*)GetDlgItem(IDC_XSIZE))->GetLine(0, data, 10); 
-    val = atof(data);
+	 ((CEdit*)GetDlgItem(IDC_XSIZE))->GetLine(0, data, 10);
+	 val = atof(data);
 
-    if (val <= 0.0)
-    {
-      strMessage.Format("X Size Must Be > 0");
-      AfxMessageBox(strMessage, MB_OK, 0);
+	 if (val <= 0.0)
+	 {
+		strMessage.Format("X Size Must Be > 0");
+		AfxMessageBox(strMessage, MB_OK, 0);
 	  ((CEdit*)GetDlgItem(IDC_XSIZE))->SetFocus();
 	  ((CEdit*)GetDlgItem(IDC_XSIZE))->SetSel(0, -1, FALSE);
-      return;
-    }
+		return;
+	 }
 
-    ((CEdit*)GetDlgItem(IDC_YSIZE))->GetLine(0, data, 10); 
-    val = atof(data);
+	 ((CEdit*)GetDlgItem(IDC_YSIZE))->GetLine(0, data, 10);
+	 val = atof(data);
 
-    if (val <= 0.0)
-    {
-      strMessage.Format("Y Size Must Be > 0");
-      AfxMessageBox(strMessage, MB_OK, 0);
+	 if (val <= 0.0)
+	 {
+		strMessage.Format("Y Size Must Be > 0");
+		AfxMessageBox(strMessage, MB_OK, 0);
 	  ((CEdit*)GetDlgItem(IDC_YSIZE))->SetFocus();
 	  ((CEdit*)GetDlgItem(IDC_YSIZE))->SetSel(0, -1, FALSE);
-      return;
-    }
+		return;
+	 }
 
-    ((CEdit*)GetDlgItem(IDC_ZSIZE))->GetLine(0, data, 10); 
-    val = atof(data);
+	 ((CEdit*)GetDlgItem(IDC_ZSIZE))->GetLine(0, data, 10);
+	 val = atof(data);
 
-    if (val <= 0.0)
-    {
-      strMessage.Format("Z Size Must Be > 0");
-      AfxMessageBox(strMessage, MB_OK, 0);
+	 if (val <= 0.0)
+	 {
+		strMessage.Format("Z Size Must Be > 0");
+		AfxMessageBox(strMessage, MB_OK, 0);
 	  ((CEdit*)GetDlgItem(IDC_ZSIZE))->SetFocus();
 	  ((CEdit*)GetDlgItem(IDC_ZSIZE))->SetSel(0, -1, FALSE);
-      return;
-    }
+		return;
+	 }
 
-	
+
 	CDialog::OnOK();
 }
 
-void CCreateSpheroidDialog::OnHalfsphereradio() 
+void CCreateSpheroidDialog::OnHalfsphereradio()
 {
   if (m_HalfSphere)
   {
-    ((CButton*)GetDlgItem(IDC_HALFSPHERERADIO))->SetCheck(0);
-    m_HalfSphere = 0;
+	 ((CButton*)GetDlgItem(IDC_HALFSPHERERADIO))->SetCheck(0);
+	 m_HalfSphere = 0;
   } else {
-    ((CButton*)GetDlgItem(IDC_HALFSPHERERADIO))->SetCheck(1);
-    m_HalfSphere = 1;
+	 ((CButton*)GetDlgItem(IDC_HALFSPHERERADIO))->SetCheck(1);
+	 m_HalfSphere = 1;
   }
 }

@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -61,12 +61,12 @@ public:
 class GFXTextureCache
 {
 	BYTE *bitmapData;	// data block from which textures are allocated.
-   BYTE *bitmapDataBase;
+	BYTE *bitmapDataBase;
 	int wrapCount;		// how many times the cache has wrapped around.
 	int dataCacheSize;	// size in bytes of the data cache.
 	BYTE *curDataPtr;	// current pointer into the cache.
 
-   bool dwordPadTextures;
+	bool dwordPadTextures;
 
 	int arraySize; 		// size of the array.
 	int hashTableSize;	// must be a power of 2.
@@ -85,22 +85,22 @@ class GFXTextureCache
 	int HashHandle(GFXTextureHandle tex);
 	Bool HandleEqual(GFXTextureHandle tex1, GFXTextureHandle tex2);
 public:
-   UInt32 frameU;
+	UInt32 frameU;
 
-   typedef void (*CacheFunction)(GFXTextureCacheEntry *tce, GFXPalette *pal);
+	typedef void (*CacheFunction)(GFXTextureCacheEntry *tce, GFXPalette *pal);
 	GFXTextureCache(int numTCEntries, int htSize, int dataSize);
 	~GFXTextureCache();
-	
-   void enablePadding(const bool in_enable);
-   bool isPadding() const { return dwordPadTextures; }
-   
-   void* allocateChunk(int size);
+
+	void enablePadding(const bool in_enable);
+	bool isPadding() const { return dwordPadTextures; }
+
+	void* allocateChunk(int size);
 	Bool  setTextureHandle(GFXTextureHandle tex);
 	GFXTextureCacheEntry* getCurrentEntry() { return currentEntry; }
-	void registerTexture(GFXTextureHandle tex, int sizeX, int sizeY, 
+	void registerTexture(GFXTextureHandle tex, int sizeX, int sizeY,
 		int offsetX, int offsetY, int lightScale, GFXLightMap *map,
 		const GFXBitmap *texture, int mipLevel);
-	void registerTexture(GFXTextureHandle tex, GFXCacheCallback cb, int csizeX, 
+	void registerTexture(GFXTextureHandle tex, GFXCacheCallback cb, int csizeX,
 		int csizeY, int lightScale, GFXLightMap *map);
 
 	void setLightMap(int lightScale, GFXLightMap *map);
@@ -110,11 +110,11 @@ public:
 	void prepareForDraw(GFXTextureCacheEntry *ent, GFXPalette *palette);
 	GFXLightMap* getLightMap();
 	void flushCache(void);
-   
-   // For the Rendition driver, in order to lock the memory for the cache...
-   //
-   BYTE*  getBaseAddress() const { return bitmapData; }
-   UInt32 getCacheSize()   const { return dataCacheSize; }
+
+	// For the Rendition driver, in order to lock the memory for the cache...
+	//
+	BYTE*  getBaseAddress() const { return bitmapData; }
+	UInt32 getCacheSize()   const { return dataCacheSize; }
 };
 
 extern GFXTextureCache gfxTextureCache;

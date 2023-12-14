@@ -12,7 +12,7 @@
 #include "defines.h"
 
 #define GFX   true
-#define PALETTE "palette.ppl"    
+#define PALETTE "palette.ppl"
 #define BITMAP  "out.bmp"
 
 #define MESSAGE_AREA_HEIGHT 130
@@ -33,12 +33,12 @@ class BrowserWindow: public GWCanvas
 	int         currentDetailLevel;
 	Bool        stretch;
 	GFXPalette *palette;
-	GFXBitmap  *bitmap, *drawingBitmap;	
+	GFXBitmap  *bitmap, *drawingBitmap;
 	char        bitmapFilename[512];
-		
+
   public:
-    BrowserWindow(char *cmdLine);
-    ~BrowserWindow();
+	 BrowserWindow(char *cmdLine);
+	 ~BrowserWindow();
 
 	void AtSay(int x, int y, char *s);
 	void AtSay(int x, int y, int   v);
@@ -48,7 +48,7 @@ class BrowserWindow: public GWCanvas
 	void render();
 	void onDestroy();
 	void unlock();
-    void onKey(UINT vk, BOOL fDown, int cRepeat, UINT flags);
+	 void onKey(UINT vk, BOOL fDown, int cRepeat, UINT flags);
 	void onMouseMove(int x, int y, UINT keyFlags);
 	void onCommand(int id, HWND hwndCtl, UINT codeNotify);
 	void BrowserWindow::incrementDetailLevel(int amount);
@@ -70,17 +70,17 @@ BrowserWindow::BrowserWindow(char *cmdLine)
 	windowWidth        = 300;
 	windowHeight       = 300;
 
-    if (!create("",
+	 if (!create("",
 		WS_OVERLAPPEDWINDOW | WS_CLIPCHILDREN,
 		Point2I(CW_USEDEFAULT,0),
 		Point2I(windowWidth, windowHeight),
-		NULL,0)) 
+		NULL,0))
 	{
 		AssertFatal(0,"BrowserWindow:: Could not create main window");
 		exit(1);
 	}
 	hMenu = LoadMenu(GWMain::hInstance, "MainMenu");
-    SetMenu( hWnd, hMenu );
+	 SetMenu( hWnd, hMenu );
 	show( GWMain::cmdShow );
 	update();
 
@@ -172,9 +172,9 @@ void BrowserWindow::render()
 	{
 		posx = windowWidth/2 - bitmap->width/2;
 		posy = (windowHeight - MESSAGE_AREA_HEIGHT)/2 - bitmap->height/2;
-		getSurface()->drawBitmap2d(drawingBitmap, 
-		                       &Point2I(posx, posy),
-		                       &Point2I(bitmap->width, bitmap->height));
+		getSurface()->drawBitmap2d(drawingBitmap,
+									  &Point2I(posx, posy),
+									  &Point2I(bitmap->width, bitmap->height));
 	}
 	else
 	{
@@ -192,9 +192,9 @@ void BrowserWindow::toggleStretch()
 {
 	stretch = !stretch;
 	if (stretch)
-	    CheckMenuItem(hMenu, IDM_STRETCH, MF_CHECKED);
+		 CheckMenuItem(hMenu, IDM_STRETCH, MF_CHECKED);
 	else
-	    CheckMenuItem(hMenu, IDM_STRETCH, MF_UNCHECKED);
+		 CheckMenuItem(hMenu, IDM_STRETCH, MF_UNCHECKED);
 	paint();
 }
 
@@ -207,7 +207,7 @@ void BrowserWindow::incrementDetailLevel(int amount)
 		currentDetailLevel = bitmap->detailLevels - 1;
 	paint();
 }
-		
+
 void BrowserWindow::onKey(UINT vk, BOOL fDown, int cRepeat, UINT flags)
 {
 	if (!fDown)
@@ -226,10 +226,10 @@ void BrowserWindow::onKey(UINT vk, BOOL fDown, int cRepeat, UINT flags)
 		case VK_RIGHT:
 			incrementDetailLevel(1);
 			return;
-      }
-   }
-   Parent::onKey(vk, fDown, cRepeat, flags);
-}   
+		}
+	}
+	Parent::onKey(vk, fDown, cRepeat, flags);
+}
 
 void BrowserWindow::loadBitmap(char *filename)
 {
@@ -254,23 +254,23 @@ void BrowserWindow::loadBitmap(char *filename)
 		setClientSize(Point2I(windowWidth, windowHeight));
 		setTitle();
 	}
-	else 
+	else
 	{
 		char buffer[1024];
 		sprintf(buffer, "Error loading the bitmap \"%s\".", filename);
 		okMessage(buffer);
 	}
 	paint();
-}	
+}
 
 void BrowserWindow::openBitmap()
 {
 	char file[1024];
-   
+
 	OPENFILENAME ofn;
 	memset((void *) &ofn, 0, sizeof(ofn));
 	ofn.hwndOwner = hWnd;
-   
+
 	ofn.lStructSize = sizeof(ofn);
 	ofn.lpstrFilter = "Bitmap Files\0*.bmp;*.dib\0\0";
 	ofn.nFilterIndex = 1;
@@ -297,7 +297,7 @@ void BrowserWindow::loadPalette(char *filename)
 		getSurface()->setPalette(palette, false);
 		paint();
 	}
-	else 
+	else
 	{
 		char buffer[1024];
 		sprintf(buffer, "Error loading the palette \"%s\".", filename);
@@ -308,11 +308,11 @@ void BrowserWindow::loadPalette(char *filename)
 void BrowserWindow::openPalette()
 {
 	char file[1024];
-   
+
 	OPENFILENAME ofn;
 	memset((void *) &ofn, 0, sizeof(ofn));
 	ofn.hwndOwner = hWnd;
-   
+
 	ofn.lStructSize = sizeof(ofn);
 	ofn.lpstrFilter = "Palette Files\0*.ppl;\0\0";
 	ofn.nFilterIndex = 1;
@@ -329,18 +329,18 @@ void BrowserWindow::openPalette()
 
 void BrowserWindow::onCommand( int id, HWND hwndCtl, UINT codeNotify )
 {
-   hwndCtl;
-   codeNotify;
+	hwndCtl;
+	codeNotify;
 
-   switch( id )
-   {
-   	case IDM_EXIT:
-    	destroyWindow();
-    	break;
+	switch( id )
+	{
+		case IDM_EXIT:
+	 	destroyWindow();
+	 	break;
 
-    case IDM_ABOUT:
-    	DialogBox( GWMain::hInstance, "AboutBox", hWnd, GenericDlg );
-    	break;
+	 case IDM_ABOUT:
+	 	DialogBox( GWMain::hInstance, "AboutBox", hWnd, GenericDlg );
+	 	break;
 
 	case IDM_STRETCH:
 		toggleStretch();
@@ -354,23 +354,23 @@ void BrowserWindow::onCommand( int id, HWND hwndCtl, UINT codeNotify )
 		incrementDetailLevel(-1);
 		break;
 
-	case IDM_OPEN_BMP:		  
+	case IDM_OPEN_BMP:
 		openBitmap();
 		break;
 
-	case IDM_OPEN_PPL:		  
+	case IDM_OPEN_PPL:
 		openPalette();
 		break;
 
-    case IDM_HELP:
-    case IDM_NEW:
-    case IDM_SAVE:
-    case IDM_SAVE_AS:
-    default:
-         DialogBox( GWMain::hInstance, "NoFunctionBox", hWnd, GenericDlg );
-         break;
-   }
-}   
+	 case IDM_HELP:
+	 case IDM_NEW:
+	 case IDM_SAVE:
+	 case IDM_SAVE_AS:
+	 default:
+			DialogBox( GWMain::hInstance, "NoFunctionBox", hWnd, GenericDlg );
+			break;
+	}
+}
 
 void BrowserWindow::setTitle()
 {

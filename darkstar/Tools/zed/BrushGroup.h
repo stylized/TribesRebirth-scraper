@@ -28,7 +28,7 @@ public:
 	void SetName(CString& Name ) { mName = Name; }
 	// functions
 	CBrushGroup();
-    CBrushGroup &operator=(CBrushGroup &Group );  // Right side is the argument.
+	 CBrushGroup &operator=(CBrushGroup &Group );  // Right side is the argument.
 	int IsVisible() { return mVisible; }
 	void SetVisible(int Visible = 1 ) { mVisible = Visible; }
 

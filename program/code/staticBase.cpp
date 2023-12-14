@@ -1,7 +1,7 @@
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 #ifdef _BORLANDC_
 #pragma warn -inl
@@ -47,8 +47,8 @@ float StaticBase::prefShapeDetail = 1.0f;
 static Random sg_randGen;
 
 // Objects for which we invoke the script collision callback
-static int ScriptCollisionMask = 
-			SimPlayerObjectType | 
+static int ScriptCollisionMask =
+			SimPlayerObjectType |
 			VehicleObjectType |
 			MineObjectType |
 			ItemObjectType;
@@ -62,41 +62,41 @@ StaticBase::StaticBaseData::StaticBaseData()
 	damageLevel.disabled = 0.5;
 	damageLevel.destroyed = 0.75;
 	maxDamage = 1.0;
-   isTranslucent = false;
+	isTranslucent = false;
 	outerRadius = 0;
-   disableCollision = false;
+	disableCollision = false;
 }
 
 int StaticBase::getDamageSkinLevel(int detailLevel)
 {
-   if(detailLevel == 1 && getDamageLevel() > data->damageLevel.disabled)
-      return 2;
-   else if(detailLevel == 2)
-   {
-      if(getDamageLevel() > data->damageLevel.destroyed)
-         return 3;
-      else if(getDamageLevel() > data->damageLevel.disabled)
-         return 2;
-      else if(getDamageLevel() > data->damageLevel.disabled * 0.5)
-         return 1;
-   }
-   return 0;
+	if(detailLevel == 1 && getDamageLevel() > data->damageLevel.disabled)
+		return 2;
+	else if(detailLevel == 2)
+	{
+		if(getDamageLevel() > data->damageLevel.destroyed)
+			return 3;
+		else if(getDamageLevel() > data->damageLevel.disabled)
+			return 2;
+		else if(getDamageLevel() > data->damageLevel.disabled * 0.5)
+			return 1;
+	}
+	return 0;
 }
 
 void StaticBase::StaticBaseData::pack(BitStream* stream)
 {
 	Parent::pack(stream);
 	sg.dbm->writeBlockId(stream, DataBlockManager::SoundDataType,sfxAmbient);
-   stream->writeFlag(isTranslucent);
-   stream->writeFlag(disableCollision);
-}	
+	stream->writeFlag(isTranslucent);
+	stream->writeFlag(disableCollision);
+}
 
 void StaticBase::StaticBaseData::unpack(BitStream* stream)
 {
 	Parent::unpack(stream);
 	sfxAmbient = cg.dbm->readBlockId(stream, DataBlockManager::SoundDataType);
-   isTranslucent = stream->readFlag();
-   disableCollision = stream->readFlag();
+	isTranslucent = stream->readFlag();
+	disableCollision = stream->readFlag();
 }
 
 
@@ -106,21 +106,21 @@ StaticBase::StaticBase()
  : m_isTarget(false)
 {
 	type = StaticObjectType;
-   netFlags.set( Ghostable );
+	netFlags.set( Ghostable );
 	data = 0;
-	
+
 	forceMask = 0;
 	collisionMask = 0;
 
 	ambientThread = NULL;
 	damageThread = NULL;
-	
+
 	ambientSound = 0;
 	state = Enabled;
 	active = false;
 	deleteOnDestroy = false;
 
-   SimMovement::flags.set(SimMovement::RotateBoundingBox);
+	SimMovement::flags.set(SimMovement::RotateBoundingBox);
 }
 
 
@@ -133,15 +133,15 @@ StaticBase::~StaticBase()
 
 bool StaticBase::processArguments(int argc, const char **argv)
 {
-   if (argc != 1 && argc != 2) {
-     	Console->printf("StaticBase: <dataFile> [deleteOnDestroy]");
-      return false;
-   }
-   if (!Parent::processArguments(1, argv))
-      return false;
+	if (argc != 1 && argc != 2) {
+	  	Console->printf("StaticBase: <dataFile> [deleteOnDestroy]");
+		return false;
+	}
+	if (!Parent::processArguments(1, argv))
+		return false;
 	if (argc == 2)
 		deleteOnDestroy = CMDConsole::getBool(argv[1]);
-   return true;
+	return true;
 }
 
 bool StaticBase::initResources(GameBase::GameBaseData *dat)
@@ -155,8 +155,8 @@ bool StaticBase::initResources(GameBase::GameBaseData *dat)
 	if (getTSShape().lookupName ("ambient") != -1) {
 		ambientThread = Parent::createThread (0);
 		ambientThread->SetSequence ("ambient");
-      float startTime = ambientThread->getSequence().fDuration * sg_randGen.getFloat();
-      ambientThread->SetPosition(startTime);
+		float startTime = ambientThread->getSequence().fDuration * sg_randGen.getFloat();
+		ambientThread->SetPosition(startTime);
 	}
 	else
 		ambientThread = 0;
@@ -176,11 +176,11 @@ bool StaticBase::initResources(GameBase::GameBaseData *dat)
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 void StaticBase::initCollisionInfo (void)
 {
-	collisionMask = 
+	collisionMask =
 		SimPlayerObjectType | ItemObjectType | StaticObjectType |
 		VehicleObjectType | MineObjectType;
 
@@ -189,7 +189,7 @@ void StaticBase::initCollisionInfo (void)
 	collisionImage.bbox = boundingBox;
 	collisionImage.sphere.center = shape.fCenter;
 	collisionImage.sphere.radius = shape.fRadius;
-   collisionImage.shapeInst = image.shape;
+	collisionImage.shapeInst = image.shape;
 	collisionImage.collisionDetail = 0;
 
 	int cd = shape.findNode ("collision");
@@ -211,10 +211,10 @@ void StaticBase::initCollisionInfo (void)
 	else
 		outerCollisionImage.trigger = false;
 
-   // Notify the containable parent of the new box (in world space)
-   Box3F worldBox;
-   m_mul(boundingBox, getTransform(), &worldBox);
-   setBoundingBox(worldBox);
+	// Notify the containable parent of the new box (in world space)
+	Box3F worldBox;
+	m_mul(boundingBox, getTransform(), &worldBox);
+	setBoundingBox(worldBox);
 }
 
 void StaticBase::onCollisionNotify(GameBase* object)
@@ -274,8 +274,8 @@ void StaticBase::setState(DamageState newState,bool script)
 				if (isGhost() && oldState != None)
 					blowUp();
 				if (!isGhost() && deleteOnDestroy)
-				   SimMessageEvent::post(this, 
-				   	manager->getCurrentTime() + DeleteTimeout, 1);
+					SimMessageEvent::post(this,
+						manager->getCurrentTime() + DeleteTimeout, 1);
 				if (damageThread) {
 					damageThread->SetPosition (1.0f);
 					image.shape->animate();
@@ -359,7 +359,7 @@ bool StaticBase::getCommandStatus(CommandStatus* status)
 void StaticBase::startAmbientSound()
 {
 	if (!ambientSound && isGhost() && data && data->sfxAmbient != -1) {
-      ambientSound = TSFX::PlayAt(data->sfxAmbient, getTransform(), Point3F(0, 0, 0));
+		ambientSound = TSFX::PlayAt(data->sfxAmbient, getTransform(), Point3F(0, 0, 0));
 	}
 }
 
@@ -372,7 +372,7 @@ void StaticBase::stopAmbientSound()
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 void StaticBase::serverProcess (DWORD)
 {
@@ -385,8 +385,8 @@ void StaticBase::serverProcess (DWORD)
 
 void StaticBase::clientProcess (DWORD curTime)
 {
-   float animTimeDelta = getAnimateDelta(curTime);
-   lastAnimateTime = curTime;
+	float animTimeDelta = getAnimateDelta(curTime);
+	lastAnimateTime = curTime;
 
 	if (ambientThread && state == Enabled)
 		ambientThread->AdvanceTime(animTimeDelta);
@@ -400,16 +400,16 @@ void StaticBase::clientProcess (DWORD curTime)
 
 bool StaticBase::onAdd()
 {
-   if (!Parent::onAdd())
-      return false;
+	if (!Parent::onAdd())
+		return false;
 
 	addToSet(PlayerSetId);
 
-   if (isTarget() == true)
-      addToSet(TargetableSetId);
+	if (isTarget() == true)
+		addToSet(TargetableSetId);
 
 	if (isGhost())
-	   lastAnimateTime = cg.currentTime;
+		lastAnimateTime = cg.currentTime;
 	return true;
 }
 
@@ -483,7 +483,7 @@ bool StaticBase::processEvent(const SimEvent* event)
 
 void StaticBase::setDetailScale( void )
 {
-   image.shape->setDetailScale( prefShapeDetail );
+	image.shape->setDetailScale( prefShapeDetail );
 }
 
 
@@ -508,7 +508,7 @@ bool StaticBase::processQuery(SimQuery* query)
 	switch (query->type){
 		onQuery (SimCollisionImageQuery);
 		onQuery(SimRenderQueryImage);
-		
+
 		default:
 		 return Parent::processQuery (query);
 	}
@@ -534,10 +534,10 @@ DWORD StaticBase::packUpdate(Net::GhostManager *gm, DWORD mask, BitStream *strea
 	}
 
 	if (stream->writeFlag(mask & InfoMask)) {
-      stream->writeFlag(m_isTarget);
-   }
+		stream->writeFlag(m_isTarget);
+	}
 
-   return 0;
+	return 0;
 }
 
 void StaticBase::unpackUpdate(Net::GhostManager *gm, BitStream *stream)
@@ -562,12 +562,12 @@ void StaticBase::unpackUpdate(Net::GhostManager *gm, BitStream *stream)
 			else
 				newState = Destroyed;
 		damageLevel = stream->readFloat(DamageLevelBits);
-      reSkin();
+		reSkin();
 		setState(newState);
 	}
 	if (stream->readFlag()) {
-      setIsTarget(stream->readFlag());
-   }
+		setIsTarget(stream->readFlag());
+	}
 }
 
 
@@ -575,8 +575,8 @@ void StaticBase::unpackUpdate(Net::GhostManager *gm, BitStream *stream)
 
 void StaticBase::initPersistFields()
 {
-   Parent::initPersistFields();
-   addField("deleteOnDestroy", TypeBool, Offset(deleteOnDestroy, StaticBase));
+	Parent::initPersistFields();
+	addField("deleteOnDestroy", TypeBool, Offset(deleteOnDestroy, StaticBase));
 }
 
 Persistent::Base::Error StaticBase::read(StreamIO &sio, int, int)
@@ -602,39 +602,39 @@ Persistent::Base::Error StaticBase::write(StreamIO &sio, int, int)
 bool
 StaticBase::setIsTarget(const bool in_isTarget)
 {
-   if (manager != NULL) {
-      if (in_isTarget == false) {
-         if (m_isTarget == true)
-            removeFromSet(TargetableSetId);
-      } else {
-         if (m_isTarget == false)
-            addToSet(TargetableSetId);
-      }
-   }
-   setMaskBits(InfoMask);
-   return (m_isTarget = in_isTarget);
+	if (manager != NULL) {
+		if (in_isTarget == false) {
+			if (m_isTarget == true)
+				removeFromSet(TargetableSetId);
+		} else {
+			if (m_isTarget == false)
+				addToSet(TargetableSetId);
+		}
+	}
+	setMaskBits(InfoMask);
+	return (m_isTarget = in_isTarget);
 }
 
 bool
 StaticBase::getTarget(Point3F* out_pTarget,
-                      int*     out_pTeam)
+							 int*     out_pTeam)
 {
-   AssertFatal(isTarget() == true, "Shouldn't get this call if not a target");
+	AssertFatal(isTarget() == true, "Shouldn't get this call if not a target");
 
-   if (getState() == Enabled) {
-      *out_pTarget = getBoxCenter();
-      *out_pTeam   = getTeam();
+	if (getState() == Enabled) {
+		*out_pTarget = getBoxCenter();
+		*out_pTeam   = getTeam();
 
-      return true;
-   } else {
-      return false;
-   }
+		return true;
+	} else {
+		return false;
+	}
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 //
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 //----------------------------------------------------------------------------
 
@@ -660,8 +660,8 @@ DWORD StaticShape::packUpdate(Net::GhostManager *gm, DWORD mask, BitStream *stre
 
 	if (stream->writeFlag(mask & InfoMask)) {
 		packDatFile(stream);
-      if(stream->writeFlag(sensorKey != -1))
-         stream->writeInt(sensorKey, 7);
+		if(stream->writeFlag(sensorKey != -1))
+			stream->writeInt(sensorKey, 7);
 	}
 	return 0;
 }
@@ -672,10 +672,10 @@ void StaticShape::unpackUpdate(Net::GhostManager *gm, BitStream *stream)
 
 	if (stream->readFlag()) {
 		unpackDatFile(stream);
-      if(stream->readFlag())
-         sensorKey = stream->readInt(7);
+		if(stream->readFlag())
+			sensorKey = stream->readInt(7);
 	}
-}	
+}
 
 
 
@@ -706,23 +706,23 @@ Persistent::Base::Error StaticShape::write(StreamIO &sio, int ver, int user)
 bool
 StaticBase::onSimRenderQueryImage(SimRenderQueryImage* query)
 {
-   setDetailScale ();
-   if (Parent::processQuery(query) == true) {
-      if (data->isTranslucent) {
-         image.itype = SimRenderImage::Translucent;
-         TS::Camera* pCamera = query->renderContext->getCamera();
-   
-         const TMat3F& rTWC = pCamera->getTWC();
-         float cd = rTWC.p.y + image.transform.p.x * rTWC.m[0][1] +
-                               image.transform.p.y * rTWC.m[1][1] +
-                               image.transform.p.z * rTWC.m[2][1];
-         float nd = pCamera->getNearDist();
-         image.sortValue = (cd <= nd) ? 0.99f : nd / cd;
-      }
+	setDetailScale ();
+	if (Parent::processQuery(query) == true) {
+		if (data->isTranslucent) {
+			image.itype = SimRenderImage::Translucent;
+			TS::Camera* pCamera = query->renderContext->getCamera();
 
-      return true;
-   }
-   return false;
+			const TMat3F& rTWC = pCamera->getTWC();
+			float cd = rTWC.p.y + image.transform.p.x * rTWC.m[0][1] +
+										 image.transform.p.y * rTWC.m[1][1] +
+										 image.transform.p.z * rTWC.m[2][1];
+			float nd = pCamera->getNearDist();
+			image.sortValue = (cd <= nd) ? 0.99f : nd / cd;
+		}
+
+		return true;
+	}
+	return false;
 }
 
 
@@ -732,6 +732,6 @@ bool StaticShape::processQuery(SimQuery* query)
 //      onQuery(SimRenderQueryImage);
 
 	  default:
-	   return Parent::processQuery (query);
+		return Parent::processQuery (query);
 	}
 }

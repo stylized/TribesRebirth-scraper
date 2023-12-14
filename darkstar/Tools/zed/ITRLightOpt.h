@@ -31,7 +31,7 @@ public:
 	BOOL	m_ambientOutsidePolys;
 	//}}AFX_DATA
 
-   ColorF m_ambientLightIntensity;
+	ColorF m_ambientLightIntensity;
 
 // Overrides
 	// ClassWizard generate virtual function overrides

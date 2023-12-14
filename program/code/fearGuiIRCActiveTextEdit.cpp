@@ -15,29 +15,29 @@ FGIRCActiveTextEdit::~FGIRCActiveTextEdit()
 
 void FGIRCActiveTextEdit::onWake()
 {
-   timer.reset();
+	timer.reset();
 }
 
 void FGIRCActiveTextEdit::associateList(FGIRCChannelList *list)
 {
-   objList = list;
+	objList = list;
 }
 
 void FGIRCActiveTextEdit::onPreRender()
 {
-   if (timer.getElapsed() >= 0.5f && fListGenerated == false && objList)
-   {
-      fListGenerated = true;
-      objList->showMatches(text);
-   }
+	if (timer.getElapsed() >= 0.5f && fListGenerated == false && objList)
+	{
+		fListGenerated = true;
+		objList->showMatches(text);
+	}
 }
 
 void FGIRCActiveTextEdit::onKeyDown(const SimGui::Event &event)
 {
-   timer.reset();
-   fListGenerated = false;
+	timer.reset();
+	fListGenerated = false;
 
-   Parent::onKeyDown(event);
+	Parent::onKeyDown(event);
 }
 
 IMPLEMENT_PERSISTENT_TAG(FGIRCActiveTextEdit, FOURCC('F','i','a','e'));

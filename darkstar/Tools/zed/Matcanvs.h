@@ -23,7 +23,7 @@ public:
 public:
 	GFXSurface* m_pSurface;
 	/*const*/ TSMaterial* m_pMaterial;
-    int  stretchit;
+	 int  stretchit;
 
 // Operations
 public:
@@ -38,10 +38,10 @@ public:
 	virtual ~CMatCanvas();
 	void Create(CWnd* parent,CRect pos, UINT in_winID);
 	void Refresh();
-    void DrawFilledRect(RectI* therect, int colorindex);
-    void DrawRect(RectI* therect, int colorindex);
-    void Lockit();
-    void Unlockit();
+	 void DrawFilledRect(RectI* therect, int colorindex);
+	 void DrawRect(RectI* therect, int colorindex);
+	 void Lockit();
+	 void Unlockit();
 
 	// Generated message map functions
 protected:
@@ -54,8 +54,8 @@ protected:
 	DECLARE_MESSAGE_MAP()
 
 protected:
-    TSRenderContext*      m_renderContext;
-    TSPointArray          DefaultPointArray;
+	 TSRenderContext*      m_renderContext;
+	 TSPointArray          DefaultPointArray;
 	TSPerspectiveCamera*  m_pTSCamera;
 	TSSceneLighting*	  m_GSceneLights;
 

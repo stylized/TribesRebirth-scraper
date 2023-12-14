@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
 // Description: factory method for creating projectiles...
-//    
+//
 // $Workfile: $
 // $Revision: $
 // $Author:   $
@@ -22,45 +22,45 @@
 
 Projectile* createProjectile(ProjectileDataType& projectile)
 {
-   Projectile* pRet = NULL;
+	Projectile* pRet = NULL;
 
-   switch (projectile.type) {
-     case DataBlockManager::BulletDataType:
-      pRet = new Bullet(projectile.dataType);
-      break;
+	switch (projectile.type) {
+	  case DataBlockManager::BulletDataType:
+		pRet = new Bullet(projectile.dataType);
+		break;
 
-     case DataBlockManager::GrenadeDataType:
-      pRet = new Grenade(projectile.dataType);
-      break;
+	  case DataBlockManager::GrenadeDataType:
+		pRet = new Grenade(projectile.dataType);
+		break;
 
-     case DataBlockManager::RocketDataType:
-      pRet = new RocketDumb(projectile.dataType);
-      break;
+	  case DataBlockManager::RocketDataType:
+		pRet = new RocketDumb(projectile.dataType);
+		break;
 
-     case DataBlockManager::LaserDataType:
-      pRet = new LaserProjectile(projectile.dataType);
-      break;
+	  case DataBlockManager::LaserDataType:
+		pRet = new LaserProjectile(projectile.dataType);
+		break;
 
-     case DataBlockManager::TargetLaserDataType:
-      pRet = new TargetLaser(projectile.dataType);
-      break;
+	  case DataBlockManager::TargetLaserDataType:
+		pRet = new TargetLaser(projectile.dataType);
+		break;
 
-     case DataBlockManager::SeekingMissileDataType:
-      pRet = new SeekingMissile(projectile.dataType);
-      break;
+	  case DataBlockManager::SeekingMissileDataType:
+		pRet = new SeekingMissile(projectile.dataType);
+		break;
 
-     case DataBlockManager::LightningDataType:
-      pRet = new Lightning(projectile.dataType);
-      break;
+	  case DataBlockManager::LightningDataType:
+		pRet = new Lightning(projectile.dataType);
+		break;
 
-     case DataBlockManager::RepairEffectDataType:
-      pRet = new RepairEffect(projectile.dataType);
-      break;
+	  case DataBlockManager::RepairEffectDataType:
+		pRet = new RepairEffect(projectile.dataType);
+		break;
 
-     default:
-      AssertFatal(0, "invalid or misunderstood projectile type...");
-   }
+	  default:
+		AssertFatal(0, "invalid or misunderstood projectile type...");
+	}
 
-   return pRet;
+	return pRet;
 }
 

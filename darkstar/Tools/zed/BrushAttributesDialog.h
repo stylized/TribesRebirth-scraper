@@ -33,7 +33,7 @@ public:
 	double	m_ZShear;
 	double	m_XShear;
 	double	m_YShear;
-    CString	m_Name;
+	 CString	m_Name;
 	double	m_BBoxX;
 	double	m_BBoxY;
 	double	m_BBoxZ;
@@ -55,13 +55,13 @@ public:
 	GFXPalette* palette;
 	TSMaterialList* material_list;
 
-    BOOL    m_Subtractive;
-    BOOL    m_Additive;
-    BOOL    m_Volume;
-    BOOL    m_ShowVolPolys;
-    UInt32  m_VolumeState;
+	 BOOL    m_Subtractive;
+	 BOOL    m_Additive;
+	 BOOL    m_Volume;
+	 BOOL    m_ShowVolPolys;
+	 UInt32  m_VolumeState;
 
-    CString m_VolumeDescriptions[TOTAL_VOLUME_STATES];
+	 CString m_VolumeDescriptions[TOTAL_VOLUME_STATES];
 
 // Implementation
 protected:
@@ -81,6 +81,6 @@ protected:
 	//}}AFX_MSG
 	DECLARE_MESSAGE_MAP()
 
-      // DPW - needed to display textures
+		// DPW - needed to display textures
 	CMatCanvas*	m_pFrame1;
 };

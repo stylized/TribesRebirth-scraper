@@ -13,14 +13,14 @@
 class InteriorPlugin: public SimConsolePlugin
 {
 	enum CallbackID {
-      SetInteriorShapeState,
-      SetInteriorLightState,
-      
-      AnimateLight,
-      StopLightAnim,
-      ResetLight,
-      
-      ToggleBoundingBox
+		SetInteriorShapeState,
+		SetInteriorLightState,
+
+		AnimateLight,
+		StopLightAnim,
+		ResetLight,
+
+		ToggleBoundingBox
 	};
 
 public:

@@ -5,14 +5,14 @@
 
 class SimPathQuery : public SimQuery
 {
-   public :
-      int  iPathID;
-      Int8 iNumWaypoints;
+	public :
+		int  iPathID;
+		Int8 iNumWaypoints;
 
-      SimPathQuery()
-      {
-         type = SimPathQueryType;
-      }
+		SimPathQuery()
+		{
+			type = SimPathQueryType;
+		}
 };
 
 #endif // _H_SIMPATHQUERY

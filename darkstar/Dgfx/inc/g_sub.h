@@ -1,11 +1,11 @@
 //================================================================
-//   
+//
 // $Workfile:   g_sub.h  $
 // $Version$
 // $Revision:   1.4  $
-//   
+//
 // DESCRIPTION:
-//   
+//
 //================================================================
 
 #ifndef _G_SUB_H_
@@ -26,11 +26,11 @@
 class GFXSubSurface : public GFXSurface
 {
 protected:
-   Int32    x0, y0;
-   GFXSurface *pParent;
-   
-   Bool _setPalette(GFXPalette *lpPalette, Int32 in_start, Int32 in_count, Bool in_rsvPal = true);
-   void _setGamma();
+	Int32    x0, y0;
+	GFXSurface *pParent;
+
+	Bool _setPalette(GFXPalette *lpPalette, Int32 in_start, Int32 in_count, Bool in_rsvPal = true);
+	void _setGamma();
 	void _lock(const GFXLockMode in_lockMode);
 	void _unlock();
 
@@ -38,19 +38,19 @@ public:
 	GFXSubSurface();
 
 	static Bool create(GFXSurface *&pSurface, GFXSurface *parent, const RectI *in_subRegion);
-   void setParent(GFXSurface *newParent);
-   void setRegion(const RectI *in_subRegion);
+	void setParent(GFXSurface *newParent);
+	void setRegion(const RectI *in_subRegion);
 
  	void flip();
 	void update(const RectI *rect);
 	void drawSurface(GFXSurface *lpSourceSurface, const RectI *in_subRegion, const Point2I *in_at);
-   Bool getRGBFormat(RGBFormat *);
+	Bool getRGBFormat(RGBFormat *);
 };
 
 inline void GFXSubSurface::_setGamma()
 {
-   
-}   
+
+}
 
 #ifdef __BORLANDC__
 #pragma option -a.

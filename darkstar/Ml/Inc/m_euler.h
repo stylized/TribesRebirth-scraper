@@ -1,12 +1,12 @@
 //================================================================
-//   
+//
 //	$Workfile:   m_euler.h  $
 //	$Revision:   1.2  $
 // $Version: 1.6.2 $
-//	
+//
 // DESCRIPTION:
 //    Euler angle Classes.
-//	
+//
 // (c) Copyright Dynamix Inc.   All rights reserved.
 //================================================================
 
@@ -23,16 +23,16 @@
 class EulerF
 {
 public:
-   float x,y,z;
+	float x,y,z;
 
 	EulerF() {};
 	EulerF( float _x, float _y, float _z );
 	EulerF( RMat3F const & mat );
 	EulerF( EulerF const &e );
-	
+
 	EulerF& set( float _x = 0, float _y = 0, float _z = 0 );
 	EulerF& set( EulerF const &e );
-	
+
 	DLLAPI EulerF& set( RMat3F const &mat );
 	DLLAPI RMat3F * makeMatrix( RMat3F * mat ) const;
 
@@ -41,16 +41,16 @@ public:
 
 	EulerF& operator*=(const float c);
 	EulerF& operator/=(const float c);
-	
+
 	EulerF operator+(const EulerF& c) const;
 	EulerF operator-(const EulerF& c) const;
 
 	EulerF operator*(const float c) const;
 	EulerF operator/(const float c) const;
-	
+
 	int operator ==( const EulerF& c ) const;
 	int operator !=( const EulerF& c ) const;
-	
+
 	void reduce();
 };
 
@@ -89,71 +89,71 @@ inline EulerF::EulerF( EulerF const &e )
 
 inline EulerF& EulerF::operator+=(const EulerF& c)
 {
-	x += c.x; 
-   y += c.y; 
-   z += c.z;
+	x += c.x;
+	y += c.y;
+	z += c.z;
 	return *this;
-}	
+}
 
 inline EulerF& EulerF::operator-=(const EulerF& c)
 {
-	x -= c.x; 
-   y -= c.y; 
-   z -= c.z;
+	x -= c.x;
+	y -= c.y;
+	z -= c.z;
 	return *this;
-}	
+}
 
 inline EulerF& EulerF::operator*=(const float c)
 {
-	x *= c; 
-   y *= c; 
-   z *= c;
+	x *= c;
+	y *= c;
+	z *= c;
 	return *this;
-}	
+}
 
 inline EulerF& EulerF::operator/=(const float c)
 {
-	x /= c; 
-   y /= c; 
-   z /= c;
+	x /= c;
+	y /= c;
+	z /= c;
 	return *this;
-}	
+}
 
 inline EulerF EulerF::operator+(const EulerF& c) const
 {
-   return EulerF (x + c.x, y + c.y, z + c.z);
-}	
+	return EulerF (x + c.x, y + c.y, z + c.z);
+}
 
 inline EulerF EulerF::operator-(const EulerF& c) const
 {
-   return EulerF (x - c.x, y - c.y, z - c.z);
-}	
+	return EulerF (x - c.x, y - c.y, z - c.z);
+}
 
 inline EulerF EulerF::operator*(const float c) const
 {
-   return EulerF (x * c, y * c, z * c);
-}	
+	return EulerF (x * c, y * c, z * c);
+}
 
 inline EulerF EulerF::operator/(const float c) const
 {
-   return EulerF (x / c, y / c, z / c);
-}	
+	return EulerF (x / c, y / c, z / c);
+}
 
 inline int EulerF::operator ==( const EulerF& c ) const
-{ 
-   return IsEqual(x, c.x) && IsEqual(y, c.y) && IsEqual(z, c.z);
+{
+	return IsEqual(x, c.x) && IsEqual(y, c.y) && IsEqual(z, c.z);
 }
 
 inline int EulerF::operator !=( const EulerF& c ) const
 {
-   return !IsEqual(x, c.x) || !IsEqual(y, c.y) || !IsEqual(z, c.z);
+	return !IsEqual(x, c.x) || !IsEqual(y, c.y) || !IsEqual(z, c.z);
 }
 
 inline void EulerF::reduce()
 {
-   x = m_reduce( x );
-   y = m_reduce( y );
-   z = m_reduce( z );
+	x = m_reduce( x );
+	y = m_reduce( y );
+	z = m_reduce( z );
 }
 
 #endif

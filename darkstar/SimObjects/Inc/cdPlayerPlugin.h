@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -17,12 +17,12 @@ class CDPlayerPlugin: public SimConsolePlugin
 {
 	enum CallbackID
 	{
-		CDPlayer,            
-   };
+		CDPlayer,
+	};
 
 public:
 	void init();
-   void endFrame();
+	void endFrame();
 	const char *consoleCallback(CMDConsole*,int id,int argc,const char *argv[]);
 };
 

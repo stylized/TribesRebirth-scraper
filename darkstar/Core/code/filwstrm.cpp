@@ -1,11 +1,11 @@
 //================================================================
-//   
+//
 // $Workfile:   filwstrm.cpp  $
 // $Version$
 // $Revision:   1.5  $
-//   
+//
 // DESCRIPTION:
-//   
+//
 // (c) Copyright Dynamix Inc.   All rights reserved.
 //================================================================
 
@@ -18,32 +18,32 @@
 
 FileWStream::FileWStream(bool assertIfInvalid)
 {
-   hFile       = INVALID_HANDLE_VALUE;
-   strm_status = STRM_CLOSED;
+	hFile       = INVALID_HANDLE_VALUE;
+	strm_status = STRM_CLOSED;
 	isMine      = NO;
-   assertIsv = assertIfInvalid;
+	assertIsv = assertIfInvalid;
 }
 
 
 FileWStream::FileWStream(HANDLE in_hFile, bool assertIfInvalid)
 {
-   assertIsv = assertIfInvalid;
-   hFile = in_hFile;
+	assertIsv = assertIfInvalid;
+	hFile = in_hFile;
 	isMine= NO;
 
-   if (in_hFile == INVALID_HANDLE_VALUE)
-   {
-      AssertWarn(0, "FileWStream::setFile: Bad file Handle.");
-      setStatus();
-   }
-   else
-	   clrStatus();
+	if (in_hFile == INVALID_HANDLE_VALUE)
+	{
+		AssertWarn(0, "FileWStream::setFile: Bad file Handle.");
+		setStatus();
+	}
+	else
+		clrStatus();
 }
 
 
 FileWStream::FileWStream(const char* in_filename, bool assertIfInvalid)
 {
-   assertIsv = assertIfInvalid;
+	assertIsv = assertIfInvalid;
 	hFile = INVALID_HANDLE_VALUE;
 	isMine = NO;
 	open(in_filename);
@@ -81,13 +81,13 @@ void FileWStream::setHandle(HANDLE in_hFile)
 	hFile = in_hFile;
 	isMine= NO;
 
-   if (in_hFile == INVALID_HANDLE_VALUE)
-   {
-      AssertWarn(0, "FileWStream::setFile: Bad file Handle.");
-      setStatus();
-   }
-   else
-	   clrStatus();
+	if (in_hFile == INVALID_HANDLE_VALUE)
+	{
+		AssertWarn(0, "FileWStream::setFile: Bad file Handle.");
+		setStatus();
+	}
+	else
+		clrStatus();
 }
 
 
@@ -102,7 +102,7 @@ void FileWStream::close()
 			return;
 		}
 
-   hFile       = INVALID_HANDLE_VALUE;
+	hFile       = INVALID_HANDLE_VALUE;
 	strm_status = STRM_CLOSED;
 }
 
@@ -111,24 +111,24 @@ void FileWStream::close()
 
 Bool FileWStream::open(const char* in_filename)
 {
-   if(assertIsv)
-   {
-      AssertISV(ResourceManager::sm_pManager == NULL ||
-               ResourceManager::sm_pManager->isValidWriteFileName(in_filename) == true,
-               avar("Attempted write to file: %s.\n"
-                     "File is not in a writable directory.", in_filename));
-   }
+	if(assertIsv)
+	{
+		AssertISV(ResourceManager::sm_pManager == NULL ||
+					ResourceManager::sm_pManager->isValidWriteFileName(in_filename) == true,
+					avar("Attempted write to file: %s.\n"
+							"File is not in a writable directory.", in_filename));
+	}
 	close();
 
 	// Try to open the file for binary writing.
 	// if the file exists truncate it.
-   // if the file does not exist, create a new one
+	// if the file does not exist, create a new one
 
-   hFile = CreateFile(in_filename, GENERIC_WRITE, 0, NULL,
-                      CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
-   if ( hFile == INVALID_HANDLE_VALUE)
+	hFile = CreateFile(in_filename, GENERIC_WRITE, 0, NULL,
+							 CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
+	if ( hFile == INVALID_HANDLE_VALUE)
 	{
-      setStatus();
+		setStatus();
 		return FALSE;
 	}
 	clrStatus();
@@ -141,7 +141,7 @@ Bool FileWStream::open(const char* in_filename)
 
 Int32 FileWStream::getPosition() const
 {
-   return SetFilePointer(hFile, 0, NULL, FILE_CURRENT);
+	return SetFilePointer(hFile, 0, NULL, FILE_CURRENT);
 }
 
 
@@ -149,16 +149,16 @@ Int32 FileWStream::getPosition() const
 
 Bool FileWStream::setPosition(Int32 in_position)
 {
-   if (strm_status == STRM_EOS)
-      strm_status = STRM_OK;
+	if (strm_status == STRM_EOS)
+		strm_status = STRM_OK;
 
-   if (strm_status != STRM_OK)
-      return FALSE;
+	if (strm_status != STRM_OK)
+		return FALSE;
 
-   if (SetFilePointer(hFile, in_position, 0, FILE_BEGIN) != (DWORD)-1)
-      return TRUE;
+	if (SetFilePointer(hFile, in_position, 0, FILE_BEGIN) != (DWORD)-1)
+		return TRUE;
 
-   return setStatus();  //Failed to set file pointer
+	return setStatus();  //Failed to set file pointer
 }
 
 
@@ -169,7 +169,7 @@ UInt32 FileWStream::getSize() const
 	if (strm_status == STRM_OK || strm_status == STRM_EOS)
 	{
 		DWORD high;
-      return GetFileSize(hFile, &high);
+		return GetFileSize(hFile, &high);
 	}
 	return( 0 );
 }
@@ -187,21 +187,21 @@ Bool FileWStream::flush()
 
 Bool FileWStream::setStatus()
 {
-   switch (GetLastError())
-   {
-      case ERROR_INVALID_HANDLE:
-      case ERROR_INVALID_ACCESS:
-      case ERROR_TOO_MANY_OPEN_FILES:
-      case ERROR_FILE_NOT_FOUND:
-      case ERROR_SHARING_VIOLATION:
-      case ERROR_HANDLE_DISK_FULL:
-         strm_status = STRM_IO_ERROR;
-         break;
+	switch (GetLastError())
+	{
+		case ERROR_INVALID_HANDLE:
+		case ERROR_INVALID_ACCESS:
+		case ERROR_TOO_MANY_OPEN_FILES:
+		case ERROR_FILE_NOT_FOUND:
+		case ERROR_SHARING_VIOLATION:
+		case ERROR_HANDLE_DISK_FULL:
+			strm_status = STRM_IO_ERROR;
+			break;
 
-      default:
-         strm_status = STRM_UNKNOWN_ERROR;
-   }
-   return FALSE;     // Always returns false
+		default:
+			strm_status = STRM_UNKNOWN_ERROR;
+	}
+	return FALSE;     // Always returns false
 }
 
 
@@ -209,14 +209,14 @@ Bool FileWStream::setStatus()
 
 Bool FileWStream::write(int size,const void* d)
 {
-   if (strm_status != STRM_OK)
-      return FALSE;
+	if (strm_status != STRM_OK)
+		return FALSE;
 
-   if (size == 0)
-      return TRUE;
+	if (size == 0)
+		return TRUE;
 
-   if (WriteFile(hFile, (void *)d, size, &lastBytes, NULL))
-      return TRUE;
+	if (WriteFile(hFile, (void *)d, size, &lastBytes, NULL))
+		return TRUE;
 
 	return setStatus();  // Write Failed
 }
@@ -228,7 +228,7 @@ Bool FileWStream::read(int, void*)
 {
 	AssertFatal(0,"FileWStream::read: Cannot read from write only stream.");
 	strm_status = STRM_ILLEGAL_CALL;
-   return FALSE;
+	return FALSE;
 }
 
 

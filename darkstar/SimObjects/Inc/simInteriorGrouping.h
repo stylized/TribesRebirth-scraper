@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -25,41 +25,41 @@
 struct InteriorGroupingScript
 {
   private:
-   static const char* const sm_pIGScriptBeginTag;
-   static const char* const sm_pIGScriptEndTag;
+	static const char* const sm_pIGScriptBeginTag;
+	static const char* const sm_pIGScriptEndTag;
 
-   int  curPos;
-   bool valid;
+	int  curPos;
+	bool valid;
 
-   bool isEnd();
+	bool isEnd();
   public:
-   int   size;
-   char* data;
-   InteriorGroupingScript()  { size = 0; data = NULL; curPos = 0; valid = false;}
-   ~InteriorGroupingScript() { delete[] data; }
-   
-   bool getNextLine(char* out_pLine);
-   bool isValid();
-   void reset() { curPos = 0; }
+	int   size;
+	char* data;
+	InteriorGroupingScript()  { size = 0; data = NULL; curPos = 0; valid = false;}
+	~InteriorGroupingScript() { delete[] data; }
+
+	bool getNextLine(char* out_pLine);
+	bool isValid();
+	void reset() { curPos = 0; }
 };
 
 class SimInteriorGrouping : public SimGroup
 {
-   typedef SimGroup Parent;
+	typedef SimGroup Parent;
 
   private:
-   bool parseIGScript(Resource<InteriorGroupingScript>&);
+	bool parseIGScript(Resource<InteriorGroupingScript>&);
 
-   SimGroup* parseGroupName(const char* in_pGroupClass,
-                                    char*       io_pGroupSpec,
-                                    const bool  in_createGroup = true);
-   bool      parseObject(Resource<InteriorGroupingScript>& io_igScript);
-   
-  
+	SimGroup* parseGroupName(const char* in_pGroupClass,
+												char*       io_pGroupSpec,
+												const bool  in_createGroup = true);
+	bool      parseObject(Resource<InteriorGroupingScript>& io_igScript);
+
+
   public:
-   bool processArguments(int argc, const char **argv);
+	bool processArguments(int argc, const char **argv);
 
-   DECLARE_PERSISTENT(SimInteriorGrouping);
+	DECLARE_PERSISTENT(SimInteriorGrouping);
 };
 
 #ifdef __BORLANDC__

@@ -67,65 +67,65 @@ bool PlayerCollisionImage::collide(SimCollisionImage* image, CollisionSurfaceLis
 					collisionLevel==CollideFaces);
 		}
 		case Line: {
-         Point3F a,b;
-         RealF hit;
+			Point3F a,b;
+			RealF hit;
 
-         SimCollisionLineImage *line = static_cast<SimCollisionLineImage *>(image);
-         
-         Parent::buildImageTransform(image, &mat);
-         m_mul(line->start, mat, &a);
-         m_mul(line->end,   mat, &b);
+			SimCollisionLineImage *line = static_cast<SimCollisionLineImage *>(image);
 
-         if(m_lineAABox(a, b, crouchBox.fMin, crouchBox.fMax, hit))
-         {
-            CollisionSurface surface;
+			Parent::buildImageTransform(image, &mat);
+			m_mul(line->start, mat, &a);
+			m_mul(line->end,   mat, &b);
+
+			if(m_lineAABox(a, b, crouchBox.fMin, crouchBox.fMax, hit))
+			{
+				CollisionSurface surface;
 
 				surface.time = hit;
-            surface.position.x = line->start.x + (hit * (line->end.x - line->start.x));
-            surface.position.y = line->start.y + (hit * (line->end.y - line->start.y));
-            surface.position.z = line->start.z + (hit * (line->end.z - line->start.z));
-            surface.distance = m_distf(surface.position, line->start);
-            surface.normal.set(0, 0, 1);  // incomplete and wrong
-            surface.material = surface.surface = 0;
-				
+				surface.position.x = line->start.x + (hit * (line->end.x - line->start.x));
+				surface.position.y = line->start.y + (hit * (line->end.y - line->start.y));
+				surface.position.z = line->start.z + (hit * (line->end.z - line->start.z));
+				surface.distance = m_distf(surface.position, line->start);
+				surface.normal.set(0, 0, 1);  // incomplete and wrong
+				surface.material = surface.surface = 0;
+
 				list->tWorld.identity();
 				list->push_back(surface);
-            
-            return (true);
-         }
-         return (false);
+
+				return (true);
+			}
+			return (false);
 
 #if 0
-         // Collides line with bounding box (axis-aligned) -- easier to hit
-         // than line/TS3, more accurate than line/Sphere
-         float   rTime = 0.0f;
-         Point3F objStart, objEnd;
-         Parent::buildImageTransform(image, &mat);
+			// Collides line with bounding box (axis-aligned) -- easier to hit
+			// than line/TS3, more accurate than line/Sphere
+			float   rTime = 0.0f;
+			Point3F objStart, objEnd;
+			Parent::buildImageTransform(image, &mat);
 
-         SimCollisionLineImage *line = static_cast<SimCollisionLineImage *>(image);
+			SimCollisionLineImage *line = static_cast<SimCollisionLineImage *>(image);
 
-         m_mul(line->start, mat, &objStart);
-         m_mul(line->end,   mat, &objEnd);
+			m_mul(line->start, mat, &objStart);
+			m_mul(line->end,   mat, &objEnd);
 
-         return (m_lineAABox(objStart, objEnd,
-            bbox.fMin, bbox.fMax, rTime) && rTime > 0.0f);
+			return (m_lineAABox(objStart, objEnd,
+				bbox.fMin, bbox.fMax, rTime) && rTime > 0.0f);
 #endif
 #if 0
-         // Collides line with sphere -- temporary "fix" to make it a little 
-         //easier to hit others 
-         SimCollisionSphereImage sphere;
-         
-         sphere.center    = this->sphere.center;
-         sphere.radius    = this->sphere.radius;
-         sphere.transform = transform;
+			// Collides line with sphere -- temporary "fix" to make it a little
+			//easier to hit others
+			SimCollisionSphereImage sphere;
 
-         SimCollisionLineImage *line = 
-            static_cast<SimCollisionLineImage *>(image);
+			sphere.center    = this->sphere.center;
+			sphere.radius    = this->sphere.radius;
+			sphere.transform = transform;
 
-         return (line->collide(&sphere, list));
+			SimCollisionLineImage *line =
+				static_cast<SimCollisionLineImage *>(image);
+
+			return (line->collide(&sphere, list));
 #endif
 #if 0
-         // Collides line with TS3 shape -- very difficult to hit
+			// Collides line with TS3 shape -- very difficult to hit
 			buildImageTransform(image,list,&mat);
 			SimCollisionLineImage* li = static_cast<SimCollisionLineImage*>(image);
 			return shapeInst->collideLine
@@ -178,7 +178,7 @@ void PlayerCollisionImage::buildImageTransform(SimCollisionImage* image,
 	TMat3F wta = list->tWorld;
 	wta.inverse();
 	m_mul(image->transform,wta,mat);
-}	
+}
 
 
 //----------------------------------------------------------------------------
@@ -186,7 +186,7 @@ void PlayerCollisionImage::buildImageTransform(SimCollisionImage* image,
 bool PlayerCollisionImage::checkBox(SimCollisionBoxImage * bi,
 		TMat3F * trans, CollisionSurfaceList * list)
 {
-	// Shape-box collision routine wants box centered at 
+	// Shape-box collision routine wants box centered at
 	// origin and wants radii not min/max
 	Point3F radii;
 	Point3F & min = bi->box.fMin, & max = bi->box.fMax;
@@ -219,7 +219,7 @@ bool PlayerCollisionImage::checkTerrain(SimCollisionTerrImage * image,
 	nmat.identity();
 	nmat.p = transform.p;
 	m_mul(nmat,tmp,&mat);
-	
+
 	//
 	Point3F center;
 	m_mul(sphere.center,mat,&center);
@@ -255,7 +255,7 @@ bool PlayerCollisionImage::checkInterior(SimCollisionItrImage * image,
 	nmat.identity();
 	nmat.p = transform.p;
 	m_mul(nmat,tmp,&mat);
-	
+
 	//
 	ITRCollision & itrColl = image->collision;
 	itrColl.geometry = image->instance->getGeometry();
@@ -285,7 +285,7 @@ bool PlayerCollisionImage::checkShape(ShapeCollisionImage * image,
 	tmp.inverse();
 	m_mul(transform,tmp,&mat);
 
-	// Shape-box collision routine wants box centered at 
+	// Shape-box collision routine wants box centered at
 	// origin and wants radii not min/max
 	Point3F radii;
 	Point3F & min = bbox.fMin, & max = bbox.fMax;
@@ -347,4 +347,4 @@ bool PlayerCollisionImage::checkPlayer(PlayerCollisionImage* image,
 		return true;
 	}
 	return false;
-}	
+}

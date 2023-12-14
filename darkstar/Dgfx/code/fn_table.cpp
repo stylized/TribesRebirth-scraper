@@ -62,12 +62,12 @@ FunctionTable rclip_table =
 	GFXSetZTest,
 	GFXClearZBuffer,
 	GFXSetTextureWrap,
-   
-   GFXFlushTexture,
-   GFXSetZMode,
 
-   GFXSetClipPlanes,
+	GFXFlushTexture,
+	GFXSetZMode,
 
-   GFXGetHazeSource,
-   GFXGetConstantHaze
+	GFXSetClipPlanes,
+
+	GFXGetHazeSource,
+	GFXGetConstantHaze
 };

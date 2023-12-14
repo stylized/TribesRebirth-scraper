@@ -26,40 +26,40 @@
 //--------------------------------------------------------
 
 #define SmoothShade() \
-   int idx = pFace->fVIP[0].fVertexIndex;               \
-   pa->lightPoint( first + idx, fVerts[idx],            \
-                   scale, origin );                     \
-   idx = pFace->fVIP[1].fVertexIndex;                   \
-   pa->lightPoint( first + idx, fVerts[idx],            \
-                   scale, origin );                     \
-   idx = pFace->fVIP[2].fVertexIndex;                   \
-   pa->lightPoint( first + idx, fVerts[idx],            \
-                   scale, origin );                     \
-   srf->setShadeSource( GFX_SHADE_VERTEX )
+	int idx = pFace->fVIP[0].fVertexIndex;               \
+	pa->lightPoint( first + idx, fVerts[idx],            \
+						 scale, origin );                     \
+	idx = pFace->fVIP[1].fVertexIndex;                   \
+	pa->lightPoint( first + idx, fVerts[idx],            \
+						 scale, origin );                     \
+	idx = pFace->fVIP[2].fVertexIndex;                   \
+	pa->lightPoint( first + idx, fVerts[idx],            \
+						 scale, origin );                     \
+	srf->setShadeSource( GFX_SHADE_VERTEX )
 
 
 #define FlatShade() \
-   int idx = pFace->fVIP[0].fVertexIndex;               \
-   pa->lightPoint( first + idx, fVerts[ idx ],          \
-                  scale, origin );                  \
-   TransformedVertex & tv =                             \
-      pa->getTransformedVertex( first + idx );          \
-   ColorF &intens = tv.fColor.color;                    \
-   float sh = intens.red * 0.299f +                     \
-              intens.blue * 0.587f +                    \
-              intens.green * 0.114f;                    \
-   if (sh > 1.0f)                                       \
-      sh = 1.0f;                                        \
-   srf->setConstantShade( sh );                         \
-   srf->setShadeSource( GFX_SHADE_CONSTANT )
+	int idx = pFace->fVIP[0].fVertexIndex;               \
+	pa->lightPoint( first + idx, fVerts[ idx ],          \
+						scale, origin );                  \
+	TransformedVertex & tv =                             \
+		pa->getTransformedVertex( first + idx );          \
+	ColorF &intens = tv.fColor.color;                    \
+	float sh = intens.red * 0.299f +                     \
+				  intens.blue * 0.587f +                    \
+				  intens.green * 0.114f;                    \
+	if (sh > 1.0f)                                       \
+		sh = 1.0f;                                        \
+	srf->setConstantShade( sh );                         \
+	srf->setShadeSource( GFX_SHADE_CONSTANT )
 
 #define NoShade() \
-   srf->setShadeSource(GFX_SHADE_CONSTANT);             \
-   srf->setConstantShade(1.0)
+	srf->setShadeSource(GFX_SHADE_CONSTANT);             \
+	srf->setConstantShade(1.0)
 
 #define NoShadeTextureTranslucent() \
-   srf->setShadeSource(GFX_SHADE_NONE)
-         
+	srf->setShadeSource(GFX_SHADE_NONE)
+
 //--------------------------------------------------------
 
 namespace TS
@@ -72,30 +72,30 @@ namespace TS
 // ShadingSmooth | MatTexture:
 void matrenderST(const Material * mat, const char * face)
 {
-   pa->useTextures( true );
-   srf->setFillMode(GFX_FILL_TEXTURE);
-   srf->setTexturePerspective( false );
-   srf->setTransparency(FALSE);
+	pa->useTextures( true );
+	srf->setFillMode(GFX_FILL_TEXTURE);
+	srf->setTexturePerspective( false );
+	srf->setTransparency(FALSE);
 
-   // make sure verts are lit:
-   SmoothShade();
+	// make sure verts are lit:
+	SmoothShade();
 
-   pa->useIntensities( TRUE );
+	pa->useIntensities( TRUE );
 
-   if (shapeInst->isPerspective())
-      srf->setTexturePerspective(true);
+	if (shapeInst->isPerspective())
+		srf->setTexturePerspective(true);
 
-   if (shapeInst->getAlwaysAlpha())
-   {
-      srf->setAlphaSource(GFX_ALPHA_CONSTANT);
-      srf->setConstantAlpha(shapeInst->getAlwaysAlphaValue());
-   }
-   else
-      srf->setAlphaSource(GFX_ALPHA_NONE);
+	if (shapeInst->getAlwaysAlpha())
+	{
+		srf->setAlphaSource(GFX_ALPHA_CONSTANT);
+		srf->setConstantAlpha(shapeInst->getAlwaysAlphaValue());
+	}
+	else
+		srf->setAlphaSource(GFX_ALPHA_NONE);
 
-   srf->setTextureMap( mat->getTextureMap() );
+	srf->setTextureMap( mat->getTextureMap() );
 
-   pa->drawTriangle( pFace->fVIP, first);
+	pa->drawTriangle( pFace->fVIP, first);
 }
 
 //--------------------------------------------------------------------------------
@@ -104,29 +104,29 @@ void matrenderST(const Material * mat, const char * face)
 
 void matrenderFT(const Material * mat, const char * face)
 {
-   pa->useTextures( true );
-   srf->setFillMode(GFX_FILL_TEXTURE);
-   srf->setTexturePerspective( false );
+	pa->useTextures( true );
+	srf->setFillMode(GFX_FILL_TEXTURE);
+	srf->setTexturePerspective( false );
 
-   srf->setTransparency(FALSE);
+	srf->setTransparency(FALSE);
 
-   FlatShade();
-         
-   pa->useIntensities( false );
-   if (shapeInst->isPerspective())
-      srf->setTexturePerspective(true);
+	FlatShade();
 
-   if (shapeInst->getAlwaysAlpha())
-   {
-      srf->setAlphaSource(GFX_ALPHA_CONSTANT);
-      srf->setConstantAlpha(shapeInst->getAlwaysAlphaValue());
-   }
-   else
-      srf->setAlphaSource(GFX_ALPHA_NONE);
+	pa->useIntensities( false );
+	if (shapeInst->isPerspective())
+		srf->setTexturePerspective(true);
 
-   srf->setTextureMap( mat->getTextureMap() );
+	if (shapeInst->getAlwaysAlpha())
+	{
+		srf->setAlphaSource(GFX_ALPHA_CONSTANT);
+		srf->setConstantAlpha(shapeInst->getAlwaysAlphaValue());
+	}
+	else
+		srf->setAlphaSource(GFX_ALPHA_NONE);
 
-   pa->drawTriangle( pFace->fVIP, first);
+	srf->setTextureMap( mat->getTextureMap() );
+
+	pa->drawTriangle( pFace->fVIP, first);
 }
 
 
@@ -135,26 +135,26 @@ void matrenderFT(const Material * mat, const char * face)
 //--------------------------------------------------------------------------------
 void matrenderNR(const Material * mat, const char * face)
 {
-   pa->useTextures( false );
-   srf->setFillMode(GFX_FILL_CONSTANT);
-   // fill color set below, after shade is set
+	pa->useTextures( false );
+	srf->setFillMode(GFX_FILL_CONSTANT);
+	// fill color set below, after shade is set
 
-   srf->setTransparency(FALSE);
+	srf->setTransparency(FALSE);
 
-   NoShade();
+	NoShade();
 
-   srf->setFillColor( mat->fParams.fIndex );
-   pa->useIntensities( false );
+	srf->setFillColor( mat->fParams.fIndex );
+	pa->useIntensities( false );
 
-   if (shapeInst->getAlwaysAlpha())
-   {
-      srf->setAlphaSource(GFX_ALPHA_CONSTANT);
-      srf->setConstantAlpha(shapeInst->getAlwaysAlphaValue());
-   }
-   else
-      srf->setAlphaSource(GFX_ALPHA_NONE);
+	if (shapeInst->getAlwaysAlpha())
+	{
+		srf->setAlphaSource(GFX_ALPHA_CONSTANT);
+		srf->setConstantAlpha(shapeInst->getAlwaysAlphaValue());
+	}
+	else
+		srf->setAlphaSource(GFX_ALPHA_NONE);
 
-   pa->drawTriangle( pFace->fVIP, first);
+	pa->drawTriangle( pFace->fVIP, first);
 }
 
 //--------------------------------------------------------------------------------
@@ -162,28 +162,28 @@ void matrenderNR(const Material * mat, const char * face)
 //--------------------------------------------------------------------------------
 void matrenderFR(const Material * mat, const char * face)
 {
-   pa->useTextures( false );
-   srf->setFillMode(GFX_FILL_CONSTANT);
-   // fill color set below, after shade is set
+	pa->useTextures( false );
+	srf->setFillMode(GFX_FILL_CONSTANT);
+	// fill color set below, after shade is set
 
-   srf->setTransparency(FALSE);
+	srf->setTransparency(FALSE);
 
-   FlatShade();
+	FlatShade();
 
-   // flat fill color must be set after shade
-   srf->setFillColor( mat->fParams.fIndex );
-         
-   pa->useIntensities( false );
+	// flat fill color must be set after shade
+	srf->setFillColor( mat->fParams.fIndex );
 
-   if (shapeInst->getAlwaysAlpha())
-   {
-      srf->setAlphaSource(GFX_ALPHA_CONSTANT);
-      srf->setConstantAlpha(shapeInst->getAlwaysAlphaValue());
-   }
-   else
-      srf->setAlphaSource(GFX_ALPHA_NONE);
+	pa->useIntensities( false );
 
-   pa->drawTriangle( pFace->fVIP, first);
+	if (shapeInst->getAlwaysAlpha())
+	{
+		srf->setAlphaSource(GFX_ALPHA_CONSTANT);
+		srf->setConstantAlpha(shapeInst->getAlwaysAlphaValue());
+	}
+	else
+		srf->setAlphaSource(GFX_ALPHA_NONE);
+
+	pa->drawTriangle( pFace->fVIP, first);
 }
 
 //--------------------------------------------------------------------------------
@@ -191,29 +191,29 @@ void matrenderFR(const Material * mat, const char * face)
 //--------------------------------------------------------------------------------
 void matrenderNT(const Material * mat, const char * face)
 {
-   pa->useTextures( true );
-   srf->setFillMode(GFX_FILL_TEXTURE);
-   srf->setTexturePerspective( false );
-   srf->setTransparency(FALSE);
+	pa->useTextures( true );
+	srf->setFillMode(GFX_FILL_TEXTURE);
+	srf->setTexturePerspective( false );
+	srf->setTransparency(FALSE);
 
-   NoShade();
+	NoShade();
 
-   if (shapeInst->isPerspective())
-      srf->setTexturePerspective(true);
+	if (shapeInst->isPerspective())
+		srf->setTexturePerspective(true);
 
-   pa->useIntensities( false );
+	pa->useIntensities( false );
 
-   if (shapeInst->getAlwaysAlpha())
-   {
-      srf->setAlphaSource(GFX_ALPHA_CONSTANT);
-      srf->setConstantAlpha(shapeInst->getAlwaysAlphaValue());
-   }
-   else 
-      srf->setAlphaSource(GFX_ALPHA_NONE);
+	if (shapeInst->getAlwaysAlpha())
+	{
+		srf->setAlphaSource(GFX_ALPHA_CONSTANT);
+		srf->setConstantAlpha(shapeInst->getAlwaysAlphaValue());
+	}
+	else
+		srf->setAlphaSource(GFX_ALPHA_NONE);
 
-   srf->setTextureMap( mat->getTextureMap() );
+	srf->setTextureMap( mat->getTextureMap() );
 
-   pa->drawTriangle( pFace->fVIP, first);
+	pa->drawTriangle( pFace->fVIP, first);
 }
 
 //--------------------------------------------------------------------------------
@@ -221,28 +221,28 @@ void matrenderNT(const Material * mat, const char * face)
 //--------------------------------------------------------------------------------
 void matrenderSR(const Material * mat, const char * face)
 {
-   pa->useTextures( false );
-   srf->setFillMode(GFX_FILL_CONSTANT);
-   // fill color set below, after shade is set
+	pa->useTextures( false );
+	srf->setFillMode(GFX_FILL_CONSTANT);
+	// fill color set below, after shade is set
 
-   srf->setTransparency(FALSE);
+	srf->setTransparency(FALSE);
 
-   SmoothShade();
+	SmoothShade();
 
-   // flat fill color must be set after shade
-   srf->setFillColor( mat->fParams.fIndex );
+	// flat fill color must be set after shade
+	srf->setFillColor( mat->fParams.fIndex );
 
-   pa->useIntensities( TRUE );
+	pa->useIntensities( TRUE );
 
-   if (shapeInst->getAlwaysAlpha())
-   {
-      srf->setAlphaSource(GFX_ALPHA_CONSTANT);
-      srf->setConstantAlpha(shapeInst->getAlwaysAlphaValue());
-   }
-   else
-      srf->setAlphaSource(GFX_ALPHA_NONE);
+	if (shapeInst->getAlwaysAlpha())
+	{
+		srf->setAlphaSource(GFX_ALPHA_CONSTANT);
+		srf->setConstantAlpha(shapeInst->getAlwaysAlphaValue());
+	}
+	else
+		srf->setAlphaSource(GFX_ALPHA_NONE);
 
-   pa->drawTriangle( pFace->fVIP, first);
+	pa->drawTriangle( pFace->fVIP, first);
 }
 
 //--------------------------------------------------------------------------------
@@ -250,27 +250,27 @@ void matrenderSR(const Material * mat, const char * face)
 //--------------------------------------------------------------------------------
 void matrenderNP(const Material * mat, const char * face)
 {
-   pa->useTextures( false );
-   srf->setFillMode(GFX_FILL_CONSTANT);
-   // fill color set below, after shade is set
+	pa->useTextures( false );
+	srf->setFillMode(GFX_FILL_CONSTANT);
+	// fill color set below, after shade is set
 
-   srf->setTransparency(FALSE);
+	srf->setTransparency(FALSE);
 
-   NoShade();
+	NoShade();
 
-   srf->setFillColor( mat->fParams.fIndex );
+	srf->setFillColor( mat->fParams.fIndex );
 
-   pa->useIntensities( false );
+	pa->useIntensities( false );
 
-   if (shapeInst->getAlwaysAlpha())
-   {
-      srf->setAlphaSource(GFX_ALPHA_CONSTANT);
-      srf->setConstantAlpha(shapeInst->getAlwaysAlphaValue());
-   }
-   else
-      srf->setAlphaSource(GFX_ALPHA_NONE);
+	if (shapeInst->getAlwaysAlpha())
+	{
+		srf->setAlphaSource(GFX_ALPHA_CONSTANT);
+		srf->setConstantAlpha(shapeInst->getAlwaysAlphaValue());
+	}
+	else
+		srf->setAlphaSource(GFX_ALPHA_NONE);
 
-   pa->drawTriangle( pFace->fVIP, first);
+	pa->drawTriangle( pFace->fVIP, first);
 }
 
 //--------------------------------------------------------------------------------
@@ -278,28 +278,28 @@ void matrenderNP(const Material * mat, const char * face)
 //--------------------------------------------------------------------------------
 void matrenderFP(const Material * mat, const char * face)
 {
-   pa->useTextures( false );
-   srf->setFillMode(GFX_FILL_CONSTANT);
-   // fill color set below, after shade is set
+	pa->useTextures( false );
+	srf->setFillMode(GFX_FILL_CONSTANT);
+	// fill color set below, after shade is set
 
-   srf->setTransparency(FALSE);
+	srf->setTransparency(FALSE);
 
-   FlatShade();
+	FlatShade();
 
-   // flat fill color must be set after shade
-   srf->setFillColor( mat->fParams.fIndex );
+	// flat fill color must be set after shade
+	srf->setFillColor( mat->fParams.fIndex );
 
-   pa->useIntensities( false );
+	pa->useIntensities( false );
 
-   if (shapeInst->getAlwaysAlpha())
-   {
-      srf->setAlphaSource(GFX_ALPHA_CONSTANT);
-      srf->setConstantAlpha(shapeInst->getAlwaysAlphaValue());
-   }
-   else
-      srf->setAlphaSource(GFX_ALPHA_NONE);
+	if (shapeInst->getAlwaysAlpha())
+	{
+		srf->setAlphaSource(GFX_ALPHA_CONSTANT);
+		srf->setConstantAlpha(shapeInst->getAlwaysAlphaValue());
+	}
+	else
+		srf->setAlphaSource(GFX_ALPHA_NONE);
 
-   pa->drawTriangle( pFace->fVIP, first);
+	pa->drawTriangle( pFace->fVIP, first);
 }
 
 //--------------------------------------------------------------------------------
@@ -307,28 +307,28 @@ void matrenderFP(const Material * mat, const char * face)
 //--------------------------------------------------------------------------------
 void matrenderSP(const Material * mat, const char * face)
 {
-   pa->useTextures( false );
-   srf->setFillMode(GFX_FILL_CONSTANT);
-   // fill color set below, after shade is set
+	pa->useTextures( false );
+	srf->setFillMode(GFX_FILL_CONSTANT);
+	// fill color set below, after shade is set
 
-   srf->setTransparency(FALSE);
+	srf->setTransparency(FALSE);
 
-   SmoothShade();
+	SmoothShade();
 
-   // flat fill color must be set after shade
-   srf->setFillColor( mat->fParams.fIndex );
+	// flat fill color must be set after shade
+	srf->setFillColor( mat->fParams.fIndex );
 
-   pa->useIntensities( TRUE );
+	pa->useIntensities( TRUE );
 
-   if (shapeInst->getAlwaysAlpha())
-   {
-      srf->setAlphaSource(GFX_ALPHA_CONSTANT);
-      srf->setConstantAlpha(shapeInst->getAlwaysAlphaValue());
-   }
-   else
-      srf->setAlphaSource(GFX_ALPHA_NONE);
+	if (shapeInst->getAlwaysAlpha())
+	{
+		srf->setAlphaSource(GFX_ALPHA_CONSTANT);
+		srf->setConstantAlpha(shapeInst->getAlwaysAlphaValue());
+	}
+	else
+		srf->setAlphaSource(GFX_ALPHA_NONE);
 
-   pa->drawTriangle( pFace->fVIP, first);
+	pa->drawTriangle( pFace->fVIP, first);
 }
 
 
@@ -341,9 +341,9 @@ void matrenderSP(const Material * mat, const char * face)
 //--------------------------------------------------------------------------------
 void matrenderSTU(const Material * mat, const char * face)
 {
-   mat,face;
-   
-   // not implemented, use shading none
+	mat,face;
+
+	// not implemented, use shading none
 }
 
 //--------------------------------------------------------------------------------
@@ -351,45 +351,45 @@ void matrenderSTU(const Material * mat, const char * face)
 //--------------------------------------------------------------------------------
 void matrenderNTU(const Material * mat, const char * face)
 {
-   // Erk!  Stupid Software order dependencies!  There's definitely
-   //  a better way to do this.  come back and do it later... DMM
-   GFXHazeSource oldSource = srf->getHazeSource();
-   float constHaze         = srf->getConstantHaze();
+	// Erk!  Stupid Software order dependencies!  There's definitely
+	//  a better way to do this.  come back and do it later... DMM
+	GFXHazeSource oldSource = srf->getHazeSource();
+	float constHaze         = srf->getConstantHaze();
 
-   pa->useTextures( true );
-   srf->setFillMode(GFX_FILL_TEXTURE);
-   srf->setHazeSource(GFX_HAZE_NONE);
+	pa->useTextures( true );
+	srf->setFillMode(GFX_FILL_TEXTURE);
+	srf->setHazeSource(GFX_HAZE_NONE);
 
-   NoShadeTextureTranslucent();
+	NoShadeTextureTranslucent();
 
-   pa->useIntensities( false );
+	pa->useIntensities( false );
 
-   const GFXBitmap * pBitmap = mat->getTextureMap();
-   if ((pBitmap->attribute & (BMA_ADDITIVE|BMA_SUBTRACTIVE))==0)
-      srf->setAlphaSource(GFX_ALPHA_TEXTURE);
-   else
-   {
-      if ((pBitmap->attribute & BMA_ADDITIVE) != 0)
-         srf->setAlphaSource(GFX_ALPHA_ADD);
-      else
-         srf->setAlphaSource(GFX_ALPHA_SUB);
-   }
-   if (shapeInst->getAlwaysAlpha())
-      srf->setConstantAlpha(shapeInst->getAlwaysAlphaValue());
+	const GFXBitmap * pBitmap = mat->getTextureMap();
+	if ((pBitmap->attribute & (BMA_ADDITIVE|BMA_SUBTRACTIVE))==0)
+		srf->setAlphaSource(GFX_ALPHA_TEXTURE);
+	else
+	{
+		if ((pBitmap->attribute & BMA_ADDITIVE) != 0)
+			srf->setAlphaSource(GFX_ALPHA_ADD);
+		else
+			srf->setAlphaSource(GFX_ALPHA_SUB);
+	}
+	if (shapeInst->getAlwaysAlpha())
+		srf->setConstantAlpha(shapeInst->getAlwaysAlphaValue());
 
-   srf->setTexturePerspective( false );
-   srf->setTransparency(FALSE);
-   srf->setTextureMap( pBitmap );
+	srf->setTexturePerspective( false );
+	srf->setTransparency(FALSE);
+	srf->setTextureMap( pBitmap );
 
-   srf->setZTest(GFX_ZTEST);
-   pa->drawTriangle( pFace->fVIP, first);
-   srf->setZTest(GFX_ZTEST_AND_WRITE);
+	srf->setZTest(GFX_ZTEST);
+	pa->drawTriangle( pFace->fVIP, first);
+	srf->setZTest(GFX_ZTEST_AND_WRITE);
 
-   if (oldSource != GFX_HAZE_NONE) {
-      srf->setHazeSource(oldSource);
-      if (oldSource == GFX_HAZE_CONSTANT)
-         srf->setConstantHaze(constHaze);
-   }
+	if (oldSource != GFX_HAZE_NONE) {
+		srf->setHazeSource(oldSource);
+		if (oldSource == GFX_HAZE_CONSTANT)
+			srf->setConstantHaze(constHaze);
+	}
 }
 
 //--------------------------------------------------------------------------------
@@ -397,9 +397,9 @@ void matrenderNTU(const Material * mat, const char * face)
 //--------------------------------------------------------------------------------
 void matrenderFTU(const Material * mat, const char * face)
 {
-   mat,face;
-   
-   // not implemented, use shading none
+	mat,face;
+
+	// not implemented, use shading none
 }
 
 
@@ -412,9 +412,9 @@ void matrenderFTU(const Material * mat, const char * face)
 //--------------------------------------------------------------------------------
 void matrenderSTA(const Material * mat, const char * face)
 {
-   mat,face;
+	mat,face;
 
-   // not implemented -- use shading none
+	// not implemented -- use shading none
 }
 
 //--------------------------------------------------------------------------------
@@ -422,30 +422,30 @@ void matrenderSTA(const Material * mat, const char * face)
 //--------------------------------------------------------------------------------
 void matrenderNTA(const Material * mat, const char * face)
 {
-   pa->useTextures( true );
-   srf->setFillMode(GFX_FILL_TEXTURE);
-   srf->setTexturePerspective( false );
+	pa->useTextures( true );
+	srf->setFillMode(GFX_FILL_TEXTURE);
+	srf->setTexturePerspective( false );
 
-   srf->setTransparency(TRUE);
+	srf->setTransparency(TRUE);
 
-   NoShade();
+	NoShade();
 
-   if (shapeInst->isPerspective())
-      srf->setTexturePerspective(true);
+	if (shapeInst->isPerspective())
+		srf->setTexturePerspective(true);
 
-   pa->useIntensities( false );
+	pa->useIntensities( false );
 
-   if (shapeInst->getAlwaysAlpha())
-   {
-      srf->setAlphaSource(GFX_ALPHA_CONSTANT);
-      srf->setConstantAlpha(shapeInst->getAlwaysAlphaValue());
-   }
-   else
-      srf->setAlphaSource(GFX_ALPHA_NONE);
+	if (shapeInst->getAlwaysAlpha())
+	{
+		srf->setAlphaSource(GFX_ALPHA_CONSTANT);
+		srf->setConstantAlpha(shapeInst->getAlwaysAlphaValue());
+	}
+	else
+		srf->setAlphaSource(GFX_ALPHA_NONE);
 
-   srf->setTextureMap( mat->getTextureMap() );
+	srf->setTextureMap( mat->getTextureMap() );
 
-   pa->drawTriangle( pFace->fVIP, first);
+	pa->drawTriangle( pFace->fVIP, first);
 }
 
 //--------------------------------------------------------------------------------
@@ -453,9 +453,9 @@ void matrenderNTA(const Material * mat, const char * face)
 //--------------------------------------------------------------------------------
 void matrenderFTA(const Material * mat, const char * face)
 {
-   mat,face;
-   
-   // not implemented, use shading none
+	mat,face;
+
+	// not implemented, use shading none
 }
 
 }; // namespace TS

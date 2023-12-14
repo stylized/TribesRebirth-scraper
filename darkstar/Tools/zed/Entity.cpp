@@ -35,10 +35,10 @@ CEntity::CEntity()
 
 	// DPW - Needed for TS compatibility
 	mEntityColour = 255;
-    mNumStates = 0;
+	 mNumStates = 0;
 
-    NextSelectedEntity = NULL;
-    PrevSelectedEntity = NULL;
+	 NextSelectedEntity = NULL;
+	 PrevSelectedEntity = NULL;
 
 	// make a string
 	char stringing[] = "0011001100mijrof1100";
@@ -67,11 +67,11 @@ CEntity& CEntity::operator=(CEntity& Entity )
 	mFlags = Entity.mFlags;
 	mGroup = Entity.mGroup;
 	mOrigin = Entity.mOrigin;
-    mNumStates = Entity.mNumStates;
+	 mNumStates = Entity.mNumStates;
 	mRenderOrigin = Entity.mRenderOrigin;
 	BrushGroup = Entity.BrushGroup;
-    NextSelectedEntity = Entity.NextSelectedEntity;
-    PrevSelectedEntity = Entity.PrevSelectedEntity;
+	 NextSelectedEntity = Entity.NextSelectedEntity;
+	 PrevSelectedEntity = Entity.PrevSelectedEntity;
 	for(int Current = 0; Current < Entity.mKeyArray.GetSize(); Current++ ) {
 		mKeyArray.Add(Entity.mKeyArray[Current] );
 		mValueArray.Add(Entity.mValueArray[Current] );
@@ -117,7 +117,7 @@ void CEntity::UpdateOrigin()
 	int x, y, z;
 	sscanf(OriginStr, "%d %d %d", &x, &y, &z);
 
-	// assign them 
+	// assign them
 	mOrigin.X = (double)x;
 	mOrigin.Y = (double)y;
 	mOrigin.Z = (double)z;
@@ -162,7 +162,7 @@ void CEntity::Export(CStdioFile& OutFile)
 		else {
 			OutString.Format("\"%s\"\t\"%s\"\n",
 				(LPCTSTR)mKeyArray[Cur], (LPCTSTR)mValueArray[Cur] );
-		}		 
+		}
 		OutFile.WriteString(OutString );
 	}
 
@@ -246,7 +246,7 @@ void CEntity::Serialize(CThredParser& Parser)
 	}
 	else {
 		// we want to write our our transaction type
-		if(!Parser.GetKey(CENTITYTYPE) ) 
+		if(!Parser.GetKey(CENTITYTYPE) )
 			return;
 
 		// get our entity style
@@ -302,43 +302,43 @@ int CEntity::IsEntityInBox(ThredBox& Box)
 //======================================================================
 void CEntity::RenderEntity(CRenderCamera* Camera, COLORREF Colour, TSRenderContext* rc, int ViewType)
 {
-   Point2I	start, end;
+	Point2I	start, end;
 
-   // don't draw us because we aren't real ;)
-   if(EntityStyle != ENTITY_S_ORIGIN )
-      return;
+	// don't draw us because we aren't real ;)
+	if(EntityStyle != ENTITY_S_ORIGIN )
+		return;
 
-   // if we are not active don't draw
-   if(!( mFlags & ENTITY_ACTIVE ) )
-	   return;
+	// if we are not active don't draw
+	if(!( mFlags & ENTITY_ACTIVE ) )
+		return;
 
 
-   if( (ViewType == ID_VIEW_SOLIDRENDER ) ||
-      ( ViewType == ID_VIEW_TEXTUREVIEW ) )
-   {
-      const float offset = 10.0;
-      Camera->DrawDiamond( mRenderOrigin, offset, Colour, rc );
-   }
-   else
-   {
-      // our point
-      ThredPoint TranPoint = mRenderOrigin;
-      ThredPoint FakePoint;
-      CPoint point, scalepoint;
+	if( (ViewType == ID_VIEW_SOLIDRENDER ) ||
+		( ViewType == ID_VIEW_TEXTUREVIEW ) )
+	{
+		const float offset = 10.0;
+		Camera->DrawDiamond( mRenderOrigin, offset, Colour, rc );
+	}
+	else
+	{
+		// our point
+		ThredPoint TranPoint = mRenderOrigin;
+		ThredPoint FakePoint;
+		CPoint point, scalepoint;
 
-      // translate and draw
-      Camera->TranslateToScreen(point, TranPoint, rc);
+		// translate and draw
+		Camera->TranslateToScreen(point, TranPoint, rc);
 
-      // create transfer a fake point for scale
-      FakePoint.X = mRenderOrigin.X + 8;
-      FakePoint.Y = mRenderOrigin.Y + 8;
-      FakePoint.Z = mRenderOrigin.Z + 8;
-   
-      // do the scale
-      Camera->TranslateToScreen(scalepoint, FakePoint, rc);
-   
-      // get a size		
-      int xsize = scalepoint.x - point.x;
+		// create transfer a fake point for scale
+		FakePoint.X = mRenderOrigin.X + 8;
+		FakePoint.Y = mRenderOrigin.Y + 8;
+		FakePoint.Z = mRenderOrigin.Z + 8;
+
+		// do the scale
+		Camera->TranslateToScreen(scalepoint, FakePoint, rc);
+
+		// get a size
+		int xsize = scalepoint.x - point.x;
 
 		// DPW - Needed for TS compatibility
 		start.x = point.x-xsize;
@@ -353,7 +353,7 @@ void CEntity::RenderEntity(CRenderCamera* Camera, COLORREF Colour, TSRenderConte
 		end.x = point.x+xsize;
 		end.y = point.y-xsize;
 		Camera->DrawLine (&start, &end, 3, Colour, rc);
-    }
+	 }
 }
 
 // move the entity
@@ -391,11 +391,11 @@ void CEntity::DoneMoveEntity(double GridSize)
 {
 
 	// Snap to the damn grid
-	if(Globals.mAxis & AXIS_X ) 
+	if(Globals.mAxis & AXIS_X )
 		mRenderOrigin.X = RoundFloat((mRenderOrigin.X/GridSize) ) * GridSize;
-	if(Globals.mAxis & AXIS_Y ) 
+	if(Globals.mAxis & AXIS_Y )
 		mRenderOrigin.Y = RoundFloat((mRenderOrigin.Y/GridSize) ) * GridSize;
-	if(Globals.mAxis & AXIS_Z ) 
+	if(Globals.mAxis & AXIS_Z )
 		mRenderOrigin.Z = RoundFloat((mRenderOrigin.Z/GridSize) ) * GridSize;
 
 	// if we are pusing the shit key we want to move only on greatest
@@ -406,7 +406,7 @@ void CEntity::DoneMoveEntity(double GridSize)
 		YDis = fabs(mRenderOrigin.Y - mOrigin.Y);
 		ZDis = fabs(mRenderOrigin.Z - mOrigin.Z);
 		if(XDis > YDis ) {
-			if(XDis > ZDis ) 
+			if(XDis > ZDis )
 				mOrigin.X = mRenderOrigin.X;
 			else
 				mOrigin.Z = mRenderOrigin.Z;
@@ -424,7 +424,7 @@ void CEntity::DoneMoveEntity(double GridSize)
 
 	// now update the string
 	// find our origin
-	CString OriginStr; 
+	CString OriginStr;
 
 	// format
 	OriginStr.Format("%d %d %d", (int)mOrigin.X, (int)mOrigin.Y, (int)mOrigin.Z);
@@ -456,7 +456,7 @@ void CEntity::UpdateOriginFirst()
 	int x, y, z;
 	sscanf(OriginStr, "%d %d %d", &x, &y, &z);
 
-	// assign them 
+	// assign them
 	mOrigin.X = (double)x;
 	mOrigin.Y = (double)z;
 	mOrigin.Z = (double)y;

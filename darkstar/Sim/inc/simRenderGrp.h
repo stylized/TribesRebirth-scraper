@@ -1,7 +1,7 @@
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 #ifndef _SIMRENDERGRP_H_
 #define _SIMRENDERGRP_H_
@@ -14,22 +14,22 @@
 #include <ts_RenderContext.h>
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 class SimRenderImage: public TSRenderItem
 {
 public:
-   enum ImageType { Normal = 0, Translucent, Overlay, Background };
-   ImageType itype;
-   float sortValue; // normally the w position of the center
-                    // of the object
-   int visibility;  // starting visibility flags -- to be filled in by container
-   float hazeValue;
+	enum ImageType { Normal = 0, Translucent, Overlay, Background };
+	ImageType itype;
+	float sortValue; // normally the w position of the center
+						  // of the object
+	int visibility;  // starting visibility flags -- to be filled in by container
+	float hazeValue;
 
 	int operator<(const SimRenderImage &ri) { return sortValue < ri.sortValue; }
 
 	void render(TS::RenderContext &rc) = 0;
-   SimRenderImage() { visibility = TS::ClipUnknown; hazeValue = -1; }
+	SimRenderImage() { visibility = TS::ClipUnknown; hazeValue = -1; }
 };
 
 class SimRenderDefaultImage: public SimRenderImage
@@ -46,24 +46,24 @@ public:
 };
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 struct SimRenderQueryImage: public SimQuery
 {
 	enum ImageSize {
-      MaxImage = 256
-   };
-   bool containerRenderQuery;
-   int count;
+		MaxImage = 256
+	};
+	bool containerRenderQuery;
+	int count;
 	SimRenderImage* image[MaxImage];
-   TSRenderContext *renderContext;
+	TSRenderContext *renderContext;
 	SimObject* viewportObject;
 	SimRenderQueryImage(const bool in_containerRenderQuery = false)
-    : containerRenderQuery(in_containerRenderQuery)
-   {
-      type = SimRenderQueryImageType;
-      count = 0;
-   }
+	 : containerRenderQuery(in_containerRenderQuery)
+	{
+		type = SimRenderQueryImageType;
+		count = 0;
+	}
 };
 
 class SimRenderSet: public SimSet

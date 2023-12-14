@@ -34,7 +34,7 @@ typedef float f32;
 
 
 #define MAXFLAKES 4096
-#define COLORRENDER 0 
+#define COLORRENDER 0
 	//choose 0 for white flakes, 1 for a mix
 #define MINSIZE 0.3
 #define MAXSIZE 0.75
@@ -97,8 +97,8 @@ void SetSnowColor(u8 r,u8 g,u8 b)
   DesiredG=g;
   DesiredB=b;
  }
- 
- 
+
+
 bool Snowfall::precipitation = true;
 
 
@@ -122,12 +122,12 @@ static void initSnow(snowGlobals *snow)
   snow->maxRadius = MAXSIZE;
   snow->snowNearDist = 2;
   for (i=0;i<MAXFLAKES;i++)
-   {
-    snow->Flake[i].active=0;
-    snow->Flake[i].drift.x=0;
-    snow->Flake[i].drift.y=0;
-    snow->Flake[i].drift.z=0;
-   }
+	{
+	 snow->Flake[i].active=0;
+	 snow->Flake[i].drift.x=0;
+	 snow->Flake[i].drift.y=0;
+	 snow->Flake[i].drift.z=0;
+	}
  }
 
 //------------------------------------------------------------------------------
@@ -139,25 +139,25 @@ static void createAFlake(snowGlobals *snow)
   f32 sx,sy,sz;
 
   if (snow->NumFlakes<snow->DesiredFlakes)
-   {
-    r=snow->SphereRadius;
-    r2=(s32)(r+r);
-    sx=snow->Camera.x-r;
-    sy=snow->Camera.y-r;
-    sz=snow->Camera.z-r;
-    for (i=0;i<MAXFLAKES;i++)
-     {
-      if (snow->Flake[i].active==0)
-       {
-        snow->Flake[i].active=1;
-        snow->NumFlakes++;
-        snow->Flake[i].world.x=sx+(f32)(fastRand()%r2);
-        snow->Flake[i].world.y=sy+(f32)(fastRand()%r2);
-        snow->Flake[i].world.z=sz+(f32)(fastRand()%r2);
-        return;
-       }
-     }
-   }
+	{
+	 r=snow->SphereRadius;
+	 r2=(s32)(r+r);
+	 sx=snow->Camera.x-r;
+	 sy=snow->Camera.y-r;
+	 sz=snow->Camera.z-r;
+	 for (i=0;i<MAXFLAKES;i++)
+	  {
+		if (snow->Flake[i].active==0)
+		 {
+		  snow->Flake[i].active=1;
+		  snow->NumFlakes++;
+		  snow->Flake[i].world.x=sx+(f32)(fastRand()%r2);
+		  snow->Flake[i].world.y=sy+(f32)(fastRand()%r2);
+		  snow->Flake[i].world.z=sz+(f32)(fastRand()%r2);
+		  return;
+		 }
+	  }
+	}
 }
 
 //---------------------------------------------------------------------------
@@ -181,13 +181,13 @@ static void updateFlakes(snowGlobals *snow,f32 timediff,TSCamera * camera)
   if (dx*dx+dy*dy+dz*dz>snow->SphereRadiusSquared/4)
   	{
 //	 tooFar = true;
-    for (i=0;i<MAXFLAKES;i++)
-      if (snow->Flake[i].active!=0)
-       {
-        snow->Flake[i].world.x-=dx;
-        snow->Flake[i].world.y-=dy;
-        snow->Flake[i].world.z-=dz;
-       }
+	 for (i=0;i<MAXFLAKES;i++)
+		if (snow->Flake[i].active!=0)
+		 {
+		  snow->Flake[i].world.x-=dx;
+		  snow->Flake[i].world.y-=dy;
+		  snow->Flake[i].world.z-=dz;
+		 }
 	 }
 
 /*
@@ -195,7 +195,7 @@ static void updateFlakes(snowGlobals *snow,f32 timediff,TSCamera * camera)
   // are resetting the snow camera. Only camera cuts should reset it.
 
   if (tooFar==1)
-    MessageBox(0,"Camera Moved Far: Resetting.",0,0);
+	 MessageBox(0,"Camera Moved Far: Resetting.",0,0);
 */
 
   // get viewport info to determine left/right and up/down clipping
@@ -205,23 +205,23 @@ static void updateFlakes(snowGlobals *snow,f32 timediff,TSCamera * camera)
   float xRatio = 0.5f * (viewport.lowerR.x-viewport.upperL.x) * camNearInv;
 
   for (i=0;i<MAXFLAKES;i++)
-   {
-    if (snow->Flake[i].active==0)
-      continue;
-    snow->Flake[i].clipped=0;
+	{
+	 if (snow->Flake[i].active==0)
+		continue;
+	 snow->Flake[i].clipped=0;
 
-    //update position
+	 //update position
 	 if (!snow->rain)
 	 	{
-		    snow->Flake[i].world.x+=(snow->Wind.x+snow->Flake[i].drift.x)*timediff;
-		    snow->Flake[i].world.y+=(snow->Wind.y+snow->Flake[i].drift.y)*timediff;
-		    snow->Flake[i].world.z+=(snow->Wind.z+snow->Flake[i].drift.z)*timediff;
-		    if ((fastRand()&15)==0)
-		     {
-		      snow->Flake[i].drift.x=((f32)(fastRand()%11)-5);
-		      snow->Flake[i].drift.y=((f32)(fastRand()%11)-5);
-		      snow->Flake[i].drift.z=((f32)(fastRand()%11)-5);
-		     }
+			 snow->Flake[i].world.x+=(snow->Wind.x+snow->Flake[i].drift.x)*timediff;
+			 snow->Flake[i].world.y+=(snow->Wind.y+snow->Flake[i].drift.y)*timediff;
+			 snow->Flake[i].world.z+=(snow->Wind.z+snow->Flake[i].drift.z)*timediff;
+			 if ((fastRand()&15)==0)
+			  {
+				snow->Flake[i].drift.x=((f32)(fastRand()%11)-5);
+				snow->Flake[i].drift.y=((f32)(fastRand()%11)-5);
+				snow->Flake[i].drift.z=((f32)(fastRand()%11)-5);
+			  }
 	  }
 	 else
 	 	{
@@ -230,62 +230,62 @@ static void updateFlakes(snowGlobals *snow,f32 timediff,TSCamera * camera)
 			snow->Flake[i].world.z+=snow->Wind.z*timediff*2;
 		}
 
-    //kill flakes that fall out of sphere
-    if (interlace==(i&LACEMASK)) //only check 1/8 of them at a time
-     {
-      diff.x=snow->Camera.x-snow->Flake[i].world.x;
-      diff.y=snow->Camera.y-snow->Flake[i].world.y;
-      diff.z=snow->Camera.z-snow->Flake[i].world.z;
-      distSquared=diff.x*diff.x+diff.y*diff.y+diff.z*diff.z;
-      if (distSquared>snow->SphereRadiusSquared)
-       {
+	 //kill flakes that fall out of sphere
+	 if (interlace==(i&LACEMASK)) //only check 1/8 of them at a time
+	  {
+		diff.x=snow->Camera.x-snow->Flake[i].world.x;
+		diff.y=snow->Camera.y-snow->Flake[i].world.y;
+		diff.z=snow->Camera.z-snow->Flake[i].world.z;
+		distSquared=diff.x*diff.x+diff.y*diff.y+diff.z*diff.z;
+		if (distSquared>snow->SphereRadiusSquared)
+		 {
 //        if ((snow->NumFlakes>snow->DesiredFlakes)||((fastRand()&31)==0))
-        if ((snow->NumFlakes>snow->DesiredFlakes)||((fastRand()&7)==0))
-         {
-          snow->Flake[i].active=0;
-          snow->Flake[i].world.x=0;
-          snow->Flake[i].world.y=0;
-          snow->Flake[i].world.z=0;
-          snow->NumFlakes--;
-         }
-        else
-         {
-          snow->Flake[i].world.x=snow->Camera.x+diff.x*.95f;
-          snow->Flake[i].world.y=snow->Camera.y+diff.y*.95f;
-          snow->Flake[i].world.z=snow->Camera.z+diff.z*.95f;
-         }
-       }
-     }
+		  if ((snow->NumFlakes>snow->DesiredFlakes)||((fastRand()&7)==0))
+			{
+			 snow->Flake[i].active=0;
+			 snow->Flake[i].world.x=0;
+			 snow->Flake[i].world.y=0;
+			 snow->Flake[i].world.z=0;
+			 snow->NumFlakes--;
+			}
+		  else
+			{
+			 snow->Flake[i].world.x=snow->Camera.x+diff.x*.95f;
+			 snow->Flake[i].world.y=snow->Camera.y+diff.y*.95f;
+			 snow->Flake[i].world.z=snow->Camera.z+diff.z*.95f;
+			}
+		 }
+	  }
 
-    x=snow->Flake[i].world.x-snow->Camera.x;
-    y=snow->Flake[i].world.y-snow->Camera.y;
-    z=snow->Flake[i].world.z-snow->Camera.z;
+	 x=snow->Flake[i].world.x-snow->Camera.x;
+	 y=snow->Flake[i].world.y-snow->Camera.y;
+	 z=snow->Flake[i].world.z-snow->Camera.z;
 
-    snow->Flake[i].distance=dot=x*snow->CameraForward.x+y*snow->CameraForward.y+
-        z*snow->CameraForward.z;
+	 snow->Flake[i].distance=dot=x*snow->CameraForward.x+y*snow->CameraForward.y+
+		  z*snow->CameraForward.z;
 
-    //clipping code
-    if (dot<snow->snowNearDist)
-     {
-      snow->Flake[i].clipped=1;
-      continue;
-     }
+	 //clipping code
+	 if (dot<snow->snowNearDist)
+	  {
+		snow->Flake[i].clipped=1;
+		continue;
+	  }
 
 	 float invDot = 1.0f/dot;
-    dotY = fabs( x*snow->CameraUp.x + y*snow->CameraUp.y + z*snow->CameraUp.z);
-    if ((dotY + snow->maxRadius) * invDot > yRatio)
-     {
-      snow->Flake[i].clipped=1;
-      continue;
-     }
+	 dotY = fabs( x*snow->CameraUp.x + y*snow->CameraUp.y + z*snow->CameraUp.z);
+	 if ((dotY + snow->maxRadius) * invDot > yRatio)
+	  {
+		snow->Flake[i].clipped=1;
+		continue;
+	  }
 
-    dotX = fabs( x*snow->CameraRight.x + y*snow->CameraRight.y + z*snow->CameraRight.z);
-    if ((dotX + snow->maxRadius) * invDot > xRatio)
-     {
-      snow->Flake[i].clipped=1;
-      continue;
-     }
-   }
+	 dotX = fabs( x*snow->CameraRight.x + y*snow->CameraRight.y + z*snow->CameraRight.z);
+	 if ((dotX + snow->maxRadius) * invDot > xRatio)
+	  {
+		snow->Flake[i].clipped=1;
+		continue;
+	  }
+	}
 }
 
 
@@ -293,7 +293,7 @@ static void updateFlakes(snowGlobals *snow,f32 timediff,TSCamera * camera)
 static void snowLogicFrame(snowGlobals *snow,f32 timediff,TSCamera * camera)
 {
   u32 i;
-  
+
 	if (!snow->rain)
 		{
 			if (snow->NumFlakes<snow->DesiredFlakes)
@@ -308,7 +308,7 @@ static void snowLogicFrame(snowGlobals *snow,f32 timediff,TSCamera * camera)
 	else
 		while (snow->NumFlakes < snow->DesiredFlakes)
 			createAFlake (snow);
-			
+
   updateFlakes(snow,timediff,camera);
 }
 
@@ -318,13 +318,13 @@ Snowfall::Snowfall()
 {
 	id = SnowfallId;
 	image.init();
-   rain = false;
+	rain = false;
 	suspendRendering = 1;
 	intensity = 0.0;
 	intensityLimit = 100.0;
 	netFlags.set( ScopeAlways );
 	netFlags.set( Ghostable );
-	
+
 	image.sound = 0;
 }
 
@@ -343,7 +343,7 @@ void Snowfall::init()
 	Snow.Wind = wind;
 	initSnow(&Snow);
 	setIntensity(intensity);
-	
+
 	atenuation = 0.0;
 	atenGoal = 0.0;
  }
@@ -353,17 +353,17 @@ void Snowfall::setNearDist (float value)
 {
 	if (value < 2)
 		value = 2;
-		
+
 	if (value > Snow.SphereRadius)
 		value = Snow.SphereRadius;
-		
+
 	Snow.snowNearDist = value;
-	
+
 //	if (value < Snow.SphereRadius)
 //	  	Console->printf("snowNearDist %f (on)", value);
 //	else
 //	  	Console->printf("snowNearDist %f (off)", value);
-	
+
 //	if (value >= Snow.SphereRadius)
 //		setRendering (false);
 
@@ -373,7 +373,7 @@ void Snowfall::setNearDist (float value)
 void Snowfall::setIntensity(float value)
 {
 	intensity = value;
-   Snow.DesiredFlakes = intensity * (Snow.MaxFlakes);
+	Snow.DesiredFlakes = intensity * (Snow.MaxFlakes);
 	setMaskBits(updateIntensity);
 }
 
@@ -395,7 +395,7 @@ void Snowfall::setRendering(bool v)
 {
 	suspendRendering = !v;
 	setMaskBits(updateRendering);
-	
+
 	if (isGhost())
 		{
 			if (image.sound)
@@ -404,13 +404,13 @@ void Snowfall::setRendering(bool v)
 						{
 							if (atenuation >= atenGoal)
 								atenuation -= 0.01;
-								
+
 							if (atenuation < atenGoal)
 								atenuation += 0.01;
-								
+
 							if (atenuation < 0)
 								atenuation = 0;
-								
+
 							if (atenuation > 1.0)
 								atenuation = 1.0;
 						}
@@ -422,13 +422,13 @@ void Snowfall::setRendering(bool v)
 							}
 						else
 							atenuation = 1.0;
-							
+
 					Sfx::Manager *man = Sfx::Manager::find (manager);
 					man->selectHandle (image.sound);
 					man->setVolume (atenuation);
 //				  	Console->printf("attenuation %f", atenuation);
 				}
-				
+
 //			if (v)
 //				{
 //					if (!sound)
@@ -459,27 +459,27 @@ void Snowfall::resetColor()
 //------------------------------------------------------------------------------
 bool Snowfall::onAdd()
 {
-   if (!Parent::onAdd()) return (false);
+	if (!Parent::onAdd()) return (false);
 	if (!manager->isServer())
 		addToSet(SimRenderSetId);
 
-   Snow.rain = rain;
-   if(Snow.rain)
+	Snow.rain = rain;
+	if(Snow.rain)
 		{
 			setImageType (SimRenderImage::Translucent);
-	      Snow.MaxFlakes = RAINAMOUNT;
+			Snow.MaxFlakes = RAINAMOUNT;
 		}
-   else
+	else
 		{
 			setImageType (SimRenderImage::Normal);
-	      Snow.MaxFlakes = 1024;
+			Snow.MaxFlakes = 1024;
 		}
 
-   setWind(wind);
-   setIntensity(intensity);
+	setWind(wind);
+	setIntensity(intensity);
 
 	init();
-	
+
 	if (Snow.rain)
 		{
 			Snow.SphereRadius = 110;
@@ -489,8 +489,8 @@ bool Snowfall::onAdd()
 	else
 		Snow.MaxFlakes = 1024;
 
-   return (true);
-}   
+	return (true);
+}
 
 //---------------------------------------------------------------------------
 bool Snowfall::processQuery(SimQuery* query)
@@ -503,7 +503,7 @@ bool Snowfall::processQuery(SimQuery* query)
 
 			if (player)
 				{
-				   SimContainer *root = findObject(player->getManager(), SimRootContainerId, root);
+					SimContainer *root = findObject(player->getManager(), SimRootContainerId, root);
 					SimContainer *container = player->getContainer ();
 					if (!container)
 						container = root->findOpenContainer(player);
@@ -512,7 +512,7 @@ bool Snowfall::processQuery(SimQuery* query)
 						{
 							bool shouldRender = true;
 							float nearDist = 2;
-							
+
 							atenGoal = 0;
 							while (container != root && shouldRender && nearDist < Snow.SphereRadius)
 								{
@@ -521,21 +521,21 @@ bool Snowfall::processQuery(SimQuery* query)
 											// push nearDist out to edge of bounding box...
 											float dist;
 
-		                           if (dynamic_cast<InteriorShape*>(container)) {
-											   shouldRender = ((InteriorShape *)container)->getWeatherDistance (player->getTransform(), dist);
-		                           }
-		                           else {
-		                              shouldRender = false;
-		                              dist = -1.0f;
-		                              AssertFatal(false, "Unsupported interior shape type");
-		                           }
+											if (dynamic_cast<InteriorShape*>(container)) {
+												shouldRender = ((InteriorShape *)container)->getWeatherDistance (player->getTransform(), dist);
+											}
+											else {
+												shouldRender = false;
+												dist = -1.0f;
+												AssertFatal(false, "Unsupported interior shape type");
+											}
 
 											if (shouldRender && dist > 0)
 												nearDist = dist;
-												
+
 											atenGoal = 0.025;
 										}
-										
+
 									container = container->getContainer();
 								}
 
@@ -546,7 +546,7 @@ bool Snowfall::processQuery(SimQuery* query)
 			SimRenderQueryImage *qp = static_cast<SimRenderQueryImage*>(query);
 			qp->count = suspendRendering ?	0 : 1;
 			qp->image[0] = &image;
-   		image.itype = image.imageType;
+			image.itype = image.imageType;
 
 			return true;
 		}
@@ -559,20 +559,20 @@ bool Snowfall::processQuery(SimQuery* query)
 void Snowfall::inspectWrite(Inspect *inspector)
 {
 	Point2F w=wind=Snow.Wind;
-   inspector->write(IDITG_SNOW_INTENSITY, (float)intensity);
-   inspector->write(IDITG_SNOW_WIND, w);
-}   
+	inspector->write(IDITG_SNOW_INTENSITY, (float)intensity);
+	inspector->write(IDITG_SNOW_WIND, w);
+}
 
 //---------------------------------------------------------------------------
 void Snowfall::inspectRead(Inspect *inspector)
 {
-	Point2F w;   
-   inspector->read(IDITG_SNOW_INTENSITY, (float)intensity);
+	Point2F w;
+	inspector->read(IDITG_SNOW_INTENSITY, (float)intensity);
 	if (intensity > 1.0)
 		intensity = 1.0;
 	if (intensity < 0)
 		intensity = 0;
-   inspector->read(IDITG_SNOW_WIND, w);
+	inspector->read(IDITG_SNOW_WIND, w);
 	Snow.Wind.x = w.x;
 	Snow.Wind.y = w.y;
 	if (Snow.rain)
@@ -582,7 +582,7 @@ void Snowfall::inspectRead(Inspect *inspector)
 	wind=Snow.Wind;
 	suspendRendering = IsEqual(intensity,0.0f);
 
-   if (manager->isServer())
+	if (manager->isServer())
 		setMaskBits(updateIntensity|updateWind|updateRendering);
 }
 
@@ -594,7 +594,7 @@ bool Snowfall::processArguments(int argc, const char **argv)
 		Console->printf("Snowfall: intensity wind-x wind-y rain");
 		return false;
 	}
-	
+
 	if (argc>1)
 		intensity = atof(argv[0]);
 	else
@@ -608,15 +608,15 @@ bool Snowfall::processArguments(int argc, const char **argv)
 		Snow.Wind.x = atof(argv[1]);
 	if (argc>2)
 		Snow.Wind.y = atof(argv[2]);
-		
+
 	if (argc > 3 && atoi (argv[3]))
 		Snow.rain = true;
 	else
 		Snow.rain = false;
-		
-   rain = Snow.rain;
+
+	rain = Snow.rain;
 	setIntensity(intensity);
-	
+
 	return true;
 }
 
@@ -632,7 +632,7 @@ void Snowfall::Image::init()
 void Snowfall::Image::render(TSRenderContext& rc)
  {
   static f32 time,oldtime;
- 
+
   if (rc.getCamera()->getCameraType() == TS::OrthographicCameraType || !precipitation)
   	return;
 
@@ -675,32 +675,32 @@ void Snowfall::Image::render(TSRenderContext& rc)
   TMat3F camTrans=rc.getCamera()->getTCW();
   Snow.OldCamera=Snow.Camera;
   Snow.Camera=camTrans.p;
-  
+
   camTrans.getRow(1,&Snow.CameraForward);
   camTrans.getRow(0,&Snow.CameraRight);
   camTrans.getRow(2,&Snow.CameraUp);
 
   oldtime=time;
   time=manager->getCurrentTime();
-  
+
   snowLogicFrame(&Snow,time-oldtime,rc.getCamera());
-  pa->reset(); 
+  pa->reset();
 
 	if (Snow.rain)
 		renderRain (rc);
 	else
 		renderSnow (rc);
-		
+
   gfxSurface->setTransparency(FALSE);
- 
+
  	if (!sound)
 		sound = Sfx::Manager::Play(manager, Snow.rain ? IDSFX_RAIN : IDSFX_SNOW);
 }
- 
+
 void Snowfall::Image::renderRain (TSRenderContext &rc)
 {
   TS::VertexIndexPair vip1[7] = { { 0,0 }, {1,1}, {2,2}, {3,3}, {4,4}, {5,5} };
-  
+
   GFXSurface* gfxSurface = rc.getSurface();
   TSPointArray* pa=rc.getPointArray();
 
@@ -709,7 +709,7 @@ void Snowfall::Image::renderRain (TSRenderContext &rc)
 	localWind.z = -1;
 	localWind.normalize();
 	m_cross (Snow.CameraForward, localWind, &rightOffset);
-  
+
 	GFXPalette *gfxPalette=gfxSurface->getPalette();
 	FillColor=gfxPalette->GetNearestColor(DesiredR/1.5,DesiredG/1.5,DesiredB/1.5);
 	gfxSurface->setFillMode(GFX_FILL_CONSTANT);
@@ -717,8 +717,8 @@ void Snowfall::Image::renderRain (TSRenderContext &rc)
 	pa->useIntensities(false);
 	if (gfxSurface->getCaps() & GFX_DEVCAP_SUPPORTS_CONST_ALPHA)
 		{
-	      gfxSurface->setAlphaSource(GFX_ALPHA_CONSTANT);
-	      gfxSurface->setConstantAlpha(0.55);
+			gfxSurface->setAlphaSource(GFX_ALPHA_CONSTANT);
+			gfxSurface->setConstantAlpha(0.55);
 		}
 
 	for (int i=0;i<MAXFLAKES;i++)
@@ -739,114 +739,114 @@ void Snowfall::Image::renderRain (TSRenderContext &rc)
 						vip1[j].fVertexIndex = pa->addPoint(point[j]);
 
 					pa->drawPoly(4,vip1,0);
-		     }
+			  }
 		}
 
 	if (gfxSurface->getCaps() & GFX_DEVCAP_SUPPORTS_CONST_ALPHA)
-      gfxSurface->setAlphaSource(GFX_ALPHA_NONE);
+		gfxSurface->setAlphaSource(GFX_ALPHA_NONE);
 }
- 
+
 void Snowfall::Image::renderSnow (TSRenderContext &rc)
 {
   TS::VertexIndexPair vip1[7] = { { 0,0 }, {1,1}, {2,2}, {3,3}, {4,4}, {5,5} };
   TS::VertexIndexPair vip2[7] = { { 3,3 }, {2,2}, {4,4}, {0,0}, {5,5}, {1,1} };
   f32 mult,a,b,c,x,y,z;
-  
+
   GFXSurface* gfxSurface = rc.getSurface();
   TSPointArray* pa=rc.getPointArray();
-  
-   for (int i=0;i<MAXFLAKES;i++)
-   {
-     if ((Snow.Flake[i].active==1)&&(Snow.Flake[i].clipped==0))
-     {
-      #if COLORRENDER==0
-        if (FillColor==-1)
-         {
-          GFXPalette *gfxPalette=gfxSurface->getPalette();
-          FillColor=gfxPalette->GetNearestColor(DesiredR,DesiredG,DesiredB);
-         }
-        gfxSurface->setFillColor(FillColor);
-      #elif COLORRENDER==1
-        gfxSurface->setFillColor(16+fastRand()%16);
-      #endif
+
+	for (int i=0;i<MAXFLAKES;i++)
+	{
+	  if ((Snow.Flake[i].active==1)&&(Snow.Flake[i].clipped==0))
+	  {
+		#if COLORRENDER==0
+		  if (FillColor==-1)
+			{
+			 GFXPalette *gfxPalette=gfxSurface->getPalette();
+			 FillColor=gfxPalette->GetNearestColor(DesiredR,DesiredG,DesiredB);
+			}
+		  gfxSurface->setFillColor(FillColor);
+		#elif COLORRENDER==1
+		  gfxSurface->setFillColor(16+fastRand()%16);
+		#endif
 
 		pa->reset();
-	   mult=(MINSIZE+(f32)i/MAXFLAKES*(MAXSIZE-MINSIZE));
+		mult=(MINSIZE+(f32)i/MAXFLAKES*(MAXSIZE-MINSIZE));
 
 		bool farAway;
-		
+
 		farAway = Snow.Flake[i].distance>150;
 
-      x=Snow.Flake[i].world.x;
-      y=Snow.Flake[i].world.y;
-      z=Snow.Flake[i].world.z;
+		x=Snow.Flake[i].world.x;
+		y=Snow.Flake[i].world.y;
+		z=Snow.Flake[i].world.z;
 
-      a=Snow.CameraUp.x*mult;
-      b=Snow.CameraUp.y*mult;
-      c=Snow.CameraUp.z*mult;
+		a=Snow.CameraUp.x*mult;
+		b=Snow.CameraUp.y*mult;
+		c=Snow.CameraUp.z*mult;
 
 		if (!farAway)
 		{
-	      point[3].x=x-a;
-   	   point[3].y=y-b;
-      	point[3].z=z-c;
+			point[3].x=x-a;
+			point[3].y=y-b;
+			point[3].z=z-c;
 		}
 
-      point[0].x=x+a;
-      point[0].y=y+b;
-      point[0].z=z+c;
-		
+		point[0].x=x+a;
+		point[0].y=y+b;
+		point[0].z=z+c;
+
 		float width = 0.86;
 
-      a=(Snow.CameraUp.x*.5-Snow.CameraRight.x*width)*mult;
-      b=(Snow.CameraUp.y*.5-Snow.CameraRight.y*width)*mult;
-      c=(Snow.CameraUp.z*.5-Snow.CameraRight.z*width)*mult;
+		a=(Snow.CameraUp.x*.5-Snow.CameraRight.x*width)*mult;
+		b=(Snow.CameraUp.y*.5-Snow.CameraRight.y*width)*mult;
+		c=(Snow.CameraUp.z*.5-Snow.CameraRight.z*width)*mult;
 
-      point[1].x=x-a;
-      point[1].y=y-b;
-      point[1].z=z-c;
-
-		if (!farAway)
-		{
-      	point[4].x=x+a;
-   	   point[4].y=y+b;
-	      point[4].z=z+c;
-		}
-
-      a=(Snow.CameraUp.x*.5+Snow.CameraRight.x*width)*mult;
-      b=(Snow.CameraUp.y*.5+Snow.CameraRight.y*width)*mult;
-      c=(Snow.CameraUp.z*.5+Snow.CameraRight.z*width)*mult;
-
-      point[2].x=x-a;
-      point[2].y=y-b;
-      point[2].z=z-c;
+		point[1].x=x-a;
+		point[1].y=y-b;
+		point[1].z=z-c;
 
 		if (!farAway)
 		{
-	      point[5].x=x+a;
-   	   point[5].y=y+b;
-      	point[5].z=z+c;
+			point[4].x=x+a;
+			point[4].y=y+b;
+			point[4].z=z+c;
 		}
-		
+
+		a=(Snow.CameraUp.x*.5+Snow.CameraRight.x*width)*mult;
+		b=(Snow.CameraUp.y*.5+Snow.CameraRight.y*width)*mult;
+		c=(Snow.CameraUp.z*.5+Snow.CameraRight.z*width)*mult;
+
+		point[2].x=x-a;
+		point[2].y=y-b;
+		point[2].z=z-c;
+
+		if (!farAway)
+		{
+			point[5].x=x+a;
+			point[5].y=y+b;
+			point[5].z=z+c;
+		}
+
 		for(int j = 0; j < (farAway ? 3 : 6); j++)
 			vip1[j].fVertexIndex = pa->addPoint(point[j]);
-			
-      if (farAway)
-       {
-        pa->drawPoly(3,&vip1[0],0);
-       }
-      else
-       {
-        if ((i&3)==0)
-         {
-          pa->drawPoly(3,&vip1[0],0);
-          pa->drawPoly(3,&vip1[3],0);
-         }
-        else
-          pa->drawPoly(6,&vip2[0],0);
-       }
-     }
-   }
+
+		if (farAway)
+		 {
+		  pa->drawPoly(3,&vip1[0],0);
+		 }
+		else
+		 {
+		  if ((i&3)==0)
+			{
+			 pa->drawPoly(3,&vip1[0],0);
+			 pa->drawPoly(3,&vip1[3],0);
+			}
+		  else
+			 pa->drawPoly(6,&vip2[0],0);
+		 }
+	  }
+	}
 }
 
 //---------------------------------------------------------------------------
@@ -858,10 +858,10 @@ IMPLEMENT_PERSISTENT_TAGS( Snowfall, FOURCC('S','N','O','W'), SnowfallPersTag );
 
 void Snowfall::initPersistFields()
 {
-   addField("intensity", TypeFloat, Offset(intensity, Snowfall));
-   addField("wind", TypePoint3F, Offset(wind, Snowfall));
-   addField("suspendRendering", TypeBool, Offset(suspendRendering, Snowfall));
-   addField("rain", TypeBool, Offset(rain, Snowfall));
+	addField("intensity", TypeFloat, Offset(intensity, Snowfall));
+	addField("wind", TypePoint3F, Offset(wind, Snowfall));
+	addField("suspendRendering", TypeBool, Offset(suspendRendering, Snowfall));
+	addField("rain", TypeBool, Offset(rain, Snowfall));
 }
 
 //------------------------------------------------------------------------------
@@ -869,7 +869,7 @@ void Snowfall::initPersistFields()
 Persistent::Base::Error Snowfall::read(StreamIO &s,int a,int b)
 {
 	Persistent::Base::Error error = Parent::read(s, a, b);
-	if (error != Persistent::Base::Ok) 
+	if (error != Persistent::Base::Ok)
 	  return error;
 
 	s.read( sizeof(intensity), (void*) &intensity);
@@ -884,8 +884,8 @@ Persistent::Base::Error Snowfall::read(StreamIO &s,int a,int b)
 Persistent::Base::Error Snowfall::write(StreamIO &s,int a,int b)
 {
 	Persistent::Base::Error error = Parent::write(s, a, b);
-	if (error != Persistent::Base::Ok) 
-      return error;
+	if (error != Persistent::Base::Ok)
+		return error;
 
 	s.write( sizeof(intensity), (void*) &intensity);
 	s.write( sizeof(Snow.Wind), (void*) &Snow.Wind);
@@ -915,9 +915,9 @@ DWORD Snowfall::packUpdate(Net::GhostManager *, DWORD mask, BitStream *stream)
 		stream->writeFlag(false);
 
 	stream->writeFlag(suspendRendering);
-	
+
 	stream->writeFlag (rain);
-   return 0;
+	return 0;
 }
 
 //------------------------------------------------------------------------------

@@ -1,12 +1,12 @@
 //----------------------------------------------------------------------------
-//   
+//
 // $Workfile:   m_point.h  $
 // $Revision:   1.19  $
 // $Version$
-//	
+//
 // DESCRIPTION:
 //    Point classes: 2D, 3D, and 4D.
-//	
+//
 // (c) Copyright Dynamix Inc.   All rights reserved.
 //----------------------------------------------------------------------------
 #include <streams.h>
@@ -24,7 +24,7 @@
 #endif
 
 
-class Point2I 
+class Point2I
 {
 public:
 	Int32	x, y;
@@ -34,8 +34,8 @@ public:
 	explicit Point2I( const Int32 _x, const Int32 _y );
 
 	// access operators
-	Int32& operator[](int i) { return (&x)[i]; }     
-	const Int32& operator[](int i) const { return (&x)[i]; }  
+	Int32& operator[](int i) { return (&x)[i]; }
+	const Int32& operator[](int i) const { return (&x)[i]; }
 
 	// set point to average of two points
 	Point2I& average( const Point2I& a, const Point2I& b );
@@ -47,11 +47,11 @@ public:
 	Point2I& set( const Int32 _x = 0, const Int32 _y = 0 );
 	Bool isZero() const;
 
-   int operator ==( const Point2I& c ) const;
+	int operator ==( const Point2I& c ) const;
 	int operator !=( const Point2I& c ) const;
 
-   Point2I& operator()  (const Point2I &in_pt);
-   Point2I& operator()  (Int32 _x, Int32 _y);
+	Point2I& operator()  (const Point2I &in_pt);
+	Point2I& operator()  (Int32 _x, Int32 _y);
 
 	Point2I& operator +=( const Int32 c );
 	Point2I& operator +=( const Point2I& c );
@@ -67,7 +67,7 @@ public:
 	Point2I& operator /=( const Int32 c );
 	Point2I& operator /=( const Point2I& c );
 
-   //-------------------------------------- Temporary constructing versions
+	//-------------------------------------- Temporary constructing versions
 	Point2I operator +( const Int32 c ) const;
 	Point2I operator +( const Point2I& c ) const;
 
@@ -92,11 +92,11 @@ public:
 	Int32 lenvf( void ) const;
 	Bool check_lenvf( const Int32 l ) const;
 
-   Point2I& interpolate(Point2I const &p1,Point2I const &p2,RealF t1);
+	Point2I& interpolate(Point2I const &p1,Point2I const &p2,RealF t1);
 
 #ifndef M_NOFILEIO
-   Bool     read( StreamIO & sio );
-   Bool     write( StreamIO & sio );
+	Bool     read( StreamIO & sio );
+	Bool     write( StreamIO & sio );
 #endif
 };
 
@@ -105,47 +105,47 @@ public:
 class Point2S
 {
 public:
-   Int16   x, y;
+	Int16   x, y;
 
-   Point2S()  {}
-   explicit Point2S( const Int16 _x, const Int16 _y );
-   explicit Point2S( const Point2I & c ) {  x = c.x; y = c.y;  }
+	Point2S()  {}
+	explicit Point2S( const Int16 _x, const Int16 _y );
+	explicit Point2S( const Point2I & c ) {  x = c.x; y = c.y;  }
 
-   // access operators
-   Int16& operator[](int i) { return (&x)[i]; }     
-   const Int16& operator[](int i) const { return (&x)[i]; }  
+	// access operators
+	Int16& operator[](int i) { return (&x)[i]; }
+	const Int16& operator[](int i) const { return (&x)[i]; }
 
-   // set point to average of two points
-   Point2S & average( const Point2S & a, const Point2S & b );
-   Point2S & neg( void );                     // mirror about origin
+	// set point to average of two points
+	Point2S & average( const Point2S & a, const Point2S & b );
+	Point2S & neg( void );                     // mirror about origin
 
-   Point2S & setMin( const Point2S & a );
-   Point2S & setMax( const Point2S & a );
+	Point2S & setMin( const Point2S & a );
+	Point2S & setMax( const Point2S & a );
 
-   Point2S & set( const Int16 _x = 0, const Int16 _y = 0 );
-   
-   Bool isZero() const { return !x && !y;  }
-   int operator ==( const Point2S & c ) const    {  return (x == c.x) && (y == c.y);      }
-   int operator !=( const Point2S & c ) const    {  return (x != c.x) || (y != c.y);      }
+	Point2S & set( const Int16 _x = 0, const Int16 _y = 0 );
 
-   Point2S & operator()  (const Point2S & in_pt);
-   Point2S & operator()  (Int16 _x, Int16 _y);
+	Bool isZero() const { return !x && !y;  }
+	int operator ==( const Point2S & c ) const    {  return (x == c.x) && (y == c.y);      }
+	int operator !=( const Point2S & c ) const    {  return (x != c.x) || (y != c.y);      }
 
-   Point2S & operator +=( const Int16 c );
-   Point2S & operator +=( const Point2S & c );
+	Point2S & operator()  (const Point2S & in_pt);
+	Point2S & operator()  (Int16 _x, Int16 _y);
 
-   Point2S & operator -=( const Int16 c );
-   Point2S & operator -=( const Point2S & c );
+	Point2S & operator +=( const Int16 c );
+	Point2S & operator +=( const Point2S & c );
 
-   Point2S & operator <<=( const Int32 c );
-   Point2S & operator >>=( const Int32 c );
+	Point2S & operator -=( const Int16 c );
+	Point2S & operator -=( const Point2S & c );
 
-   Point2S & operator *=( const Int16 c );      // scale the vector
-   Point2S & operator *=( const Point2S & c );
-   Point2S & operator /=( const Int16 c );
-   Point2S & operator /=( const Point2S & c );
-   
-   void operator=( const Point2I & c )  { x = c.x; y = c.y; }
+	Point2S & operator <<=( const Int32 c );
+	Point2S & operator >>=( const Int32 c );
+
+	Point2S & operator *=( const Int16 c );      // scale the vector
+	Point2S & operator *=( const Point2S & c );
+	Point2S & operator /=( const Int16 c );
+	Point2S & operator /=( const Point2S & c );
+
+	void operator=( const Point2I & c )  { x = c.x; y = c.y; }
 };
 
 
@@ -156,26 +156,26 @@ class Point3I
 {
 public:
 
-   Int32	x,y,z;
+	Int32	x,y,z;
 
 	//
 	Point3I();
 	explicit Point3I( const Int32 _x, const Int32 _y, const Int32 _z );
 
 	// access operators
-	Int32& operator[](int i) { return (&x)[i]; }     
-	const Int32& operator[](int i) const { return (&x)[i]; }  
+	Int32& operator[](int i) { return (&x)[i]; }
+	const Int32& operator[](int i) const { return (&x)[i]; }
 
 	// set point to average of two points
 	Point3I& average( const Point3I& a, const Point3I& b );
-	
+
 	Point3I& neg( void );							// mirror about origin
 
 	Point3I& setMin( const Point3I& a );
 	Point3I& setMax( const Point3I& a );
-            
-   Point3I& set( const Int32 _x = 0, const Int32 _y = 0, const Int32 _z = 0 );
-   Bool isZero() const;
+
+	Point3I& set( const Int32 _x = 0, const Int32 _y = 0, const Int32 _z = 0 );
+	Bool isZero() const;
 
 	int operator ==( const Point3I& c ) const;
 	int operator !=( const Point3I& c ) const;
@@ -193,7 +193,7 @@ public:
 	Point3I& operator /=( const Int32 c );     // scale the vector
 	Point3I& operator /=( const Point3I& c );  // scale the vector
 
-   //-------------------------------------- Temporary constructing versions
+	//-------------------------------------- Temporary constructing versions
 	Point3I operator +( const Int32 c ) const;
 	Point3I operator +( const Point3I& c ) const;
 	Point3I operator -( const Int32 c ) const;
@@ -207,21 +207,21 @@ public:
 	Point3I operator /( const Int32 c ) const;     // scale the vector
 	Point3I operator /( const Point3I& c ) const;  // scale the vector
 
-   Point3I& normalize( Int32 newLen );
-	Point3I& normalize( Int32 newLen, Int32 len ); 
+	Point3I& normalize( Int32 newLen );
+	Point3I& normalize( Int32 newLen, Int32 len );
 	Point3I& normalizef( Int32 newLen );
-	Point3I& normalizef( Int32 newLen, Int32 len ); 
+	Point3I& normalizef( Int32 newLen, Int32 len );
 
 	Int32 len( void ) const;
 	Int32 lenf( void ) const;
 	Int32 lenvf( void ) const;
 	Bool check_lenvf( const Int32 l ) const;
 
-   Point3I& interpolate(Point3I const &p1,Point3I const &p2,RealF t1);
+	Point3I& interpolate(Point3I const &p1,Point3I const &p2,RealF t1);
 
 #ifndef M_NOFILEIO
-   Bool     read( StreamIO & sio );
-   Bool     write( StreamIO & sio );
+	Bool     read( StreamIO & sio );
+	Bool     write( StreamIO & sio );
 #endif
 };
 
@@ -229,7 +229,7 @@ public:
 // Point2I methods
 //----------------------------------------------------------------------------
 
-inline Point2I::Point2I() 
+inline Point2I::Point2I()
 {
 }
 
@@ -239,10 +239,10 @@ inline Point2I::Point2I( const Int32 _x, const Int32 _y )
 	y = _y;
 }
 
-inline Point2I& Point2I::average( const Point2I& a, 
-            const Point2I& b )
+inline Point2I& Point2I::average( const Point2I& a,
+				const Point2I& b )
 {
-   // set point to average of two points
+	// set point to average of two points
 	x = (a.x + b.x) / 2;
 	y = (a.y + b.y) / 2;
 	return *this;
@@ -278,29 +278,29 @@ inline Point2I& Point2I::set( const Int32 _x, const Int32 _y )
 
 inline Bool Point2I::isZero() const
 {
-   return !x && !y;
+	return !x && !y;
 }
 
 inline int Point2I::operator ==( const Point2I& c ) const
-{ 
-   return (x == c.x) && (y == c.y);
+{
+	return (x == c.x) && (y == c.y);
 }
 
 inline int Point2I::operator !=( const Point2I& c ) const
 {
-   return (x != c.x) || (y != c.y);
+	return (x != c.x) || (y != c.y);
 }
 
 inline Point2I& Point2I::operator() (const Point2I &pt)
 {
-   return (*this = pt);
+	return (*this = pt);
 }
 
 inline Point2I& Point2I::operator() (Int32 _x, Int32 _y)
 {
-   x = _x;
-   y = _y;
-   return *this;
+	x = _x;
+	y = _y;
+	return *this;
 }
 
 inline Point2I& Point2I::operator +=( const Int32 c )
@@ -332,127 +332,127 @@ inline Point2I& Point2I::operator -=( const Point2I& c )
 }
 
 inline Point2I& Point2I::operator *=( const Int32 c )
-{ 
-	x *= c; 
-	y *= c; 
-	return *this; 
+{
+	x *= c;
+	y *= c;
+	return *this;
 }
 
 inline Point2I& Point2I::operator *=( const Point2I& c )
-{ 
-	x *= c.x; 
-	y *= c.y; 
-	return *this; 
+{
+	x *= c.x;
+	y *= c.y;
+	return *this;
 }
 
 inline Point2I& Point2I::operator /=( const Int32 c )
-{ 
-	x /= c; 
+{
+	x /= c;
 	y /= c;
-	return *this; 
+	return *this;
 }
 
 inline Point2I& Point2I::operator /=( const Point2I& c )
-{ 
-	x /= c.x; 
+{
+	x /= c.x;
 	y /= c.y;
-	return *this; 
+	return *this;
 }
 
 inline Point2I Point2I::operator +( const Int32 c ) const
 {
-   return Point2I(x + c, y + c);
+	return Point2I(x + c, y + c);
 }
 
 inline Point2I Point2I::operator +( const Point2I& c ) const
 {
-   return Point2I(x + c.x, y + c.y);
+	return Point2I(x + c.x, y + c.y);
 }
 
 inline Point2I Point2I::operator -( const Int32 c ) const
 {
-   return Point2I(x - c, y - c);
+	return Point2I(x - c, y - c);
 }
 
 inline Point2I Point2I::operator -( const Point2I& c ) const
 {
-   return Point2I(x - c.x, y - c.y);
+	return Point2I(x - c.x, y - c.y);
 }
 
 inline Point2I Point2I::operator *( const Int32 c ) const
-{ 
-   return Point2I(x * c, y * c);
+{
+	return Point2I(x * c, y * c);
 }
 
 inline Point2I Point2I::operator *( const Point2I& c ) const
-{ 
-   return Point2I(x * c.x, y * c.y);
+{
+	return Point2I(x * c.x, y * c.y);
 }
 
 inline Point2I Point2I::operator /( const Int32 c ) const
-{ 
-   return Point2I(x / c, y / c);
+{
+	return Point2I(x / c, y / c);
 }
 
 inline Point2I Point2I::operator /( const Point2I& c ) const
-{ 
-   return Point2I(x / c.x, y / c.y);
+{
+	return Point2I(x / c.x, y / c.y);
 }
 
 inline Int32 Point2I::len( void ) const
-{ 
-	return m_hyp( x, y ); 
+{
+	return m_hyp( x, y );
 }
 
 inline Int32 Point2I::lenf( void ) const
 {
-	return m_hypf( x, y ); 
+	return m_hypf( x, y );
 }
 
 inline Int32 Point2I::lenvf( void ) const
 {
-	return m_hypvf( x, y ); 
+	return m_hypvf( x, y );
 }
 
 inline Bool Point2I::check_lenvf( const Int32 l ) const
 {
-	return m_hypvf( x, y ) <= l; 
+	return m_hypvf( x, y ) <= l;
 }
 
 inline Point2I& Point2I::normalize(Int32 newLen)
 {
-   return normalize( newLen, len() );
+	return normalize( newLen, len() );
 }
 
 inline Point2I& Point2I::normalizef(Int32 newLen)
 {
-   return normalize( newLen, lenf() );
+	return normalize( newLen, lenf() );
 }
 
 inline Point2I& Point2I::interpolate( Point2I const &p1, Point2I const &p2, RealF t1 )
 {
-   Int32 t2 = Int32(1) - t1;
-   x = p1.x * t2 + p2.x * t1;
-   y = p1.y * t2 + p2.y * t1;
-   return *this;
+	Int32 t2 = Int32(1) - t1;
+	x = p1.x * t2 + p2.x * t1;
+	y = p1.y * t2 + p2.y * t1;
+	return *this;
 }
 
 #ifndef M_NOFILEIO
 inline Bool Point2I::read( StreamIO & sio )
 {
-   return sio.read( &x ) && sio.read( &y );
+	return sio.read( &x ) && sio.read( &y );
 }
 
 inline Bool Point2I::write( StreamIO & sio )
 {
-   return sio.write( x ) && sio.write( y );
+	return sio.write( x ) && sio.write( y );
 }
 
 #endif
 
 //----------------------------------------------------------------------------
 // Point2S methods
-//    Short (16 bit) version of Point2I.  
+//    Short (16 bit) version of Point2I.
 //----------------------------------------------------------------------------
 
 inline Point2S::Point2S( const Int16 _x, const Int16 _y )
@@ -461,10 +461,10 @@ inline Point2S::Point2S( const Int16 _x, const Int16 _y )
 	y = _y;
 }
 
-inline Point2S& Point2S::average( const Point2S& a, 
-            const Point2S& b )
+inline Point2S& Point2S::average( const Point2S& a,
+				const Point2S& b )
 {
-   // set point to average of two points
+	// set point to average of two points
 	x = (a.x + b.x) / 2;
 	y = (a.y + b.y) / 2;
 	return *this;
@@ -501,14 +501,14 @@ inline Point2S& Point2S::set( const Int16 _x, const Int16 _y )
 
 inline Point2S & Point2S::operator() (const Point2S & pt)
 {
-   return (*this = pt);
+	return (*this = pt);
 }
 
 inline Point2S & Point2S::operator() (Int16 _x, Int16 _y)
 {
-   x = _x;
-   y = _y;
-   return *this;
+	x = _x;
+	y = _y;
+	return *this;
 }
 
 inline Point2S & Point2S::operator +=( const Int16 c )
@@ -540,95 +540,95 @@ inline Point2S & Point2S::operator -=( const Point2S & c )
 }
 
 inline Point2S & Point2S::operator *=( const Int16 c )
-{ 
-	x *= c; 
-	y *= c; 
-	return *this; 
+{
+	x *= c;
+	y *= c;
+	return *this;
 }
 
 inline Point2S & Point2S::operator *=( const Point2S & c )
-{ 
-	x *= c.x; 
-	y *= c.y; 
-	return *this; 
+{
+	x *= c.x;
+	y *= c.y;
+	return *this;
 }
 
 inline Point2S & Point2S::operator /=( const Int16 c )
-{ 
-	x /= c; 
+{
+	x /= c;
 	y /= c;
-	return *this; 
+	return *this;
 }
 
 inline Point2S & Point2S::operator /=( const Point2S & c )
-{ 
-	x /= c.x; 
+{
+	x /= c.x;
 	y /= c.y;
-	return *this; 
+	return *this;
 }
 
 inline Point2S& Point2S::operator <<=( const Int32 c )
-{ 
-	x <<= c; 
-	y <<= c; 
-	return *this; 
+{
+	x <<= c;
+	y <<= c;
+	return *this;
 }
 
 inline Point2S& Point2S::operator >>=( const Int32 c )
-{ 
+{
 	x >>= c;
 	y >>= c;
-	return *this; 
+	return *this;
 }
 
 //----------------------------------------------------------------------------
 // Point3I methods
 //----------------------------------------------------------------------------
 
-inline Point3I::Point3I() 
+inline Point3I::Point3I()
 {
 }
 
 inline Point3I::Point3I( const Int32 _x, const Int32 _y, const Int32 _z )
-{ 
-   x = _x;
-   y = _y;
-	z = _z; 
+{
+	x = _x;
+	y = _y;
+	z = _z;
 }
 
-inline Point3I& Point3I::average( const Point3I& a, 
-            const Point3I& b )
-{ 
-   // set point to average of two points
-	x = (a.x + b.x) / 2; 
-	y = (a.y + b.y) / 2; 
-	z = (a.z + b.z) / 2; 
+inline Point3I& Point3I::average( const Point3I& a,
+				const Point3I& b )
+{
+	// set point to average of two points
+	x = (a.x + b.x) / 2;
+	y = (a.y + b.y) / 2;
+	z = (a.z + b.z) / 2;
 	return *this;
 }
 
 inline Point3I& Point3I::neg( void )
-{ 
-   // mirror about origin
+{
+	// mirror about origin
 	x = -x;
 	y = -y;
 	z = -z;
-   return *this;
+	return *this;
 }
 
 inline Point3I& Point3I::setMin( const Point3I& a )
 {
-	if( x > a.x ) x = a.x; 
-	if( y > a.y ) y = a.y; 
-	if( z > a.z ) z = a.z; 
-   return *this;
+	if( x > a.x ) x = a.x;
+	if( y > a.y ) y = a.y;
+	if( z > a.z ) z = a.z;
+	return *this;
 }
 
 inline Point3I& Point3I::setMax( const Point3I& a )
-{ 
+{
 	if( x < a.x ) x = a.x;
 	if( y < a.y ) y = a.y;
 	if( z < a.z ) z = a.z;
-   return *this;
+	return *this;
 }
 
 inline Point3I& Point3I::set( const Int32 _x, const Int32 _y, const Int32 _z )
@@ -636,130 +636,130 @@ inline Point3I& Point3I::set( const Int32 _x, const Int32 _y, const Int32 _z )
 	x = _x;
 	y = _y;
 	z = _z;
-   return *this;
+	return *this;
 }
 
 inline Bool Point3I::isZero() const
 {
-   return IsZero(x) && IsZero(y) && IsZero(z);
+	return IsZero(x) && IsZero(y) && IsZero(z);
 }
 
 inline int Point3I::operator ==( const Point3I& c ) const
-{ 
-   return IsEqual(x, c.x) && IsEqual(y, c.y) && IsEqual(z, c.z);
+{
+	return IsEqual(x, c.x) && IsEqual(y, c.y) && IsEqual(z, c.z);
 }
 
 inline int Point3I::operator !=( const Point3I& c ) const
-{ 
-   return !IsEqual(x, c.x) || !IsEqual(y, c.y) || !IsEqual(z, c.z);
+{
+	return !IsEqual(x, c.x) || !IsEqual(y, c.y) || !IsEqual(z, c.z);
 }
 
 inline Point3I& Point3I::operator +=( const Int32 c )
-{ 
+{
 	x += c;
 	y += c;
 	z += c;
-   return *this;
+	return *this;
 }
 
 inline Point3I& Point3I::operator +=( const Point3I& c )
-{ 
-	x += c.x; 
-	y += c.y; 
-	z += c.z; 
-   return *this;
+{
+	x += c.x;
+	y += c.y;
+	z += c.z;
+	return *this;
 }
 
 inline Point3I& Point3I::operator -=( const Int32 c )
-{ 
+{
 	x -= c;
 	y -= c;
 	z -= c;
-   return *this;
+	return *this;
 }
 
 inline Point3I& Point3I::operator -=( const Point3I& c )
-{ 
-	x -= c.x; 
-	y -= c.y; 
-	z -= c.z; 
-   return *this;
+{
+	x -= c.x;
+	y -= c.y;
+	z -= c.z;
+	return *this;
 }
 
 inline Point3I& Point3I::operator *=( const Int32 c )		// scale the vector
-{ 
-	x *= c; 
-	y *= c; 
-	z *= c; 
-   return *this;
+{
+	x *= c;
+	y *= c;
+	z *= c;
+	return *this;
 }
 
 inline Point3I& Point3I::operator *=( const Point3I& c )		// scale the vector
-{ 
-	x *= c.x; 
-	y *= c.y; 
-	z *= c.z; 
-	return *this; 
+{
+	x *= c.x;
+	y *= c.y;
+	z *= c.z;
+	return *this;
 }
 
 inline Point3I& Point3I::operator /=( const Int32 c )
-{ 
+{
 	x /= c;
 	y /= c;
 	z /= c;
-   return *this;
+	return *this;
 }
 
 inline Point3I& Point3I::operator /=( const Point3I& c )		// scale the vector
-{ 
-	x /= c.x; 
-	y /= c.y; 
-	z /= c.z; 
-	return *this; 
+{
+	x /= c.x;
+	y /= c.y;
+	z /= c.z;
+	return *this;
 }
 
 inline Point3I Point3I::operator +( const Int32 c ) const
-{ 
-   return Point3I(x + c, y + c, z + c);
+{
+	return Point3I(x + c, y + c, z + c);
 }
 
 inline Point3I Point3I::operator +( const Point3I& c ) const
-{ 
-   return Point3I(x + c.x, y + c.y, z + c.z);
+{
+	return Point3I(x + c.x, y + c.y, z + c.z);
 }
 
 inline Point3I Point3I::operator -( const Int32 c ) const
-{ 
-   return Point3I(x - c, y - c, z - c);
+{
+	return Point3I(x - c, y - c, z - c);
 }
 
 inline Point3I Point3I::operator -( const Point3I& c ) const
-{ 
-   return Point3I(x - c.x, y - c.y, z - c.z);
+{
+	return Point3I(x - c.x, y - c.y, z - c.z);
 }
 
 inline Point3I Point3I::operator *( const Int32 c ) const
-{ 
-   return Point3I(x * c, y * c, z * c);
+{
+	return Point3I(x * c, y * c, z * c);
 }
 
 inline Point3I Point3I::operator *( const Point3I& c ) const
-{ 
-   return Point3I(x * c.x, y * c.y, z * c.z);
+{
+	return Point3I(x * c.x, y * c.y, z * c.z);
 }
 
 inline Point3I Point3I::operator /( const Int32 c ) const
-{ 
-   return Point3I(x / c, y / c, z / c);
+{
+	return Point3I(x / c, y / c, z / c);
 }
 
 inline Point3I Point3I::operator /( const Point3I& c ) const
-{ 
-   return Point3I(x / c.x, y / c.y, z / c.z);
+{
+	return Point3I(x / c.x, y / c.y, z / c.z);
 }
 
 inline Int32 Point3I::len( void ) const
-{ 
+{
 	return m_hyp( x, y, z );
 }
 
@@ -775,37 +775,37 @@ inline Int32 Point3I::lenvf( void ) const
 
 inline Bool Point3I::check_lenvf( const Int32 l ) const
 {
-	return m_hypvf( x, y, z ) <= l; 
+	return m_hypvf( x, y, z ) <= l;
 }
 
 inline Point3I& Point3I::normalize(Int32 newLen)
 {
-   return normalize( newLen, len() );
+	return normalize( newLen, len() );
 }
 
 inline Point3I& Point3I::normalizef(Int32 newLen)
 {
-   return normalize( newLen, lenf() );
+	return normalize( newLen, lenf() );
 }
 
 inline Point3I& Point3I::interpolate( Point3I const &p1, Point3I const &p2, RealF t1 )
 {
-   RealF t2 = 1.0f - t1;
-   x = p1.x * t2 + p2.x * t1;
-   y = p1.y * t2 + p2.y * t1;
-   z = p1.z * t2 + p2.z * t1;
-   return *this;
+	RealF t2 = 1.0f - t1;
+	x = p1.x * t2 + p2.x * t1;
+	y = p1.y * t2 + p2.y * t1;
+	z = p1.z * t2 + p2.z * t1;
+	return *this;
 }
 
 #ifndef M_NOFILEIO
 inline Bool Point3I::read( StreamIO & sio )
 {
-   return sio.read( &x ) && sio.read( &y ) && sio.read( &z );
+	return sio.read( &x ) && sio.read( &y ) && sio.read( &z );
 }
 
 inline Bool Point3I::write( StreamIO & sio )
 {
-   return sio.write( x ) && sio.write( y ) && sio.write( z );
+	return sio.write( x ) && sio.write( y ) && sio.write( z );
 }
 
 #endif
@@ -815,53 +815,53 @@ inline Bool Point3I::write( StreamIO & sio )
 //----------------------------------------------------------------------------
 
 inline Point2I& Point2I::operator <<=( const Int32 c )
-{ 
-	x <<= c; 
-	y <<= c; 
-	return *this; 
+{
+	x <<= c;
+	y <<= c;
+	return *this;
 }
 
 inline Point2I& Point2I::operator >>=( const Int32 c )
-{ 
+{
 	x >>= c;
 	y >>= c;
-	return *this; 
+	return *this;
 }
 
 inline Point3I& Point3I::operator <<=( const Int32 c )
-{ 
-	x <<= c; 
-	y <<= c; 
-	z <<= c; 
-	return *this; 
+{
+	x <<= c;
+	y <<= c;
+	z <<= c;
+	return *this;
 }
 
 inline Point3I& Point3I::operator >>=( const Int32 c )
-{ 
+{
 	x >>= c;
 	y >>= c;
 	z >>= c;
-	return *this; 
+	return *this;
 }
 
 inline Point2I Point2I::operator <<( const Int32 c ) const
-{ 
-   return Point2I(x << c, y << c);
+{
+	return Point2I(x << c, y << c);
 }
 
 inline Point2I Point2I::operator >>( const Int32 c ) const
-{ 
-   return Point2I(x >> c, y >> c);
+{
+	return Point2I(x >> c, y >> c);
 }
 
 inline Point3I Point3I::operator <<( const Int32 c ) const
-{ 
-   return Point3I(x << c, y << c, z << c);
+{
+	return Point3I(x << c, y << c, z << c);
 }
 
 inline Point3I Point3I::operator >>( const Int32 c ) const
-{ 
-   return Point3I(x >> c, y >> c, z >> c);
+{
+	return Point3I(x >> c, y >> c, z >> c);
 }
 
 inline Point2I& Point2I::normalize(Int32 newLen, Int32 len)
@@ -896,7 +896,7 @@ inline Point3I& Point3I::normalizef(Int32 newLen, Int32 len)
 	return *this;
 }
 
-class Point2F 
+class Point2F
 {
 public:
 	float	x, y;
@@ -906,8 +906,8 @@ public:
 	explicit Point2F( const float _x, const float _y );
 
 	// access operators
-	float& operator[](int i) { return (&x)[i]; }     
-	const float& operator[](int i) const { return (&x)[i]; }  
+	float& operator[](int i) { return (&x)[i]; }
+	const float& operator[](int i) const { return (&x)[i]; }
 
 	// set point to average of two points
 	Point2F& average( const Point2F& a, const Point2F& b );
@@ -919,11 +919,11 @@ public:
 	Point2F& set( const float _x = 0, const float _y = 0 );
 	Bool isZero() const;
 
-   int operator ==( const Point2F& c ) const;
+	int operator ==( const Point2F& c ) const;
 	int operator !=( const Point2F& c ) const;
 
-   Point2F& operator()  (const Point2F &in_pt);
-   Point2F& operator()  (float _x, float _y);
+	Point2F& operator()  (const Point2F &in_pt);
+	Point2F& operator()  (float _x, float _y);
 
 	Point2F& operator +=( const float c );
 	Point2F& operator +=( const Point2F& c );
@@ -947,25 +947,25 @@ public:
 	Point2F operator /( const float c ) const;
 	Point2F operator /( const Point2F& c ) const;
 
-   Point2F& normalize();
+	Point2F& normalize();
 	Point2F& normalize( float newLen );
 	Point2F& normalize( float newLen, float len );
 	Point2F& normalizef();
 	Point2F& normalizef( float newLen );
 	Point2F& normalizef( float newLen, float len );
 
-   Point2F operator-() const;
+	Point2F operator-() const;
 
 	float len( void ) const;
 	float lenf( void ) const;
 	float lenvf( void ) const;
 	Bool check_lenvf( const float l ) const;
 
-   Point2F& interpolate(Point2F const &p1,Point2F const &p2,RealF t1);
+	Point2F& interpolate(Point2F const &p1,Point2F const &p2,RealF t1);
 
 #ifndef M_NOFILEIO
-   Bool     read( StreamIO & sio );
-   Bool     write( StreamIO & sio );
+	Bool     read( StreamIO & sio );
+	Bool     write( StreamIO & sio );
 #endif
 };
 
@@ -975,26 +975,26 @@ public:
 class Point3F
 {
 public:
-   float	x, y, z;
+	float	x, y, z;
 
 	//
 	Point3F();
 	explicit Point3F( const float _x, const float _y, const float _z );
 
 	// access operators
-	float& operator[](int i) { return (&x)[i]; }     
-	const float& operator[](int i) const { return (&x)[i]; }  
+	float& operator[](int i) { return (&x)[i]; }
+	const float& operator[](int i) const { return (&x)[i]; }
 
 	// set point to average of two points
 	Point3F& average( const Point3F& a, const Point3F& b );
-	
+
 	Point3F& neg( void );							// mirror about origin
 
 	Point3F& setMin( const Point3F& a );
 	Point3F& setMax( const Point3F& a );
-            
-   Point3F& set( const float _x = 0, const float _y = 0, const float _z = 0 );
-   Bool isZero() const;
+
+	Point3F& set( const float _x = 0, const float _y = 0, const float _z = 0 );
+	Bool isZero() const;
 
 	int operator ==( const Point3F& c ) const;
 	int operator !=( const Point3F& c ) const;
@@ -1019,28 +1019,28 @@ public:
 	Point3F operator /( const float c ) const;     // scale the vector
 	Point3F operator /( const Point3F& c ) const;  // scale the vector
 
-   Point3F& normalize();
-   Point3F& normalize( float newLen );
-	Point3F& normalize( float newLen, float len ); 
-   Point3F& normalizef();
+	Point3F& normalize();
+	Point3F& normalize( float newLen );
+	Point3F& normalize( float newLen, float len );
+	Point3F& normalizef();
 	Point3F& normalizef( float newLen );
-	Point3F& normalizef( float newLen, float len ); 
+	Point3F& normalizef( float newLen, float len );
 
-   Point3F operator-() const;
+	Point3F operator-() const;
 
 	float len( void ) const;
 	float lenf( void ) const;
 	float lenvf( void ) const;
 	Bool check_lenvf( const float l ) const;
-   float lenSq() const;
-   Point3F& interpolate(Point3F const &p1,Point3F const &p2,RealF t1);
+	float lenSq() const;
+	Point3F& interpolate(Point3F const &p1,Point3F const &p2,RealF t1);
 
-   operator Point2F &() const { return *((Point2F *) this); }
-   operator Point2F *() const { return ((Point2F *) this); }
+	operator Point2F &() const { return *((Point2F *) this); }
+	operator Point2F *() const { return ((Point2F *) this); }
 
 #ifndef M_NOFILEIO
-   Bool     read( StreamIO & sio );
-   Bool     write( StreamIO & sio );
+	Bool     read( StreamIO & sio );
+	Bool     write( StreamIO & sio );
 #endif
 };
 
@@ -1050,27 +1050,27 @@ public:
 class Point4F
 {
 public:
-   float x, y, z,	w;
+	float x, y, z,	w;
 
 	//
 	Point4F();
 	explicit Point4F( const float _x, const float _y, const float _z, const RealF _w );
 
-   Point4F& set( const float _x = 0, const float _y = 0, const float _z = 0,
-      const RealF _w = 0 );
+	Point4F& set( const float _x = 0, const float _y = 0, const float _z = 0,
+		const RealF _w = 0 );
 
 	// access operators
-	float& operator[](int i) { return (&x)[i]; }     
-	const float& operator[](int i) const { return (&x)[i]; }  
+	float& operator[](int i) { return (&x)[i]; }
+	const float& operator[](int i) const { return (&x)[i]; }
 
-   Point4F& interpolate( Point4F const &p1, Point4F const &p2, 
-      RealF t1 );
+	Point4F& interpolate( Point4F const &p1, Point4F const &p2,
+		RealF t1 );
 
-   operator Point3F &() const { return *((Point3F *) this); }
-   operator Point3F *() const { return ((Point3F *) this); }
+	operator Point3F &() const { return *((Point3F *) this); }
+	operator Point3F *() const { return ((Point3F *) this); }
 #ifndef M_NOFILEIO
-   Bool     read( StreamIO & sio );
-   Bool     write( StreamIO & sio );
+	Bool     read( StreamIO & sio );
+	Bool     write( StreamIO & sio );
 #endif
 };
 
@@ -1090,7 +1090,7 @@ extern "C" {
 // Point2F methods
 //----------------------------------------------------------------------------
 
-inline Point2F::Point2F() 
+inline Point2F::Point2F()
 {
 }
 
@@ -1100,10 +1100,10 @@ inline Point2F::Point2F( const float _x, const float _y )
 	y = _y;
 }
 
-inline Point2F& Point2F::average( const Point2F& a, 
-            const Point2F& b )
+inline Point2F& Point2F::average( const Point2F& a,
+				const Point2F& b )
 {
-   // set point to average of two points
+	// set point to average of two points
 	x = (a.x + b.x) / 2;
 	y = (a.y + b.y) / 2;
 	return *this;
@@ -1119,7 +1119,7 @@ inline Point2F& Point2F::neg( void )							// mirror about origin
 inline Point2F
 Point2F::operator-() const
 {
-   return Point2F(-x, -y);
+	return Point2F(-x, -y);
 }
 
 inline Point2F& Point2F::setMin( const Point2F& a )
@@ -1145,29 +1145,29 @@ inline Point2F& Point2F::set( const float _x, const float _y )
 
 inline Bool Point2F::isZero() const
 {
-   return IsZero(x) && IsZero(y);
+	return IsZero(x) && IsZero(y);
 }
 
 inline int Point2F::operator ==( const Point2F& c ) const
-{ 
-   return IsEqual(x, c.x) && IsEqual(y, c.y);
+{
+	return IsEqual(x, c.x) && IsEqual(y, c.y);
 }
 
 inline int Point2F::operator !=( const Point2F& c ) const
 {
-   return !IsEqual(x, c.x) || !IsEqual(y, c.y);
+	return !IsEqual(x, c.x) || !IsEqual(y, c.y);
 }
 
 inline Point2F& Point2F::operator() (const Point2F &pt)
 {
-   return (*this = pt);
+	return (*this = pt);
 }
 
 inline Point2F& Point2F::operator() (float _x, float _y)
 {
-   x = _x;
-   y = _y;
-   return *this;
+	x = _x;
+	y = _y;
+	return *this;
 }
 
 inline Point2F& Point2F::operator +=( const float c )
@@ -1199,106 +1199,106 @@ inline Point2F& Point2F::operator -=( const Point2F& c )
 }
 
 inline Point2F& Point2F::operator *=( const float c )
-{ 
-	x *= c; 
-	y *= c; 
-	return *this; 
+{
+	x *= c;
+	y *= c;
+	return *this;
 }
 
 inline Point2F& Point2F::operator *=( const Point2F& c )
-{ 
-	x *= c.x; 
-	y *= c.y; 
-	return *this; 
+{
+	x *= c.x;
+	y *= c.y;
+	return *this;
 }
 
 inline Point2F& Point2F::operator /=( const float c )
-{ 
-	x /= c; 
+{
+	x /= c;
 	y /= c;
-	return *this; 
+	return *this;
 }
 
 inline Point2F& Point2F::operator /=( const Point2F& c )
-{ 
-	x /= c.x; 
+{
+	x /= c.x;
 	y /= c.y;
-	return *this; 
+	return *this;
 }
 
 inline Point2F Point2F::operator +( const float c ) const
 {
-   return Point2F(x + c, y + c);
+	return Point2F(x + c, y + c);
 }
 
 inline Point2F Point2F::operator +( const Point2F& c ) const
 {
-   return Point2F(x + c.x, y + c.y);
+	return Point2F(x + c.x, y + c.y);
 }
 
 inline Point2F Point2F::operator -( const float c ) const
 {
-   return Point2F(x - c, y - c);
+	return Point2F(x - c, y - c);
 }
 
 inline Point2F Point2F::operator -( const Point2F& c ) const
 {
-   return Point2F(x - c.x, y - c.y);
+	return Point2F(x - c.x, y - c.y);
 }
 
 inline Point2F Point2F::operator *( const float c ) const
-{ 
-   return Point2F(x * c, y * c);
+{
+	return Point2F(x * c, y * c);
 }
 
 inline Point2F Point2F::operator *( const Point2F& c ) const
-{ 
-   return Point2F(x * c.x, y * c.y);
+{
+	return Point2F(x * c.x, y * c.y);
 }
 
 inline Point2F Point2F::operator /( const float c ) const
-{ 
-   return Point2F(x / c, y / c);
+{
+	return Point2F(x / c, y / c);
 }
 
 inline Point2F Point2F::operator /( const Point2F& c ) const
-{ 
-   return Point2F(x / c.x, y / c.y);
+{
+	return Point2F(x / c.x, y / c.y);
 }
 
 inline float Point2F::len( void ) const
-{ 
-	return m_hyp( x, y ); 
+{
+	return m_hyp( x, y );
 }
 
 inline float Point2F::lenf( void ) const
 {
-	return m_hypf( x, y ); 
+	return m_hypf( x, y );
 }
 
 inline float Point2F::lenvf( void ) const
 {
-	return m_hypvf( x, y ); 
+	return m_hypvf( x, y );
 }
 
 inline Bool Point2F::check_lenvf( const float l ) const
 {
-	return m_hypvf( x, y ) <= l; 
+	return m_hypvf( x, y ) <= l;
 }
 
 inline Point2F& Point2F::normalize(float newLen)
 {
-   return normalize( newLen, len() );
+	return normalize( newLen, len() );
 }
 
 inline Point2F& Point2F::normalizef(float newLen)
 {
-   return normalize( newLen, lenf() );
+	return normalize( newLen, lenf() );
 }
 
 inline Point2F& Point2F::normalize()
 {
-   return normalize( float(1) );
+	return normalize( float(1) );
 }
 
 inline Point2F& Point2F::normalize(float newLen, float len)
@@ -1308,7 +1308,7 @@ inline Point2F& Point2F::normalize(float newLen, float len)
 
 inline Point2F& Point2F::normalizef()
 {
-   return normalizef( float(1.0) );
+	return normalizef( float(1.0) );
 }
 
 inline Point2F& Point2F::normalizef(float newLen, float len)
@@ -1318,21 +1318,21 @@ inline Point2F& Point2F::normalizef(float newLen, float len)
 
 inline Point2F& Point2F::interpolate( Point2F const &p1, Point2F const &p2, RealF t1 )
 {
-   float t2 = float(1) - t1;
-   x = p1.x * t2 + p2.x * t1;
-   y = p1.y * t2 + p2.y * t1;
-   return *this;
+	float t2 = float(1) - t1;
+	x = p1.x * t2 + p2.x * t1;
+	y = p1.y * t2 + p2.y * t1;
+	return *this;
 }
 
 #ifndef M_NOFILEIO
 inline Bool Point2F::read( StreamIO & sio )
 {
-   return sio.read( &x ) && sio.read( &y );
+	return sio.read( &x ) && sio.read( &y );
 }
 
 inline Bool Point2F::write( StreamIO & sio )
 {
-   return sio.write( x ) && sio.write( y );
+	return sio.write( x ) && sio.write( y );
 }
 
 #endif
@@ -1341,56 +1341,56 @@ inline Bool Point2F::write( StreamIO & sio )
 // Point3F methods
 //----------------------------------------------------------------------------
 
-inline Point3F::Point3F() 
+inline Point3F::Point3F()
 {
 }
 
 inline Point3F::Point3F( const float _x, const float _y, const float _z )
-{ 
-   x = _x;
-   y = _y;
-	z = _z; 
+{
+	x = _x;
+	y = _y;
+	z = _z;
 }
 
-inline Point3F& Point3F::average( const Point3F& a, 
-            const Point3F& b )
-{ 
-   // set point to average of two points
-	x = (a.x + b.x) / 2; 
-	y = (a.y + b.y) / 2; 
-	z = (a.z + b.z) / 2; 
+inline Point3F& Point3F::average( const Point3F& a,
+				const Point3F& b )
+{
+	// set point to average of two points
+	x = (a.x + b.x) / 2;
+	y = (a.y + b.y) / 2;
+	z = (a.z + b.z) / 2;
 	return *this;
 }
 
 inline Point3F& Point3F::neg( void )
-{ 
-   // mirror about origin
+{
+	// mirror about origin
 	x = -x;
 	y = -y;
 	z = -z;
-   return *this;
+	return *this;
 }
 
 inline Point3F
 Point3F::operator-() const
 {
-   return Point3F(-x, -y, -z);
+	return Point3F(-x, -y, -z);
 }
 
 inline Point3F& Point3F::setMin( const Point3F& a )
 {
-	if( x > a.x ) x = a.x; 
-	if( y > a.y ) y = a.y; 
-	if( z > a.z ) z = a.z; 
-   return *this;
+	if( x > a.x ) x = a.x;
+	if( y > a.y ) y = a.y;
+	if( z > a.z ) z = a.z;
+	return *this;
 }
 
 inline Point3F& Point3F::setMax( const Point3F& a )
-{ 
+{
 	if( x < a.x ) x = a.x;
 	if( y < a.y ) y = a.y;
 	if( z < a.z ) z = a.z;
-   return *this;
+	return *this;
 }
 
 inline Point3F& Point3F::set( const float _x, const float _y, const float _z )
@@ -1398,173 +1398,173 @@ inline Point3F& Point3F::set( const float _x, const float _y, const float _z )
 	x = _x;
 	y = _y;
 	z = _z;
-   return *this;
+	return *this;
 }
 
 inline Bool Point3F::isZero() const
 {
-   return IsZero(x) && IsZero(y) && IsZero(z);
+	return IsZero(x) && IsZero(y) && IsZero(z);
 }
 
 inline int Point3F::operator ==( const Point3F& c ) const
-{ 
-   return IsEqual(x, c.x) && IsEqual(y, c.y) && IsEqual(z, c.z);
+{
+	return IsEqual(x, c.x) && IsEqual(y, c.y) && IsEqual(z, c.z);
 }
 
 inline int Point3F::operator !=( const Point3F& c ) const
-{ 
-   return !IsEqual(x, c.x) || !IsEqual(y, c.y) || !IsEqual(z, c.z);
+{
+	return !IsEqual(x, c.x) || !IsEqual(y, c.y) || !IsEqual(z, c.z);
 }
 
 inline Point3F& Point3F::operator +=( const float c )
-{ 
+{
 	x += c;
 	y += c;
 	z += c;
-   return *this;
+	return *this;
 }
 
 inline Point3F& Point3F::operator +=( const Point3F& c )
-{ 
-	x += c.x; 
-	y += c.y; 
-	z += c.z; 
-   return *this;
+{
+	x += c.x;
+	y += c.y;
+	z += c.z;
+	return *this;
 }
 
 inline Point3F& Point3F::operator -=( const float c )
-{ 
+{
 	x -= c;
 	y -= c;
 	z -= c;
-   return *this;
+	return *this;
 }
 
 inline Point3F& Point3F::operator -=( const Point3F& c )
-{ 
-	x -= c.x; 
-	y -= c.y; 
-	z -= c.z; 
-   return *this;
+{
+	x -= c.x;
+	y -= c.y;
+	z -= c.z;
+	return *this;
 }
 
 inline Point3F& Point3F::operator *=( const float c )		// scale the vector
-{ 
-	x *= c; 
-	y *= c; 
-	z *= c; 
-   return *this;
+{
+	x *= c;
+	y *= c;
+	z *= c;
+	return *this;
 }
 
 inline Point3F& Point3F::operator *=( const Point3F& c )		// scale the vector
-{ 
-	x *= c.x; 
-	y *= c.y; 
-	z *= c.z; 
-	return *this; 
+{
+	x *= c.x;
+	y *= c.y;
+	z *= c.z;
+	return *this;
 }
 
 inline Point3F& Point3F::operator /=( const float c )
-{ 
+{
 	x /= c;
 	y /= c;
 	z /= c;
-   return *this;
+	return *this;
 }
 
 inline Point3F& Point3F::operator /=( const Point3F& c )		// scale the vector
-{ 
-	x /= c.x; 
-	y /= c.y; 
-	z /= c.z; 
-	return *this; 
+{
+	x /= c.x;
+	y /= c.y;
+	z /= c.z;
+	return *this;
 }
 
 inline Point3F Point3F::operator +( const float c ) const
 {
-   return Point3F(x + c, y + c, z + c);
+	return Point3F(x + c, y + c, z + c);
 }
 
 inline Point3F Point3F::operator +( const Point3F& c ) const
-{ 
-   return Point3F(x + c.x, y + c.y, z + c.z);
+{
+	return Point3F(x + c.x, y + c.y, z + c.z);
 }
 
 inline Point3F Point3F::operator -( const float c ) const
-{ 
-   return Point3F(x - c, y - c, z - c);
+{
+	return Point3F(x - c, y - c, z - c);
 }
 
 inline Point3F Point3F::operator -( const Point3F& c ) const
-{ 
-   return Point3F(x - c.x, y - c.y, z - c.z);
+{
+	return Point3F(x - c.x, y - c.y, z - c.z);
 }
 
 inline Point3F Point3F::operator *( const float c )  const		// scale the vector
-{ 
-   return Point3F(x * c, y * c, z * c);
+{
+	return Point3F(x * c, y * c, z * c);
 }
 
 inline Point3F Point3F::operator *( const Point3F& c ) const		// scale the vector
-{ 
-   return Point3F(x * c.x, y * c.y, z * c.z);
+{
+	return Point3F(x * c.x, y * c.y, z * c.z);
 }
 
 inline Point3F Point3F::operator /( const float c ) const
-{ 
-   return Point3F(x / c, y / c, z / c);
+{
+	return Point3F(x / c, y / c, z / c);
 }
 
 inline Point3F Point3F::operator /( const Point3F& c )  const		// scale the vector
-{ 
-   return Point3F(x / c.x, y / c.y, z / c.z);
+{
+	return Point3F(x / c.x, y / c.y, z / c.z);
 }
 
 inline Bool Point3F::check_lenvf( const float l ) const
 {
-	return m_hypvf( x, y, z ) <= l; 
+	return m_hypvf( x, y, z ) <= l;
 }
 
 inline Point3F& Point3F::normalize(float newLen)
 {
-   return normalize( newLen, len() );
+	return normalize( newLen, len() );
 }
 
 inline Point3F& Point3F::normalizef(float newLen)
 {
-   return normalize( newLen, lenf() );
+	return normalize( newLen, lenf() );
 }
 
 inline Point3F& Point3F::normalize()
 {
-   return normalize( float(1) );
+	return normalize( float(1) );
 }
 
 inline Point3F& Point3F::normalizef()
 {
-   m_Point3F_normalizef( this );
-   return *this;
+	m_Point3F_normalizef( this );
+	return *this;
 }
 
 inline float Point3F::lenvf( void ) const
 {
-   return m_Point3F_lenf( this );
+	return m_Point3F_lenf( this );
 }
 
 inline float Point3F::lenf( void ) const
 {
-   return m_Point3F_lenf( this );
+	return m_Point3F_lenf( this );
 }
 
 inline float Point3F::len( void ) const
 {
-   return m_Point3F_len( this );
+	return m_Point3F_len( this );
 }
 
 inline float
 Point3F::lenSq() const
 {
-   return (x*x) + (y*y) + (z*z);
+	return (x*x) + (y*y) + (z*z);
 }
 
 inline Point3F& Point3F::normalize(float newLen, float len)
@@ -1579,22 +1579,22 @@ inline Point3F& Point3F::normalizef(float newLen, float len)
 
 inline Point3F& Point3F::interpolate( Point3F const &p1, Point3F const &p2, RealF t1 )
 {
-   RealF t2 = 1.0f - t1;
-   x = p1.x * t2 + p2.x * t1;
-   y = p1.y * t2 + p2.y * t1;
-   z = p1.z * t2 + p2.z * t1;
-   return *this;
+	RealF t2 = 1.0f - t1;
+	x = p1.x * t2 + p2.x * t1;
+	y = p1.y * t2 + p2.y * t1;
+	z = p1.z * t2 + p2.z * t1;
+	return *this;
 }
 
 #ifndef M_NOFILEIO
 inline Bool Point3F::read( StreamIO & sio )
 {
-   return sio.read( &x ) && sio.read( &y ) && sio.read( &z );
+	return sio.read( &x ) && sio.read( &y ) && sio.read( &z );
 }
 
 inline Bool Point3F::write( StreamIO & sio )
 {
-   return sio.write( x ) && sio.write( y ) && sio.write( z );
+	return sio.write( x ) && sio.write( y ) && sio.write( z );
 }
 
 #endif
@@ -1603,16 +1603,16 @@ inline Bool Point3F::write( StreamIO & sio )
 // Point4F methods
 //----------------------------------------------------------------------------
 
-inline Point4F::Point4F() 
+inline Point4F::Point4F()
 {
 }
 
 inline Point4F::Point4F( const float _x, const float _y, const float _z, const RealF _w )
-{ 
-   x = _x;
-   y = _y;
-   z = _z;
-	w = _w; 
+{
+	x = _x;
+	y = _y;
+	z = _z;
+	w = _w;
 }
 
 inline Point4F& Point4F::set( const float _x, const float _y, const float _z, const RealF _w )
@@ -1621,29 +1621,29 @@ inline Point4F& Point4F::set( const float _x, const float _y, const float _z, co
 	y = _y;
 	z = _z;
 	w = _w;
-   return *this;
+	return *this;
 }
 
 inline Point4F& Point4F::interpolate( Point4F const &p1, Point4F const &p2, RealF t1 )
 {
-   RealF t2 = 1.0f - t1;
-   x = p1.x * t2 + p2.x * t1;
-   y = p1.y * t2 + p2.y * t1;
-   z = p1.z * t2 + p2.z * t1;
-   w = p1.w * t2 + p2.w * t1;
-   return *this;
+	RealF t2 = 1.0f - t1;
+	x = p1.x * t2 + p2.x * t1;
+	y = p1.y * t2 + p2.y * t1;
+	z = p1.z * t2 + p2.z * t1;
+	w = p1.w * t2 + p2.w * t1;
+	return *this;
 }
 
 #ifndef M_NOFILEIO
 inline Bool Point4F::read( StreamIO & sio )
 {
-   return sio.read( &x ) && sio.read( &y ) && sio.read( &z ) && 
-      sio.read( &w );
+	return sio.read( &x ) && sio.read( &y ) && sio.read( &z ) &&
+		sio.read( &w );
 }
 
 inline Bool Point4F::write( StreamIO & sio )
 {
-   return sio.write( x ) && sio.write( y ) && sio.write( z ) && sio.write( w );
+	return sio.write( x ) && sio.write( y ) && sio.write( z ) && sio.write( w );
 }
 
 #endif

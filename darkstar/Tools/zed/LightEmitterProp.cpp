@@ -59,42 +59,42 @@ END_MESSAGE_MAP()
 /////////////////////////////////////////////////////////////////////////////
 // CLightEmitterProp message handlers
 
-BOOL CLightEmitterProp::OnInitDialog() 
+BOOL CLightEmitterProp::OnInitDialog()
 {
 	CPropertyPage::OnInitDialog();
-	
-   // set the buttons
-   if( m_falloff == CLightEmitter::Linear )
-      ( ( CButton * )GetDlgItem( IDC_LD_LINEARRADIO ) )->SetCheck(1);
-   else
-      ( ( CButton * )GetDlgItem( IDC_LD_QUADRATICRADIO ) )->SetCheck(1);
-      
-   if( m_lightType == CLightEmitter::PointLight )
-      ( ( CButton * )GetDlgItem( IDC_LD_POINTRADIO ) )->SetCheck(1);
-   else
-      ( ( CButton * )GetDlgItem( IDC_LD_SPOTRADIO ) )->SetCheck(1);
-	
-   // add an apply button....
-   
+
+	// set the buttons
+	if( m_falloff == CLightEmitter::Linear )
+		( ( CButton * )GetDlgItem( IDC_LD_LINEARRADIO ) )->SetCheck(1);
+	else
+		( ( CButton * )GetDlgItem( IDC_LD_QUADRATICRADIO ) )->SetCheck(1);
+
+	if( m_lightType == CLightEmitter::PointLight )
+		( ( CButton * )GetDlgItem( IDC_LD_POINTRADIO ) )->SetCheck(1);
+	else
+		( ( CButton * )GetDlgItem( IDC_LD_SPOTRADIO ) )->SetCheck(1);
+
+	// add an apply button....
+
 	return TRUE;
 }
 
-void CLightEmitterProp::OnLdLinearradio() 
+void CLightEmitterProp::OnLdLinearradio()
 {
-   m_falloff = CLightEmitter::Linear;
+	m_falloff = CLightEmitter::Linear;
 }
 
-void CLightEmitterProp::OnLdPointradio() 
+void CLightEmitterProp::OnLdPointradio()
 {
 	m_lightType = CLightEmitter::PointLight;
 }
 
-void CLightEmitterProp::OnLdQuadraticradio() 
+void CLightEmitterProp::OnLdQuadraticradio()
 {
-   m_falloff = CLightEmitter::Distance;
+	m_falloff = CLightEmitter::Distance;
 }
 
-void CLightEmitterProp::OnLdSpotradio() 
+void CLightEmitterProp::OnLdSpotradio()
 {
-   m_lightType = CLightEmitter::SpotLight;
+	m_lightType = CLightEmitter::SpotLight;
 }

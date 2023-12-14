@@ -6,33 +6,33 @@
 class Lock
 {
 private:
-   CRITICAL_SECTION sect;
+	CRITICAL_SECTION sect;
 public:
-   Lock();
-   ~Lock();
+	Lock();
+	~Lock();
 
-   void acquire();
-   void release();
+	void acquire();
+	void release();
 };
 
 inline Lock::Lock()
 {
-   InitializeCriticalSection(&sect);
+	InitializeCriticalSection(&sect);
 }
 
 inline Lock::~Lock()
 {
-   DeleteCriticalSection(&sect);
+	DeleteCriticalSection(&sect);
 }
 
 inline void Lock::acquire()
 {
-   EnterCriticalSection(&sect);
+	EnterCriticalSection(&sect);
 }
 
 inline void Lock::release()
 {
-   LeaveCriticalSection(&sect);
+	LeaveCriticalSection(&sect);
 }
 
 #endif

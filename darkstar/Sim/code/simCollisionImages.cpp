@@ -36,9 +36,9 @@ bool SimCollisionTerrImage::collide(SimCollisionImage* image,CollisionSurfaceLis
 			CollisionSurface& info = cList->last();
 			if (gridFile->getSurfaceInfo(center,&info)) {
 				float dist = m_dot(center,info.normal) -
-                         m_dot(info.position,info.normal);
-                        // terrain planes are 2-sided...
-                        dist = fabs(dist);
+								 m_dot(info.position,info.normal);
+								// terrain planes are 2-sided...
+								dist = fabs(dist);
 				if (dist < sphere->radius) {
 					info.distance = dist;
 					return true;
@@ -62,22 +62,22 @@ bool SimCollisionTerrImage::collide(SimCollisionImage* image,CollisionSurfaceLis
 			if (collision.collide(tube->start,tube->end,tube->radius)) {
 				cList->push_back(collision.surface);
 				return true;
-          }
+			 }
 			break;
 		}
-		
-		case Box: {
-         // BJW missing implementation
 
-         break;
-      }
-      
+		case Box: {
+			// BJW missing implementation
+
+			break;
+		}
+
 		default:
 			AssertFatal(0,"SimTerrain:CollisionImage:collide: Unrecognized type");
 			break;
 	}
 	return false;
-}	
+}
 
 //----------------------------------------------------------------------------
 //----------------------------------------------------------------------------
@@ -124,20 +124,20 @@ bool SimCollisionItrImage::collide(SimCollisionImage* image,CollisionSurfaceList
 				return true;
 			break;
 		}
-		
+
 		case Box: {
-         SimCollisionBoxImage* box = static_cast<SimCollisionBoxImage*>(image);
+			SimCollisionBoxImage* box = static_cast<SimCollisionBoxImage*>(image);
 			collision.transform = &mat;
 			collision.collisionList = cList;
 			if (collision.collide(box->box))
 				return true;
 			break;
-      }
-		
+		}
+
 		case Interior:
 			// Should probably do a bounding box check.
 			break;
-      
+
 		default:
 			AssertFatal(0,"SimTerrain:CollisionImage:collide: Unrecognized type");
 			break;
@@ -231,16 +231,16 @@ bool SimCollisionTS3Image::collide(SimCollisionImage* image, CollisionSurfaceLis
 }
 
 bool SimCollisionTS3Image::checkSphere(SimCollisionSphereImage * si,
-                                               TMat3F * trans,
-                                               CollisionSurfaceList * list)
+															  TMat3F * trans,
+															  CollisionSurfaceList * list)
 {
 	return shapeInst->collideSphere(collisionDetail,si->center,si->radius,trans,list,
-	                                collisionLevel==CollideFaces);
+											  collisionLevel==CollideFaces);
 }
 
 bool SimCollisionTS3Image::checkBox(SimCollisionBoxImage * bi,
-                                            TMat3F * trans,
-                                            CollisionSurfaceList * list)
+														  TMat3F * trans,
+														  CollisionSurfaceList * list)
 {
 	// note:  no face level check
 
@@ -265,28 +265,28 @@ bool SimCollisionTS3Image::checkBox(SimCollisionBoxImage * bi,
 
 
 bool SimCollisionTS3Image::checkTube(SimCollisionTubeImage * ti,
-                                             TMat3F * trans,
-                                             CollisionSurfaceList * list)
+															TMat3F * trans,
+															CollisionSurfaceList * list)
 {
 	return shapeInst->collideTube(collisionDetail,ti->start,ti->end,ti->radius,trans,list,
-	                              collisionLevel==CollideFaces);
+											collisionLevel==CollideFaces);
 }
 
 
 
 bool SimCollisionTS3Image::checkLine(SimCollisionLineImage * li,
-                                             TMat3F * trans,
-                                             CollisionSurfaceList * list)
+															TMat3F * trans,
+															CollisionSurfaceList * list)
 {
 	return shapeInst->collideLine(collisionDetail,li->start,li->end,trans,list,
-	                              collisionLevel==CollideFaces);
+											collisionLevel==CollideFaces);
 }
 
 
 
 bool SimCollisionTS3Image::checkTerrain(SimCollisionTerrImage * ti,
-                                                TMat3F * trans,
-                                                CollisionSurfaceList * list)
+																TMat3F * trans,
+																CollisionSurfaceList * list)
 {
 	// note:  no face level check
 
@@ -302,7 +302,7 @@ bool SimCollisionTS3Image::checkTerrain(SimCollisionTerrImage * ti,
 
 	// put info.position into shape space
 	Point3F tmpP = info.position;
-	m_mul(tmpP,*trans,&info.position); 
+	m_mul(tmpP,*trans,&info.position);
 
 	float height = bbox.fMin.z-info.position.z;
 	if (height>=0.0f)
@@ -313,14 +313,14 @@ bool SimCollisionTS3Image::checkTerrain(SimCollisionTerrImage * ti,
 
 	info.distance = -height; // distance of bbox bottom from ground
 	// info.material,surface,part correspond to terrain...should this be so?
-	
+
 	return true;
 }
 
 
 bool SimCollisionTS3Image::checkInterior(SimCollisionItrImage * ii,
-                                                 TMat3F * trans,
-                                                 CollisionSurfaceList * list)
+																 TMat3F * trans,
+																 CollisionSurfaceList * list)
 {
 	// note:  no face level check
 
@@ -353,8 +353,8 @@ bool SimCollisionTS3Image::checkInterior(SimCollisionItrImage * ii,
 
 
 bool SimCollisionTS3Image::checkOtherShape(SimCollisionTS3Image * si,
-                                                   TMat3F * trans,
-                                                   CollisionSurfaceList * list)
+																	TMat3F * trans,
+																	CollisionSurfaceList * list)
 {
 	// note:  no face level check
 

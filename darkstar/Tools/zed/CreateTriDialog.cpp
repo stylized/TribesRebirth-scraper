@@ -28,7 +28,7 @@ CCreateTriDialog::CCreateTriDialog(CWnd* pParent /*=NULL*/)
 	m_ZSizeTop = 128.0;
 	//}}AFX_DATA_INIT
 
-    // we want to load up our bitmaps
+	 // we want to load up our bitmaps
 	mHollowBitmap.LoadBitmap(IDB_HOLLOWTRIANGLE );
 	mSolidBitmap.LoadBitmap(IDB_SOLIDTRIANGLE );
 
@@ -67,7 +67,7 @@ END_MESSAGE_MAP()
 /////////////////////////////////////////////////////////////////////////////
 // CCreateTriDialog message handlers
 
-void CCreateTriDialog::Serialize(CArchive& ar) 
+void CCreateTriDialog::Serialize(CArchive& ar)
 {
 	if (ar.IsStoring())
 	{	// storing code
@@ -77,20 +77,20 @@ void CCreateTriDialog::Serialize(CArchive& ar)
 	}
 }
 
-BOOL CCreateTriDialog::OnInitDialog() 
+BOOL CCreateTriDialog::OnInitDialog()
 {
 	CDialog::OnInitDialog();
-	
+
 	if(m_Solid == 0 )
 		m_Picture.SetBitmap(mSolidBitmap );
 	else
 		m_Picture.SetBitmap(mHollowBitmap );
-	
+
 	return TRUE;  // return TRUE unless you set the focus to a control
-	              // EXCEPTION: OCX Property Pages should return FALSE
+					  // EXCEPTION: OCX Property Pages should return FALSE
 }
 
-void CCreateTriDialog::OnDefaults() 
+void CCreateTriDialog::OnDefaults()
 {
 	m_Picture.SetBitmap(mSolidBitmap);
 	m_ZSizeTop = 128.0;
@@ -102,70 +102,70 @@ void CCreateTriDialog::OnDefaults()
 	UpdateData(FALSE);
 }
 
-void CCreateTriDialog::OnTrihollow() 
+void CCreateTriDialog::OnTrihollow()
 {
-	m_Picture.SetBitmap(mHollowBitmap );	
+	m_Picture.SetBitmap(mHollowBitmap );
 }
 
-void CCreateTriDialog::OnTrisolid() 
+void CCreateTriDialog::OnTrisolid()
 {
-	m_Picture.SetBitmap(mSolidBitmap );	
+	m_Picture.SetBitmap(mSolidBitmap );
 }
 
-void CCreateTriDialog::OnOK() 
+void CCreateTriDialog::OnOK()
 {
-    CString strMessage;
-    char    data[10];
-    double   val;
+	 CString strMessage;
+	 char    data[10];
+	 double   val;
 
-    ((CEdit*)GetDlgItem(IDC_TRIXSIZEBOT))->GetLine(0, data, 10); 
-    val = atof(data);
+	 ((CEdit*)GetDlgItem(IDC_TRIXSIZEBOT))->GetLine(0, data, 10);
+	 val = atof(data);
 
-    if (val <= 0.0)
-    {
-      strMessage.Format("Bottom X Size Must Be > 0");
-      AfxMessageBox(strMessage, MB_OK, 0);
+	 if (val <= 0.0)
+	 {
+		strMessage.Format("Bottom X Size Must Be > 0");
+		AfxMessageBox(strMessage, MB_OK, 0);
 	  ((CEdit*)GetDlgItem(IDC_TRIXSIZEBOT))->SetFocus();
 	  ((CEdit*)GetDlgItem(IDC_TRIXSIZEBOT))->SetSel(0, -1, FALSE);
-      return;
-    }
+		return;
+	 }
 
-    ((CEdit*)GetDlgItem(IDC_TRIZSIZETOP))->GetLine(0, data, 10); 
-    val = atof(data);
+	 ((CEdit*)GetDlgItem(IDC_TRIZSIZETOP))->GetLine(0, data, 10);
+	 val = atof(data);
 
-    if (val <= 0.0)
-    {
-      strMessage.Format("Top Z Size Must Be > 0");
-      AfxMessageBox(strMessage, MB_OK, 0);
+	 if (val <= 0.0)
+	 {
+		strMessage.Format("Top Z Size Must Be > 0");
+		AfxMessageBox(strMessage, MB_OK, 0);
 	  ((CEdit*)GetDlgItem(IDC_TRIZSIZETOP))->SetFocus();
 	  ((CEdit*)GetDlgItem(IDC_TRIZSIZETOP))->SetSel(0, -1, FALSE);
-      return;
-    }
+		return;
+	 }
 
-    ((CEdit*)GetDlgItem(IDC_TRIZSIZEBOT))->GetLine(0, data, 10); 
-    val = atof(data);
+	 ((CEdit*)GetDlgItem(IDC_TRIZSIZEBOT))->GetLine(0, data, 10);
+	 val = atof(data);
 
-    if (val <= 0.0)
-    {
-      strMessage.Format("Bottom Z Size Must Be > 0");
-      AfxMessageBox(strMessage, MB_OK, 0);
+	 if (val <= 0.0)
+	 {
+		strMessage.Format("Bottom Z Size Must Be > 0");
+		AfxMessageBox(strMessage, MB_OK, 0);
 	  ((CEdit*)GetDlgItem(IDC_TRIZSIZEBOT))->SetFocus();
 	  ((CEdit*)GetDlgItem(IDC_TRIZSIZEBOT))->SetSel(0, -1, FALSE);
-      return;
-    }
+		return;
+	 }
 
-    ((CEdit*)GetDlgItem(IDC_TRIYSIZE))->GetLine(0, data, 10); 
-    val = atof(data);
+	 ((CEdit*)GetDlgItem(IDC_TRIYSIZE))->GetLine(0, data, 10);
+	 val = atof(data);
 
-    if (val <= 0.0)
-    {
-      strMessage.Format("Y Size Must Be > 0");
-      AfxMessageBox(strMessage, MB_OK, 0);
+	 if (val <= 0.0)
+	 {
+		strMessage.Format("Y Size Must Be > 0");
+		AfxMessageBox(strMessage, MB_OK, 0);
 	  ((CEdit*)GetDlgItem(IDC_TRIYSIZE))->SetFocus();
 	  ((CEdit*)GetDlgItem(IDC_TRIYSIZE))->SetSel(0, -1, FALSE);
-      return;
-    }
-	
+		return;
+	 }
+
 	CDialog::OnOK();
 }
 
@@ -195,90 +195,90 @@ void CCreateTriDialog::CreateTriangle(CThredBrush* Brush)
 	// Triangles have maximum 12 verts.
 	ThredPoint	  Verts[12];
 	ThredPolygon* Polygons;
-    double        ztopratio, zbotratio;
+	 double        ztopratio, zbotratio;
 
-    // check if we are solid or not
+	 // check if we are solid or not
 	if(m_Solid != 0 )
-    {
+	 {
 		Brush->AllocateBrushPolygons(10 );
 		Brush->AllocateBrushPolyTextures(10 );
-    }
+	 }
 	else
-    {
+	 {
 		Brush->AllocateBrushPolygons(5 );
 		Brush->AllocateBrushPolyTextures(5 );
-    }
+	 }
 
 	// get our pointer
 	Polygons = Brush->mPolygons;
 
 	// init the number of verts for each gon
-    if (m_Solid != 0)
-    {
-      // DPW - init texture ids...
-      for (int i = 0; i < Brush->mNumberOfPolygons; i++)
-      {
-        Brush->mTextureID[i].TextureID = atoi(Brush->mName);
-        Brush->mTextureID[i].TextureShift.x = 0;
-        Brush->mTextureID[i].TextureShift.y = 0;
-        Brush->mTextureID[i].TextureFlipH = 0;
-        Brush->mTextureID[i].TextureFlipV = 0;
-        Brush->mTextureID[i].TextureRotate = 0.F;
-      }
+	 if (m_Solid != 0)
+	 {
+		// DPW - init texture ids...
+		for (int i = 0; i < Brush->mNumberOfPolygons; i++)
+		{
+		  Brush->mTextureID[i].TextureID = atoi(Brush->mName);
+		  Brush->mTextureID[i].TextureShift.x = 0;
+		  Brush->mTextureID[i].TextureShift.y = 0;
+		  Brush->mTextureID[i].TextureFlipH = 0;
+		  Brush->mTextureID[i].TextureFlipV = 0;
+		  Brush->mTextureID[i].TextureRotate = 0.F;
+		}
 
-      Polygons[0].NumberOfPoints = 3;
-      Polygons[1].NumberOfPoints = 3;
-      Polygons[2].NumberOfPoints = 4;
-      Polygons[3].NumberOfPoints = 4;
-      Polygons[4].NumberOfPoints = 4;
+		Polygons[0].NumberOfPoints = 3;
+		Polygons[1].NumberOfPoints = 3;
+		Polygons[2].NumberOfPoints = 4;
+		Polygons[3].NumberOfPoints = 4;
+		Polygons[4].NumberOfPoints = 4;
 
-      Polygons[5].NumberOfPoints = 3;
-      Polygons[6].NumberOfPoints = 3;
-      Polygons[7].NumberOfPoints = 4;
-      Polygons[8].NumberOfPoints = 4;
-      Polygons[9].NumberOfPoints = 4;
-    } else {
-      // DPW - init texture ids...
-      for (int i = 0; i < 5; i++)
-      {
-        Brush->mTextureID[i].TextureID = 0;
-        Brush->mTextureID[i].TextureShift.x = 0;
-        Brush->mTextureID[i].TextureShift.y = 0;
-        Brush->mTextureID[i].TextureFlipH = 0;
-        Brush->mTextureID[i].TextureFlipV = 0;
-        Brush->mTextureID[i].TextureRotate = 0.F;
-      }
+		Polygons[5].NumberOfPoints = 3;
+		Polygons[6].NumberOfPoints = 3;
+		Polygons[7].NumberOfPoints = 4;
+		Polygons[8].NumberOfPoints = 4;
+		Polygons[9].NumberOfPoints = 4;
+	 } else {
+		// DPW - init texture ids...
+		for (int i = 0; i < 5; i++)
+		{
+		  Brush->mTextureID[i].TextureID = 0;
+		  Brush->mTextureID[i].TextureShift.x = 0;
+		  Brush->mTextureID[i].TextureShift.y = 0;
+		  Brush->mTextureID[i].TextureFlipH = 0;
+		  Brush->mTextureID[i].TextureFlipV = 0;
+		  Brush->mTextureID[i].TextureRotate = 0.F;
+		}
 
-      Polygons[0].NumberOfPoints = 3;
-      Polygons[1].NumberOfPoints = 3;
-      Polygons[2].NumberOfPoints = 4;
-      Polygons[3].NumberOfPoints = 4;
-      Polygons[4].NumberOfPoints = 4;
-   }
+		Polygons[0].NumberOfPoints = 3;
+		Polygons[1].NumberOfPoints = 3;
+		Polygons[2].NumberOfPoints = 4;
+		Polygons[3].NumberOfPoints = 4;
+		Polygons[4].NumberOfPoints = 4;
+	}
 
-    if (m_ZSizeBot > m_ZSizeTop)
-    {
-      ztopratio = (m_ZSizeTop / m_ZSizeBot);
-      zbotratio = 1.0;
-      ztextureratio = m_ZSizeBot / 256.0;
-    }
+	 if (m_ZSizeBot > m_ZSizeTop)
+	 {
+		ztopratio = (m_ZSizeTop / m_ZSizeBot);
+		zbotratio = 1.0;
+		ztextureratio = m_ZSizeBot / 256.0;
+	 }
 
-    if (m_ZSizeTop > m_ZSizeBot)
-    {
-      ztopratio = 1.0;
-      zbotratio = (m_ZSizeBot / m_ZSizeTop);
-      ztextureratio = m_ZSizeTop / 256.0;
-    }
+	 if (m_ZSizeTop > m_ZSizeBot)
+	 {
+		ztopratio = 1.0;
+		zbotratio = (m_ZSizeBot / m_ZSizeTop);
+		ztextureratio = m_ZSizeTop / 256.0;
+	 }
 
-    if (m_ZSizeTop == m_ZSizeBot)
-    {
-      ztopratio = 1.0;
-      zbotratio = 1.0;
-      ztextureratio = m_ZSizeTop / 256.0;
-    }
+	 if (m_ZSizeTop == m_ZSizeBot)
+	 {
+		ztopratio = 1.0;
+		zbotratio = 1.0;
+		ztextureratio = m_ZSizeTop / 256.0;
+	 }
 
-    xtextureratio = m_XSizeBot / 256.0;
-    ytextureratio = m_YSize / 256.0;
+	 xtextureratio = m_XSizeBot / 256.0;
+	 ytextureratio = m_YSize / 256.0;
 
 	// Vertices 0 to 2 are the 3 vertices of the front face
 	Verts[0].X = -(m_XSizeBot/2);
@@ -302,7 +302,7 @@ void CCreateTriDialog::CreateTriangle(CThredBrush* Brush)
 	Verts[5].Y = -(m_YSize/2);
 	Verts[5].Z =  (m_ZSizeBot/2);
 
-	// Create the polygons		
+	// Create the polygons
 	// Front
 	Polygons[0].Points[0] = Verts[0];
 	Polygons[0].Points[1] = Verts[1];
@@ -333,33 +333,33 @@ void CCreateTriDialog::CreateTriangle(CThredBrush* Brush)
 
 	// check if we are solid or not
 	if(m_Solid != 0 )
-    {
+	 {
 		// Vertices 6 to 8 are the 3 vertices of the front face
-		// of the inside    
-        Verts[6].X = -(m_XSizeBot/2) + m_Thickness;
-        Verts[6].Y = -(m_YSize/2) + m_Thickness;
-        Verts[6].Z = -(m_ZSizeBot/2) + m_Thickness;
-        Verts[7].X =   0.0;
-        Verts[7].Y =  (m_YSize/2) - m_Thickness;
-        Verts[7].Z = -(m_ZSizeTop/2) + m_Thickness;
-        Verts[8].X =  (m_XSizeBot/2) - m_Thickness;
-        Verts[8].Y = -(m_YSize/2) + m_Thickness;
-        Verts[8].Z = -(m_ZSizeBot/2) + m_Thickness;
+		// of the inside
+		  Verts[6].X = -(m_XSizeBot/2) + m_Thickness;
+		  Verts[6].Y = -(m_YSize/2) + m_Thickness;
+		  Verts[6].Z = -(m_ZSizeBot/2) + m_Thickness;
+		  Verts[7].X =   0.0;
+		  Verts[7].Y =  (m_YSize/2) - m_Thickness;
+		  Verts[7].Z = -(m_ZSizeTop/2) + m_Thickness;
+		  Verts[8].X =  (m_XSizeBot/2) - m_Thickness;
+		  Verts[8].Y = -(m_YSize/2) + m_Thickness;
+		  Verts[8].Z = -(m_ZSizeBot/2) + m_Thickness;
 
 		// Vertices 9 to 11 are the 3 vertices of the back face
-		// of the inside    
-        Verts[9].X =  -(m_XSizeBot/2) + m_Thickness;
-        Verts[9].Y =  -(m_YSize/2) + m_Thickness;
-        Verts[9].Z =   (m_ZSizeBot/2) - m_Thickness;
-        Verts[10].X =   0.0;
-        Verts[10].Y =  (m_YSize/2) - m_Thickness;
-        Verts[10].Z =  (m_ZSizeTop/2) - m_Thickness;
-        Verts[11].X =  (m_XSizeBot/2) - m_Thickness;
-        Verts[11].Y = -(m_YSize/2) + m_Thickness;
-        Verts[11].Z =  (m_ZSizeBot/2) - m_Thickness;
+		// of the inside
+		  Verts[9].X =  -(m_XSizeBot/2) + m_Thickness;
+		  Verts[9].Y =  -(m_YSize/2) + m_Thickness;
+		  Verts[9].Z =   (m_ZSizeBot/2) - m_Thickness;
+		  Verts[10].X =   0.0;
+		  Verts[10].Y =  (m_YSize/2) - m_Thickness;
+		  Verts[10].Z =  (m_ZSizeTop/2) - m_Thickness;
+		  Verts[11].X =  (m_XSizeBot/2) - m_Thickness;
+		  Verts[11].Y = -(m_YSize/2) + m_Thickness;
+		  Verts[11].Z =  (m_ZSizeBot/2) - m_Thickness;
 
 
-		// Create the polygons		
+		// Create the polygons
 		// Front
 		Polygons[5].Points[0] = Verts[8];
 		Polygons[5].Points[1] = Verts[7];
@@ -390,25 +390,25 @@ void CCreateTriDialog::CreateTriangle(CThredBrush* Brush)
 	}
 
 #if 0
-    // DPW - Added this Normal calculation for lighting
+	 // DPW - Added this Normal calculation for lighting
 	for(int i = 0; i < Brush->mNumberOfPolygons; i++ )
-    {
-      Point3F vector1;
-      Point3F vector2;
+	 {
+		Point3F vector1;
+		Point3F vector2;
 
-      vector1.x = Polygons[i].Points[1].X - Polygons[i].Points[0].X;
-      vector1.y = Polygons[i].Points[1].Y - Polygons[i].Points[0].Y;
-      vector1.z = Polygons[i].Points[1].Z - Polygons[i].Points[0].Z;
+		vector1.x = Polygons[i].Points[1].X - Polygons[i].Points[0].X;
+		vector1.y = Polygons[i].Points[1].Y - Polygons[i].Points[0].Y;
+		vector1.z = Polygons[i].Points[1].Z - Polygons[i].Points[0].Z;
 
-      vector2.x = Polygons[i].Points[1].X - Polygons[i].Points[2].X,
-      vector2.y = Polygons[i].Points[1].Y - Polygons[i].Points[2].Y,
-      vector2.z = Polygons[i].Points[1].Z - Polygons[i].Points[2].Z;
-      m_cross (vector1, vector2, &(Polygons[i].Normal));
-    }
+		vector2.x = Polygons[i].Points[1].X - Polygons[i].Points[2].X,
+		vector2.y = Polygons[i].Points[1].Y - Polygons[i].Points[2].Y,
+		vector2.z = Polygons[i].Points[1].Z - Polygons[i].Points[2].Z;
+		m_cross (vector1, vector2, &(Polygons[i].Normal));
+	 }
 #endif
 
-    // Set this stuff up for default param placing in dialog box...
-    Brush->BrushType = CThredBrush::TRI_BRUSH;
+	 // Set this stuff up for default param placing in dialog box...
+	 Brush->BrushType = CThredBrush::TRI_BRUSH;
   	Brush->BrushSpecifics.triangle.m_Solid = m_Solid;
 	Brush->BrushSpecifics.triangle.m_Thickness = m_Thickness;
 	Brush->BrushSpecifics.triangle.m_XSizeBot = m_XSizeBot;

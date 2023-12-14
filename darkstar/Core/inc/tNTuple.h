@@ -12,71 +12,71 @@
 
 
 template <size_t N, class T>
-class NTuple 
+class NTuple
 {
 public:
-   T  vec [ N ];
-   
-   NTuple & operator += ( NTuple & in );
-   NTuple & operator -= ( NTuple & in );
-   // NTuple & operator += ( T amt );
-   // NTuple & operator -= ( T amt );
-   NTuple & operator <<= ( int amt );
-   NTuple & operator >>= ( int amt );
-   NTuple & operator *=  ( int amt );
-   NTuple & operator /=  ( int amt );
-   T & operator [] ( int i ) { return vec[i]; }
-   NTuple & operator = ( T value );
+	T  vec [ N ];
+
+	NTuple & operator += ( NTuple & in );
+	NTuple & operator -= ( NTuple & in );
+	// NTuple & operator += ( T amt );
+	// NTuple & operator -= ( T amt );
+	NTuple & operator <<= ( int amt );
+	NTuple & operator >>= ( int amt );
+	NTuple & operator *=  ( int amt );
+	NTuple & operator /=  ( int amt );
+	T & operator [] ( int i ) { return vec[i]; }
+	NTuple & operator = ( T value );
 };
 
 
-template<size_t N, class T> inline 
+template<size_t N, class T> inline
 NTuple<N,T>&  NTuple<N,T>::operator += ( NTuple & in ){
-   for( int i = N-1; i >= 0; i-- )
-      vec[ i ] += in.vec[ i ]; 
-   return( *this );
+	for( int i = N-1; i >= 0; i-- )
+		vec[ i ] += in.vec[ i ];
+	return( *this );
 }
-template<size_t N, class T> inline 
+template<size_t N, class T> inline
 NTuple<N,T>&  NTuple<N,T>::operator -= ( NTuple & in ){
-   for( int i = N-1; i >= 0; i-- )
-      vec[ i ] -= in.vec[ i ]; 
-   return( *this );
+	for( int i = N-1; i >= 0; i-- )
+		vec[ i ] -= in.vec[ i ];
+	return( *this );
 }
 
 
-template<size_t N, class T> inline 
+template<size_t N, class T> inline
 NTuple<N,T>&  NTuple<N,T>::operator <<= ( int amt ){
-   for( int i = N-1; i >= 0; i-- )
-      vec[ i ] <<= amt;
-   return ( *this );
+	for( int i = N-1; i >= 0; i-- )
+		vec[ i ] <<= amt;
+	return ( *this );
 }
-template<size_t N, class T> inline 
+template<size_t N, class T> inline
 NTuple<N,T>&  NTuple<N,T>::operator >>= ( int amt ){
-   for( int i = N-1; i >= 0; i-- )
-      vec[ i ] >>= amt;
-   return ( *this );
+	for( int i = N-1; i >= 0; i-- )
+		vec[ i ] >>= amt;
+	return ( *this );
 }
 
 
-template<size_t N, class T> inline 
+template<size_t N, class T> inline
 NTuple<N,T>&  NTuple<N,T>::operator *= ( int amt ){
-   for( int i = N-1; i >= 0; i-- )
-      vec[ i ] *= amt;
-   return ( *this );
+	for( int i = N-1; i >= 0; i-- )
+		vec[ i ] *= amt;
+	return ( *this );
 }
-template<size_t N, class T> inline 
+template<size_t N, class T> inline
 NTuple<N,T>&  NTuple<N,T>::operator /= ( int amt ){
-   for( int i = N-1; i >= 0; i-- )
-      vec[ i ] /= amt;
-   return ( *this );
+	for( int i = N-1; i >= 0; i-- )
+		vec[ i ] /= amt;
+	return ( *this );
 }
 
-// assign all to the same value.  
-template<size_t N, class T> inline 
+// assign all to the same value.
+template<size_t N, class T> inline
 NTuple<N,T>&  NTuple<N,T>::operator = ( T value ){
-   for( int i = N-1; i >= 0; i-- )
-      vec[ i ] = value;
-   return ( *this );
+	for( int i = N-1; i >= 0; i-- )
+		vec[ i ] = value;
+	return ( *this );
 }
 
 

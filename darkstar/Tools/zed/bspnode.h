@@ -19,14 +19,14 @@ enum FilterType { ADD_BRUSH, SUBTRACT_BRUSH };
 // A node in the tree
 class CBspNode {
 public:
-    double NearestVertexDistance(ThredPoint* pos);
-    void normalizeTexture(ThredPolygon* poly, CThredBrush* brush);//, Point2F center);
-    void ShiftFaceTextureU(double offset);
-    void ShiftFaceTextureV(double offset);
+	 double NearestVertexDistance(ThredPoint* pos);
+	 void normalizeTexture(ThredPolygon* poly, CThredBrush* brush);//, Point2F center);
+	 void ShiftFaceTextureU(double offset);
+	 void ShiftFaceTextureV(double offset);
 	CBspNode *FrontChild, *BackChild, *CoplanarChild, *NextNode;
-    void RotateFaceTexture(double angle, Point2F center);
-    void FlipFaceTextureH();
-    void FlipFaceTextureV();
+	 void RotateFaceTexture(double angle, Point2F center);
+	 void FlipFaceTextureH();
+	 void FlipFaceTextureV();
 
 	// we are making the polygon implicit here
 	// because we don't want a bullshit global list
@@ -34,7 +34,7 @@ public:
 	ThredPolygon Polygon;
 	double ConstantA, ConstantB, ConstantC, ConstantD;
 
-    int perturbed;
+	 int perturbed;
 
 	// define whether or not this is a "new" node.
 	// set this every time we add a node to the
@@ -54,21 +54,21 @@ public:
 	int mReverseRef;
 	// back reference to the brush that created us.
 	int Splitter;
-    Point2I mTextureShift;
+	 Point2I mTextureShift;
 
 	// constructor
 	CBspNode()
-    {
-      FrontChild = BackChild = CoplanarChild = NextNode = NULL; mBrushPtr = NULL; mNewNode = TRUE; mValidated = TRUE; Splitter = 0;
-      mPolygonNumber = mReverseRef = 0; mTextureShift.x = 0; mTextureShift.y = 0;
-    }
+	 {
+		FrontChild = BackChild = CoplanarChild = NextNode = NULL; mBrushPtr = NULL; mNewNode = TRUE; mValidated = TRUE; Splitter = 0;
+		mPolygonNumber = mReverseRef = 0; mTextureShift.x = 0; mTextureShift.y = 0;
+	 }
 	void AssignPolygon(ThredPolygon* PolyPtr);
 	void AssignReversePolygon(ThredPolygon* PolyPtr);
 	int ClassifyPoint(ThredPoint* Point);
 	int ClassifyPolygon(ThredPolygon* Polygon);
 	ThredPolygon* SplitPolygon(ThredPolygon* SplitPolygon, ThredPolygon* NewPolygon);
 	//int IntersectLinePlane(ThredPoint* Point1, ThredPoint* Point2, ThredPoint* NewPoint, Point2F* TPoint1, Point2F* TPoint2, Point2F* TexturePoint);
-    int IntersectLinePlane(ThredPoint* Point1, ThredPoint* Point2, ThredPoint* NewPoint);
+	 int IntersectLinePlane(ThredPoint* Point1, ThredPoint* Point2, ThredPoint* NewPoint);
 	void CalcPolyFromPlane(CBspNode* p, ThredPolygon& NewPoly);
 	void CalcBackPolyFromPlane(CBspNode* p, ThredPolygon& NewPoly);
 	void CheckFace();

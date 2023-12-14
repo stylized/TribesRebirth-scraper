@@ -43,7 +43,7 @@
 #define RAY_SHADOWS 0x1470
 
 #define O_CONSTS 0x1500
- 
+
 #define AMBIENT_LIGHT 0x2100
 
 #define FOG 0x2200
@@ -250,12 +250,12 @@
 #define MAT_MAP_ANG 0xA35C
 #define MAT_MAP_COL1 0xA360
 #define MAT_MAP_COL2 0xA362
-#define MAT_MAP_RCOL 0xA364 
-#define MAT_MAP_GCOL 0xA366 
-#define MAT_MAP_BCOL 0xA368 
+#define MAT_MAP_RCOL 0xA364
+#define MAT_MAP_GCOL 0xA366
+#define MAT_MAP_BCOL 0xA368
 
 /* NOTE Numbers 0x8000 through 0x8FFF are reserved for external
-   applications to include in APP_DATA chunks */
+	applications to include in APP_DATA chunks */
 #define APP_DATA 0x8000
 
 /* Dummy chunk ID */

@@ -135,8 +135,8 @@ void CamDialog::handleAngleTB(WPARAM wparam, int ctrlID)
 
 LRESULT CamDialog::windowProc(UINT message, WPARAM wParam, LPARAM lParam)
 {
-    switch (message)
-    {
+	 switch (message)
+	 {
 		case WM_CLOSE:
 			setHide(true);
 			return 0;
@@ -224,17 +224,17 @@ LRESULT CamDialog::windowProc(UINT message, WPARAM wParam, LPARAM lParam)
 
 bool CamDialog::onAdd()
 {
-   if (!ObjParent::onAdd())
-      return false;
-    addToSet(SimTimerSetId);
-    return true;
+	if (!ObjParent::onAdd())
+		return false;
+	 addToSet(SimTimerSetId);
+	 return true;
 }
 
 bool CamDialog::processEvent(const SimEvent* event)
 {
 
-	switch (event->type) 
-   {
+	switch (event->type)
+	{
 		case SimTimerEventType:
 		{
 			// Occurs every 1/30 sec.
@@ -305,6 +305,6 @@ bool CamDialog::processEvent(const SimEvent* event)
 
 bool CamDialog::processQuery( SimQuery *q )
 {
-   q;
+	q;
 	return false;
 }

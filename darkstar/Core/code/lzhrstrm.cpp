@@ -1,11 +1,11 @@
 //================================================================
-//   
+//
 // $Workfile:   lzhrstrm.cpp  $
 // $Version$
 // $Revision:   1.4  $
-//   
+//
 // DESCRIPTION:
-//   
+//
 // (c) Copyright Dynamix Inc.   All rights reserved.
 //================================================================
 
@@ -21,7 +21,7 @@
 LZHRStream::LZHRStream()
 {
 	initialize();
-   strm_status = STRM_FLTR_DETACHED;
+	strm_status = STRM_FLTR_DETACHED;
 }
 
 
@@ -30,7 +30,7 @@ LZHRStream::LZHRStream()
 LZHRStream::LZHRStream(StreamIO& s)
 {
 	initialize();
-   attach(s);
+	attach(s);
 }
 
 
@@ -52,7 +52,7 @@ void LZHRStream::initialize()
 
 LZHRStream::~LZHRStream()
 {
-   detach();
+	detach();
 	delete d_huff;
 	delete [] text_buf;
 }
@@ -62,18 +62,18 @@ LZHRStream::~LZHRStream()
 
 void LZHRStream::attach(StreamIO &s)
 {
-   detach();
-   d_stream = &s;
-   d_huff->attach(s);
+	detach();
+	d_stream = &s;
+	d_huff->attach(s);
 
-   for (int i = 0; i < LZH_BUFF_SIZE - LZH_LOOKAHEAD; i++)
-	   text_buf[i] = ' ';
+	for (int i = 0; i < LZH_BUFF_SIZE - LZH_LOOKAHEAD; i++)
+		text_buf[i] = ' ';
 
-   DR = LZH_BUFF_SIZE - LZH_LOOKAHEAD;
-   DJ = DK = 0;
-   curPos = 0;
+	DR = LZH_BUFF_SIZE - LZH_LOOKAHEAD;
+	DJ = DK = 0;
+	curPos = 0;
 
-   strm_status = s.getStatus();
+	strm_status = s.getStatus();
 }
 
 
@@ -81,16 +81,16 @@ void LZHRStream::attach(StreamIO &s)
 
 void LZHRStream::detach()
 {
-   if (!d_stream) return;
-   flush();
-   d_stream = NULL;
-   strm_status = STRM_FLTR_DETACHED;
+	if (!d_stream) return;
+	flush();
+	d_stream = NULL;
+	strm_status = STRM_FLTR_DETACHED;
 }
 
 
 void LZHRStream::close()
 {
-   detach();
+	detach();
 }
 
 
@@ -120,8 +120,8 @@ Bool LZHRStream::setPosition(Int32 pos)
 {
 	Int8	buff[StackBufferSize];
 
-   if (strm_status == STRM_FLTR_DETACHED)
-      return 0;
+	if (strm_status == STRM_FLTR_DETACHED)
+		return 0;
 
 	if (pos < curPos)
 	{
@@ -153,12 +153,12 @@ Bool LZHRStream::read(int length,void * data)
 {
 	int  		c;
 	Int32	   count = 0;
-   unsigned char *pdata = (unsigned char*)data;
+	unsigned char *pdata = (unsigned char*)data;
 
 	// Check for stream error and zero length first.
-        if (strm_status == STRM_FLTR_DETACHED)
-                return 0;
-        strm_status = d_stream->getStatus();
+		  if (strm_status == STRM_FLTR_DETACHED)
+					 return 0;
+		  strm_status = d_stream->getStatus();
 
 	if (strm_status != STRM_OK)
 		return 0;
@@ -223,9 +223,9 @@ Bool LZHRStream::flush()
 Int32 LZHRStream::getPosition() const
 {
 	if (strm_status != STRM_FLTR_DETACHED)
-      return curPos;
-   else
-      return 0;
+		return curPos;
+	else
+		return 0;
 }
 
 
@@ -233,8 +233,8 @@ Int32 LZHRStream::getPosition() const
 Bool LZHRStream::write(int, const void*)
 {
 	AssertFatal(0,"LZHRStream::write: Can on read from LZHRStream.");
-   strm_status = STRM_ILLEGAL_CALL;
-   return FALSE;
+	strm_status = STRM_ILLEGAL_CALL;
+	return FALSE;
 }
 
 

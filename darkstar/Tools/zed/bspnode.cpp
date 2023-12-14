@@ -89,34 +89,34 @@ void CBspNode::CalculatePlaneConstants()
 	ConstantC = ZUnit;
 #endif
 
-    if (Polygon.NumberOfPoints > 2)
-    {
-      // Calculate the cross product of the vertices to get the normal
-      Point3F vect1, vect2, normal;
+	 if (Polygon.NumberOfPoints > 2)
+	 {
+		// Calculate the cross product of the vertices to get the normal
+		Point3F vect1, vect2, normal;
 
-      vect1.x = Polygon.Points[0].X - Polygon.Points[Polygon.NumberOfPoints-1].X;
-      vect1.y = Polygon.Points[0].Y - Polygon.Points[Polygon.NumberOfPoints-1].Y;
-      vect1.z = Polygon.Points[0].Z - Polygon.Points[Polygon.NumberOfPoints-1].Z;
+		vect1.x = Polygon.Points[0].X - Polygon.Points[Polygon.NumberOfPoints-1].X;
+		vect1.y = Polygon.Points[0].Y - Polygon.Points[Polygon.NumberOfPoints-1].Y;
+		vect1.z = Polygon.Points[0].Z - Polygon.Points[Polygon.NumberOfPoints-1].Z;
 
-      vect2.x = Polygon.Points[1].X - Polygon.Points[0].X;
-      vect2.y = Polygon.Points[1].Y - Polygon.Points[0].Y;
-      vect2.z = Polygon.Points[1].Z - Polygon.Points[0].Z;
+		vect2.x = Polygon.Points[1].X - Polygon.Points[0].X;
+		vect2.y = Polygon.Points[1].Y - Polygon.Points[0].Y;
+		vect2.z = Polygon.Points[1].Z - Polygon.Points[0].Z;
 
-      m_cross(vect1, vect2, &normal);
-      normal.normalize();
+		m_cross(vect1, vect2, &normal);
+		normal.normalize();
 
-      ConstantA = normal.x;
-      ConstantB = normal.y;
-      ConstantC = normal.z;
+		ConstantA = normal.x;
+		ConstantB = normal.y;
+		ConstantC = normal.z;
 
 	  // calculate the D constant by subbing a point into the equation
 	  // ax + by + cz + d = 0
 	  // d = -ax -by -cz
 	  ConstantD =
-	   - ConstantA * Polygon.Points[0].X
-	   - ConstantB * Polygon.Points[0].Y
-	   - ConstantC * Polygon.Points[0].Z;
-    }
+		- ConstantA * Polygon.Points[0].X
+		- ConstantB * Polygon.Points[0].Y
+		- ConstantC * Polygon.Points[0].Z;
+	 }
 }
 
 
@@ -126,7 +126,7 @@ void CBspNode::CalculatePlaneConstants()
 //============================================================
 void CBspNode::AssignPolygon(ThredPolygon* PolyPtr)
 {
-    Point2I shift_val;
+	 Point2I shift_val;
 
 //    shift_val.x = Polygon.mTextureShift.x;
 //    shift_val.y = Polygon.mTextureShift.y;
@@ -141,13 +141,13 @@ void CBspNode::AssignPolygon(ThredPolygon* PolyPtr)
 	Polygon.Colour = (rand()%250)+4;
 	CalculatePlaneConstants();
 
-    // Set texture handle to invalid...
+	 // Set texture handle to invalid...
 //    Polygon.texture_handle = 0;
 
-    if (mBrushPtr)
-    {
-      //normalizeTexture(&Polygon, mBrushPtr);
-    }
+	 if (mBrushPtr)
+	 {
+		//normalizeTexture(&Polygon, mBrushPtr);
+	 }
 #ifdef _DEBUG
 	CheckFace();
 #endif
@@ -160,11 +160,11 @@ void CBspNode::AssignPolygon(ThredPolygon* PolyPtr)
 //===============================================================
 int CBspNode::ClassifyPoint(ThredPoint* Point)
 {
-   // get the distance precision from the app itself
-   double DistancePrecision = theApp.m_planeDistancePrecision;
+	// get the distance precision from the app itself
+	double DistancePrecision = theApp.m_planeDistancePrecision;
 	double SideCheck;
 
-	SideCheck = ConstantA * Point->X + ConstantB * Point->Y 
+	SideCheck = ConstantA * Point->X + ConstantB * Point->Y
 		+ ConstantC * Point->Z + ConstantD;
 
 	if( SideCheck > DistancePrecision )
@@ -203,13 +203,13 @@ int CBspNode::ClassifyPolygon(ThredPolygon* Polygon)
 	}
 
 	// Check if the poly is completely in front of the parent poly
-	if(PointInFront == TRUE && PointInBack == FALSE) 
-   {
+	if(PointInFront == TRUE && PointInBack == FALSE)
+	{
 		return POLYGON_IN_FRONT;
 	}
 	// Check if the poly is completely in back of the parent poly
-	else if(PointInBack == TRUE && PointInFront == FALSE) 
-   {
+	else if(PointInBack == TRUE && PointInFront == FALSE)
+	{
 		return POLYGON_IN_BACK;
 	}
 	// We need a split'n
@@ -238,8 +238,8 @@ int CBspNode::ClassifyPolygon(ThredPolygon* Polygon)
 				return POLYGON_COPLANAR_SAME;
 //				return 	POLYGON_COPLANAR;
 			}
-			else 
-         {
+			else
+			{
 //				return POLYGON_IN_BACK;
 				return POLYGON_COPLANAR_REVERSE;
 			}
@@ -265,7 +265,7 @@ ThredPolygon* CBspNode::SplitPolygon(ThredPolygon* SplitPolygon, ThredPolygon* N
 	int SplitCount = 0;
 	ThredPolygon FrontHalf, BackHalf;
 	ThredPoint  NewPoint;
-    Point2F     TexturePoint;
+	 Point2F     TexturePoint;
 
 
 	FrontVertexCount = BackVertexCount = 0;
@@ -275,27 +275,27 @@ ThredPolygon* CBspNode::SplitPolygon(ThredPolygon* SplitPolygon, ThredPolygon* N
 	// and front polygons, creating new vertices if we need them
 	int VertIndex;
 	for(VertIndex = 0;VertIndex < SplitPolygon->NumberOfPoints;VertIndex++)
-    {
+	 {
 		// Check which side the point is on
 		SideCheck = ClassifyPoint(&SplitPolygon->Points[VertIndex]);
-			
+
 		// If the point is in front
 		if(SideCheck == POLYGON_IN_FRONT)
-        {
+		  {
 			// If the previous point was not behind, add as is
 			if(LastSideCheck == POLYGON_IN_FRONT || LastSideCheck == POLYGON_IN)
-            {
+				{
 				FrontHalf.Points[FrontVertexCount] = SplitPolygon->Points[VertIndex];
 
 				FrontVertexCount++;
 			}
 			// If not, we need a split
 			else
-            {
+				{
 				SplitCount++;
 
 				// get the new point
-				IntersectLinePlane(&SplitPolygon->Points[VertIndex-1], 
+				IntersectLinePlane(&SplitPolygon->Points[VertIndex-1],
 					&SplitPolygon->Points[VertIndex], &NewPoint);//,
 
 				// assign the verts
@@ -303,12 +303,12 @@ ThredPolygon* CBspNode::SplitPolygon(ThredPolygon* SplitPolygon, ThredPolygon* N
 
 				FrontVertexCount++;
 
-                // Assign poly points
+					 // Assign poly points
 				FrontHalf.Points[FrontVertexCount] = SplitPolygon->Points[VertIndex];
 
 				FrontVertexCount++;
 
-                // Assign poly points
+					 // Assign poly points
 				BackHalf.Points[BackVertexCount] = NewPoint;
 
 				BackVertexCount++;
@@ -319,17 +319,17 @@ ThredPolygon* CBspNode::SplitPolygon(ThredPolygon* SplitPolygon, ThredPolygon* N
 		else if(SideCheck == POLYGON_IN_BACK) {
 			// If the previous point was not in front, add as is
 			if(LastSideCheck == POLYGON_IN_BACK || LastSideCheck == POLYGON_IN)
-            {
+				{
 				BackHalf.Points[BackVertexCount] = SplitPolygon->Points[VertIndex];
 				BackVertexCount++;
 			}
 			// If not, we need a split
 			else
-            {
+				{
 				SplitCount++;
 
 				// get the new point
-				IntersectLinePlane(&SplitPolygon->Points[VertIndex-1], 
+				IntersectLinePlane(&SplitPolygon->Points[VertIndex-1],
 					&SplitPolygon->Points[VertIndex], &NewPoint);//,
 
 				// assign the new verts
@@ -337,12 +337,12 @@ ThredPolygon* CBspNode::SplitPolygon(ThredPolygon* SplitPolygon, ThredPolygon* N
 
 				BackVertexCount++;
 
-                // Assign poly points
+					 // Assign poly points
 				BackHalf.Points[BackVertexCount] = SplitPolygon->Points[VertIndex];
 
 				BackVertexCount++;
 
-                // Assign poly points
+					 // Assign poly points
 				FrontHalf.Points[FrontVertexCount] = NewPoint;
 
 				FrontVertexCount++;
@@ -351,7 +351,7 @@ ThredPolygon* CBspNode::SplitPolygon(ThredPolygon* SplitPolygon, ThredPolygon* N
 
 		// If the point is in the plane
 		else
-        {
+		  {
 			SplitCount++;
 
 			// Add it to front side
@@ -377,19 +377,19 @@ ThredPolygon* CBspNode::SplitPolygon(ThredPolygon* SplitPolygon, ThredPolygon* N
 
 	if((LastSideCheck == POLYGON_IN_BACK && SideCheck == POLYGON_IN_FRONT)
 	|| (LastSideCheck == POLYGON_IN_FRONT && SideCheck == POLYGON_IN_BACK))
-    {
+	 {
 		SplitCount++;
 
 		// get the new point
-		IntersectLinePlane(&SplitPolygon->Points[SplitPolygon->NumberOfPoints - 1], 
+		IntersectLinePlane(&SplitPolygon->Points[SplitPolygon->NumberOfPoints - 1],
 			&SplitPolygon->Points[0], &NewPoint);//,
 
-        // Assign the point
+		  // Assign the point
 		FrontHalf.Points[FrontVertexCount] = NewPoint;
 
 		FrontVertexCount++;
 
-        // Assign the point
+		  // Assign the point
 		BackHalf.Points[BackVertexCount] = NewPoint;
 
 		BackVertexCount++;
@@ -404,7 +404,7 @@ ThredPolygon* CBspNode::SplitPolygon(ThredPolygon* SplitPolygon, ThredPolygon* N
 
 	// The new front split polygon will now replace the old split polygon
 	for(VertIndex = 0;VertIndex < FrontHalf.NumberOfPoints;VertIndex++)
-    {
+	 {
 		SplitPolygon->Points[VertIndex] = FrontHalf.Points[VertIndex];
 	}
 	SplitPolygon->NumberOfPoints = FrontHalf.NumberOfPoints;
@@ -412,18 +412,18 @@ ThredPolygon* CBspNode::SplitPolygon(ThredPolygon* SplitPolygon, ThredPolygon* N
 	// assign to the newpolgyon
 	*NewPolygon = BackHalf;
 
-    // Renormalize the texture coordinates now...
-    normalizeTexture(NewPolygon, mBrushPtr);//, Point2F(0.0, 0.0));
-    normalizeTexture(SplitPolygon, mBrushPtr);//, Point2F(0.0, 0.0));
-    
-    NewPolygon->volumestate = SplitPolygon->volumestate;
+	 // Renormalize the texture coordinates now...
+	 normalizeTexture(NewPolygon, mBrushPtr);//, Point2F(0.0, 0.0));
+	 normalizeTexture(SplitPolygon, mBrushPtr);//, Point2F(0.0, 0.0));
 
-   // copy the texture shift scale
-   NewPolygon->mTextureScaleShift = SplitPolygon->mTextureScaleShift;
-   
-   // copy the ambient flag
-   NewPolygon->mApplyAmbient = SplitPolygon->mApplyAmbient;
-   
+	 NewPolygon->volumestate = SplitPolygon->volumestate;
+
+	// copy the texture shift scale
+	NewPolygon->mTextureScaleShift = SplitPolygon->mTextureScaleShift;
+
+	// copy the ambient flag
+	NewPolygon->mApplyAmbient = SplitPolygon->mApplyAmbient;
+
 	// return the back polygon.  We already have the front one
 	return NewPolygon;
 }
@@ -500,10 +500,10 @@ void CBspNode::AssignReversePolygon(ThredPolygon* PolyPtr)
 #define VEC_EPSILON	0.001
 void CBspNode::CalcPolyFromPlane(CBspNode* p, ThredPolygon& NewPoly)
 {
-	// by default we use the 
+	// by default we use the
 	int	x;
 	double	max, v;
-	
+
 	// invert constantb
 	p->ConstantA = -p->ConstantA;
 	p->ConstantB = -p->ConstantB;
@@ -542,10 +542,10 @@ void CBspNode::CalcPolyFromPlane(CBspNode* p, ThredPolygon& NewPoly)
 	case 0:
 	case 1:
 		vup.Z = 1;
-		break;		
+		break;
 	case 2:
 		vup.X = 1;
-		break;		
+		break;
 	}
 
 	// calc dot product between vup and normal of plane
@@ -562,7 +562,7 @@ void CBspNode::CalcPolyFromPlane(CBspNode* p, ThredPolygon& NewPoly)
 
 	// normalize man
 	vup.Normalize();
-		
+
 	// scale
 	ThredPoint org;
 	org.X = p->ConstantA * p->ConstantD;
@@ -652,16 +652,16 @@ void CBspNode::RotateFaceTexture(double angle, Point2F center)
 
   for (int i = 0; i < Polygon.NumberOfPoints; i++)
   {
-    tmp_x = Polygon.mTextureUV[i].x - center.x;
-    tmp_y = Polygon.mTextureUV[i].y - center.y;
+	 tmp_x = Polygon.mTextureUV[i].x - center.x;
+	 tmp_y = Polygon.mTextureUV[i].y - center.y;
 
-    Polygon.mTextureUV[i].x = center.x + 
-        ((tmp_x * cos(rotation)) +
-         (tmp_y * sin(rotation)));
+	 Polygon.mTextureUV[i].x = center.x +
+		  ((tmp_x * cos(rotation)) +
+			(tmp_y * sin(rotation)));
 
-    Polygon.mTextureUV[i].y = center.y + 
-        ((tmp_x * -sin(rotation)) +
-         (tmp_y * cos(rotation)));
+	 Polygon.mTextureUV[i].y = center.y +
+		  ((tmp_x * -sin(rotation)) +
+			(tmp_y * cos(rotation)));
   }
 }
 
@@ -673,7 +673,7 @@ void CBspNode::ShiftFaceTextureU(double offset)
   // Back off the last change....
   Polygon.mTextureOffset.x = (Polygon.mTextureOffset.x - mTextureShift.x);
   if (Polygon.mTextureOffset.x < 0)
-    Polygon.mTextureOffset.x += 256;
+	 Polygon.mTextureOffset.x += 256;
 
   mTextureShift.x = int(offset);
 
@@ -688,7 +688,7 @@ void CBspNode::ShiftFaceTextureV(double offset)
   // Back off the last change...
   Polygon.mTextureOffset.y = (Polygon.mTextureOffset.y - mTextureShift.y);
   if (Polygon.mTextureOffset.y < 0)
-    Polygon.mTextureOffset.y += 256;
+	 Polygon.mTextureOffset.y += 256;
 
   mTextureShift.y = int(offset);
 
@@ -699,8 +699,8 @@ void CBspNode::FlipFaceTextureH()
 {
   for (int i = 0; i < Polygon.NumberOfPoints; i++)
   {
-    //Polygon.mTextureUV[i].y = (double)Polygon.mTextureSize.y - Polygon.mTextureUV[i].y;
-    Polygon.mTextureUV[i].y = 256.0 - Polygon.mTextureUV[i].y;
+	 //Polygon.mTextureUV[i].y = (double)Polygon.mTextureSize.y - Polygon.mTextureUV[i].y;
+	 Polygon.mTextureUV[i].y = 256.0 - Polygon.mTextureUV[i].y;
   }
 }
 
@@ -708,8 +708,8 @@ void CBspNode::FlipFaceTextureV()
 {
   for (int i = 0; i < Polygon.NumberOfPoints; i++)
   {
-    //Polygon.mTextureUV[i].x = (double)Polygon.mTextureSize.x - Polygon.mTextureUV[i].x;
-    Polygon.mTextureUV[i].x = 256.0 - Polygon.mTextureUV[i].x;
+	 //Polygon.mTextureUV[i].x = (double)Polygon.mTextureSize.x - Polygon.mTextureUV[i].x;
+	 Polygon.mTextureUV[i].x = 256.0 - Polygon.mTextureUV[i].x;
   }
 }
 
@@ -720,149 +720,149 @@ void CBspNode::FlipFaceTextureV()
 #define MAX_TEXTURE_MASK  (MAX_TEXTURE_COOR-1)
 void CBspNode::normalizeTexture(ThredPolygon* poly, CThredBrush* brush)//, Point2F center)
 {
-      int     j;
-      int     mapping;
+		int     j;
+		int     mapping;
 
-      // Calculate Normal of this polygon
-      Point3F normal;
-      Point3F vect1, vect2;
-      Point2F tmin(+1.0E20f, +1.0E20f);
-      Point2F tmax(-1.0E20F, -1.0E20F);
-      int     numpoints = poly->NumberOfPoints;
-      Point2F center(0.0, 0.0);
-      Point3F worldcenter(0.0, 0.0, 0.0);
+		// Calculate Normal of this polygon
+		Point3F normal;
+		Point3F vect1, vect2;
+		Point2F tmin(+1.0E20f, +1.0E20f);
+		Point2F tmax(-1.0E20F, -1.0E20F);
+		int     numpoints = poly->NumberOfPoints;
+		Point2F center(0.0, 0.0);
+		Point3F worldcenter(0.0, 0.0, 0.0);
 #if 1
-      for (j = 0; j < numpoints; j++)
-      {
-        // Clamp them vertex points to within 0.001
-        poly->Points[j].X = (floor((poly->Points[j].X * 1000.0) + 0.5)) / 1000.0;
-        poly->Points[j].Y = (floor((poly->Points[j].Y * 1000.0) + 0.5)) / 1000.0;
-        poly->Points[j].Z = (floor((poly->Points[j].Z * 1000.0) + 0.5)) / 1000.0;
-      }
+		for (j = 0; j < numpoints; j++)
+		{
+		  // Clamp them vertex points to within 0.001
+		  poly->Points[j].X = (floor((poly->Points[j].X * 1000.0) + 0.5)) / 1000.0;
+		  poly->Points[j].Y = (floor((poly->Points[j].Y * 1000.0) + 0.5)) / 1000.0;
+		  poly->Points[j].Z = (floor((poly->Points[j].Z * 1000.0) + 0.5)) / 1000.0;
+		}
 #endif
-      if (brush)
-      {
-        worldcenter = brush->GetBrushFaceCenter(mPolygonNumber);
-      }
+		if (brush)
+		{
+		  worldcenter = brush->GetBrushFaceCenter(mPolygonNumber);
+		}
 
-      vect1.x = poly->Points[1].X - poly->Points[0].X;
-      vect1.y = poly->Points[1].Z - poly->Points[0].Z;
-      vect1.z = poly->Points[1].Y - poly->Points[0].Y;
+		vect1.x = poly->Points[1].X - poly->Points[0].X;
+		vect1.y = poly->Points[1].Z - poly->Points[0].Z;
+		vect1.z = poly->Points[1].Y - poly->Points[0].Y;
 
-      vect2.x = poly->Points[numpoints-1].X - poly->Points[0].X;
-      vect2.y = poly->Points[numpoints-1].Z - poly->Points[0].Z;
-      vect2.z = poly->Points[numpoints-1].Y - poly->Points[0].Y;
+		vect2.x = poly->Points[numpoints-1].X - poly->Points[0].X;
+		vect2.y = poly->Points[numpoints-1].Z - poly->Points[0].Z;
+		vect2.z = poly->Points[numpoints-1].Y - poly->Points[0].Y;
 
-      m_cross(vect1, vect2, &normal);
-      normal.normalize();
+		m_cross(vect1, vect2, &normal);
+		normal.normalize();
 
-      // Select the proper box face
-      if (fabs(normal.x) > fabs(normal.y))
-        mapping = ((fabs(normal.x) > fabs(normal.z)) ? BOX_YZ : BOX_XY);
-      else
-        mapping = ((fabs(normal.y) > fabs(normal.z)) ? BOX_XZ : BOX_XY);
+		// Select the proper box face
+		if (fabs(normal.x) > fabs(normal.y))
+		  mapping = ((fabs(normal.x) > fabs(normal.z)) ? BOX_YZ : BOX_XY);
+		else
+		  mapping = ((fabs(normal.y) > fabs(normal.z)) ? BOX_XZ : BOX_XY);
 
-      // Map the vertices to the box face
-      for (j = 0; j < numpoints; j++)
-      {
-        switch (mapping)
-        {
-          // DPW - note that the y values should be (-) for the new 3space stuff
-        case BOX_YZ:
-          poly->mTextureUV[j].x = poly->Points[j].Z;   // y in 3space
-          poly->mTextureUV[j].y = -poly->Points[j].Y;  // -z in 3space
-          center.x = worldcenter.z;
-          center.y = -worldcenter.y;
-          break;
-        case BOX_XY:
-          poly->mTextureUV[j].x = poly->Points[j].X;   // x in 3space
-          poly->mTextureUV[j].y = -poly->Points[j].Z;  // -y in 3space
-          center.x = worldcenter.x;
-          center.y = -worldcenter.z;
-          break;
-        case BOX_XZ:
-          poly->mTextureUV[j].x = poly->Points[j].X;   // x in 3space
-          poly->mTextureUV[j].y = -poly->Points[j].Y;  // -z in 3space
-          center.x = worldcenter.x;
-          center.y = -worldcenter.y;
-          break;
-        } // end switch
-      }
+		// Map the vertices to the box face
+		for (j = 0; j < numpoints; j++)
+		{
+		  switch (mapping)
+		  {
+			 // DPW - note that the y values should be (-) for the new 3space stuff
+		  case BOX_YZ:
+			 poly->mTextureUV[j].x = poly->Points[j].Z;   // y in 3space
+			 poly->mTextureUV[j].y = -poly->Points[j].Y;  // -z in 3space
+			 center.x = worldcenter.z;
+			 center.y = -worldcenter.y;
+			 break;
+		  case BOX_XY:
+			 poly->mTextureUV[j].x = poly->Points[j].X;   // x in 3space
+			 poly->mTextureUV[j].y = -poly->Points[j].Z;  // -y in 3space
+			 center.x = worldcenter.x;
+			 center.y = -worldcenter.z;
+			 break;
+		  case BOX_XZ:
+			 poly->mTextureUV[j].x = poly->Points[j].X;   // x in 3space
+			 poly->mTextureUV[j].y = -poly->Points[j].Y;  // -z in 3space
+			 center.x = worldcenter.x;
+			 center.y = -worldcenter.y;
+			 break;
+		  } // end switch
+		}
 
-      if (brush)
-      {
-        RotateFaceTexture(brush->mTextureID[mPolygonNumber].TextureRotate, center);
+		if (brush)
+		{
+		  RotateFaceTexture(brush->mTextureID[mPolygonNumber].TextureRotate, center);
 
-        if (brush->mTextureID[mPolygonNumber].TextureFlipH)
-        {
-          FlipFaceTextureH();
-        }
+		  if (brush->mTextureID[mPolygonNumber].TextureFlipH)
+		  {
+			 FlipFaceTextureH();
+		  }
 
-        if (brush->mTextureID[mPolygonNumber].TextureFlipV)
-        {
-          FlipFaceTextureV();
-        }
-      }
+		  if (brush->mTextureID[mPolygonNumber].TextureFlipV)
+		  {
+			 FlipFaceTextureV();
+		  }
+		}
 
-      float TextureScale;
-      int bits = ITRGeometry::Surface::Constants::textureScaleBits;
-      
-      int signMask = 1 << ( bits - 1 );
-      int valueMask = signMask - 1;
-      
-      if( poly->mTextureScaleShift & signMask )
-      {                                  
-         TextureScale = theApp.m_texturescale;
-         if( poly->mTextureScaleShift & valueMask )
-            TextureScale /= ( 1 << ( poly->mTextureScaleShift & valueMask ) );
-      }
-      else
-      {
-         TextureScale = theApp.m_texturescale;
-         if( poly->mTextureScaleShift & valueMask )
-            TextureScale *= ( 1 << ( poly->mTextureScaleShift & valueMask ) );
-      }
-      
-      for (j = 0; j < numpoints; j++)
-      {
-        poly->mTextureUV[j].x *= TextureScale; //theApp.m_texturescale;
-        poly->mTextureUV[j].y *= TextureScale; //theApp.m_texturescale;
+		float TextureScale;
+		int bits = ITRGeometry::Surface::Constants::textureScaleBits;
 
-        if (poly->mTextureUV[j].x < tmin.x)
-          tmin.x = poly->mTextureUV[j].x;
+		int signMask = 1 << ( bits - 1 );
+		int valueMask = signMask - 1;
 
-        if (poly->mTextureUV[j].y < tmin.y)
-          tmin.y = poly->mTextureUV[j].y;
+		if( poly->mTextureScaleShift & signMask )
+		{
+			TextureScale = theApp.m_texturescale;
+			if( poly->mTextureScaleShift & valueMask )
+				TextureScale /= ( 1 << ( poly->mTextureScaleShift & valueMask ) );
+		}
+		else
+		{
+			TextureScale = theApp.m_texturescale;
+			if( poly->mTextureScaleShift & valueMask )
+				TextureScale *= ( 1 << ( poly->mTextureScaleShift & valueMask ) );
+		}
 
-        if (poly->mTextureUV[j].x > tmax.x)
-          tmax.x = poly->mTextureUV[j].x;
+		for (j = 0; j < numpoints; j++)
+		{
+		  poly->mTextureUV[j].x *= TextureScale; //theApp.m_texturescale;
+		  poly->mTextureUV[j].y *= TextureScale; //theApp.m_texturescale;
 
-        if (poly->mTextureUV[j].y > tmax.y)
-          tmax.y = poly->mTextureUV[j].y;
-      } // end loop thru vertices
+		  if (poly->mTextureUV[j].x < tmin.x)
+			 tmin.x = poly->mTextureUV[j].x;
 
-      // Min/Max must be whole numbers
-      tmin.x = floor(tmin.x); tmin.y = floor(tmin.y);
-      tmax.x = ceil(tmax.x);  tmax.y = ceil(tmax.y);
+		  if (poly->mTextureUV[j].y < tmin.y)
+			 tmin.y = poly->mTextureUV[j].y;
 
-      poly->mTextureSize.x = int(tmax.x - tmin.x);
-      poly->mTextureSize.y = int(tmax.y - tmin.y);
+		  if (poly->mTextureUV[j].x > tmax.x)
+			 tmax.x = poly->mTextureUV[j].x;
 
-      if ((poly->mTextureSize.x < 1) || (poly->mTextureSize.y < 1))
-      {
-        return;
-      }
+		  if (poly->mTextureUV[j].y > tmax.y)
+			 tmax.y = poly->mTextureUV[j].y;
+		} // end loop thru vertices
 
-      // Calculate texture offsets
-      poly->mTextureOffset.x = int(tmin.x) & MAX_TEXTURE_MASK;
-      poly->mTextureOffset.y = int(tmin.y) & MAX_TEXTURE_MASK;
+		// Min/Max must be whole numbers
+		tmin.x = floor(tmin.x); tmin.y = floor(tmin.y);
+		tmax.x = ceil(tmax.x);  tmax.y = ceil(tmax.y);
 
-      // Translate coordinates so they fit on the texture
-      for (j = 0; j < numpoints; j++)
-      {
-        poly->mTextureUV[j].x -= tmin.x;
-        poly->mTextureUV[j].y -= tmin.y;
-      }
+		poly->mTextureSize.x = int(tmax.x - tmin.x);
+		poly->mTextureSize.y = int(tmax.y - tmin.y);
+
+		if ((poly->mTextureSize.x < 1) || (poly->mTextureSize.y < 1))
+		{
+		  return;
+		}
+
+		// Calculate texture offsets
+		poly->mTextureOffset.x = int(tmin.x) & MAX_TEXTURE_MASK;
+		poly->mTextureOffset.y = int(tmin.y) & MAX_TEXTURE_MASK;
+
+		// Translate coordinates so they fit on the texture
+		for (j = 0; j < numpoints; j++)
+		{
+		  poly->mTextureUV[j].x -= tmin.x;
+		  poly->mTextureUV[j].y -= tmin.y;
+		}
 }
 
 double CBspNode::NearestVertexDistance(ThredPoint* pos)
@@ -872,15 +872,15 @@ double CBspNode::NearestVertexDistance(ThredPoint* pos)
 
   for (i = 0; i < Polygon.NumberOfPoints; i++)
   {
-    double sqrx = (pos->X - Polygon.Points[i].X) * (pos->X - Polygon.Points[i].X);
-    double sqry = (pos->Y - Polygon.Points[i].Y) * (pos->Y - Polygon.Points[i].Y);
-    double sqrz = (pos->Z - Polygon.Points[i].Z) * (pos->Z - Polygon.Points[i].Z);
-    double distance = sqrt(sqrx + sqry + sqrz);
+	 double sqrx = (pos->X - Polygon.Points[i].X) * (pos->X - Polygon.Points[i].X);
+	 double sqry = (pos->Y - Polygon.Points[i].Y) * (pos->Y - Polygon.Points[i].Y);
+	 double sqrz = (pos->Z - Polygon.Points[i].Z) * (pos->Z - Polygon.Points[i].Z);
+	 double distance = sqrt(sqrx + sqry + sqrz);
 
-    if (distance < retval)
-    {
-      retval = distance;
-    }
+	 if (distance < retval)
+	 {
+		retval = distance;
+	 }
   }
 
   return retval;

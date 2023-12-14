@@ -64,11 +64,11 @@ class LSStampInstance : public SimObject
 		// apply this stamp to terrain
 		bool applyStamp( LSTerrain * terrain, bool blockValid=true );
 
-	   bool processEvent(const SimEvent *event);
-   	bool processQuery(SimQuery *query);
-	
-      bool onAdd();
-   
+		bool processEvent(const SimEvent *event);
+		bool processQuery(SimQuery *query);
+
+		bool onAdd();
+
 		LSStampInstance();
 		~LSStampInstance();
 

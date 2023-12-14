@@ -23,12 +23,12 @@ CRITICAL_SECTION SimDLLObject::DLLList::cs;
 
 SimDLLObject::DLLList::DLLList()
 {
-   InitializeCriticalSection(&cs);
+	InitializeCriticalSection(&cs);
 }
 
 SimDLLObject::DLLList::~DLLList()
 {
-   DeleteCriticalSection(&cs);
+	DeleteCriticalSection(&cs);
 }
 
 HMODULE SimDLLObject::DLLList::open(const char* file)
@@ -48,7 +48,7 @@ HMODULE SimDLLObject::DLLList::open(const char* file)
 	AssertFatal(strlen(file) + 1 < MaxPathLength,
 		"SimDLLObject::DLLList::open: DLL file name too long");
 	strcpy(entry.fileName,file);
-   entry.hDLL = LoadLibrary(file);
+	entry.hDLL = LoadLibrary(file);
 	entry.refCount = 1;
 
 	// Init the DLL.
@@ -88,14 +88,14 @@ SimDLLObject::SimDLLObject( ) : SimSet( TRUE )
 
 bool SimDLLObject::processArguments(int argc, const char **argv)
 {
-   CMDConsole *console = CMDConsole::getLocked();
-   if(argc != 1)
-   {
-      console->printf("SimDLLObject: dllFileName");
-      return false;
-   }
-   hDLL = list.open(argv[0]);
-   return true;
+	CMDConsole *console = CMDConsole::getLocked();
+	if(argc != 1)
+	{
+		console->printf("SimDLLObject: dllFileName");
+		return false;
+	}
+	hDLL = list.open(argv[0]);
+	return true;
 }
 
 SimDLLObject::~SimDLLObject()

@@ -36,12 +36,12 @@ bool GWMenu::setMainMenu(HWND hWnd)
 {
   if ( ::IsWindow(hWnd) && ::IsMenu(getMenuHandle() ) )
   {
-   if ( !::SetMenu(hWnd, getMenuHandle()) )
-   {
-      AssertFatal(0, "GWMenu::setMainMenu: cannot set main menu");
-      //MessageBox(NULL, "cannot set main menu!", NULL, MB_OK);
-      return ( false );
-   }
+	if ( !::SetMenu(hWnd, getMenuHandle()) )
+	{
+		AssertFatal(0, "GWMenu::setMainMenu: cannot set main menu");
+		//MessageBox(NULL, "cannot set main menu!", NULL, MB_OK);
+		return ( false );
+	}
   }
   return ( true );
 }
@@ -55,15 +55,15 @@ bool GWMenu::popupMenu(HWND hWnd, int submenu, int clientx, int clienty)
   point.y = clienty;
 
   if ( !::IsWindow(hWnd) )
-   return ( false );
-  
+	return ( false );
+
   ClientToScreen(hWnd, &point);
   HMENU hMenu = GetSubMenu(getMenuHandle(), submenu);
   if ( hMenu )
-   ::TrackPopupMenu(hMenu, 0, point.x, point.y, 0, hWnd, NULL);
+	::TrackPopupMenu(hMenu, 0, point.x, point.y, 0, hWnd, NULL);
 
-  return ( true ); 
-   
+  return ( true );
+
 }
 
 //----------------------------------------------------------------------------
@@ -74,13 +74,13 @@ bool GWMenu::destroy()
   if (!b)
   {
 	 //otherwise menu already destroyed
-	  if ( ::IsMenu(getMenuHandle()) )				
+	  if ( ::IsMenu(getMenuHandle()) )
 	  {
-      AssertFatal(0, "GWMenu::destroy: menu not destory");
+		AssertFatal(0, "GWMenu::destroy: menu not destory");
 		//MessageBox(NULL, "menu not destroyed", NULL, MB_OK);
 		return (false);
 	  }
-  }	
+  }
   else
   {
 	  menu=NULL;
@@ -88,30 +88,30 @@ bool GWMenu::destroy()
   }
   return (false);
 }
-	
+
 //----------------------------------------------------------------------------
 bool GWMenu::create(int id)
 {
-   menu = LoadMenu(0, MAKEINTRESOURCE(id));
-   if (!menu)
-   {
-     AssertFatal(0, "GWMenu::create(id): menu could not load");
-    // MessageBox (NULL, "menu(id) not loaded!", NULL, MB_OK );
-   }
-   return ( menu != NULL);
-}   
+	menu = LoadMenu(0, MAKEINTRESOURCE(id));
+	if (!menu)
+	{
+	  AssertFatal(0, "GWMenu::create(id): menu could not load");
+	 // MessageBox (NULL, "menu(id) not loaded!", NULL, MB_OK );
+	}
+	return ( menu != NULL);
+}
 
 
 //----------------------------------------------------------------------------
 bool GWMenu::create(LPCSTR name)
 {
-   menu = LoadMenu(0, name);
-   if (!menu)
-   {
-     AssertFatal(0, "GWMenu::create(name): menu could not load");
-     //MessageBox (NULL, "menu not loaded!", NULL, MB_OK );
-   }
-   return ( menu != NULL);
+	menu = LoadMenu(0, name);
+	if (!menu)
+	{
+	  AssertFatal(0, "GWMenu::create(name): menu could not load");
+	  //MessageBox (NULL, "menu not loaded!", NULL, MB_OK );
+	}
+	return ( menu != NULL);
 }
 
 //----------------------------------------------------------------------------

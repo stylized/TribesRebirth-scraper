@@ -1,4 +1,4 @@
-//			   
+//
 //  viewWin.cpp
 //
 
@@ -34,7 +34,7 @@ void FontViewWindow::onKey(UINT vk, BOOL fDown, int cRepeat, UINT flags)
 }
 
 ////////////////////////////////////////////////////////////////////////
- 
+
 FontViewWindow::~FontViewWindow()
 {
 }
@@ -51,11 +51,11 @@ void FontViewWindow::setFont(GFXFontEdit *f)
 bool FontViewWindow::create(Point2I pos, Point2I size)
 {
 	return(createMDIChild( NULL,"View",
-                          WS_THICKFRAME | WS_VSCROLL | WS_CAPTION | WS_VISIBLE,     
-                          pos,
-                          size,
-                          parent,
-                          0));
+								  WS_THICKFRAME | WS_VSCROLL | WS_CAPTION | WS_VISIBLE,
+								  pos,
+								  size,
+								  parent,
+								  0));
 }
 
 ////////////////////////////////////////////////////////////////////////
@@ -83,14 +83,14 @@ void FontViewWindow::figureSizes()
 void FontViewWindow::render()
 {
 	getSurface()->clear(7);
-	
+
 	if ((!fontEdit) || (fontEdit->getNumChars() < 1))
 		return;
 
 	figureSizes();
 
 	int columnNo = 0, count = 0, i;
-	int width  = fontEdit->getWidth(); 
+	int width  = fontEdit->getWidth();
 	int	height = fontEdit->heightMetric();
 	int firstASCII = fontEdit->getFirstASCII();
 	int lastASCII  = fontEdit->getLastASCII();
@@ -176,7 +176,7 @@ void FontViewWindow::onLButtonDown(BOOL, int x, int y, UINT)
 			pos.x  = CHAR_MARGIN/2;
 			columnNo = 0;
 		}
-		
+
 		if ((x >= pos.x) && (x <= pos.x + width) && (y >= pos.y) && (y <= pos.y + height))
 			parent->setSelected(i);
 		columnNo++;
@@ -199,7 +199,7 @@ void FontViewWindow::refreshVScrollbar()
 
 	scrollInfo.fMask = scrollInfo.fMask | SIF_RANGE | SIF_PAGE | SIF_DISABLENOSCROLL | SIF_POS;
 	scrollInfo.nMin  = 0;
-	scrollInfo.nPage = vScrollbarPage; 
+	scrollInfo.nPage = vScrollbarPage;
 	if (scrollInfo.nPage < 1)
 		scrollInfo.nPage = 1;
 	scrollInfo.nMax  = vScrollbarMax;
@@ -214,28 +214,28 @@ void FontViewWindow::onVScroll(HWND, UINT code, int pos)
 	switch (code)
 	{
 		case SCROLLBAR_GO_TOP:
-			vScrollbarPos = 0; 
+			vScrollbarPos = 0;
 			break;
-		case SCROLLBAR_GO_BOTTOM: 
+		case SCROLLBAR_GO_BOTTOM:
 			vScrollbarPos = vScrollbarMax;
 			break;
 
-		case SB_LEFT:             
-		case SB_LINELEFT:         
+		case SB_LEFT:
+		case SB_LINELEFT:
 		case SB_PAGELEFT:
 			vScrollbarPos -= vScrollbarPage;
 			vScrollbarPos = max(0, vScrollbarPos);
 			break;
 
-		case SB_RIGHT:            
-		case SB_LINERIGHT:        
+		case SB_RIGHT:
+		case SB_LINERIGHT:
 		case SB_PAGERIGHT:
 			vScrollbarPos += vScrollbarPage;
 			vScrollbarPos  = min(vScrollbarMax, vScrollbarPos);
 			break;
 
 		case SB_THUMBTRACK:
-		case SB_THUMBPOSITION: 
+		case SB_THUMBPOSITION:
 			vScrollbarPos = pos;
 			break;
 

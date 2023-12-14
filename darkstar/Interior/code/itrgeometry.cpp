@@ -34,7 +34,7 @@ int ITRGeometry::findLeaf(const Point3F& p,int nodeIndex)
 	if (planeList[node.planeIndex].whichSide(p) == TPlaneF::Inside)
 		return findLeaf(p,node.front);
 	return findLeaf(p,node.back);
-}	
+}
 
 
 //----------------------------------------------------------------------------
@@ -58,7 +58,7 @@ int ITRGeometry::getOutsideBits(BSPLeafWrap& rLeafWrap)
 	if (rLeafWrap.getPVSCount() == 0)
 		return 0;
 	return bitList[rLeafWrap.getPVSIndex()] & OutsideMask;
-}	
+}
 
 
 //----------------------------------------------------------------------------
@@ -76,7 +76,7 @@ inline void readArray(StreamIO& s,T& array)
 {
 	s.read(array.size() * sizeof(T::value_type),
 		(void*)array.address());
-}	
+}
 
 template <class T>
 inline void writeSize(StreamIO& s,T& array)
@@ -123,29 +123,29 @@ Persistent::Base::Error ITRGeometry::read(StreamIO &s,int version,int)
 	readArray(s,point2List);
 	readArray(s,planeList);
 
-   s.read(&highestMipLevel);
-   s.read(&flags);
+	s.read(&highestMipLevel);
+	s.read(&flags);
 
-   // We need to determine which vertices are on the faces of the bounding box...
-   //
-   static const float s_jitterVal = 0.0125f;
+	// We need to determine which vertices are on the faces of the bounding box...
+	//
+	static const float s_jitterVal = 0.0125f;
 
-   // DMMNOTE: TEMP
-   for (int i = 0; i < point3List.size(); i++) {
-      if (point3List[i].x == box.fMin.x)
-         point3List[i].x -= s_jitterVal;
-      if (point3List[i].y == box.fMin.y)
-         point3List[i].y -= s_jitterVal;
-      if (point3List[i].z == box.fMin.z)
-         point3List[i].z -= s_jitterVal;
+	// DMMNOTE: TEMP
+	for (int i = 0; i < point3List.size(); i++) {
+		if (point3List[i].x == box.fMin.x)
+			point3List[i].x -= s_jitterVal;
+		if (point3List[i].y == box.fMin.y)
+			point3List[i].y -= s_jitterVal;
+		if (point3List[i].z == box.fMin.z)
+			point3List[i].z -= s_jitterVal;
 
-      if (point3List[i].x == box.fMax.x)
-         point3List[i].x += s_jitterVal;
-      if (point3List[i].y == box.fMax.y)
-         point3List[i].y += s_jitterVal;
-      if (point3List[i].z == box.fMax.z)
-         point3List[i].z += s_jitterVal;
-   }
+		if (point3List[i].x == box.fMax.x)
+			point3List[i].x += s_jitterVal;
+		if (point3List[i].y == box.fMax.y)
+			point3List[i].y += s_jitterVal;
+		if (point3List[i].z == box.fMax.z)
+			point3List[i].z += s_jitterVal;
+	}
 
 	return (s.getStatus() == STRM_OK)? Ok : ReadError;
 }
@@ -153,7 +153,7 @@ Persistent::Base::Error ITRGeometry::read(StreamIO &s,int version,int)
 Persistent::Base::Error ITRGeometry::write(StreamIO &s,int version,int)
 {
 	AssertFatal(version == FileVersion,
-               "ITRGeometry::write: Incorrect file version");
+					"ITRGeometry::write: Incorrect file version");
 
 	// For better paging, sort:
 	//		points by location (x:y)
@@ -191,8 +191,8 @@ Persistent::Base::Error ITRGeometry::write(StreamIO &s,int version,int)
 	writeArray(s,point2List);
 	writeArray(s,planeList);
 
-   s.write(highestMipLevel);
-   s.write(flags);
+	s.write(highestMipLevel);
+	s.write(flags);
 
 	return (s.getStatus() == STRM_OK)? Ok: WriteError;
 }
@@ -200,90 +200,90 @@ Persistent::Base::Error ITRGeometry::write(StreamIO &s,int version,int)
 int ITRGeometry::version()
 {
 	return FileVersion;
-}	
+}
 
 
 //------------------------------------------------------------------------------
-// NAME 
-//    Point2F 
+// NAME
+//    Point2F
 //    ITRGeometry::getClosestTextureCoord(int            surfaceIndex,
 //                                        const Point3F& worldPoint)
-// DESCRIPTION 
+// DESCRIPTION
 //    returns texture coordinate of worldPoint.  Assumes worldpoint lies on the
 //   plane of the surface...
 //
 //------------------------------------------------------------------------------
 Point2F ITRGeometry::getTextureCoord(int surfaceIndex, const Point3F& worldPoint)
 {
-   Point3F wsv1, wsv2;
-   Point2F tsv1, tsv2;
-   float scale1, scale2;
+	Point3F wsv1, wsv2;
+	Point2F tsv1, tsv2;
+	float scale1, scale2;
 
-   Surface& surface        = surfaceList[surfaceIndex];
-   ITRGeometry::Vertex* vp = &vertexList[surface.vertexIndex];
-   Point3F  world_base = point3List[vp[1].pointIndex];
-   float    wlen1, wlen2;
+	Surface& surface        = surfaceList[surfaceIndex];
+	ITRGeometry::Vertex* vp = &vertexList[surface.vertexIndex];
+	Point3F  world_base = point3List[vp[1].pointIndex];
+	float    wlen1, wlen2;
 
-   wsv1  = point3List[vp[0].pointIndex];
-   wsv2  = point3List[vp[2].pointIndex];
-   wsv1 -= world_base;
-   wsv2 -= world_base;
-   wlen2 = wsv2.len();
+	wsv1  = point3List[vp[0].pointIndex];
+	wsv2  = point3List[vp[2].pointIndex];
+	wsv1 -= world_base;
+	wsv2 -= world_base;
+	wlen2 = wsv2.len();
 
-      // normalize by hand to get the length.  
-   wsv2 /= wlen2;
+		// normalize by hand to get the length.
+	wsv2 /= wlen2;
 
-   float nonOrthoFactor = m_dot(wsv1, wsv2);
-   if ( nonOrthoFactor != 0.0 )
-   {
-      // normalize wsv1 again and get new length for it.  
-      // float scaledown = sqrt ( 1.0 - nonOrthoFactor * nonOrthoFactor );
-      // wsv1 /= scaledown;      // should be normalized right now.  
-      // wlen1 *= scaledown;
-      Point3F temp = wsv2;
-      temp *= nonOrthoFactor;
-      wsv1 -= temp;
-   }
+	float nonOrthoFactor = m_dot(wsv1, wsv2);
+	if ( nonOrthoFactor != 0.0 )
+	{
+		// normalize wsv1 again and get new length for it.
+		// float scaledown = sqrt ( 1.0 - nonOrthoFactor * nonOrthoFactor );
+		// wsv1 /= scaledown;      // should be normalized right now.
+		// wlen1 *= scaledown;
+		Point3F temp = wsv2;
+		temp *= nonOrthoFactor;
+		wsv1 -= temp;
+	}
 
-   // Adjust the world space vectors to be orthogonal...
-   //
-   Point2F base = point2List[vp[1].textureIndex];
-   tsv1  = point2List[vp[0].textureIndex];
-   tsv2  = point2List[vp[2].textureIndex];
-   tsv1 -= base;
-   tsv2 -= base;
+	// Adjust the world space vectors to be orthogonal...
+	//
+	Point2F base = point2List[vp[1].textureIndex];
+	tsv1  = point2List[vp[0].textureIndex];
+	tsv2  = point2List[vp[2].textureIndex];
+	tsv1 -= base;
+	tsv2 -= base;
 
-   tsv1.x *= (surface.textureSize.x + 1);
-   tsv2.x *= (surface.textureSize.x + 1);
-   tsv1.y *= (surface.textureSize.y + 1);
-   tsv2.y *= (surface.textureSize.y + 1);
-   base.x *= (surface.textureSize.x + 1);
-   base.y *= (surface.textureSize.y + 1);
-   
-   // Adjust the texture coords for orthogonality.  We need to normalize our points to do
-   //    this and use our own orthonormal factor here.  
-   //
-   if ( nonOrthoFactor != 0.0 )
-   {
-      Point2F temp2 = tsv2;
-      temp2 *= (nonOrthoFactor / wlen2);
-      tsv1 -= temp2;
-   }
+	tsv1.x *= (surface.textureSize.x + 1);
+	tsv2.x *= (surface.textureSize.x + 1);
+	tsv1.y *= (surface.textureSize.y + 1);
+	tsv2.y *= (surface.textureSize.y + 1);
+	base.x *= (surface.textureSize.x + 1);
+	base.y *= (surface.textureSize.y + 1);
 
-   Point3F cPoint = worldPoint;
-   cPoint   -= world_base;
+	// Adjust the texture coords for orthogonality.  We need to normalize our points to do
+	//    this and use our own orthonormal factor here.
+	//
+	if ( nonOrthoFactor != 0.0 )
+	{
+		Point2F temp2 = tsv2;
+		temp2 *= (nonOrthoFactor / wlen2);
+		tsv1 -= temp2;
+	}
 
-   wlen1 = wsv1.len();
-   wsv1.normalize ();
-   scale1 = m_dot(wsv1, cPoint) / wlen1;
-   scale2 = m_dot(wsv2, cPoint) / wlen2;
-   
-   tsv1 *= scale1;
-   tsv2 *= scale2;
+	Point3F cPoint = worldPoint;
+	cPoint   -= world_base;
 
-   Point2F retPoint = tsv1;
-   retPoint += tsv2;
-   retPoint += base;
+	wlen1 = wsv1.len();
+	wsv1.normalize ();
+	scale1 = m_dot(wsv1, cPoint) / wlen1;
+	scale2 = m_dot(wsv2, cPoint) / wlen2;
 
-   return retPoint;
+	tsv1 *= scale1;
+	tsv2 *= scale2;
+
+	Point2F retPoint = tsv1;
+	retPoint += tsv2;
+	retPoint += base;
+
+	return retPoint;
 }

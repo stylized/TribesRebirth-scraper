@@ -1,4 +1,4 @@
-;/****************************************************************************\ 
+;/****************************************************************************\
 ;* Copyright 1997 by Rendition, Inc., Mountain View, California
 ;*
 ;*      THIS IS UNPUBLISHED PROPRIETARY SOURCE CODE OF RENDITION, INC.
@@ -34,7 +34,7 @@
 /**********/
 
 /* The following are the only things we define that aren't
-   prefixed with V or v */
+	prefixed with V or v */
 
 #ifndef FALSE
 #define FALSE   0
@@ -112,11 +112,11 @@ typedef v_u32 v_foreignAddress;
 /*********/
 
 typedef struct {
-        v_u32      *addr;
-        v_u32      port:2;
-        v_u32      len:22;
-        v_u32      reserved:7;
-        v_u32      link:1;
+		  v_u32      *addr;
+		  v_u32      port:2;
+		  v_u32      len:22;
+		  v_u32      reserved:7;
+		  v_u32      link:1;
 } v_env_dmalist_entry;
 
 #define V_DLLEXPORT	__cdecl

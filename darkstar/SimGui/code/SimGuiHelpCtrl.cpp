@@ -6,48 +6,48 @@ namespace SimGui
 
 HelpCtrl::HelpCtrl(void)
 {
-   mHelpTag     = 0;
-   lpszHelpText = NULL;
+	mHelpTag     = 0;
+	lpszHelpText = NULL;
 }
 
 HelpCtrl::~HelpCtrl()
 {
-   if (lpszHelpText)
-   {
-      delete [] (char*)lpszHelpText;
-      lpszHelpText = NULL;
-   }
+	if (lpszHelpText)
+	{
+		delete [] (char*)lpszHelpText;
+		lpszHelpText = NULL;
+	}
 }
 
 void HelpCtrl::render(GFXSurface *sfc)
 {
-   sfc;
+	sfc;
 }
 
 void HelpCtrl::setHelpText(const char *lpszText, float /* rElapsedTime */, bool /*mouseClicked*/)
 {
-   if (lpszHelpText)
-   {
-      delete [] (char*)lpszHelpText;
-      lpszHelpText = NULL;
-   }
+	if (lpszHelpText)
+	{
+		delete [] (char*)lpszHelpText;
+		lpszHelpText = NULL;
+	}
 
-   if (lpszText)
-   {
-      lpszHelpText = strnew(lpszText);
-      mHelpTag = 0;
-   }
+	if (lpszText)
+	{
+		lpszHelpText = strnew(lpszText);
+		mHelpTag = 0;
+	}
 }
 
 void HelpCtrl::setHelpTag(Int32 iHelpTag, float /* rElapsedTime */, bool /*mouseClicked*/)
 {
-   mHelpTag = iHelpTag;
+	mHelpTag = iHelpTag;
 
-   if (lpszHelpText)
-   {
-      delete [] (char*)lpszHelpText;
-      lpszHelpText = NULL;
-   }
+	if (lpszHelpText)
+	{
+		delete [] (char*)lpszHelpText;
+		lpszHelpText = NULL;
+	}
 }
-   
+
 };

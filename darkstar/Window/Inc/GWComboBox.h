@@ -1,14 +1,14 @@
 //============================================================================
-//==   
+//==
 //==  $Workfile:   TV.h  $
 //==  $Version$
 //==  $Revision:   1.00  $
-//==    
+//==
 //==  DESCRIPTION:
 //==        ComboBox class decleration
-//==        
+//==
 //==  (c) Copyright 1997, Dynamix Inc.   All rights reserved.
-//== 
+//==
 //============================================================================
 
 #ifndef  _COMBOBOX_H_
@@ -23,13 +23,13 @@
 
 class GWComboBox : public GWWindow
 {
-   typedef GWWindow Parent;
+	typedef GWWindow Parent;
 
 public:
-   bool  createWin( GWWindow *parent, RectI &r, DWORD exStyle, DWORD style );
-   int   getCurSel();
-   void  clear();
-   void  __cdecl printf(char *_format, ...);
+	bool  createWin( GWWindow *parent, RectI &r, DWORD exStyle, DWORD style );
+	int   getCurSel();
+	void  clear();
+	void  __cdecl printf(char *_format, ...);
 };
 
 #endif   // _COMBOBOX_H_

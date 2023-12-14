@@ -74,38 +74,38 @@ void CStaircaseDialog::MakeBrush(CThredBrush* Brush)
 
 	// check if we are solid or not
 	if(m_Solid != 0 )
-    {
+	 {
 		Brush->AllocateBrushPolygons(12 );
 		Brush->AllocateBrushPolyTextures(12 );
 
-        // DPW - init texture ids...
-        for (int i = 0; i < NumberOfPolygons; i++)
-        {
-          Brush->mTextureID[i].TextureID = 0;
-          Brush->mTextureID[i].TextureShift.x = 0;
-          Brush->mTextureID[i].TextureShift.y = 0;
-          Brush->mTextureID[i].TextureFlipH = 0;
-          Brush->mTextureID[i].TextureFlipV = 0;
-          Brush->mTextureID[i].TextureRotate = 0.F;
-        }
+		  // DPW - init texture ids...
+		  for (int i = 0; i < NumberOfPolygons; i++)
+		  {
+			 Brush->mTextureID[i].TextureID = 0;
+			 Brush->mTextureID[i].TextureShift.x = 0;
+			 Brush->mTextureID[i].TextureShift.y = 0;
+			 Brush->mTextureID[i].TextureFlipH = 0;
+			 Brush->mTextureID[i].TextureFlipV = 0;
+			 Brush->mTextureID[i].TextureRotate = 0.F;
+		  }
 
-    }
+	 }
 	else
-    {
+	 {
 		Brush->AllocateBrushPolygons(6 );
 		Brush->AllocateBrushPolyTextures(6 );
 
-        // DPW - init texture ids...
-        for (int i = 0; i < NumberOfPolygons; i++)
-        {
-          Brush->mTextureID[i].TextureID = 0;
-          Brush->mTextureID[i].TextureShift.x = 0;
-          Brush->mTextureID[i].TextureShift.y = 0;
-          Brush->mTextureID[i].TextureFlipH = 0;
-          Brush->mTextureID[i].TextureFlipV = 0;
-          Brush->mTextureID[i].TextureRotate = 0.F;
-        }
-    }
+		  // DPW - init texture ids...
+		  for (int i = 0; i < NumberOfPolygons; i++)
+		  {
+			 Brush->mTextureID[i].TextureID = 0;
+			 Brush->mTextureID[i].TextureShift.x = 0;
+			 Brush->mTextureID[i].TextureShift.y = 0;
+			 Brush->mTextureID[i].TextureFlipH = 0;
+			 Brush->mTextureID[i].TextureFlipV = 0;
+			 Brush->mTextureID[i].TextureRotate = 0.F;
+		  }
+	 }
 
 	// get our pointer
 	Polygons = Brush->mPolygons;
@@ -118,16 +118,16 @@ void CStaircaseDialog::MakeBrush(CThredBrush* Brush)
 	Brush->AllocateBrushPolygons(NumberOfPolygons );
 	Brush->AllocateBrushPolyTextures(NumberOfPolygons );
 
-    // DPW - init texture ids...
-    for (int i = 0; i < NumberOfPolygons; i++)
-    {
-      Brush->mTextureID[i].TextureID = 0;
-      Brush->mTextureID[i].TextureShift.x = 0;
-      Brush->mTextureID[i].TextureShift.y = 0;
-      Brush->mTextureID[i].TextureFlipH = 0;
-      Brush->mTextureID[i].TextureFlipV = 0;
-      Brush->mTextureID[i].TextureRotate = 0.F;
-    }
+	 // DPW - init texture ids...
+	 for (int i = 0; i < NumberOfPolygons; i++)
+	 {
+		Brush->mTextureID[i].TextureID = 0;
+		Brush->mTextureID[i].TextureShift.x = 0;
+		Brush->mTextureID[i].TextureShift.y = 0;
+		Brush->mTextureID[i].TextureFlipH = 0;
+		Brush->mTextureID[i].TextureFlipV = 0;
+		Brush->mTextureID[i].TextureRotate = 0.F;
+	 }
 
 	double StepHeight = m_YSize / (double)m_NumberOfSteps;
 	double StepLength = m_ZSize / (double)m_NumberOfSteps;

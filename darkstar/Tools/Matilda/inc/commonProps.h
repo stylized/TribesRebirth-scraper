@@ -2,8 +2,8 @@
 	Header file to implement Elasticity, Friction, Object ID.
 
 	These properties are common to each different Dml type, and this approach is a
-	sort of attempt to keep all the code in one place.  But you still have to insert 
-	the macros below in the right places, see the macro comments below for the 
+	sort of attempt to keep all the code in one place.  But you still have to insert
+	the macros below in the right places, see the macro comments below for the
 	recipe.
 */
 
@@ -14,7 +14,7 @@
 #include <ts_material.h>
 
 
-class CommonDmlProperties 
+class CommonDmlProperties
 {
 	bool	different;
 
@@ -32,12 +32,12 @@ public:
 	void changeFriction (  CEdit &edit );
 	void changeElasticity (  CEdit &edit );
 	void changeId (  CComboBox &edit );
-   void useDefaultProps(bool);
+	void useDefaultProps(bool);
 
 	float	m_currentFriction;
 	float	m_currentElasticity;
 	int	m_currentId;
-   int   m_useDefaultProps;
+	int   m_useDefaultProps;
 };
 
 
@@ -66,12 +66,12 @@ public:
 	{														                     \
 		commonProps.useDefaultProps(m_propsCheck.GetCheck() != 0);	\
 	}                                                              \
-   void ClassName::InitCommonProps()                  \
-   {                                                  \
-      m_IdCombo.SetCurSel(commonProps.m_currentId);   \
-   }
+	void ClassName::InitCommonProps()                  \
+	{                                                  \
+		m_IdCombo.SetCurSel(commonProps.m_currentId);   \
+	}
 
-// This goes in the protected section of the ClassName (not sure if 
+// This goes in the protected section of the ClassName (not sure if
 // that's required).
 
 #define	CommonPropertyMethodsDeclared()			\
@@ -81,24 +81,24 @@ public:
 	afx_msg void OnTexUseDefaults ();               \
 	afx_msg void InitCommonProps ()
 
-// Put with private control edit members.  Maybe this can be combined 
+// Put with private control edit members.  Maybe this can be combined
 // with the previous.
 
 #define	CommonPropertyDataMembers				\
 	CommonDmlProperties		commonProps;		\
 	CComboBox   m_IdCombo;						\
-   CButton m_propsCheck;                  \
+	CButton m_propsCheck;                  \
 	CEdit	m_frictionEdit;						\
 	CEdit	m_elasticityEdit
 
 // Put in the DoDataExchange() member for ClassName.  Pass in a number which
-//	uniquely identifies the ID.  
+//	uniquely identifies the ID.
 
 #define	CommonPropertyDataExchange(pdx, X)										      \
 	DDX_Control(pdx, ID_COMMON_FRICTION##X, m_frictionEdit );					   \
 	DDX_Control(pdx, ID_COMMON_ELASTICITY##X, m_elasticityEdit );				   \
-   DDX_Control(pdx, ID_COMMON_OBJECT_IDC##X, m_IdCombo );                     \
-   DDX_Control(pdx, ID_COMMON_USEDEFAULTS##X, m_propsCheck );             \
+	DDX_Control(pdx, ID_COMMON_OBJECT_IDC##X, m_IdCombo );                     \
+	DDX_Control(pdx, ID_COMMON_USEDEFAULTS##X, m_propsCheck );             \
 	DDX_Check(pdx, ID_COMMON_USEDEFAULTS##X, commonProps.m_useDefaultProps );	\
 	DDX_Text(pdx, ID_COMMON_FRICTION##X, commonProps.m_currentFriction );		\
 	DDV_MinMaxFloat(pdx, commonProps.m_currentFriction, 0.0, 1000000000.0 );	\

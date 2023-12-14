@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -19,33 +19,33 @@
 class SimPalette: public SimNetObject
 {
 private:
-   typedef SimNetObject Parent;
+	typedef SimNetObject Parent;
 
 protected:
-   Resource<GFXPalette> palette;
-   const char *fileName;
+	Resource<GFXPalette> palette;
+	const char *fileName;
 
-   bool onAdd();
+	bool onAdd();
 
 public:
 	SimPalette();
 	~SimPalette();
 
-   DWORD packUpdate(Net::GhostManager *gm, DWORD mask, BitStream *stream);
-   void unpackUpdate(Net::GhostManager *gm, BitStream *stream);
+	DWORD packUpdate(Net::GhostManager *gm, DWORD mask, BitStream *stream);
+	void unpackUpdate(Net::GhostManager *gm, BitStream *stream);
 	virtual bool open(const char* filename, bool forceLoad = false);
 
-   Resource<GFXPalette> getPalette() { return palette; }
-   void setInGame();
-   void inspectRead(Inspect *insp);
-   void inspectWrite(Inspect *insp);
+	Resource<GFXPalette> getPalette() { return palette; }
+	void setInGame();
+	void inspectRead(Inspect *insp);
+	void inspectWrite(Inspect *insp);
 
-   bool processArguments(int argc, const char **argv);
+	bool processArguments(int argc, const char **argv);
 
-   DECLARE_PERSISTENT( SimPalette );
-   static void initPersistFields();
-   Persistent::Base::Error write( StreamIO &sio, int, int );
-   Persistent::Base::Error read( StreamIO &sio, int, int );
+	DECLARE_PERSISTENT( SimPalette );
+	static void initPersistFields();
+	Persistent::Base::Error write( StreamIO &sio, int, int );
+	Persistent::Base::Error read( StreamIO &sio, int, int );
 };
 
 #endif

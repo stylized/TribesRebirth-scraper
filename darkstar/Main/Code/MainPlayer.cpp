@@ -1,7 +1,7 @@
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 
 #include <sim.h>
@@ -21,19 +21,19 @@
 
 #define RADIUS			0.5f
 #define FOCALLENGTH	0.1f
-	
+
 class MainPlayerUpdateEvent : public SimEvent
 {
 public:
 	Point3F pos;
 	Point3F rot;
 
-   MainPlayerUpdateEvent() { type = MainPlayerUpdateEventType; }
+	MainPlayerUpdateEvent() { type = MainPlayerUpdateEventType; }
 
-   void pack(SimManager *manager, Net::PacketStream *ps, BitStream *bstream);
-   void unpack(SimManager *manager, Net::PacketStream *ps, BitStream *bstream);
+	void pack(SimManager *manager, Net::PacketStream *ps, BitStream *bstream);
+	void unpack(SimManager *manager, Net::PacketStream *ps, BitStream *bstream);
 
-   DECLARE_PERSISTENT(MainPlayerUpdateEvent);
+	DECLARE_PERSISTENT(MainPlayerUpdateEvent);
 };
 
 IMPLEMENT_PERSISTENT_TAG(MainPlayerUpdateEvent, MainPlayerUpdateEventType);
@@ -41,33 +41,33 @@ IMPLEMENT_PERSISTENT_TAG(MainPlayerUpdateEvent, MainPlayerUpdateEventType);
 
 void MainPlayerUpdateEvent::pack(SimManager *manager, Net::PacketStream *ps, BitStream *bstream)
 {
-   manager;
-   ps;
+	manager;
+	ps;
 
-   bstream->write (sizeof(pos), (Int8 *) &pos);
-   bstream->write (sizeof(rot), (Int8 *) &rot);
+	bstream->write (sizeof(pos), (Int8 *) &pos);
+	bstream->write (sizeof(rot), (Int8 *) &rot);
 }
 
 void MainPlayerUpdateEvent::unpack(SimManager *manager, Net::PacketStream *ps, BitStream *bstream)
 {
-   ps;
+	ps;
 
-   MainPlayerManager::PlayerRep *pl = MainPlayerManager::get(manager)->findPlayer(sourceManagerId);
+	MainPlayerManager::PlayerRep *pl = MainPlayerManager::get(manager)->findPlayer(sourceManagerId);
 
-   if(!pl)
-   {
-      address.objectId = -2;
-   }
-   else
-      address.set(pl->player);
-   
-   bstream->read (sizeof(pos), (Int8 *) &pos);
-   bstream->read (sizeof(rot), (Int8 *) &rot);
+	if(!pl)
+	{
+		address.objectId = -2;
+	}
+	else
+		address.set(pl->player);
+
+	bstream->read (sizeof(pos), (Int8 *) &pos);
+	bstream->read (sizeof(rot), (Int8 *) &rot);
 }
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 IMPLEMENT_PERSISTENT_TAG(MainPlayer, MainPlayerPersTag);
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 MainPlayer::MainPlayer()
 {
@@ -84,23 +84,23 @@ MainPlayer::MainPlayer()
 	boundingBox.fMin.set(-RADIUS/2.0f,-RADIUS/2.0f,-RADIUS/2.0f);
 	boundingBox.fMax.set(+RADIUS/2.0f,+RADIUS/2.0f,+RADIUS/2.0f);
 
-   image.shape = NULL;
-   image.itype = SimRenderImage::Normal;
-   netFlags.set(Ghostable);
+	image.shape = NULL;
+	image.itype = SimRenderImage::Normal;
+	netFlags.set(Ghostable);
 }
 
 MainPlayer::~MainPlayer()
 {
-   delete image.shape;
+	delete image.shape;
 }
 
 void MainPlayer::setGhostInfo(Net::GhostManager *gm, Int32 pid)
 {
-   ghostManager = gm;
-   playerId = pid;
+	ghostManager = gm;
+	playerId = pid;
 }
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 void MainPlayer::update(SimTime dt)
 {
@@ -123,7 +123,7 @@ void MainPlayer::update(SimTime dt)
 	throttle = desired_throttle;
 }
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 const Point3F& MainPlayer::getPos (void)
 {
@@ -142,107 +142,107 @@ void MainPlayer::setPos(Point3F pos)
 void MainPlayer::setActionMap(const char* file)
 {
 	ResourceManager *rm = SimResource::get(manager);
-   actionMap = rm->load(file);
+	actionMap = rm->load(file);
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 bool MainPlayer::processArguments(int argc, const char **argv)
 {
-   if (argc >= 3) {
-      float f[3];
-   	memset(f,0,sizeof(f));
-      for (int i = 0; i < argc-1  &&  i < 3; i++)
-         sscanf(argv[i], "%f", &f[i]);
-   	setPos(Point3F(f[0], f[1], f[2]));
-   }
+	if (argc >= 3) {
+		float f[3];
+		memset(f,0,sizeof(f));
+		for (int i = 0; i < argc-1  &&  i < 3; i++)
+			sscanf(argv[i], "%f", &f[i]);
+		setPos(Point3F(f[0], f[1], f[2]));
+	}
 
-   if (argc >= 4)
-   	setActionMap(argv[3]);
+	if (argc >= 4)
+		setActionMap(argv[3]);
 
-   return true;
+	return true;
 }
 
 DWORD MainPlayer::packUpdate(Net::GhostManager *gm, DWORD mask, BitStream *stream)
 {
-   if(mask & InitMask)
-   {
-      // it's an initial update...
-      // if this is the player belonging to that ghost manager,
-      // set it to be a polled ghost
-      stream->writeFlag(gm == ghostManager);
-      stream->write(sizeof(movement.pos), (Int8 *) &movement.pos);
-      stream->write(sizeof(rotation.pos), (Int8 *) &rotation.pos);
-   } 
-   else
-   {
-      if(stream->writeFlag((mask & PositionMask) && gm != ghostManager))
-      {
-         stream->write(sizeof(movement.pos), (Int8 *) &movement.pos);
-         stream->write(sizeof(rotation.pos), (Int8 *) &rotation.pos);
-      }         
-   }
-   // return a 0 mask...
-   return 0;
+	if(mask & InitMask)
+	{
+		// it's an initial update...
+		// if this is the player belonging to that ghost manager,
+		// set it to be a polled ghost
+		stream->writeFlag(gm == ghostManager);
+		stream->write(sizeof(movement.pos), (Int8 *) &movement.pos);
+		stream->write(sizeof(rotation.pos), (Int8 *) &rotation.pos);
+	}
+	else
+	{
+		if(stream->writeFlag((mask & PositionMask) && gm != ghostManager))
+		{
+			stream->write(sizeof(movement.pos), (Int8 *) &movement.pos);
+			stream->write(sizeof(rotation.pos), (Int8 *) &rotation.pos);
+		}
+	}
+	// return a 0 mask...
+	return 0;
 }
 
 void MainPlayer::unpackUpdate(Net::GhostManager *, BitStream *stream)
 {
-   bool moved = false;
-   if(!manager)
-   {
-      // set the polled ghost if this is me...
-      if(stream->readFlag())
-         netFlags.set(PolledGhost);
+	bool moved = false;
+	if(!manager)
+	{
+		// set the polled ghost if this is me...
+		if(stream->readFlag())
+			netFlags.set(PolledGhost);
 
   		stream->read (sizeof( movement.pos ), (Int8 *)&movement.pos);
   		stream->read (sizeof( rotation.pos ), (Int8 *)&rotation.pos);
-      moved = true;
-   }
-   else
-   {
-      if(stream->readFlag()) // PositionMask
-      {
-     		stream->read (sizeof( movement.pos ), (Int8 *)&movement.pos);
-     		stream->read (sizeof( rotation.pos ), (Int8 *)&rotation.pos);
-         moved = true;
-      }
-   }
-   if(moved)
-   {
-   	TMat3F mat;
-   	mat.set(EulerF(rotation.pos.x,rotation.pos.y,rotation.pos.z),movement.pos);
-   	setTransform(mat);
-   }
+		moved = true;
+	}
+	else
+	{
+		if(stream->readFlag()) // PositionMask
+		{
+	  		stream->read (sizeof( movement.pos ), (Int8 *)&movement.pos);
+	  		stream->read (sizeof( rotation.pos ), (Int8 *)&rotation.pos);
+			moved = true;
+		}
+	}
+	if(moved)
+	{
+		TMat3F mat;
+		mat.set(EulerF(rotation.pos.x,rotation.pos.y,rotation.pos.z),movement.pos);
+		setTransform(mat);
+	}
 }
 
 bool MainPlayer::onAdd()
 {
-   if(!Parent::onAdd())
-      return false;
+	if(!Parent::onAdd())
+		return false;
 
 
-   if(isPolledGhost() || 
-      (manager == SimGame::get()->getWorld(SimGame::CLIENT)->getManager() && !isGhost()))
-   {
-      setActionMap("move.sae");
-      if(!bool(actionMap))
-         return false;
+	if(isPolledGhost() ||
+		(manager == SimGame::get()->getWorld(SimGame::CLIENT)->getManager() && !isGhost()))
+	{
+		setActionMap("move.sae");
+		if(!bool(actionMap))
+			return false;
 		SimActionHandler::find (manager)->push(this,actionMap);
-	   addToSet(SimTimerSetId);
-	   addToSet(SimCameraSetId);
-   }
+		addToSet(SimTimerSetId);
+		addToSet(SimCameraSetId);
+	}
 
-   // don't load the shape on the server side...
-   if(isGhost())
-   {
-      ResourceManager *rm = SimResource::get(manager);
-      Resource<TSShape> shape = rm->load("flyer.dts", true);
-      if(!bool(shape))
-         return false;
-      image.shape = new TSShapeInstance(shape, *rm);
-   }
+	// don't load the shape on the server side...
+	if(isGhost())
+	{
+		ResourceManager *rm = SimResource::get(manager);
+		Resource<TSShape> shape = rm->load("flyer.dts", true);
+		if(!bool(shape))
+			return false;
+		image.shape = new TSShapeInstance(shape, *rm);
+	}
 
 	SimContainer* root = findObject(manager,SimRootContainerId,root);
 	root->addObject(this);
@@ -253,26 +253,26 @@ bool MainPlayer::processEvent(const SimEvent* event)
 {
 	switch (event->type)
 	{
-      // player to server update
-      case MainPlayerUpdateEventType:
-      {
-         MainPlayerUpdateEvent *evt = (MainPlayerUpdateEvent *) event;
-         movement.pos = evt->pos;
-         rotation.pos = evt->rot;
-      	TMat3F mat;
-      	mat.set(EulerF(rotation.pos.x,rotation.pos.y,rotation.pos.z),movement.pos);
-         setMaskBits(PositionMask);
-         return true;
-      }
-      // polled ghost player update event (create a MainPlayerUpdate to server)
-      case SimPolledUpdateEventType:
-      {
-         MainPlayerUpdateEvent *mpu = new MainPlayerUpdateEvent;
-         mpu->pos = movement.pos;
-         mpu->rot = rotation.pos;
-         ((SimPolledUpdateEvent *) event)->evManager->postRemoteEvent(mpu);
-         return true;
-      }
+		// player to server update
+		case MainPlayerUpdateEventType:
+		{
+			MainPlayerUpdateEvent *evt = (MainPlayerUpdateEvent *) event;
+			movement.pos = evt->pos;
+			rotation.pos = evt->rot;
+			TMat3F mat;
+			mat.set(EulerF(rotation.pos.x,rotation.pos.y,rotation.pos.z),movement.pos);
+			setMaskBits(PositionMask);
+			return true;
+		}
+		// polled ghost player update event (create a MainPlayerUpdate to server)
+		case SimPolledUpdateEventType:
+		{
+			MainPlayerUpdateEvent *mpu = new MainPlayerUpdateEvent;
+			mpu->pos = movement.pos;
+			mpu->rot = rotation.pos;
+			((SimPolledUpdateEvent *) event)->evManager->postRemoteEvent(mpu);
+			return true;
+		}
 		case SimTimerEventType:
 			// Update every 1/30 sec.
 			update(static_cast<const SimTimerEvent*>(event)->timerInterval);
@@ -290,7 +290,7 @@ bool MainPlayer::processEvent(const SimEvent* event)
 			break;
 		case SimActionEventType:
 		{
-			const SimActionEvent* ep = 
+			const SimActionEvent* ep =
 				static_cast<const SimActionEvent*>(event);
 			switch(ep->action) {
 				case IDACTION_SETSPEED:
@@ -323,12 +323,12 @@ bool MainPlayer::processEvent(const SimEvent* event)
 				case IDACTION_ROLL:
 					rotation.vel.y = ep->fValue;
 					break;
-            case IDACTION_MPITCH:
-               rotation.pos.x += ep->fValue;
-               break;
-            case IDACTION_MYAW:
-               rotation.pos.z += ep->fValue;
-               break;
+				case IDACTION_MPITCH:
+					rotation.pos.x += ep->fValue;
+					break;
+				case IDACTION_MYAW:
+					rotation.pos.z += ep->fValue;
+					break;
 				case IDACTION_PITCH:
 					rotation.vel.x = ep->fValue;
 					break;
@@ -343,7 +343,7 @@ bool MainPlayer::processEvent(const SimEvent* event)
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 bool MainPlayer::processQuery(SimQuery* query)
 {
@@ -351,14 +351,14 @@ bool MainPlayer::processQuery(SimQuery* query)
 	{
 		case SimRenderQueryImageType:
 		{
-         if(!image.shape)
-            return false;
+			if(!image.shape)
+				return false;
 
 //         image.castShadow = false;
-		   SimRenderQueryImage *qp = (SimRenderQueryImage *) query;
-         image.transform = getTransform();
-         qp->count = 1;
-         qp->image[0] = &image;
+			SimRenderQueryImage *qp = (SimRenderQueryImage *) query;
+			image.transform = getTransform();
+			qp->count = 1;
+			qp->image[0] = &image;
 			return true;
 		}
 		case SimCameraQueryType:
@@ -368,25 +368,25 @@ bool MainPlayer::processQuery(SimQuery* query)
 			qp->cameraInfo.fov = 0.6f;
 			qp->cameraInfo.nearPlane = FOCALLENGTH;
 			qp->cameraInfo.farPlane = 100000;
-         qp->cameraInfo.tmat = getTransform();
+			qp->cameraInfo.tmat = getTransform();
 			break;
 		}
 		case SimCollisionImageQueryType:
 		{
 			SimCollisionImageQuery* qp = static_cast<SimCollisionImageQuery*>(query);
-         qp->count = 1;
+			qp->count = 1;
 			qp->image[0] = &collisionImage;
 			collisionImage.transform = getTransform();
 			break;
 		}
-      case SimObjectTransformQueryType:
-      {
+		case SimObjectTransformQueryType:
+		{
 			SimObjectTransformQuery *q = static_cast<SimObjectTransformQuery *>(query);
 			q->tmat = getTransform();
 			break;
-      }
+		}
 		default:
-         return false;
+			return false;
 	}
 	return true;
 }

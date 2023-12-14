@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -25,55 +25,55 @@
 class GWControlProxy
 {
   private:
-   bool   m_attached;
+	bool   m_attached;
 
-   HWND   m_parentHWnd;
-   HWND   m_ctrlHWnd;
-   UInt32 m_ctrlId;
+	HWND   m_parentHWnd;
+	HWND   m_ctrlHWnd;
+	UInt32 m_ctrlId;
 
   protected:
-   HWND getParentHWnd() const;
-   HWND getControlHWnd() const;
+	HWND getParentHWnd() const;
+	HWND getControlHWnd() const;
 
   public:
-   GWControlProxy();
-   virtual ~GWControlProxy();
-   
-   bool   attach(const HWND   in_parentHWnd,
-                         const UInt16 in_ctrlId);
-   void   setEnable(const bool in_enable) const;
+	GWControlProxy();
+	virtual ~GWControlProxy();
 
-   UInt16 getControlId() const;
-   
-   void getWindowText(char* out_pString, const Int32 in_bufSize);
-   void setWindowText(const char* in_pString);
+	bool   attach(const HWND   in_parentHWnd,
+								 const UInt16 in_ctrlId);
+	void   setEnable(const bool in_enable) const;
+
+	UInt16 getControlId() const;
+
+	void getWindowText(char* out_pString, const Int32 in_bufSize);
+	void setWindowText(const char* in_pString);
 };
 
 
-inline UInt16 
+inline UInt16
 GWControlProxy::getControlId() const
 {
-   AssertFatal(m_attached == true, "Error, not attached!");
-   return UInt16(m_ctrlId);
+	AssertFatal(m_attached == true, "Error, not attached!");
+	return UInt16(m_ctrlId);
 }
 
-inline HWND 
+inline HWND
 GWControlProxy::getParentHWnd() const
 {
-   AssertFatal(m_attached == true, "Error, not attached!");
-   return m_parentHWnd;
+	AssertFatal(m_attached == true, "Error, not attached!");
+	return m_parentHWnd;
 }
 
-inline HWND 
+inline HWND
 GWControlProxy::getControlHWnd() const
 {
-   AssertFatal(m_attached == true, "Error, not attached!");
-   return m_ctrlHWnd;
+	AssertFatal(m_attached == true, "Error, not attached!");
+	return m_ctrlHWnd;
 }
 
 
 #define PROXY_ATTACH(proxy, ctrlId)         \
-   proxy.attach(this->getHandle(), ctrlId);
+	proxy.attach(this->getHandle(), ctrlId);
 
 
 #ifdef __BORLANDC__

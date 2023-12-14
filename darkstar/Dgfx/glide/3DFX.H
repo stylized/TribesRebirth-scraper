@@ -57,11 +57,11 @@ typedef struct { float r, g, b, a; } FxColor4;
 
 #if defined(__MSC__)	|| defined(_MSC_VER)
   #if defined (MSVC16)
-    #define FX_ENTRY 
-    #define FX_CALL
+	 #define FX_ENTRY
+	 #define FX_CALL
   #else
-    #define FX_ENTRY extern
-    #define FX_CALL  __stdcall
+	 #define FX_ENTRY extern
+	 #define FX_CALL  __stdcall
   #endif
 #elif defined(__WATCOMC__) || defined(__BORLANDC__)
   #define FX_ENTRY extern

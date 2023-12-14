@@ -4,9 +4,9 @@
  * on 12 Aug 97
  *
  * The new functionality allows glide2x.dll to be loaded dynamically.
- * To do this, 
+ * To do this,
  * 1. #define DYNAHEADER wherever you include the new header ,
- *    glide.h.  
+ *    glide.h.
  * 2. Compile and link in glidein.c
  * 3. call LoadGlide();
  */
@@ -128,8 +128,8 @@ guTexSource_fpt guTexSource=NULL;
 
 FxBool LoadGlide()
 {
-    glideDLLInst = LoadLibrary("glide2x.dll");
-    if(!glideDLLInst) return FALSE;
+	 glideDLLInst = LoadLibrary("glide2x.dll");
+	 if(!glideDLLInst) return FALSE;
 
 	ConvertAndDownloadRle = (ConvertAndDownloadRle_fpt)GetProcAddress(glideDLLInst,"_ConvertAndDownloadRle@64");
 	if(! ConvertAndDownloadRle) return FALSE;
@@ -347,17 +347,17 @@ FxBool LoadGlide()
 	return TRUE;
 }
 extern "C" {
-void 
+void
 #ifdef GFX_DLL
 __declspec(dllexport)
 #endif
 __cdecl UnloadGlide()
 {
-   if (glideDLLInst) {
-      if (grGlideShutdown != NULL)
-         grGlideShutdown();
+	if (glideDLLInst) {
+		if (grGlideShutdown != NULL)
+			grGlideShutdown();
 
-      FreeLibrary(glideDLLInst);
-   }
+		FreeLibrary(glideDLLInst);
+	}
 }
 }

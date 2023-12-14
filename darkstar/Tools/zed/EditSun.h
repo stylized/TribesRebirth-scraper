@@ -19,7 +19,7 @@ public:
 	EditSun(CWnd* pParent = NULL);   // standard constructor
 
 	Point3F	Vector;
-      
+
 // Dialog Data
 	//{{AFX_DATA(EditSun)
 	enum { IDD = IDD_SUN_EDIT };

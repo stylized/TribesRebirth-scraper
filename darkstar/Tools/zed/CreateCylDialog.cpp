@@ -35,7 +35,7 @@ CCreateCylDialog::CCreateCylDialog(CWnd* pParent /*=NULL*/)
 	m_YSize = 256.0;
 	//}}AFX_DATA_INIT
 
-    m_Ring = 0;
+	 m_Ring = 0;
 }
 
 
@@ -91,175 +91,175 @@ void CCreateCylDialog::DoDialog(CThredBrush* Brush)
 void CCreateCylDialog::CreateCyl( CThredBrush* Brush )
 {
 #if 1
-   int numVerticalStripes;
-   int numVertices;
-   int numPolygons;
-         
+	int numVerticalStripes;
+	int numVertices;
+	int numPolygons;
+
 	ThredPoint * vertices;
 	ThredPolygon * polygons;
-   double rotation;
-   int i;
+	double rotation;
+	int i;
 
-   // make sure the number of bands is ok
-   if( m_VerticalStripes < 3 )
-      return;
-   numVerticalStripes = m_VerticalStripes;   
-   
-   // calculate the number of vertices and polygons
-   if( !m_Solid )
-   {
-      numVertices = numVerticalStripes * 2;
-      numPolygons = numVerticalStripes + 2;
-   }
-   else
-   {
-      // check the thickness
-      if( ( m_Thickness >= ( m_TopXSize / 2 ) ) ||
-         ( m_Thickness >= ( m_BotXSize / 2 ) ) ||
-         ( m_Thickness >= ( m_TopZSize / 2 ) ) ||
-         ( m_Thickness >= ( m_BotZSize / 2 ) ) ||
-         ( m_Thickness >= ( m_YSize / 2 ) ) )
-         return;
-         
-      numPolygons = ( numVerticalStripes + 2 ) * 2;
-      numVertices = ( numVerticalStripes * 4 );
-   }
-   
-   if( numVertices > MAX_POLYGON_VERTS )
-	   return;
+	// make sure the number of bands is ok
+	if( m_VerticalStripes < 3 )
+		return;
+	numVerticalStripes = m_VerticalStripes;
+
+	// calculate the number of vertices and polygons
+	if( !m_Solid )
+	{
+		numVertices = numVerticalStripes * 2;
+		numPolygons = numVerticalStripes + 2;
+	}
+	else
+	{
+		// check the thickness
+		if( ( m_Thickness >= ( m_TopXSize / 2 ) ) ||
+			( m_Thickness >= ( m_BotXSize / 2 ) ) ||
+			( m_Thickness >= ( m_TopZSize / 2 ) ) ||
+			( m_Thickness >= ( m_BotZSize / 2 ) ) ||
+			( m_Thickness >= ( m_YSize / 2 ) ) )
+			return;
+
+		numPolygons = ( numVerticalStripes + 2 ) * 2;
+		numVertices = ( numVerticalStripes * 4 );
+	}
+
+	if( numVertices > MAX_POLYGON_VERTS )
+		return;
 
 	// allocate the number of vertices we need
 	if( !( vertices = new ThredPoint[ numVertices ] ) )
-      return;
+		return;
 
 	// allocate the number of gons that we need
 	Brush->AllocateBrushPolygons( numPolygons );
 	Brush->AllocateBrushPolyTextures( numPolygons );
 
-   // initialize the texture id's
-   for( i = 0; i < numPolygons; i++ )
-   {
-      Brush->mTextureID[ i ].TextureID = atoi(Brush->mName);
-      Brush->mTextureID[ i ].TextureShift.x = 0;
-      Brush->mTextureID[ i ].TextureShift.y = 0;
-      Brush->mTextureID[ i ].TextureFlipH = 0;
-      Brush->mTextureID[ i ].TextureFlipV = 0;
-      Brush->mTextureID[ i ].TextureRotate = 0.F;
-   }   
-   
+	// initialize the texture id's
+	for( i = 0; i < numPolygons; i++ )
+	{
+		Brush->mTextureID[ i ].TextureID = atoi(Brush->mName);
+		Brush->mTextureID[ i ].TextureShift.x = 0;
+		Brush->mTextureID[ i ].TextureShift.y = 0;
+		Brush->mTextureID[ i ].TextureFlipH = 0;
+		Brush->mTextureID[ i ].TextureFlipV = 0;
+		Brush->mTextureID[ i ].TextureRotate = 0.F;
+	}
+
 	// get ptr to the brush's polygons
 	polygons = Brush->mPolygons;
 
-   // go through and generate the vertices
-   // order: ext top -> ext bottom -> int top -> int bottom
-   for( i = 0; i < numVerticalStripes; i++ )
-   {
-      // get the rotation
-      rotation = ( ( 2.0 * M_PI_VALUE ) / numVerticalStripes ) * i;
-      
-      // get the top point
-      vertices[ i ].X = ( ( m_TopXSize / 2 ) * cos( rotation ) ) + m_TopXOffset;
-      vertices[ i ].Y = ( m_YSize / 2 );
-      vertices[ i ].Z = ( ( m_TopZSize / 2 ) * sin( rotation ) ) + m_TopZOffset;
-      
-      // now the bottom point
-      vertices[ numVerticalStripes + i ].X = ( ( m_BotXSize / 2 ) * cos( rotation ) ) + m_BotXOffset;
-      vertices[ numVerticalStripes + i ].Y = -( m_YSize / 2 );
-      vertices[ numVerticalStripes + i ].Z = ( ( m_BotZSize / 2 ) * sin( rotation ) ) + m_BotZOffset;
-      
-      // generate interior vertices
-      if( m_Solid )
-      {
-         int vertexOffset = ( numVertices / 2 ) + i;
-         
-         // get the top point
-         vertices[ vertexOffset ].X = ( ( ( m_TopXSize / 2 ) - m_Thickness ) * cos( rotation ) ) + m_TopXOffset;
-         vertices[ vertexOffset ].Y = ( ( m_YSize / 2 ) - m_Thickness );
-         vertices[ vertexOffset ].Z = ( ( ( m_TopZSize / 2 ) - m_Thickness ) * sin( rotation ) ) + m_TopZOffset;
-         
-         // now the bottom point
-         vertices[ numVerticalStripes + vertexOffset ].X = ( ( ( m_BotXSize / 2 ) - m_Thickness ) * cos( rotation ) ) + m_BotXOffset;
-         vertices[ numVerticalStripes + vertexOffset ].Y = -( ( m_YSize / 2 ) - m_Thickness );
-         vertices[ numVerticalStripes + vertexOffset ].Z = ( ( ( m_BotZSize / 2 ) - m_Thickness ) * sin( rotation ) ) + m_BotZOffset;
-      }
-   }
-   
-   // now go through the poly's and generate them ( CCW for exterior, CW for interior - well, CCW too )
-   for( i = 0; i < numVerticalStripes; i++ )
-   {
-      // generate the exterior side poly's
-      polygons[ i ].NumberOfPoints = 4;
-      polygons[ i ].Points[ 0 ] = vertices[ i ];
-      polygons[ i ].Points[ 1 ] = vertices[ i + numVerticalStripes ];
-      polygons[ i ].Points[ 2 ] = vertices[ ( ( i + numVerticalStripes - 1 ) % numVerticalStripes ) + numVerticalStripes ];
-      polygons[ i ].Points[ 3 ] = vertices[ ( i + numVerticalStripes - 1 ) % numVerticalStripes ];
-      
-      // generate the interior side poly's
-      if( m_Solid )
-      {
-         int vertexOffset = ( numVertices / 2 );
-         int polygonOffset = ( numPolygons / 2 ) + i;
-         
-         // generate the exterior side poly's
-         polygons[ polygonOffset ].NumberOfPoints = 4;
-         polygons[ polygonOffset ].Points[ 0 ] = vertices[ i + vertexOffset ];
-         polygons[ polygonOffset ].Points[ 1 ] = vertices[ ( ( i + numVerticalStripes - 1 ) % numVerticalStripes ) + vertexOffset ];
-         polygons[ polygonOffset ].Points[ 2 ] = vertices[ ( ( i + numVerticalStripes - 1 ) % numVerticalStripes ) + numVerticalStripes + vertexOffset ];
-         polygons[ polygonOffset ].Points[ 3 ] = vertices[ i + numVerticalStripes + vertexOffset ];
-      }
-   }
-   
-   // generate the top/bottom poly's ( CCW )
+	// go through and generate the vertices
+	// order: ext top -> ext bottom -> int top -> int bottom
+	for( i = 0; i < numVerticalStripes; i++ )
+	{
+		// get the rotation
+		rotation = ( ( 2.0 * M_PI_VALUE ) / numVerticalStripes ) * i;
 
-   // top poly
-   polygons[ numVerticalStripes ].NumberOfPoints = numVerticalStripes;
-   for( i = 0; i < numVerticalStripes; i++ )
-      polygons[ numVerticalStripes ].Points[ i ] = 
-         vertices[ numVerticalStripes - i - 1 ];
-      
-   // bottom poly
-   polygons[ numVerticalStripes + 1 ].NumberOfPoints = numVerticalStripes;
-   for( i = 0; i < numVerticalStripes; i++ )
-      polygons[ numVerticalStripes + 1 ].Points[ i ] = 
-         vertices[ numVerticalStripes + i ];
-         
-   // generate the top/bottom poly's ( CW from top down )
-   if( m_Solid )
-   {
-      int vertexOffset = ( numVertices / 2 );
-      int polygonOffset = ( numPolygons / 2 );
-      
-      // top poly
-      polygons[ polygonOffset + numVerticalStripes ].NumberOfPoints = numVerticalStripes;
-      for( i = 0; i < numVerticalStripes; i++ )
-         polygons[ polygonOffset + numVerticalStripes ].Points[ i ] = 
-            vertices[ i + vertexOffset ];
-         
-      // bottom poly
-      polygons[ polygonOffset + numVerticalStripes + 1 ].NumberOfPoints = numVerticalStripes;
-      for( i = 0; i < numVerticalStripes; i++ )
-         polygons[ polygonOffset + numVerticalStripes + 1 ].Points[ i ] = 
-            vertices[ numVertices - i - 1 ];
-   }
+		// get the top point
+		vertices[ i ].X = ( ( m_TopXSize / 2 ) * cos( rotation ) ) + m_TopXOffset;
+		vertices[ i ].Y = ( m_YSize / 2 );
+		vertices[ i ].Z = ( ( m_TopZSize / 2 ) * sin( rotation ) ) + m_TopZOffset;
 
-   // cleanup
-   delete []vertices;
+		// now the bottom point
+		vertices[ numVerticalStripes + i ].X = ( ( m_BotXSize / 2 ) * cos( rotation ) ) + m_BotXOffset;
+		vertices[ numVerticalStripes + i ].Y = -( m_YSize / 2 );
+		vertices[ numVerticalStripes + i ].Z = ( ( m_BotZSize / 2 ) * sin( rotation ) ) + m_BotZOffset;
 
-   Brush->BrushType = CThredBrush::CYL_BRUSH;
-   Brush->BrushSpecifics.cylinder.m_BotXOffset = m_BotXOffset;
-   Brush->BrushSpecifics.cylinder.m_BotXSize = m_BotXSize;
-   Brush->BrushSpecifics.cylinder.m_BotZOffset = m_BotZOffset;
-   Brush->BrushSpecifics.cylinder.m_BotZSize = m_BotZSize;
-   Brush->BrushSpecifics.cylinder.m_Solid = m_Solid;
-   Brush->BrushSpecifics.cylinder.m_Thickness = m_Thickness;
-   Brush->BrushSpecifics.cylinder.m_TopXOffset = m_TopXOffset;
-   Brush->BrushSpecifics.cylinder.m_TopXSize = m_TopXSize;
-   Brush->BrushSpecifics.cylinder.m_TopZOffset = m_TopZOffset;
-   Brush->BrushSpecifics.cylinder.m_TopZSize = m_TopZSize;
-   Brush->BrushSpecifics.cylinder.m_VerticalStripes = m_VerticalStripes;
-   Brush->BrushSpecifics.cylinder.m_YSize = m_YSize;
-   Brush->BrushSpecifics.cylinder.m_Ring = m_Ring;
-   
+		// generate interior vertices
+		if( m_Solid )
+		{
+			int vertexOffset = ( numVertices / 2 ) + i;
+
+			// get the top point
+			vertices[ vertexOffset ].X = ( ( ( m_TopXSize / 2 ) - m_Thickness ) * cos( rotation ) ) + m_TopXOffset;
+			vertices[ vertexOffset ].Y = ( ( m_YSize / 2 ) - m_Thickness );
+			vertices[ vertexOffset ].Z = ( ( ( m_TopZSize / 2 ) - m_Thickness ) * sin( rotation ) ) + m_TopZOffset;
+
+			// now the bottom point
+			vertices[ numVerticalStripes + vertexOffset ].X = ( ( ( m_BotXSize / 2 ) - m_Thickness ) * cos( rotation ) ) + m_BotXOffset;
+			vertices[ numVerticalStripes + vertexOffset ].Y = -( ( m_YSize / 2 ) - m_Thickness );
+			vertices[ numVerticalStripes + vertexOffset ].Z = ( ( ( m_BotZSize / 2 ) - m_Thickness ) * sin( rotation ) ) + m_BotZOffset;
+		}
+	}
+
+	// now go through the poly's and generate them ( CCW for exterior, CW for interior - well, CCW too )
+	for( i = 0; i < numVerticalStripes; i++ )
+	{
+		// generate the exterior side poly's
+		polygons[ i ].NumberOfPoints = 4;
+		polygons[ i ].Points[ 0 ] = vertices[ i ];
+		polygons[ i ].Points[ 1 ] = vertices[ i + numVerticalStripes ];
+		polygons[ i ].Points[ 2 ] = vertices[ ( ( i + numVerticalStripes - 1 ) % numVerticalStripes ) + numVerticalStripes ];
+		polygons[ i ].Points[ 3 ] = vertices[ ( i + numVerticalStripes - 1 ) % numVerticalStripes ];
+
+		// generate the interior side poly's
+		if( m_Solid )
+		{
+			int vertexOffset = ( numVertices / 2 );
+			int polygonOffset = ( numPolygons / 2 ) + i;
+
+			// generate the exterior side poly's
+			polygons[ polygonOffset ].NumberOfPoints = 4;
+			polygons[ polygonOffset ].Points[ 0 ] = vertices[ i + vertexOffset ];
+			polygons[ polygonOffset ].Points[ 1 ] = vertices[ ( ( i + numVerticalStripes - 1 ) % numVerticalStripes ) + vertexOffset ];
+			polygons[ polygonOffset ].Points[ 2 ] = vertices[ ( ( i + numVerticalStripes - 1 ) % numVerticalStripes ) + numVerticalStripes + vertexOffset ];
+			polygons[ polygonOffset ].Points[ 3 ] = vertices[ i + numVerticalStripes + vertexOffset ];
+		}
+	}
+
+	// generate the top/bottom poly's ( CCW )
+
+	// top poly
+	polygons[ numVerticalStripes ].NumberOfPoints = numVerticalStripes;
+	for( i = 0; i < numVerticalStripes; i++ )
+		polygons[ numVerticalStripes ].Points[ i ] =
+			vertices[ numVerticalStripes - i - 1 ];
+
+	// bottom poly
+	polygons[ numVerticalStripes + 1 ].NumberOfPoints = numVerticalStripes;
+	for( i = 0; i < numVerticalStripes; i++ )
+		polygons[ numVerticalStripes + 1 ].Points[ i ] =
+			vertices[ numVerticalStripes + i ];
+
+	// generate the top/bottom poly's ( CW from top down )
+	if( m_Solid )
+	{
+		int vertexOffset = ( numVertices / 2 );
+		int polygonOffset = ( numPolygons / 2 );
+
+		// top poly
+		polygons[ polygonOffset + numVerticalStripes ].NumberOfPoints = numVerticalStripes;
+		for( i = 0; i < numVerticalStripes; i++ )
+			polygons[ polygonOffset + numVerticalStripes ].Points[ i ] =
+				vertices[ i + vertexOffset ];
+
+		// bottom poly
+		polygons[ polygonOffset + numVerticalStripes + 1 ].NumberOfPoints = numVerticalStripes;
+		for( i = 0; i < numVerticalStripes; i++ )
+			polygons[ polygonOffset + numVerticalStripes + 1 ].Points[ i ] =
+				vertices[ numVertices - i - 1 ];
+	}
+
+	// cleanup
+	delete []vertices;
+
+	Brush->BrushType = CThredBrush::CYL_BRUSH;
+	Brush->BrushSpecifics.cylinder.m_BotXOffset = m_BotXOffset;
+	Brush->BrushSpecifics.cylinder.m_BotXSize = m_BotXSize;
+	Brush->BrushSpecifics.cylinder.m_BotZOffset = m_BotZOffset;
+	Brush->BrushSpecifics.cylinder.m_BotZSize = m_BotZSize;
+	Brush->BrushSpecifics.cylinder.m_Solid = m_Solid;
+	Brush->BrushSpecifics.cylinder.m_Thickness = m_Thickness;
+	Brush->BrushSpecifics.cylinder.m_TopXOffset = m_TopXOffset;
+	Brush->BrushSpecifics.cylinder.m_TopXSize = m_TopXSize;
+	Brush->BrushSpecifics.cylinder.m_TopZOffset = m_TopZOffset;
+	Brush->BrushSpecifics.cylinder.m_TopZSize = m_TopZSize;
+	Brush->BrushSpecifics.cylinder.m_VerticalStripes = m_VerticalStripes;
+	Brush->BrushSpecifics.cylinder.m_YSize = m_YSize;
+	Brush->BrushSpecifics.cylinder.m_Ring = m_Ring;
+
 #endif
 
 #if 0
@@ -285,28 +285,28 @@ void CCreateCylDialog::CreateCyl( CThredBrush* Brush )
 	NumberOfVerticalBands = (int)m_VerticalStripes;
 
 	if(m_Solid == 0)
-    {
+	 {
 		// Get the number of vertices and polygons
 		NumberOfVerts =   NumberOfVerticalBands * 2;
 
-        if (!m_Ring)
-        {
+		  if (!m_Ring)
+		  {
 		  // number of bands plus the top and bottom.
 		  NumberOfPolygons = NumberOfVerticalBands + 2;
-        } else {
+		  } else {
 		  NumberOfPolygons = NumberOfVerticalBands;
-        }
+		  }
 	} else {
 			// Get the number of vertices and polygons
 		NumberOfVerts =   NumberOfVerticalBands * 4;
 
-        if (!m_Ring)
-        {
+		  if (!m_Ring)
+		  {
 		  // number of bands plus the top and bottom.
 		  NumberOfPolygons = (NumberOfVerticalBands + 2)*2;
-        } else {
+		  } else {
 		  NumberOfPolygons = (NumberOfVerticalBands)*2;
-        }
+		  }
 	}
 
 	// allocate the number of verts we need
@@ -320,16 +320,16 @@ void CCreateCylDialog::CreateCyl( CThredBrush* Brush )
 	Brush->AllocateBrushPolygons(NumberOfPolygons );
 	Brush->AllocateBrushPolyTextures(NumberOfPolygons );
 
-    // DPW - init texture ids...
-    for (int i = 0; i < NumberOfPolygons; i++)
-    {
-      Brush->mTextureID[i].TextureID = atoi(Brush->mName);
-      Brush->mTextureID[i].TextureShift.x = 0;
-      Brush->mTextureID[i].TextureShift.y = 0;
-      Brush->mTextureID[i].TextureFlipH = 0;
-      Brush->mTextureID[i].TextureFlipV = 0;
-      Brush->mTextureID[i].TextureRotate = 0.F;
-    }
+	 // DPW - init texture ids...
+	 for (int i = 0; i < NumberOfPolygons; i++)
+	 {
+		Brush->mTextureID[i].TextureID = atoi(Brush->mName);
+		Brush->mTextureID[i].TextureShift.x = 0;
+		Brush->mTextureID[i].TextureShift.y = 0;
+		Brush->mTextureID[i].TextureFlipH = 0;
+		Brush->mTextureID[i].TextureFlipV = 0;
+		Brush->mTextureID[i].TextureRotate = 0.F;
+	 }
 
 	// get our pointer
 	Polygons = Brush->mPolygons;
@@ -344,7 +344,7 @@ void CCreateCylDialog::CreateCyl( CThredBrush* Brush )
 	DeltaXDiameter = (m_BotXSize - m_TopXSize);
 	DeltaZDiameter = (m_BotZSize - m_TopZSize);
 
-	
+
 	// Get the offset amounts
 	CurrentXOffset = m_TopXOffset;
 	CurrentZOffset = m_TopZOffset;
@@ -386,8 +386,8 @@ void CCreateCylDialog::CreateCyl( CThredBrush* Brush )
 			Verts[VertexCount].Z = EllipseZ + CurrentZOffset;
 			VertexCount++;
 
-         
-               
+
+
 			// Rotate the point around the Y to get the next vertical band
 			YRotation.ApplyMatrix(Final );
 		}
@@ -401,8 +401,8 @@ void CCreateCylDialog::CreateCyl( CThredBrush* Brush )
 		Current.Z += Delta.Z;
 	}
 
-    if (!m_Ring)
-    {
+	 if (!m_Ring)
+	 {
 	  // Generate the top and bottom polygons first
 	  Polygons[PolygonCount].NumberOfPoints = NumberOfVerticalBands;
 	  for(VBand = NumberOfVerticalBands-1, HBand=0; VBand >=0; VBand--, HBand++ ) {
@@ -415,7 +415,7 @@ void CCreateCylDialog::CreateCyl( CThredBrush* Brush )
 		  = Verts[VBand + NumberOfVerticalBands];
 	  }
 	  PolygonCount++;
-    }
+	 }
 
 
 	// Generate the polygons
@@ -437,7 +437,7 @@ void CCreateCylDialog::CreateCyl( CThredBrush* Brush )
 	}
 
 	if(m_Solid != 0)
-    {
+	 {
 		// make a diameter thickness
 		double Thickness = m_Thickness * 2;
 
@@ -449,7 +449,7 @@ void CCreateCylDialog::CreateCyl( CThredBrush* Brush )
 		CurrentZDiameter = m_TopZSize - Thickness;
 		DeltaXDiameter = ((m_BotXSize-Thickness) - (m_TopXSize-Thickness));
 		DeltaZDiameter = ((m_BotZSize-Thickness) - (m_TopZSize-Thickness));
-		
+
 		// Get the offset amounts
 		CurrentXOffset = m_TopXOffset;
 		CurrentZOffset = m_TopZOffset;
@@ -466,12 +466,12 @@ void CCreateCylDialog::CreateCyl( CThredBrush* Brush )
 		Delta.Z = 0;
 
 		for(HBand = 0;HBand <= 1;HBand++)
-        {
+		  {
 			// Get a working vector
 			Final = Current;
 
 			for(VBand = 0;VBand < NumberOfVerticalBands;VBand++)
-            {
+				{
 				// Get the elliptical Z value
 				// (x^2/a^2) + (z^2/b^2) = 1
 				// z = sqrt(b^2(1 - x^2/a^2))
@@ -502,12 +502,12 @@ void CCreateCylDialog::CreateCyl( CThredBrush* Brush )
 			Current.Z += Delta.Z;
 		}
 
-        if (!m_Ring)
-        {
+		  if (!m_Ring)
+		  {
 		  // Generate the top and bottom polygons first
 		  Polygons[PolygonCount].NumberOfPoints = NumberOfVerticalBands;
 		  for(VBand = NumberOfVerticalBands-1, HBand=0; VBand >=0; VBand--, HBand++)
-          {
+			 {
 			  Polygons[PolygonCount].Points[HBand]
 			  = Verts2[VBand+NumberOfVerticalBands];
 		  }
@@ -515,18 +515,18 @@ void CCreateCylDialog::CreateCyl( CThredBrush* Brush )
 		  PolygonCount++;
 		  Polygons[PolygonCount].NumberOfPoints = NumberOfVerticalBands;
 		  for(VBand = 0; VBand < NumberOfVerticalBands; VBand++)
-          {
+			 {
 			  Polygons[PolygonCount].Points[VBand]
 			  = Verts2[VBand];
 		  }
 		  PolygonCount++;
-        }
+		  }
 
 		// Generate the polygons
 		for(HBand = 0;HBand < 1;HBand++)
-        {
+		  {
 			for(VBand = 0;VBand < NumberOfVerticalBands;VBand++)
-            {
+				{
 				// First triangle
 				Polygons[PolygonCount].NumberOfPoints = 4;
 
@@ -548,7 +548,7 @@ void CCreateCylDialog::CreateCyl( CThredBrush* Brush )
 	_ASSERTE(PolygonCount == NumberOfPolygons );
 	_ASSERTE(VertexCount == NumberOfVerts );
 
-    Brush->BrushType = CThredBrush::CYL_BRUSH;
+	 Brush->BrushType = CThredBrush::CYL_BRUSH;
   	Brush->BrushSpecifics.cylinder.m_BotXOffset = m_BotXOffset;
 	Brush->BrushSpecifics.cylinder.m_BotXSize = m_BotXSize;
 	Brush->BrushSpecifics.cylinder.m_BotZOffset = m_BotZOffset;
@@ -567,10 +567,10 @@ void CCreateCylDialog::CreateCyl( CThredBrush* Brush )
 }
 
 
-void CCreateCylDialog::Serialize(CArchive& ar) 
+void CCreateCylDialog::Serialize(CArchive& ar)
 {
 	if (ar.IsStoring())
-	{	
+	{
 		ar << m_BotXOffset;
 		ar << m_BotXSize;
 		ar << m_BotZOffset;
@@ -601,7 +601,7 @@ void CCreateCylDialog::Serialize(CArchive& ar)
 	}
 }
 
-void CCreateCylDialog::OnDefaults() 
+void CCreateCylDialog::OnDefaults()
 {
 	m_BotXOffset = 0.0;
 	m_BotXSize = 128.0;
@@ -618,86 +618,86 @@ void CCreateCylDialog::OnDefaults()
 	UpdateData(FALSE);
 }
 
-void CCreateCylDialog::OnOK() 
+void CCreateCylDialog::OnOK()
 {
 	CString strMessage;
-    char    data[10];
-    double   val;
+	 char    data[10];
+	 double   val;
 
 	// Verify that none of the sizes are < 1
-    ((CEdit*)GetDlgItem(IDC_TOPXSIZE))->GetLine(0, data, 10); 
-    val = atof(data);
+	 ((CEdit*)GetDlgItem(IDC_TOPXSIZE))->GetLine(0, data, 10);
+	 val = atof(data);
 
-    if (val <= 0.0)
-    {
-      strMessage.Format("Top X Size Must Be > 0");
-      AfxMessageBox(strMessage, MB_OK, 0);
+	 if (val <= 0.0)
+	 {
+		strMessage.Format("Top X Size Must Be > 0");
+		AfxMessageBox(strMessage, MB_OK, 0);
 	  ((CEdit*)GetDlgItem(IDC_TOPXSIZE))->SetFocus();
 	  ((CEdit*)GetDlgItem(IDC_TOPXSIZE))->SetSel(0, -1, FALSE);
-      return;
-    }
+		return;
+	 }
 
-    ((CEdit*)GetDlgItem(IDC_BOTXSIZE))->GetLine(0, data, 10); 
-    val = atof(data);
+	 ((CEdit*)GetDlgItem(IDC_BOTXSIZE))->GetLine(0, data, 10);
+	 val = atof(data);
 
-    if (val <= 0.0)
-    {
-      strMessage.Format("Bottom X Size Must Be > 0");
-      AfxMessageBox(strMessage, MB_OK, 0);
+	 if (val <= 0.0)
+	 {
+		strMessage.Format("Bottom X Size Must Be > 0");
+		AfxMessageBox(strMessage, MB_OK, 0);
 	  ((CEdit*)GetDlgItem(IDC_BOTXSIZE))->SetFocus();
 	  ((CEdit*)GetDlgItem(IDC_BOTXSIZE))->SetSel(0, -1, FALSE);
-      return;
-    }
+		return;
+	 }
 
-    ((CEdit*)GetDlgItem(IDC_TOPZSIZE))->GetLine(0, data, 10); 
-    val = atof(data);
+	 ((CEdit*)GetDlgItem(IDC_TOPZSIZE))->GetLine(0, data, 10);
+	 val = atof(data);
 
-    if (val <= 0.0)
-    {
-      strMessage.Format("Top Z Size Must Be > 0");
-      AfxMessageBox(strMessage, MB_OK, 0);
+	 if (val <= 0.0)
+	 {
+		strMessage.Format("Top Z Size Must Be > 0");
+		AfxMessageBox(strMessage, MB_OK, 0);
 	  ((CEdit*)GetDlgItem(IDC_TOPZSIZE))->SetFocus();
 	  ((CEdit*)GetDlgItem(IDC_TOPZSIZE))->SetSel(0, -1, FALSE);
-      return;
-    }
+		return;
+	 }
 
-    ((CEdit*)GetDlgItem(IDC_BOTZSIZE))->GetLine(0, data, 10); 
-    val = atof(data);
+	 ((CEdit*)GetDlgItem(IDC_BOTZSIZE))->GetLine(0, data, 10);
+	 val = atof(data);
 
-    if (val <= 0.0)
-    {
-      strMessage.Format("Bottom Z Size Must Be > 0");
-      AfxMessageBox(strMessage, MB_OK, 0);
+	 if (val <= 0.0)
+	 {
+		strMessage.Format("Bottom Z Size Must Be > 0");
+		AfxMessageBox(strMessage, MB_OK, 0);
 	  ((CEdit*)GetDlgItem(IDC_BOTZSIZE))->SetFocus();
 	  ((CEdit*)GetDlgItem(IDC_BOTZSIZE))->SetSel(0, -1, FALSE);
-      return;
-    }
+		return;
+	 }
 
-    ((CEdit*)GetDlgItem(IDC_YSIZE))->GetLine(0, data, 10); 
-    val = atof(data);
+	 ((CEdit*)GetDlgItem(IDC_YSIZE))->GetLine(0, data, 10);
+	 val = atof(data);
 
-    if (val <= 0.0)
-    {
-      strMessage.Format("Y Size Must Be > 0");
-      AfxMessageBox(strMessage, MB_OK, 0);
+	 if (val <= 0.0)
+	 {
+		strMessage.Format("Y Size Must Be > 0");
+		AfxMessageBox(strMessage, MB_OK, 0);
 	  ((CEdit*)GetDlgItem(IDC_YSIZE))->SetFocus();
 	  ((CEdit*)GetDlgItem(IDC_YSIZE))->SetSel(0, -1, FALSE);
-      return;
-    }
-	
+		return;
+	 }
+
 	CDialog::OnOK();
 }
 
-void CCreateCylDialog::OnRing() 
+void CCreateCylDialog::OnRing()
 {
 #if 0
   if (m_Ring)
   {
-    ((CButton*)GetDlgItem(IDC_RING))->SetCheck(0);
-    m_Ring = 0;
+	 ((CButton*)GetDlgItem(IDC_RING))->SetCheck(0);
+	 m_Ring = 0;
   } else {
-    ((CButton*)GetDlgItem(IDC_RING))->SetCheck(1);
-    m_Ring = 1;
+	 ((CButton*)GetDlgItem(IDC_RING))->SetCheck(1);
+	 m_Ring = 1;
   }
 #endif
 }

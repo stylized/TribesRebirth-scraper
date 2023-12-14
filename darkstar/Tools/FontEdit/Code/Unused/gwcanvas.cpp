@@ -1,6 +1,6 @@
 //--------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -53,8 +53,8 @@ GWWindowClass* GWCanvas::windowClass()
 bool GWCanvas::create(GWWindow* parent)
 {
 	free();
-    return Parent::create(windowClass(),"GFX",
-    	WS_CHILD | WS_VISIBLE,
+	 return Parent::create(windowClass(),"GFX",
+	 	WS_CHILD | WS_VISIBLE,
 		Point2I(0,0),parent->getSize(),
 		parent,0);
 }
@@ -62,13 +62,13 @@ bool GWCanvas::create(GWWindow* parent)
 bool GWCanvas::create(LPCSTR wname, DWORD style,const Point2I& pos,
 	const Point2I size, GWWindow* parent,int id)
 {
-    return Parent::create(windowClass(),wname,style,pos,size,parent,id);
+	 return Parent::create(windowClass(),wname,style,pos,size,parent,id);
 }
 
 bool GWCanvas::createMDIChild(LPCSTR wname, DWORD style,const Point2I& pos,
 	const Point2I size, GWWindow* parent,int id)
 {
-    return Parent::createMDIChild(windowClass(),wname,style,pos,size,parent,id);
+	 return Parent::createMDIChild(windowClass(),wname,style,pos,size,parent,id);
 }
 
 bool GWCanvas::attach(HWND window)
@@ -94,31 +94,31 @@ void GWCanvas::destroyWindow()
 void GWCanvas::setMode(GFX_SM_MODE mode)
 {
 	RECT rect;
-   Point2I size;
+	Point2I size;
 
-   if (manager.getMode() == mode) return;
+	if (manager.getMode() == mode) return;
 
 	pSurface = 0;
-	switch (mode) 
+	switch (mode)
 	{
 		case GFX_SM_MODE_DIRECT:
 			GetWindowRect(hWnd,&windowRect);
 			windowStyle = GetWindowLong(hWnd,GWL_STYLE);
 			manager.setMode(mode);
-         manager.getSize( &size );
-         setClientSize( size );
+			manager.getSize( &size );
+			setClientSize( size );
 			break;
 
 		case GFX_SM_MODE_WINDOW:
 			rect = windowRect;
 			manager.setMode(mode);
-         manager.getSize( &size );
+			manager.getSize( &size );
 			SetWindowLong(hWnd,GWL_STYLE,windowStyle);
-         setClientSize( size );
-         setPosition( Point2I(rect.left, rect.top) );
+			setClientSize( size );
+			setPosition( Point2I(rect.left, rect.top) );
 			break;
 	}
-	if (!pSurface) 
+	if (!pSurface)
 	{
 		// pSurface will be NULL if Windows hasn't sent us
 		// a size message.
@@ -129,14 +129,14 @@ void GWCanvas::setMode(GFX_SM_MODE mode)
 
 void GWCanvas::setEdgeClipping(bool on)
 {
-	if (on) 
+	if (on)
 	{
 		fnTable     = &software_eclip_table;
 		ddrawfnTable= &ddraw_eclip_table;
 		if (pSurface)
 			pSurface->setFlag(GFX_DMF_ECLIP);
-	} 
-	else 
+	}
+	else
 	{
 		fnTable     = &software_rclip_table;
 		ddrawfnTable= &ddraw_rclip_table;
@@ -151,20 +151,20 @@ void GWCanvas::setEdgeClipping(bool on)
 
 bool GWCanvas::createSurface(Point2I size)
 {
-//	if (manager.getAppHandle() == hWnd) 
-	if (manager.getSurfaceHandle() == hWnd) 
+//	if (manager.getAppHandle() == hWnd)
+	if (manager.getSurfaceHandle() == hWnd)
 	{
 		// Resize existing window.
-		if (manager.setResolution(size, modeBPP)) 
+		if (manager.setResolution(size, modeBPP))
 		{
 			pSurface = manager.getBackSurface();
-         manager.getSize( &size );
-         if (manager.getMode() == GFX_SM_MODE_DIRECT)
-            setClientSize( size );
+			manager.getSize( &size );
+			if (manager.getMode() == GFX_SM_MODE_DIRECT)
+				setClientSize( size );
 			return true;
 		}
 	}
-	else 
+	else
 	{
 		// Bind surface manager to the window.
 		manager.init(getAppHandle(), getHandle());
@@ -207,9 +207,9 @@ void GWCanvas::flip()
 
 void GWCanvas::adjSurfaceSize(int adj)
 {
-   if (manager.getMode() != GFX_SM_MODE_DIRECT) return;
-   const Resolution *res = manager.getResolution(adj);
-   createSurface(res->size);
+	if (manager.getMode() != GFX_SM_MODE_DIRECT) return;
+	const Resolution *res = manager.getResolution(adj);
+	createSurface(res->size);
 }
 
 
@@ -241,53 +241,53 @@ void GWCanvas::render()
 void GWCanvas::setClientSize(Point2I size)
 {
 	RECT rect;
-   switch (manager.getMode())
-   {
-      case GFX_SM_MODE_DIRECT:
-	      SetRect(&rect,0,0,size.x, size.y);
-	      AdjustWindowRectEx(&rect,
-	      	GetWindowLong(hWnd, GWL_STYLE),
-	      	GetMenu(hWnd) != NULL,
-	      	GetWindowLong(hWnd, GWL_EXSTYLE));
-	      SetWindowPos(hWnd, HWND_TOPMOST, rect.left, rect.top, 
-	      	rect.right - rect.left,rect.bottom - rect.top,
-	      	SWP_NOACTIVATE | SWP_NOREDRAW | SWP_NOCOPYBITS);
-         break;
+	switch (manager.getMode())
+	{
+		case GFX_SM_MODE_DIRECT:
+			SetRect(&rect,0,0,size.x, size.y);
+			AdjustWindowRectEx(&rect,
+				GetWindowLong(hWnd, GWL_STYLE),
+				GetMenu(hWnd) != NULL,
+				GetWindowLong(hWnd, GWL_EXSTYLE));
+			SetWindowPos(hWnd, HWND_TOPMOST, rect.left, rect.top,
+				rect.right - rect.left,rect.bottom - rect.top,
+				SWP_NOACTIVATE | SWP_NOREDRAW | SWP_NOCOPYBITS);
+			break;
 
 		case GFX_SM_MODE_WINDOW:
-      default:
-         GWWindow::setClientSize( size );
-         break;
-   }
+		default:
+			GWWindow::setClientSize( size );
+			break;
+	}
 }
 
 void GWCanvas::setPosition(Point2I pos)
 {
 	RECT rect;
-   Point2I size;
-   switch (manager.getMode())
-   {
-      case GFX_SM_MODE_DIRECT:
-         //always force to force to upper left in direct
-         size = getSize();
-	      SetRect(&rect,0,0,size.x, size.y);
-	      AdjustWindowRectEx(&rect,
-	      	GetWindowLong(hWnd, GWL_STYLE),
-	      	GetMenu(hWnd) != NULL,
-	      	GetWindowLong(hWnd, GWL_EXSTYLE));
-	      SetWindowPos(hWnd, HWND_TOPMOST, rect.left, rect.top, 
-	      	0, 0,
-	      	SWP_NOACTIVATE | SWP_NOREDRAW | SWP_NOCOPYBITS | SWP_NOSIZE);
-         break;
+	Point2I size;
+	switch (manager.getMode())
+	{
+		case GFX_SM_MODE_DIRECT:
+			//always force to force to upper left in direct
+			size = getSize();
+			SetRect(&rect,0,0,size.x, size.y);
+			AdjustWindowRectEx(&rect,
+				GetWindowLong(hWnd, GWL_STYLE),
+				GetMenu(hWnd) != NULL,
+				GetWindowLong(hWnd, GWL_EXSTYLE));
+			SetWindowPos(hWnd, HWND_TOPMOST, rect.left, rect.top,
+				0, 0,
+				SWP_NOACTIVATE | SWP_NOREDRAW | SWP_NOCOPYBITS | SWP_NOSIZE);
+			break;
 
 		case GFX_SM_MODE_WINDOW:
-	      SetWindowPos(getHandle(), HWND_NOTOPMOST, pos.x, pos.y, 0, 0, SWP_NOSIZE);
-         break;
+			SetWindowPos(getHandle(), HWND_NOTOPMOST, pos.x, pos.y, 0, 0, SWP_NOSIZE);
+			break;
 
-      default:
-         GWWindow::setPosition( pos );
-         break;
-   }
+		default:
+			GWWindow::setPosition( pos );
+			break;
+	}
 }
 
 //----------------------------------------------------------------------------
@@ -325,7 +325,7 @@ BOOL GWCanvas::onQueryNewPalette()
 
 void GWCanvas::onPaint()
 {
-   Parent::onPaint();
+	Parent::onPaint();
 	if (pSurface) {
 		ValidateRect( hWnd, NULL );
 		paint();
@@ -335,7 +335,7 @@ void GWCanvas::onPaint()
 void GWCanvas::onSize(UINT, int cx, int cy)
 {
 	if (cx > 0 && cy > 0)
-	   createSurface(Point2I(cx, cy));
+		createSurface(Point2I(cx, cy));
 }
 
 BOOL GWCanvas::onEraseBkgnd(HDC)
@@ -348,20 +348,20 @@ BOOL GWCanvas::onEraseBkgnd(HDC)
 void GWCanvas::onSysKey(UINT vk, BOOL fDown, int cRepeat, UINT flags)
 {
 	switch( vk ) {
-   	case VK_TAB:
-      case VK_ESCAPE:
-	     	if (!fDown)
+		case VK_TAB:
+		case VK_ESCAPE:
+		  	if (!fDown)
 				setMode(GFX_SM_MODE_WINDOW);
-         break;
+			break;
 		case VK_RETURN:
 		  	if (!fDown)
-	     		if (getMode() == GFX_SM_MODE_WINDOW)
+		  		if (getMode() == GFX_SM_MODE_WINDOW)
 					setMode(GFX_SM_MODE_DIRECT);
 				else
 					setMode(GFX_SM_MODE_WINDOW);
 			break;
-      default:
+		default:
 			Parent::onSysKey(vk,fDown,cRepeat,flags);
-         break;
+			break;
 	}
 }

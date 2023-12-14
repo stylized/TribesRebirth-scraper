@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -21,14 +21,14 @@ class SimObject;
 //
 class DLLAPI SimNameDictionary
 {
-   enum
-   {
-      DefaultTableSize = 29,
-   };
+	enum
+	{
+		DefaultTableSize = 29,
+	};
 
-   SimObject **hashTable;  // hash the pointers of the names...
-   int hashTableSize;
-   int hashEntryCount;
+	SimObject **hashTable;  // hash the pointers of the names...
+	int hashTableSize;
+	int hashEntryCount;
 public:
 	void insert(SimObject* obj);
 	void remove(SimObject* obj);
@@ -45,12 +45,12 @@ public:
 //
 class DLLAPI SimIdDictionary
 {
-   enum
-   {
-      DefaultTableSize = 4096,
-      TableBitMask = 4095,
-   };
-   SimObject *table[DefaultTableSize];
+	enum
+	{
+		DefaultTableSize = 4096,
+		TableBitMask = 4095,
+	};
+	SimObject *table[DefaultTableSize];
 public:
 	void insert(SimObject* obj);
 	void remove(SimObject* obj);

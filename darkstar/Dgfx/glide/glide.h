@@ -4,9 +4,9 @@
  * on 12 Aug 97
  *
  * The new functionality allows glide2x.dll to be loaded dynamically.
- * To do this, 
+ * To do this,
  * 1. #define DYNAHEADER wherever you include the new header ,
- *    glide.h.  
+ *    glide.h.
  * 2. Compile and link in glidein.c
  * 3. call LoadGlide();
  */
@@ -98,7 +98,7 @@ typedef FxI32 GrCombineFunction_t;
 #define GR_COMBINE_FUNCTION_SCALE_OTHER 0x3
 #define GR_COMBINE_FUNCTION_BLEND_OTHER GR_COMBINE_FUNCTION_SCALE_OTHER
 #define GR_COMBINE_FUNCTION_SCALE_OTHER_ADD_LOCAL 0x4
-#define GR_COMBINE_FUNCTION_SCALE_OTHER_ADD_LOCAL_ALPHA 0x5 
+#define GR_COMBINE_FUNCTION_SCALE_OTHER_ADD_LOCAL_ALPHA 0x5
 #define GR_COMBINE_FUNCTION_SCALE_OTHER_MINUS_LOCAL 0x6
 #define GR_COMBINE_FUNCTION_SCALE_OTHER_MINUS_LOCAL_ADD_LOCAL 0x7
 #define GR_COMBINE_FUNCTION_BLEND GR_COMBINE_FUNCTION_SCALE_OTHER_MINUS_LOCAL_ADD_LOCAL
@@ -169,11 +169,11 @@ typedef FxI32 GrAlphaBlendFnc_t;
 #define GR_BLEND_SRC_ALPHA 0x1
 #define GR_BLEND_SRC_COLOR 0x2
 #define GR_BLEND_DST_COLOR GR_BLEND_SRC_COLOR
-#define GR_BLEND_DST_ALPHA 0x3 
+#define GR_BLEND_DST_ALPHA 0x3
 #define GR_BLEND_ONE 0x4
 #define GR_BLEND_ONE_MINUS_SRC_ALPHA 0x5
 #define GR_BLEND_ONE_MINUS_SRC_COLOR 0x6
-#define GR_BLEND_ONE_MINUS_DST_COLOR GR_BLEND_ONE_MINUS_SRC_COLOR 
+#define GR_BLEND_ONE_MINUS_DST_COLOR GR_BLEND_ONE_MINUS_SRC_COLOR
 #define GR_BLEND_ONE_MINUS_DST_ALPHA 0x7
 #define GR_BLEND_RESERVED_8 0x8
 #define GR_BLEND_RESERVED_9 0x9
@@ -283,11 +283,11 @@ typedef FxI32 GrOriginLocation_t;
 #define GR_ORIGIN_ANY           0xFF
 
 typedef struct {
-    int                size;
-    void               *lfbPtr;
-    FxU32              strideInBytes;        
-    GrLfbWriteMode_t   writeMode;
-    GrOriginLocation_t origin;
+	 int                size;
+	 void               *lfbPtr;
+	 FxU32              strideInBytes;
+	 GrLfbWriteMode_t   writeMode;
+	 GrOriginLocation_t origin;
 } GrLfbInfo_t;
 
 typedef FxI32 GrLOD_t;
@@ -401,12 +401,12 @@ typedef struct
 } GuNccTable;
 
 typedef struct {
-    FxU32 data[256];
+	 FxU32 data[256];
 } GuTexPalette;
 
 typedef union {
-    GuNccTable   nccTable;
-    GuTexPalette palette;
+	 GuNccTable   nccTable;
+	 GuTexPalette palette;
 } GuTexTable;
 
 typedef struct
@@ -418,11 +418,11 @@ typedef struct
 } Gu3dfInfo;
 
 typedef struct {
-    GrLOD_t           smallLod;
-    GrLOD_t           largeLod;
-    GrAspectRatio_t   aspectRatio;
-    GrTextureFormat_t format;
-    void              *data;
+	 GrLOD_t           smallLod;
+	 GrLOD_t           largeLod;
+	 GrAspectRatio_t   aspectRatio;
+	 GrTextureFormat_t format;
+	 void              *data;
 } GrTexInfo;
 
 typedef struct
@@ -439,9 +439,9 @@ typedef struct
   GrTextureFilterMode_t   minfilter_mode;       /* filtering to be used with minified  */
   GrTextureClampMode_t    s_clamp_mode;         /* how this texture should be clamped in s */
   GrTextureClampMode_t    t_clamp_mode;         /* how this texture should be clamped in t */
-  FxU32         tLOD;                   /* Register value for tLOD register */ 
+  FxU32         tLOD;                   /* Register value for tLOD register */
   FxU32         tTextureMode;           /* Register value for tTextureMode register
-                                           not including non-texture specific bits */
+														 not including non-texture specific bits */
   FxU32         lod_bias;               /* LOD bias of the mip map in preshifted 4.2*/
   GrLOD_t       lod_min, lod_max;       /* largest and smallest levels of detail  */
   int           tmu;                    /* tmu on which this texture resides */
@@ -484,18 +484,18 @@ typedef struct GrAT3DConfig_St {
 typedef struct {
   int num_sst;                  /* # of HW units in the system */
   struct {
-    GrSstType type;             /* Which hardware is it? */
-    union SstBoard_u {
-      GrVoodooConfig_t  VoodooConfig;
-      GrSst96Config_t   SST96Config;
-      GrAT3DConfig_t    AT3DConfig;
-    } sstBoard;
+	 GrSstType type;             /* Which hardware is it? */
+	 union SstBoard_u {
+		GrVoodooConfig_t  VoodooConfig;
+		GrSst96Config_t   SST96Config;
+		GrAT3DConfig_t    AT3DConfig;
+	 } sstBoard;
   } SSTs[MAX_NUM_SST];          /* configuration for each board */
 } GrHwConfiguration;
 
 typedef struct GrSstPerfStats_s {
   FxU32  pixelsIn;              /* # pixels processed (minus buffer clears) */
-  FxU32  chromaFail;            /* # pixels not drawn due to chroma key */ 
+  FxU32  chromaFail;            /* # pixels not drawn due to chroma key */
   FxU32  zFuncFail;             /* # pixels not drawn due to Z comparison */
   FxU32  aFuncFail;             /* # pixels not drawn due to alpha comparison */
   FxU32  pixelsOut;             /* # pixels drawn (including buffer clears) */
@@ -504,7 +504,7 @@ typedef struct GrSstPerfStats_s {
 
 typedef struct {
   float  sow;                   /* s texture ordinate (s over w) */
-  float  tow;                   /* t texture ordinate (t over w) */  
+  float  tow;                   /* t texture ordinate (t over w) */
   float  oow;                   /* 1/w (used mipmapping - really 0xfff/w) */
 }  GrTmuVertex;
 
@@ -524,8 +524,8 @@ typedef struct
 } GrVertex;
 
 /* For indexing GrVertex as a float *.
-   CHANGE THESE IF THE VERTEX STRUCTURE CHANGES!
-   */
+	CHANGE THESE IF THE VERTEX STRUCTURE CHANGES!
+	*/
 #define GR_VERTEX_X_OFFSET              0
 #define GR_VERTEX_Y_OFFSET              1
 #define GR_VERTEX_Z_OFFSET              2
@@ -709,7 +709,7 @@ typedef void (*GrErrorCallbackFnc_t)( const char *string, FxBool fatal );
 typedef void( FX_CALL *grErrorSetCallback_fpt )( GrErrorCallbackFnc_t fnc );
 #else
 
-FX_ENTRY void FX_CALL 
+FX_ENTRY void FX_CALL
 grErrorSetCallback( GrErrorCallbackFnc_t fnc );
 
 #endif /* DYNAHEADER */
@@ -721,7 +721,7 @@ grErrorSetCallback( GrErrorCallbackFnc_t fnc );
 typedef void( FX_CALL *grSstIdle_fpt )(void );
 #else
 
-FX_ENTRY void FX_CALL 
+FX_ENTRY void FX_CALL
 grSstIdle(void);
 
 #endif /* DYNAHEADER */
@@ -730,7 +730,7 @@ grSstIdle(void);
 typedef FxU32( FX_CALL *grSstVideoLine_fpt )( void );
 #else
 
-FX_ENTRY FxU32 FX_CALL 
+FX_ENTRY FxU32 FX_CALL
 grSstVideoLine( void );
 
 #endif /* DYNAHEADER */
@@ -739,7 +739,7 @@ grSstVideoLine( void );
 typedef FxBool( FX_CALL *grSstVRetraceOn_fpt )( void );
 #else
 
-FX_ENTRY FxBool FX_CALL 
+FX_ENTRY FxBool FX_CALL
 grSstVRetraceOn( void );
 
 #endif /* DYNAHEADER */
@@ -748,7 +748,7 @@ grSstVRetraceOn( void );
 typedef FxBool( FX_CALL *grSstIsBusy_fpt )( void );
 #else
 
-FX_ENTRY FxBool FX_CALL 
+FX_ENTRY FxBool FX_CALL
 grSstIsBusy( void );
 
 #endif /* DYNAHEADER */
@@ -757,15 +757,15 @@ grSstIsBusy( void );
 typedef FxBool( FX_CALL *grSstWinOpen_fpt )( FxU32 hWnd, GrScreenResolution_t screen_resolution, GrScreenRefresh_t refresh_rate, GrColorFormat_t color_format, GrOriginLocation_t origin_location, int nColBuffers, int nAuxBuffers );
 #else
 
-FX_ENTRY FxBool FX_CALL 
+FX_ENTRY FxBool FX_CALL
 grSstWinOpen(
-          FxU32                hWnd,
-          GrScreenResolution_t screen_resolution,
-          GrScreenRefresh_t    refresh_rate,
-          GrColorFormat_t      color_format,
-          GrOriginLocation_t   origin_location,
-          int                  nColBuffers,
-          int                  nAuxBuffers);
+			 FxU32                hWnd,
+			 GrScreenResolution_t screen_resolution,
+			 GrScreenRefresh_t    refresh_rate,
+			 GrColorFormat_t      color_format,
+			 GrOriginLocation_t   origin_location,
+			 int                  nColBuffers,
+			 int                  nAuxBuffers);
 
 #endif /* DYNAHEADER */
 
@@ -791,7 +791,7 @@ grSstControl( FxU32 code );
 typedef FxBool( FX_CALL *grSstQueryHardware_fpt )( GrHwConfiguration *hwconfig );
 #else
 
-FX_ENTRY FxBool FX_CALL 
+FX_ENTRY FxBool FX_CALL
 grSstQueryHardware( GrHwConfiguration *hwconfig );
 
 #endif /* DYNAHEADER */
@@ -800,7 +800,7 @@ grSstQueryHardware( GrHwConfiguration *hwconfig );
 typedef FxBool( FX_CALL *grSstQueryBoards_fpt )( GrHwConfiguration *hwconfig );
 #else
 
-FX_ENTRY FxBool FX_CALL 
+FX_ENTRY FxBool FX_CALL
 grSstQueryBoards( GrHwConfiguration *hwconfig );
 
 #endif /* DYNAHEADER */
@@ -818,7 +818,7 @@ grSstOrigin(GrOriginLocation_t  origin);
 typedef void( FX_CALL *grSstSelect_fpt )( int which_sst );
 #else
 
-FX_ENTRY void FX_CALL 
+FX_ENTRY void FX_CALL
 grSstSelect( int which_sst );
 
 #endif /* DYNAHEADER */
@@ -827,7 +827,7 @@ grSstSelect( int which_sst );
 typedef FxU32( FX_CALL *grSstScreenHeight_fpt )( void );
 #else
 
-FX_ENTRY FxU32 FX_CALL 
+FX_ENTRY FxU32 FX_CALL
 grSstScreenHeight( void );
 
 #endif /* DYNAHEADER */
@@ -836,7 +836,7 @@ grSstScreenHeight( void );
 typedef FxU32( FX_CALL *grSstScreenWidth_fpt )( void );
 #else
 
-FX_ENTRY FxU32 FX_CALL 
+FX_ENTRY FxU32 FX_CALL
 grSstScreenWidth( void );
 
 #endif /* DYNAHEADER */
@@ -845,7 +845,7 @@ grSstScreenWidth( void );
 typedef FxU32( FX_CALL *grSstStatus_fpt )( void );
 #else
 
-FX_ENTRY FxU32 FX_CALL 
+FX_ENTRY FxU32 FX_CALL
 grSstStatus( void );
 
 #endif /* DYNAHEADER */
@@ -898,9 +898,9 @@ typedef void( FX_CALL *grAlphaBlendFunction_fpt )( GrAlphaBlendFnc_t rgb_sf, GrA
 
 FX_ENTRY void FX_CALL
 grAlphaBlendFunction(
-                     GrAlphaBlendFnc_t rgb_sf,   GrAlphaBlendFnc_t rgb_df,
-                     GrAlphaBlendFnc_t alpha_sf, GrAlphaBlendFnc_t alpha_df
-                     );
+							GrAlphaBlendFnc_t rgb_sf,   GrAlphaBlendFnc_t rgb_df,
+							GrAlphaBlendFnc_t alpha_sf, GrAlphaBlendFnc_t alpha_df
+							);
 
 #endif /* DYNAHEADER */
 
@@ -910,10 +910,10 @@ typedef void( FX_CALL *grAlphaCombine_fpt )( GrCombineFunction_t function, GrCom
 
 FX_ENTRY void FX_CALL
 grAlphaCombine(
-               GrCombineFunction_t function, GrCombineFactor_t factor,
-               GrCombineLocal_t local, GrCombineOther_t other,
-               FxBool invert
-               );
+					GrCombineFunction_t function, GrCombineFactor_t factor,
+					GrCombineLocal_t local, GrCombineOther_t other,
+					FxBool invert
+					);
 
 #endif /* DYNAHEADER */
 
@@ -948,7 +948,7 @@ grAlphaTestReferenceValue( GrAlpha_t value );
 typedef void( FX_CALL *grChromakeyMode_fpt )( GrChromakeyMode_t mode );
 #else
 
-FX_ENTRY void FX_CALL 
+FX_ENTRY void FX_CALL
 grChromakeyMode( GrChromakeyMode_t mode );
 
 #endif /* DYNAHEADER */
@@ -957,7 +957,7 @@ grChromakeyMode( GrChromakeyMode_t mode );
 typedef void( FX_CALL *grChromakeyValue_fpt )( GrColor_t value );
 #else
 
-FX_ENTRY void FX_CALL 
+FX_ENTRY void FX_CALL
 grChromakeyValue( GrColor_t value );
 
 #endif /* DYNAHEADER */
@@ -966,7 +966,7 @@ grChromakeyValue( GrColor_t value );
 typedef void( FX_CALL *grClipWindow_fpt )( FxU32 minx, FxU32 miny, FxU32 maxx, FxU32 maxy );
 #else
 
-FX_ENTRY void FX_CALL 
+FX_ENTRY void FX_CALL
 grClipWindow( FxU32 minx, FxU32 miny, FxU32 maxx, FxU32 maxy );
 
 #endif /* DYNAHEADER */
@@ -975,11 +975,11 @@ grClipWindow( FxU32 minx, FxU32 miny, FxU32 maxx, FxU32 maxy );
 typedef void( FX_CALL *grColorCombine_fpt )( GrCombineFunction_t function, GrCombineFactor_t factor, GrCombineLocal_t local, GrCombineOther_t other, FxBool invert );
 #else
 
-FX_ENTRY void FX_CALL 
+FX_ENTRY void FX_CALL
 grColorCombine(
-               GrCombineFunction_t function, GrCombineFactor_t factor,
-               GrCombineLocal_t local, GrCombineOther_t other,
-               FxBool invert );
+					GrCombineFunction_t function, GrCombineFactor_t factor,
+					GrCombineLocal_t local, GrCombineOther_t other,
+					FxBool invert );
 
 #endif /* DYNAHEADER */
 
@@ -996,7 +996,7 @@ grColorMask( FxBool rgb, FxBool a );
 typedef void( FX_CALL *grCullMode_fpt )( GrCullMode_t mode );
 #else
 
-FX_ENTRY void FX_CALL 
+FX_ENTRY void FX_CALL
 grCullMode( GrCullMode_t mode );
 
 #endif /* DYNAHEADER */
@@ -1005,7 +1005,7 @@ grCullMode( GrCullMode_t mode );
 typedef void( FX_CALL *grConstantColorValue_fpt )( GrColor_t value );
 #else
 
-FX_ENTRY void FX_CALL 
+FX_ENTRY void FX_CALL
 grConstantColorValue( GrColor_t value );
 
 #endif /* DYNAHEADER */
@@ -1014,7 +1014,7 @@ grConstantColorValue( GrColor_t value );
 typedef void( FX_CALL *grConstantColorValue4_fpt )( float a, float r, float g, float b );
 #else
 
-FX_ENTRY void FX_CALL 
+FX_ENTRY void FX_CALL
 grConstantColorValue4( float a, float r, float g, float b );
 
 #endif /* DYNAHEADER */
@@ -1023,7 +1023,7 @@ grConstantColorValue4( float a, float r, float g, float b );
 typedef void( FX_CALL *grDepthBiasLevel_fpt )( FxI16 level );
 #else
 
-FX_ENTRY void FX_CALL 
+FX_ENTRY void FX_CALL
 grDepthBiasLevel( FxI16 level );
 
 #endif /* DYNAHEADER */
@@ -1032,7 +1032,7 @@ grDepthBiasLevel( FxI16 level );
 typedef void( FX_CALL *grDepthBufferFunction_fpt )( GrCmpFnc_t function );
 #else
 
-FX_ENTRY void FX_CALL 
+FX_ENTRY void FX_CALL
 grDepthBufferFunction( GrCmpFnc_t function );
 
 #endif /* DYNAHEADER */
@@ -1041,7 +1041,7 @@ grDepthBufferFunction( GrCmpFnc_t function );
 typedef void( FX_CALL *grDepthBufferMode_fpt )( GrDepthBufferMode_t mode );
 #else
 
-FX_ENTRY void FX_CALL 
+FX_ENTRY void FX_CALL
 grDepthBufferMode( GrDepthBufferMode_t mode );
 
 #endif /* DYNAHEADER */
@@ -1050,7 +1050,7 @@ grDepthBufferMode( GrDepthBufferMode_t mode );
 typedef void( FX_CALL *grDepthMask_fpt )( FxBool mask );
 #else
 
-FX_ENTRY void FX_CALL 
+FX_ENTRY void FX_CALL
 grDepthMask( FxBool mask );
 
 #endif /* DYNAHEADER */
@@ -1059,7 +1059,7 @@ grDepthMask( FxBool mask );
 typedef void( FX_CALL *grDisableAllEffects_fpt )( void );
 #else
 
-FX_ENTRY void FX_CALL 
+FX_ENTRY void FX_CALL
 grDisableAllEffects( void );
 
 #endif /* DYNAHEADER */
@@ -1068,7 +1068,7 @@ grDisableAllEffects( void );
 typedef void( FX_CALL *grDitherMode_fpt )( GrDitherMode_t mode );
 #else
 
-FX_ENTRY void FX_CALL 
+FX_ENTRY void FX_CALL
 grDitherMode( GrDitherMode_t mode );
 
 #endif /* DYNAHEADER */
@@ -1077,7 +1077,7 @@ grDitherMode( GrDitherMode_t mode );
 typedef void( FX_CALL *grFogColorValue_fpt )( GrColor_t fogcolor );
 #else
 
-FX_ENTRY void FX_CALL 
+FX_ENTRY void FX_CALL
 grFogColorValue( GrColor_t fogcolor );
 
 #endif /* DYNAHEADER */
@@ -1086,7 +1086,7 @@ grFogColorValue( GrColor_t fogcolor );
 typedef void( FX_CALL *grFogMode_fpt )( GrFogMode_t mode );
 #else
 
-FX_ENTRY void FX_CALL 
+FX_ENTRY void FX_CALL
 grFogMode( GrFogMode_t mode );
 
 #endif /* DYNAHEADER */
@@ -1095,7 +1095,7 @@ grFogMode( GrFogMode_t mode );
 typedef void( FX_CALL *grFogTable_fpt )( const GrFog_t ft[GR_FOG_TABLE_SIZE] );
 #else
 
-FX_ENTRY void FX_CALL 
+FX_ENTRY void FX_CALL
 grFogTable( const GrFog_t ft[GR_FOG_TABLE_SIZE] );
 
 #endif /* DYNAHEADER */
@@ -1104,7 +1104,7 @@ grFogTable( const GrFog_t ft[GR_FOG_TABLE_SIZE] );
 typedef void( FX_CALL *grGammaCorrectionValue_fpt )( float value );
 #else
 
-FX_ENTRY void FX_CALL 
+FX_ENTRY void FX_CALL
 grGammaCorrectionValue( float value );
 
 #endif /* DYNAHEADER */
@@ -1125,10 +1125,10 @@ grSplash(float x, float y, float width, float height, FxU32 frame);
 typedef FxU32( FX_CALL *grTexCalcMemRequired_fpt )( GrLOD_t lodmin, GrLOD_t lodmax, GrAspectRatio_t aspect, GrTextureFormat_t fmt );
 #else
 
-FX_ENTRY FxU32 FX_CALL 
+FX_ENTRY FxU32 FX_CALL
 grTexCalcMemRequired(
-                     GrLOD_t lodmin, GrLOD_t lodmax,
-                     GrAspectRatio_t aspect, GrTextureFormat_t fmt);
+							GrLOD_t lodmin, GrLOD_t lodmax,
+							GrAspectRatio_t aspect, GrTextureFormat_t fmt);
 
 #endif /* DYNAHEADER */
 
@@ -1136,9 +1136,9 @@ grTexCalcMemRequired(
 typedef FxU32( FX_CALL *grTexTextureMemRequired_fpt )( FxU32 evenOdd, GrTexInfo *info );
 #else
 
-FX_ENTRY FxU32 FX_CALL 
+FX_ENTRY FxU32 FX_CALL
 grTexTextureMemRequired( FxU32     evenOdd,
-                                 GrTexInfo *info   );
+											GrTexInfo *info   );
 
 #endif /* DYNAHEADER */
 
@@ -1146,7 +1146,7 @@ grTexTextureMemRequired( FxU32     evenOdd,
 typedef FxU32( FX_CALL *grTexMinAddress_fpt )( GrChipID_t tmu );
 #else
 
-FX_ENTRY FxU32 FX_CALL 
+FX_ENTRY FxU32 FX_CALL
 grTexMinAddress( GrChipID_t tmu );
 
 #endif /* DYNAHEADER */
@@ -1156,7 +1156,7 @@ grTexMinAddress( GrChipID_t tmu );
 typedef FxU32( FX_CALL *grTexMaxAddress_fpt )( GrChipID_t tmu );
 #else
 
-FX_ENTRY FxU32 FX_CALL 
+FX_ENTRY FxU32 FX_CALL
 grTexMaxAddress( GrChipID_t tmu );
 
 #endif /* DYNAHEADER */
@@ -1166,7 +1166,7 @@ grTexMaxAddress( GrChipID_t tmu );
 typedef void( FX_CALL *grTexNCCTable_fpt )( GrChipID_t tmu, GrNCCTable_t table );
 #else
 
-FX_ENTRY void FX_CALL 
+FX_ENTRY void FX_CALL
 grTexNCCTable( GrChipID_t tmu, GrNCCTable_t table );
 
 #endif /* DYNAHEADER */
@@ -1175,11 +1175,11 @@ grTexNCCTable( GrChipID_t tmu, GrNCCTable_t table );
 typedef void( FX_CALL *grTexSource_fpt )( GrChipID_t tmu, FxU32 startAddress, FxU32 evenOdd, GrTexInfo *info );
 #else
 
-FX_ENTRY void FX_CALL 
+FX_ENTRY void FX_CALL
 grTexSource( GrChipID_t tmu,
-             FxU32      startAddress,
-             FxU32      evenOdd,
-             GrTexInfo  *info );
+				 FxU32      startAddress,
+				 FxU32      evenOdd,
+				 GrTexInfo  *info );
 
 #endif /* DYNAHEADER */
 
@@ -1187,12 +1187,12 @@ grTexSource( GrChipID_t tmu,
 typedef void( FX_CALL *grTexClampMode_fpt )( GrChipID_t tmu, GrTextureClampMode_t s_clampmode, GrTextureClampMode_t t_clampmode );
 #else
 
-FX_ENTRY void FX_CALL 
+FX_ENTRY void FX_CALL
 grTexClampMode(
-               GrChipID_t tmu,
-               GrTextureClampMode_t s_clampmode,
-               GrTextureClampMode_t t_clampmode
-               );
+					GrChipID_t tmu,
+					GrTextureClampMode_t s_clampmode,
+					GrTextureClampMode_t t_clampmode
+					);
 
 #endif /* DYNAHEADER */
 
@@ -1200,16 +1200,16 @@ grTexClampMode(
 typedef void( FX_CALL *grTexCombine_fpt )( GrChipID_t tmu, GrCombineFunction_t rgb_function, GrCombineFactor_t rgb_factor, GrCombineFunction_t alpha_function, GrCombineFactor_t alpha_factor, FxBool rgb_invert, FxBool alpha_invert );
 #else
 
-FX_ENTRY void FX_CALL 
+FX_ENTRY void FX_CALL
 grTexCombine(
-             GrChipID_t tmu,
-             GrCombineFunction_t rgb_function,
-             GrCombineFactor_t rgb_factor, 
-             GrCombineFunction_t alpha_function,
-             GrCombineFactor_t alpha_factor,
-             FxBool rgb_invert,
-             FxBool alpha_invert
-             );
+				 GrChipID_t tmu,
+				 GrCombineFunction_t rgb_function,
+				 GrCombineFactor_t rgb_factor,
+				 GrCombineFunction_t alpha_function,
+				 GrCombineFactor_t alpha_factor,
+				 FxBool rgb_invert,
+				 FxBool alpha_invert
+				 );
 
 #endif /* DYNAHEADER */
 
@@ -1217,11 +1217,11 @@ grTexCombine(
 typedef void( FX_CALL *grTexCombineFunction_fpt )( GrChipID_t tmu, GrTextureCombineFnc_t fnc );
 #else
 
-FX_ENTRY void FX_CALL 
+FX_ENTRY void FX_CALL
 grTexCombineFunction(
-                     GrChipID_t tmu,
-                     GrTextureCombineFnc_t fnc
-                     );
+							GrChipID_t tmu,
+							GrTextureCombineFnc_t fnc
+							);
 
 #endif /* DYNAHEADER */
 
@@ -1229,13 +1229,13 @@ grTexCombineFunction(
 typedef void( FX_CALL *grTexDetailControl_fpt )( GrChipID_t tmu, int lod_bias, FxU8 detail_scale, float detail_max );
 #else
 
-FX_ENTRY void FX_CALL 
+FX_ENTRY void FX_CALL
 grTexDetailControl(
-                   GrChipID_t tmu,
-                   int lod_bias,
-                   FxU8 detail_scale,
-                   float detail_max
-                   );
+						 GrChipID_t tmu,
+						 int lod_bias,
+						 FxU8 detail_scale,
+						 float detail_max
+						 );
 
 #endif /* DYNAHEADER */
 
@@ -1243,12 +1243,12 @@ grTexDetailControl(
 typedef void( FX_CALL *grTexFilterMode_fpt )( GrChipID_t tmu, GrTextureFilterMode_t minfilter_mode, GrTextureFilterMode_t magfilter_mode );
 #else
 
-FX_ENTRY void FX_CALL 
+FX_ENTRY void FX_CALL
 grTexFilterMode(
-                GrChipID_t tmu,
-                GrTextureFilterMode_t minfilter_mode,
-                GrTextureFilterMode_t magfilter_mode
-                );
+					 GrChipID_t tmu,
+					 GrTextureFilterMode_t minfilter_mode,
+					 GrTextureFilterMode_t magfilter_mode
+					 );
 
 #endif /* DYNAHEADER */
 
@@ -1257,7 +1257,7 @@ grTexFilterMode(
 typedef void( FX_CALL *grTexLodBiasValue_fpt )(GrChipID_t tmu, float bias );
 #else
 
-FX_ENTRY void FX_CALL 
+FX_ENTRY void FX_CALL
 grTexLodBiasValue(GrChipID_t tmu, float bias );
 
 #endif /* DYNAHEADER */
@@ -1266,11 +1266,11 @@ grTexLodBiasValue(GrChipID_t tmu, float bias );
 typedef void( FX_CALL *grTexDownloadMipMap_fpt )( GrChipID_t tmu, FxU32 startAddress, FxU32 evenOdd, GrTexInfo *info );
 #else
 
-FX_ENTRY void FX_CALL 
+FX_ENTRY void FX_CALL
 grTexDownloadMipMap( GrChipID_t tmu,
-                     FxU32      startAddress,
-                     FxU32      evenOdd,
-                     GrTexInfo  *info );
+							FxU32      startAddress,
+							FxU32      evenOdd,
+							GrTexInfo  *info );
 
 #endif /* DYNAHEADER */
 
@@ -1278,15 +1278,15 @@ grTexDownloadMipMap( GrChipID_t tmu,
 typedef void( FX_CALL *grTexDownloadMipMapLevel_fpt )( GrChipID_t tmu, FxU32 startAddress, GrLOD_t thisLod, GrLOD_t largeLod, GrAspectRatio_t aspectRatio, GrTextureFormat_t format, FxU32 evenOdd, void *data );
 #else
 
-FX_ENTRY void FX_CALL 
+FX_ENTRY void FX_CALL
 grTexDownloadMipMapLevel( GrChipID_t        tmu,
-                          FxU32             startAddress,
-                          GrLOD_t           thisLod,
-                          GrLOD_t           largeLod,
-                          GrAspectRatio_t   aspectRatio,
-                          GrTextureFormat_t format,
-                          FxU32             evenOdd,
-                          void              *data );
+								  FxU32             startAddress,
+								  GrLOD_t           thisLod,
+								  GrLOD_t           largeLod,
+								  GrAspectRatio_t   aspectRatio,
+								  GrTextureFormat_t format,
+								  FxU32             evenOdd,
+								  void              *data );
 
 #endif /* DYNAHEADER */
 
@@ -1294,17 +1294,17 @@ grTexDownloadMipMapLevel( GrChipID_t        tmu,
 typedef void( FX_CALL *grTexDownloadMipMapLevelPartial_fpt )( GrChipID_t tmu, FxU32 startAddress, GrLOD_t thisLod, GrLOD_t largeLod, GrAspectRatio_t aspectRatio, GrTextureFormat_t format, FxU32 evenOdd, void *data, int start, int end );
 #else
 
-FX_ENTRY void FX_CALL 
+FX_ENTRY void FX_CALL
 grTexDownloadMipMapLevelPartial( GrChipID_t        tmu,
-                                 FxU32             startAddress,
-                                 GrLOD_t           thisLod,
-                                 GrLOD_t           largeLod,
-                                 GrAspectRatio_t   aspectRatio,
-                                 GrTextureFormat_t format,
-                                 FxU32             evenOdd,
-                                 void              *data,
-                                 int               start,
-                                 int               end );
+											FxU32             startAddress,
+											GrLOD_t           thisLod,
+											GrLOD_t           largeLod,
+											GrAspectRatio_t   aspectRatio,
+											GrTextureFormat_t format,
+											FxU32             evenOdd,
+											void              *data,
+											int               start,
+											int               end );
 
 #endif /* DYNAHEADER */
 
@@ -1313,23 +1313,23 @@ grTexDownloadMipMapLevelPartial( GrChipID_t        tmu,
 typedef void( FX_CALL *ConvertAndDownloadRle_fpt )( GrChipID_t tmu, FxU32 startAddress, GrLOD_t thisLod, GrLOD_t largeLod, GrAspectRatio_t aspectRatio, GrTextureFormat_t format, FxU32 evenOdd, FxU8 *bm_data, long bm_h, FxU32 u0, FxU32 v0, FxU32 width, FxU32 height, FxU32 dest_width, FxU32 dest_height, FxU16 *tlut );
 #else
 
-FX_ENTRY void FX_CALL 
+FX_ENTRY void FX_CALL
 ConvertAndDownloadRle( GrChipID_t        tmu,
-                        FxU32             startAddress,
-                        GrLOD_t           thisLod,
-                        GrLOD_t           largeLod,
-                        GrAspectRatio_t   aspectRatio,
-                        GrTextureFormat_t format,
-                        FxU32             evenOdd,
-                        FxU8              *bm_data,
-                        long              bm_h,
-                        FxU32             u0,
-                        FxU32             v0,
-                        FxU32             width,
-                        FxU32             height,
-                        FxU32             dest_width,
-                        FxU32             dest_height,
-                        FxU16             *tlut);
+								FxU32             startAddress,
+								GrLOD_t           thisLod,
+								GrLOD_t           largeLod,
+								GrAspectRatio_t   aspectRatio,
+								GrTextureFormat_t format,
+								FxU32             evenOdd,
+								FxU8              *bm_data,
+								long              bm_h,
+								FxU32             u0,
+								FxU32             v0,
+								FxU32             width,
+								FxU32             height,
+								FxU32             dest_width,
+								FxU32             dest_height,
+								FxU16             *tlut);
 
 #endif /* DYNAHEADER */
 
@@ -1337,7 +1337,7 @@ ConvertAndDownloadRle( GrChipID_t        tmu,
 typedef void( FX_CALL *grCheckForRoom_fpt )(FxI32 n );
 #else
 
-FX_ENTRY void FX_CALL 
+FX_ENTRY void FX_CALL
 grCheckForRoom(FxI32 n);
 
 #endif /* DYNAHEADER */
@@ -1348,8 +1348,8 @@ typedef void( FX_CALL *grTexDownloadTable_fpt )( GrChipID_t tmu, GrTexTable_t ty
 
 FX_ENTRY void FX_CALL
 grTexDownloadTable( GrChipID_t   tmu,
-                    GrTexTable_t type, 
-                    void         *data );
+						  GrTexTable_t type,
+						  void         *data );
 
 #endif /* DYNAHEADER */
 
@@ -1359,10 +1359,10 @@ typedef void( FX_CALL *grTexDownloadTablePartial_fpt )( GrChipID_t tmu, GrTexTab
 
 FX_ENTRY void FX_CALL
 grTexDownloadTablePartial( GrChipID_t   tmu,
-                           GrTexTable_t type, 
-                           void         *data,
-                           int          start,
-                           int          end );
+									GrTexTable_t type,
+									void         *data,
+									int          start,
+									int          end );
 
 #endif /* DYNAHEADER */
 
@@ -1370,10 +1370,10 @@ grTexDownloadTablePartial( GrChipID_t   tmu,
 typedef void( FX_CALL *grTexMipMapMode_fpt )( GrChipID_t tmu, GrMipMapMode_t mode, FxBool lodBlend );
 #else
 
-FX_ENTRY void FX_CALL 
-grTexMipMapMode( GrChipID_t     tmu, 
-                 GrMipMapMode_t mode,
-                 FxBool         lodBlend );
+FX_ENTRY void FX_CALL
+grTexMipMapMode( GrChipID_t     tmu,
+					  GrMipMapMode_t mode,
+					  FxBool         lodBlend );
 
 #endif /* DYNAHEADER */
 
@@ -1381,9 +1381,9 @@ grTexMipMapMode( GrChipID_t     tmu,
 typedef void( FX_CALL *grTexMultibase_fpt )( GrChipID_t tmu, FxBool enable );
 #else
 
-FX_ENTRY void FX_CALL 
+FX_ENTRY void FX_CALL
 grTexMultibase( GrChipID_t tmu,
-                FxBool     enable );
+					 FxBool     enable );
 
 #endif /* DYNAHEADER */
 
@@ -1393,10 +1393,10 @@ typedef void( FX_CALL *grTexMultibaseAddress_fpt )( GrChipID_t tmu, GrTexBaseRan
 
 FX_ENTRY void FX_CALL
 grTexMultibaseAddress( GrChipID_t       tmu,
-                       GrTexBaseRange_t range,
-                       FxU32            startAddress,
-                       FxU32            evenOdd,
-                       GrTexInfo        *info );
+							  GrTexBaseRange_t range,
+							  FxU32            startAddress,
+							  FxU32            evenOdd,
+							  GrTexInfo        *info );
 
 #endif /* DYNAHEADER */
 
@@ -1407,22 +1407,22 @@ grTexMultibaseAddress( GrChipID_t       tmu,
 typedef GrMipMapId_t( FX_CALL *guTexAllocateMemory_fpt )( GrChipID_t tmu, FxU8 odd_even_mask, int width, int height, GrTextureFormat_t fmt, GrMipMapMode_t mm_mode, GrLOD_t smallest_lod, GrLOD_t largest_lod, GrAspectRatio_t aspect, GrTextureClampMode_t s_clamp_mode, GrTextureClampMode_t t_clamp_mode, GrTextureFilterMode_t minfilter_mode, GrTextureFilterMode_t magfilter_mode, float lod_bias, FxBool trilinear );
 #else
 
-FX_ENTRY GrMipMapId_t FX_CALL 
+FX_ENTRY GrMipMapId_t FX_CALL
 guTexAllocateMemory(
-                    GrChipID_t tmu,
-                    FxU8 odd_even_mask,
-                    int width, int height,
-                    GrTextureFormat_t fmt,
-                    GrMipMapMode_t mm_mode,
-                    GrLOD_t smallest_lod, GrLOD_t largest_lod,
-                    GrAspectRatio_t aspect,
-                    GrTextureClampMode_t s_clamp_mode,
-                    GrTextureClampMode_t t_clamp_mode,
-                    GrTextureFilterMode_t minfilter_mode,
-                    GrTextureFilterMode_t magfilter_mode,
-                    float lod_bias,
-                    FxBool trilinear
-                    );
+						  GrChipID_t tmu,
+						  FxU8 odd_even_mask,
+						  int width, int height,
+						  GrTextureFormat_t fmt,
+						  GrMipMapMode_t mm_mode,
+						  GrLOD_t smallest_lod, GrLOD_t largest_lod,
+						  GrAspectRatio_t aspect,
+						  GrTextureClampMode_t s_clamp_mode,
+						  GrTextureClampMode_t t_clamp_mode,
+						  GrTextureFilterMode_t minfilter_mode,
+						  GrTextureFilterMode_t magfilter_mode,
+						  float lod_bias,
+						  FxBool trilinear
+						  );
 
 #endif /* DYNAHEADER */
 
@@ -1430,19 +1430,19 @@ guTexAllocateMemory(
 typedef FxBool( FX_CALL *guTexChangeAttributes_fpt )( GrMipMapId_t mmid, int width, int height, GrTextureFormat_t fmt, GrMipMapMode_t mm_mode, GrLOD_t smallest_lod, GrLOD_t largest_lod, GrAspectRatio_t aspect, GrTextureClampMode_t s_clamp_mode, GrTextureClampMode_t t_clamp_mode, GrTextureFilterMode_t minFilterMode, GrTextureFilterMode_t magFilterMode );
 #else
 
-FX_ENTRY FxBool FX_CALL 
+FX_ENTRY FxBool FX_CALL
 guTexChangeAttributes(
-                      GrMipMapId_t mmid,
-                      int width, int height,
-                      GrTextureFormat_t fmt,
-                      GrMipMapMode_t mm_mode,
-                      GrLOD_t smallest_lod, GrLOD_t largest_lod,
-                      GrAspectRatio_t aspect,
-                      GrTextureClampMode_t s_clamp_mode,
-                      GrTextureClampMode_t t_clamp_mode,
-                      GrTextureFilterMode_t minFilterMode,
-                      GrTextureFilterMode_t magFilterMode
-                      );
+							 GrMipMapId_t mmid,
+							 int width, int height,
+							 GrTextureFormat_t fmt,
+							 GrMipMapMode_t mm_mode,
+							 GrLOD_t smallest_lod, GrLOD_t largest_lod,
+							 GrAspectRatio_t aspect,
+							 GrTextureClampMode_t s_clamp_mode,
+							 GrTextureClampMode_t t_clamp_mode,
+							 GrTextureFilterMode_t minFilterMode,
+							 GrTextureFilterMode_t magFilterMode
+							 );
 
 #endif /* DYNAHEADER */
 
@@ -1450,11 +1450,11 @@ guTexChangeAttributes(
 typedef void( FX_CALL *guTexCombineFunction_fpt )( GrChipID_t tmu, GrTextureCombineFnc_t fnc );
 #else
 
-FX_ENTRY void FX_CALL 
+FX_ENTRY void FX_CALL
 guTexCombineFunction(
-                     GrChipID_t tmu,
-                     GrTextureCombineFnc_t fnc
-                     );
+							GrChipID_t tmu,
+							GrTextureCombineFnc_t fnc
+							);
 
 #endif /* DYNAHEADER */
 
@@ -1462,7 +1462,7 @@ guTexCombineFunction(
 typedef GrMipMapId_t( FX_CALL *guTexGetCurrentMipMap_fpt )( GrChipID_t tmu );
 #else
 
-FX_ENTRY GrMipMapId_t FX_CALL 
+FX_ENTRY GrMipMapId_t FX_CALL
 guTexGetCurrentMipMap( GrChipID_t tmu );
 
 #endif /* DYNAHEADER */
@@ -1471,7 +1471,7 @@ guTexGetCurrentMipMap( GrChipID_t tmu );
 typedef GrMipMapInfo *( FX_CALL *guTexGetMipMapInfo_fpt )( GrMipMapId_t mmid );
 #else
 
-FX_ENTRY GrMipMapInfo * FX_CALL 
+FX_ENTRY GrMipMapInfo * FX_CALL
 guTexGetMipMapInfo( GrMipMapId_t mmid );
 
 #endif /* DYNAHEADER */
@@ -1480,7 +1480,7 @@ guTexGetMipMapInfo( GrMipMapId_t mmid );
 typedef FxU32( FX_CALL *guTexMemQueryAvail_fpt )( GrChipID_t tmu );
 #else
 
-FX_ENTRY FxU32 FX_CALL 
+FX_ENTRY FxU32 FX_CALL
 guTexMemQueryAvail( GrChipID_t tmu );
 
 #endif /* DYNAHEADER */
@@ -1489,7 +1489,7 @@ guTexMemQueryAvail( GrChipID_t tmu );
 typedef void( FX_CALL *guTexMemReset_fpt )( void );
 #else
 
-FX_ENTRY void FX_CALL 
+FX_ENTRY void FX_CALL
 guTexMemReset( void );
 
 #endif /* DYNAHEADER */
@@ -1498,12 +1498,12 @@ guTexMemReset( void );
 typedef void( FX_CALL *guTexDownloadMipMap_fpt )( GrMipMapId_t mmid, const void *src, const GuNccTable *table );
 #else
 
-FX_ENTRY void FX_CALL 
+FX_ENTRY void FX_CALL
 guTexDownloadMipMap(
-                    GrMipMapId_t mmid,
-                    const void *src,
-                    const GuNccTable *table
-                    );
+						  GrMipMapId_t mmid,
+						  const void *src,
+						  const GuNccTable *table
+						  );
 
 #endif /* DYNAHEADER */
 
@@ -1511,19 +1511,19 @@ guTexDownloadMipMap(
 typedef void( FX_CALL *guTexDownloadMipMapLevel_fpt )( GrMipMapId_t mmid, GrLOD_t lod, const void **src );
 #else
 
-FX_ENTRY void FX_CALL 
+FX_ENTRY void FX_CALL
 guTexDownloadMipMapLevel(
-                         GrMipMapId_t mmid,
-                         GrLOD_t lod,
-                         const void **src
-                         );
+								 GrMipMapId_t mmid,
+								 GrLOD_t lod,
+								 const void **src
+								 );
 
 #endif /* DYNAHEADER */
 #ifdef DYNAHEADER
 typedef void( FX_CALL *guTexSource_fpt )( GrMipMapId_t id );
 #else
 
-FX_ENTRY void FX_CALL 
+FX_ENTRY void FX_CALL
 guTexSource( GrMipMapId_t id );
 
 #endif /* DYNAHEADER */
@@ -1538,8 +1538,8 @@ typedef FxBool( FX_CALL *grLfbLock_fpt )( GrLock_t type, GrBuffer_t buffer, GrLf
 
 FX_ENTRY FxBool FX_CALL
 grLfbLock( GrLock_t type, GrBuffer_t buffer, GrLfbWriteMode_t writeMode,
-           GrOriginLocation_t origin, FxBool pixelPipeline, 
-           GrLfbInfo_t *info );
+			  GrOriginLocation_t origin, FxBool pixelPipeline,
+			  GrLfbInfo_t *info );
 
 #endif /* DYNAHEADER */
 
@@ -1556,7 +1556,7 @@ grLfbUnlock( GrLock_t type, GrBuffer_t buffer );
 typedef void( FX_CALL *grLfbConstantAlpha_fpt )( GrAlpha_t alpha );
 #else
 
-FX_ENTRY void FX_CALL 
+FX_ENTRY void FX_CALL
 grLfbConstantAlpha( GrAlpha_t alpha );
 
 #endif /* DYNAHEADER */
@@ -1565,7 +1565,7 @@ grLfbConstantAlpha( GrAlpha_t alpha );
 typedef void( FX_CALL *grLfbConstantDepth_fpt )( FxU16 depth );
 #else
 
-FX_ENTRY void FX_CALL 
+FX_ENTRY void FX_CALL
 grLfbConstantDepth( FxU16 depth );
 
 #endif /* DYNAHEADER */
@@ -1574,7 +1574,7 @@ grLfbConstantDepth( FxU16 depth );
 typedef void( FX_CALL *grLfbWriteColorSwizzle_fpt )(FxBool swizzleBytes, FxBool swapWords );
 #else
 
-FX_ENTRY void FX_CALL 
+FX_ENTRY void FX_CALL
 grLfbWriteColorSwizzle(FxBool swizzleBytes, FxBool swapWords);
 
 #endif /* DYNAHEADER */
@@ -1594,11 +1594,11 @@ typedef FxBool( FX_CALL *grLfbWriteRegion_fpt )( GrBuffer_t dst_buffer, FxU32 ds
 #else
 
 FX_ENTRY FxBool FX_CALL
-grLfbWriteRegion( GrBuffer_t dst_buffer, 
-                  FxU32 dst_x, FxU32 dst_y, 
-                  GrLfbSrcFmt_t src_format, 
-                  FxU32 src_width, FxU32 src_height, 
-                  FxI32 src_stride, void *src_data );
+grLfbWriteRegion( GrBuffer_t dst_buffer,
+						FxU32 dst_x, FxU32 dst_y,
+						GrLfbSrcFmt_t src_format,
+						FxU32 src_width, FxU32 src_height,
+						FxI32 src_stride, void *src_data );
 
 #endif /* DYNAHEADER */
 
@@ -1608,9 +1608,9 @@ typedef FxBool( FX_CALL *grLfbReadRegion_fpt )( GrBuffer_t src_buffer, FxU32 src
 
 FX_ENTRY FxBool FX_CALL
 grLfbReadRegion( GrBuffer_t src_buffer,
-                 FxU32 src_x, FxU32 src_y,
-                 FxU32 src_width, FxU32 src_height,
-                 FxU32 dst_stride, void *dst_data );
+					  FxU32 src_x, FxU32 src_y,
+					  FxU32 src_width, FxU32 src_height,
+					  FxU32 dst_stride, void *dst_data );
 
 #endif /* DYNAHEADER */
 
@@ -1660,9 +1660,9 @@ typedef void( FX_CALL *grAADrawTriangle_fpt )( const GrVertex *a, const GrVertex
 
 FX_ENTRY void FX_CALL
 grAADrawTriangle(
-                 const GrVertex *a, const GrVertex *b, const GrVertex *c,
-                 FxBool ab_antialias, FxBool bc_antialias, FxBool ca_antialias
-                 );
+					  const GrVertex *a, const GrVertex *b, const GrVertex *c,
+					  FxBool ab_antialias, FxBool bc_antialias, FxBool ca_antialias
+					  );
 
 #endif /* DYNAHEADER */
 
@@ -1742,7 +1742,7 @@ grHints(GrHint_t hintType, FxU32 hintMask);
 
 
 
-#if defined DYNAHEADER && ! defined DYNAHEADER_CREATE_STORAGE 
+#if defined DYNAHEADER && ! defined DYNAHEADER_CREATE_STORAGE
 extern ConvertAndDownloadRle_fpt ConvertAndDownloadRle;
 extern grAADrawLine_fpt grAADrawLine;
 extern grAADrawPoint_fpt grAADrawPoint;

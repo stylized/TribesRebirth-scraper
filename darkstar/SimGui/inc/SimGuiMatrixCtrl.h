@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -27,7 +27,7 @@ namespace SimGui
 class MatrixCtrl : public ScrollCtrl
 {
 private:
-   typedef ScrollCtrl Parent;
+	typedef ScrollCtrl Parent;
 
 protected:
 	Point2I headerDim;
@@ -36,17 +36,17 @@ protected:
 
 public:
 
-   MatrixCtrl();
+	MatrixCtrl();
 
-   void inspectRead(Inspect *);
-   void inspectWrite(Inspect *);
+	void inspectRead(Inspect *);
+	void inspectWrite(Inspect *);
 
 	void drawBorder(GFXSurface *sfc, const Point2I &offset);
 
-   DECLARE_PERSISTENT(MatrixCtrl);
-   Persistent::Base::Error write( StreamIO &sio, int, int );
-   Persistent::Base::Error read( StreamIO &sio, int, int );
-};   
+	DECLARE_PERSISTENT(MatrixCtrl);
+	Persistent::Base::Error write( StreamIO &sio, int, int );
+	Persistent::Base::Error read( StreamIO &sio, int, int );
+};
 };
 
 #endif //_SIMGUIMATRIXCTRL_H_

@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -25,14 +25,14 @@ void warning(const char *msg, ...);
 //------------------------------------------------------------------------------
 class ConOut : public CMDConsumer
 {
-   virtual void consoleCallback(CMDConsole *, const char *consoleLine);
+	virtual void consoleCallback(CMDConsole *, const char *consoleLine);
 };
 
 void ConOut::consoleCallback(CMDConsole *, const char *consoleLine)
 {
-   consoleLine;
+	consoleLine;
 #ifdef DEBUG
-   warning("%s", consoleLine);
+	warning("%s", consoleLine);
 #endif
 }
 
@@ -43,36 +43,36 @@ void ConOut::consoleCallback(CMDConsole *, const char *consoleLine)
 class ASConsole: public CMDConsole
 {
 private:
-   typedef CMDConsole Parent;
-   enum {
-      NewTitleWindow = 10000,         
-      NewButton,
-      NewBitmap,
-      ShowWindow,
-      CenterWindow,         
-      SetPosition,
-      SetIcon,
-      Explore,
-      Open,
-      IsRunning,
-      Quit,
-      RegistryOpen,
-      RegistryClose,
-      RegistryRead,
-      RegistryWrite,
-   };
+	typedef CMDConsole Parent;
+	enum {
+		NewTitleWindow = 10000,
+		NewButton,
+		NewBitmap,
+		ShowWindow,
+		CenterWindow,
+		SetPosition,
+		SetIcon,
+		Explore,
+		Open,
+		IsRunning,
+		Quit,
+		RegistryOpen,
+		RegistryClose,
+		RegistryRead,
+		RegistryWrite,
+	};
 
-   Registry reg;
-   ResourceManager rm;
-   ConOut co;
+	Registry reg;
+	ResourceManager rm;
+	ConOut co;
 
-   virtual const char *consoleCallback(CMDConsole*,int id,int argc, const char *argv[]);
-   const char *windowHandle(GWWindow *win);
+	virtual const char *consoleCallback(CMDConsole*,int id,int argc, const char *argv[]);
+	const char *windowHandle(GWWindow *win);
 
 public:
-   ASConsole();
-   ~ASConsole();
-   void init();
+	ASConsole();
+	~ASConsole();
+	void init();
 };
 
 #endif //_AUTOSTART_H_

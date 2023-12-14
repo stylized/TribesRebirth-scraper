@@ -25,92 +25,92 @@ class SimTerrain;
 
 class DLLAPI BaseShadowRenderImage : public SimRenderImage
 {
-   public:
-      struct ShadowDetailSettings
-      {
-         int shadowDetail;
-         int hiShadowDetail;
-         int blurMethod;
-         int bmpDim;
-         float updateDelta;
-         bool projectTerrainOnly;
-         bool useFloor;
-         float liftFloor;
-         bool cacheProjection;
-         bool recacheProjection;
-      } shadowSettings;
+	public:
+		struct ShadowDetailSettings
+		{
+			int shadowDetail;
+			int hiShadowDetail;
+			int blurMethod;
+			int bmpDim;
+			float updateDelta;
+			bool projectTerrainOnly;
+			bool useFloor;
+			float liftFloor;
+			bool cacheProjection;
+			bool recacheProjection;
+		} shadowSettings;
 
-   protected:
-      int prevBmpDim;
-      float prevShadowUpdateDelta;
-      static float shadowLiftHi; // set on fly depending on # of shadows out there
+	protected:
+		int prevBmpDim;
+		float prevShadowUpdateDelta;
+		static float shadowLiftHi; // set on fly depending on # of shadows out there
 
 		int currentDetail;
 		bool shadowOwnDetail; // does the shadow have its own detail level
 		bool forcedDetailLevel; // if true, image doesn't set detail level
-      Point3F lastLight; // don't recompute light if it hasn't changed...
-      float nextShadowUpdateTime;
-      float projSize;
+		Point3F lastLight; // don't recompute light if it hasn't changed...
+		float nextShadowUpdateTime;
+		float projSize;
 
 		void getPolys(); // get polys to project onto
 		void getTerrPolys(SimTerrain *);
 
-      virtual void getUnknownPolys(SimContainer*);
+		virtual void getUnknownPolys(SimContainer*);
 
-      float findCameraDistance(TSCamera * camera);
+		float findCameraDistance(TSCamera * camera);
 
-   public:
+	public:
 		BaseShadowRenderImage();
-      ~BaseShadowRenderImage();
+		~BaseShadowRenderImage();
 
-      TMat3F transform;
-      UInt32 projectionMask;
-      TSShapeInstance *shape;
+		TMat3F transform;
+		UInt32 projectionMask;
+		TSShapeInstance *shape;
 
 		bool castShadow; // yeah or nay
 		bool drawShape; // ... draw shape?
 		bool animateShape;
 		TS::Shadow shadow;
 		Point3F lightDirection; // before swing-down
-      static int shadowNum;
-      static float shadowLiftLo;
-      static float shadowLiftStep;
-      static int maxTerrainPolys;
-      static int maxItrPolys;
-      static int maxProjectionPolys;
+		static int shadowNum;
+		static float shadowLiftLo;
+		static float shadowLiftStep;
+		static int maxTerrainPolys;
+		static int maxItrPolys;
+		static int maxProjectionPolys;
 		float alphaLevel; // translucency
-      float swingDown;
+		float swingDown;
 		SimContainer * root; // must set to cast shadows
 
-      // controls shape detail level used 
-      float shadowDetailScale;
+		// controls shape detail level used
+		float shadowDetailScale;
 
-      void setImageType();
-      void setSortValue(TSCamera* camera);
-		void setShapeDetail(int nv) 
-      { 
-         currentDetail=nv; forcedDetailLevel=true; 
-         shape->setDetailLevel(currentDetail);
-      }
+		void setImageType();
+		void setSortValue(TSCamera* camera);
+		void setShapeDetail(int nv)
+		{
+			currentDetail=nv; forcedDetailLevel=true;
+			shape->setDetailLevel(currentDetail);
+		}
 		void releaseShapeDetail() { forcedDetailLevel=false; }
 		int  getDetailLevel() { return currentDetail; }
 
 		void setShadowDetail(int nv)
-      {
-         shadowSettings.shadowDetail=nv;
-         shadowOwnDetail=true;
-      }
+		{
+			shadowSettings.shadowDetail=nv;
+			shadowOwnDetail=true;
+		}
 		void releaseShadowDetail() { shadowOwnDetail=false; }
 
-      // calls drawShadow
+		// calls drawShadow
 		void render(TSRenderContext &);
 
-      // call during render query
-      void preRenderShadow(TSRenderContext & rc, float curTime);
-      virtual void setShadowDetails(TSRenderContext & rc);
-      virtual void setShadowDetailsA(TSRenderContext & rc);
+		// call during render query
+		void preRenderShadow(TSRenderContext & rc, float curTime);
+		virtual void setShadowDetails(TSRenderContext & rc);
+		virtual void setShadowDetailsA(TSRenderContext & rc);
 
-      void drawShadow(TSRenderContext &);
+		void drawShadow(TSRenderContext &);
 };
 
 

@@ -15,15 +15,15 @@ namespace FearGui
 void InitializePaletteTable(GFXPalette *)
 {
 /*
-   if (gPalette) return;
-   for (int i = 0; i < _NUM_HUD_COLORS; i++)
-   {
-      gPaletteColors[i].colorIdx = pal->GetNearestColor(gPaletteColors[i].r,
-                                                        gPaletteColors[i].g,
-                                                        gPaletteColors[i].b );
-   }
-   
-   gPalette = pal;
+	if (gPalette) return;
+	for (int i = 0; i < _NUM_HUD_COLORS; i++)
+	{
+		gPaletteColors[i].colorIdx = pal->GetNearestColor(gPaletteColors[i].r,
+																		  gPaletteColors[i].g,
+																		  gPaletteColors[i].b );
+	}
+
+	gPalette = pal;
 */
 }
 

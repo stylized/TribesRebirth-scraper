@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
 // Description: Radiosity Lighting routines
-//    
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -27,7 +27,7 @@ namespace ITRRadiosityLighting
 		int mapIndex;
 		bool visible;
 		int  nearestVisible;
-		MapPoint::MapPoint() : nearestVisible(INT_MIN) {} 
+		MapPoint::MapPoint() : nearestVisible(INT_MIN) {}
 	};
 	typedef Vector<MapPoint> MapPointList;
 
@@ -39,7 +39,7 @@ namespace ITRRadiosityLighting
 		void   assignToMono()
 			{ mono = red * 0.3f + green * 0.6f + blue * 0.1f; }
 		void   clearRGB()
-		   { red = green = blue = 0.0f; }
+			{ red = green = blue = 0.0f; }
 	};
 
 	struct Light {
@@ -102,10 +102,10 @@ namespace ITRRadiosityLighting
 
 		bool  modifiedPhong;
 		float phongExp;
-		
+
 		GFXBitmap *pBitmap;
-      GFXBitmap *pEmissionMask;
-      
+		GFXBitmap *pEmissionMask;
+
 		bool overrideRadParams;
 		float	reflectance;
 		float	absorbance;
@@ -121,7 +121,7 @@ namespace ITRRadiosityLighting
 	extern   bool  statelessRadiosity;
 	extern   bool  monoRadiosity;
 	extern   bool  alphaTransmission;
-   extern   bool  emittingMaterials;
+	extern   bool  emittingMaterials;
 	extern   int   quantumNumber;
 	extern	int	maxRadiosityPasses;
 	extern	int	emissionThreshold;
@@ -143,7 +143,7 @@ ITRRadiosityLighting::Color::operator=(const ITRRadiosityLighting::Color& in_col
 	blue  = in_color.blue;
 	mono  = in_color.mono;
 
-        return *this;
+		  return *this;
 }
 
 #endif // _ITRRADIOSITYLIGHTING_H_

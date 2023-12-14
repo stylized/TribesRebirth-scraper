@@ -61,7 +61,7 @@ typedef struct
 	double	m_TopZSize;
 	double	m_VerticalStripes;
 	double	m_YSize;
-    int     m_Ring;
+	 int     m_Ring;
 } CylinderInfo;
 
 typedef struct
@@ -73,7 +73,7 @@ typedef struct
 	double	m_ZSize;
 	int		m_Solid;
 	double	m_Thickness;
-    int     m_HalfSphere;
+	 int     m_HalfSphere;
 } SphereInfo;
 
 typedef struct
@@ -91,10 +91,10 @@ typedef struct
   int       TextureID;
   Point2I   TextureShift;
 
-   // stored values for allowing moves/rotates of faces without altering
+	// stored values for allowing moves/rotates of faces without altering
   double    LastTextureRotate;
   Point2I   LastTextureShift;
-  
+
   double    TextureRotate;
   double    TextureScale;
   int       TextureFlipH;
@@ -104,39 +104,39 @@ typedef struct
 class CThredBrush : public CObject
 {
 public:
-   enum BrushTextureChange
-   {
-      TEX_ROTATE, TEX_MOVE
-   };
-   
-    Point3F GetBrushFaceCenter(int whichface);
-    void Shear(Point3F* minbound, Point3F* delta, CTHREDDoc* pDoc, ThredBox* BoundingBox, ShearType wrt);
-    void RotateBrushAroundPoint(double Yaw, double Pitch, double Roll, ThredPoint point);
-    void SetBrushCenter(ThredPoint center);
-    void CalculateBrushCenter();
-    void DoneMoveBrushCenter(double GridSize);
-    void DoneResize(double GridSize);
-    void Resize(Point3F* minbound, Point3F* delta, CTHREDDoc* pDoc, ThredBox* BoundingBox);
-    void SetBBoxValues(Point3F min, Point3F max);
-    void NormalizeTexture(int which_poly);
-    void SplitBrushPolygons(CThredBrush* Brush);
-    void BoxMap();
-    Point2F GetCenterTextureOffsets(int which_face);
-    void ShiftFaceTextureU(int which_face, double offset);
-    void ShiftFaceTextureV(int which_face, double offset);
-    void BeginTextureChange( BrushTextureChange type = TEX_MOVE );
-    void EndTextureChange( BrushTextureChange type );
+	enum BrushTextureChange
+	{
+		TEX_ROTATE, TEX_MOVE
+	};
+
+	 Point3F GetBrushFaceCenter(int whichface);
+	 void Shear(Point3F* minbound, Point3F* delta, CTHREDDoc* pDoc, ThredBox* BoundingBox, ShearType wrt);
+	 void RotateBrushAroundPoint(double Yaw, double Pitch, double Roll, ThredPoint point);
+	 void SetBrushCenter(ThredPoint center);
+	 void CalculateBrushCenter();
+	 void DoneMoveBrushCenter(double GridSize);
+	 void DoneResize(double GridSize);
+	 void Resize(Point3F* minbound, Point3F* delta, CTHREDDoc* pDoc, ThredBox* BoundingBox);
+	 void SetBBoxValues(Point3F min, Point3F max);
+	 void NormalizeTexture(int which_poly);
+	 void SplitBrushPolygons(CThredBrush* Brush);
+	 void BoxMap();
+	 Point2F GetCenterTextureOffsets(int which_face);
+	 void ShiftFaceTextureU(int which_face, double offset);
+	 void ShiftFaceTextureV(int which_face, double offset);
+	 void BeginTextureChange( BrushTextureChange type = TEX_MOVE );
+	 void EndTextureChange( BrushTextureChange type );
 	CTransformMatrix mMatrix;
 	CTransformMatrix mRenderMatrix;
 
-    CTransformMatrix  mTotalMatrix;
+	 CTransformMatrix  mTotalMatrix;
 
 	void DoneScaleBrush(int MoveType=0);
 	void DoneShearBrush(int MoveType=0);
 
 	// whether the transformed polygons are valid
 	// or not
-    void RotateFaceTexture(int which_face, double angle);
+	 void RotateFaceTexture(int which_face, double angle);
 	void SetGroupMatrix();
 	ThredPoint GetRealOrigin();
 	void SetGroupPosition(ThredPoint Position);
@@ -150,34 +150,34 @@ public:
 	// our name man ... our name
 	CString mName;
 
-    // DPW - Needed for recalling original brush parameters...
-    enum TypesOBrush {UNKNOWN_BRUSH=0, BOX_BRUSH, TRI_BRUSH, CYL_BRUSH, SPHERE_BRUSH, STAIR_BRUSH} BrushType;
-    union
-    {
-      BoxInfo       box;
-      TriInfo       triangle;
-      CylinderInfo  cylinder;
-      SphereInfo    sphere;
-      StairInfo     staircase;
-      //BoxInfo       volume;
-    } BrushSpecifics;
+	 // DPW - Needed for recalling original brush parameters...
+	 enum TypesOBrush {UNKNOWN_BRUSH=0, BOX_BRUSH, TRI_BRUSH, CYL_BRUSH, SPHERE_BRUSH, STAIR_BRUSH} BrushType;
+	 union
+	 {
+		BoxInfo       box;
+		TriInfo       triangle;
+		CylinderInfo  cylinder;
+		SphereInfo    sphere;
+		StairInfo     staircase;
+		//BoxInfo       volume;
+	 } BrushSpecifics;
 
 
-   	CThredBrush*  NextSelectedBrush;
-    CThredBrush*  PrevSelectedBrush;
+		CThredBrush*  NextSelectedBrush;
+	 CThredBrush*  PrevSelectedBrush;
 
-    // DPW - One texture id per face...
-    Texinfo* mTextureID;
-    
+	 // DPW - One texture id per face...
+	 Texinfo* mTextureID;
+
 	// number of the group we belong to.
 	int mBrushGroup;
 	COLORREF mBrushColour;
 
 	CTHREDDoc* pDoc;
-   	ThredPoint mBrushPosition[2];
+		ThredPoint mBrushPosition[2];
 	ThredPoint mRenderBrushPosition[2];
-    ThredPoint mBrushCenter;
-    ThredPoint mBrushRealCenter;
+	 ThredPoint mBrushCenter;
+	 ThredPoint mBrushRealCenter;
 
 	// the brush flags
 	int mFlags;
@@ -188,10 +188,10 @@ public:
 	// the id of this brush.
 	int mBrushId;
 
-    int m_ShowVolPolys;
+	 int m_ShowVolPolys;
 
-    // The type of brush translated into a 32 bit integer (0 = non-volume brush)
-    UInt32  volumestate;
+	 // The type of brush translated into a 32 bit integer (0 = non-volume brush)
+	 UInt32  volumestate;
 
 	ThredPoint GetAveragePoint();
 	int IsEntity() { return (mFlags & BRUSH_ENTITY); }
@@ -201,7 +201,7 @@ public:
 	void RenderBrushStandard(CRenderCamera& Camera, int color, int color_select, TSRenderContext* rc);
 
 	// define a copy constructor
-    CThredBrush &operator=(CThredBrush &Brush );  // Right side is the argument.
+	 CThredBrush &operator=(CThredBrush &Brush );  // Right side is the argument.
 	void Serialize(CThredParser& Parser, int maxTextureID = 0 );
 	void AllocateBrushPolygons(int NumberOfPolygons);
 	void DeleteBrushPolygons();
@@ -212,7 +212,7 @@ public:
 	void BrushAttributesDialog(CTHREDDoc* doc, int MoveType=INDEX_BRUSH);
 	void ResetBrush(ThredPoint newpos, int MoveType=INDEX_BRUSH);
 	void ScaleBrush(double X, double Y, double Z, int MoveType=INDEX_BRUSH);
-    void MoveBrushCenter(double X, double Y, double Z, CTHREDDoc* pDoc, int MoveType=INDEX_BRUSH);
+	 void MoveBrushCenter(double X, double Y, double Z, CTHREDDoc* pDoc, int MoveType=INDEX_BRUSH);
 	void MoveBrush(double X, double Y, double Z, CTHREDDoc* pDoc, int MoveType=INDEX_BRUSH);
 	void RotateBrush(double Yaw, double Pitch, double Roll, int MoveType=INDEX_BRUSH);
 	void ShearBrush(double X, double Y, double Z, int MoveType=INDEX_BRUSH);
@@ -231,7 +231,7 @@ public:
 	ThredPolygon* mTransformedPolygons;
 	ThredPolygon* mPolygons;
 
-    ThredPolygon  BBox[6];
+	 ThredPolygon  BBox[6];
 
 	int	mTransactionType;
 	ThredBox mBoundingBox;

@@ -24,7 +24,7 @@ END_MESSAGE_MAP()
 
 /////////////////////////////////////////////////////////////////////////////
 // arrays of IDs used to initialize control bars
-	
+
 // toolbar buttons - IDs are command buttons
 static UINT BASED_CODE buttons[] =
 {
@@ -51,7 +51,7 @@ static UINT BASED_CODE indicators[] =
 CMainFrame::CMainFrame()
 {
 	// TODO: add member initialization code here
-	
+
 }
 
 CMainFrame::~CMainFrame()
@@ -62,7 +62,7 @@ int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 {
 	if (CFrameWnd::OnCreate(lpCreateStruct) == -1)
 		return -1;
-	
+
 	if (!m_wndToolBar.Create(this) ||
 		!m_wndToolBar.LoadBitmap(IDR_MAINFRAME) ||
 		!m_wndToolBar.SetButtons(buttons,
@@ -110,10 +110,10 @@ void CMainFrame::Dump(CDumpContext& dc) const
 #endif //_DEBUG
 
 
-BOOL CMainFrame::PreCreateWindow(CREATESTRUCT& cs) 
+BOOL CMainFrame::PreCreateWindow(CREATESTRUCT& cs)
 {
-   cs.style &= ~WS_THICKFRAME;
-   cs.style &= ~WS_HSCROLL;
-   cs.style &= ~WS_VSCROLL;
+	cs.style &= ~WS_THICKFRAME;
+	cs.style &= ~WS_HSCROLL;
+	cs.style &= ~WS_VSCROLL;
 	return CFrameWnd::PreCreateWindow(cs);
 }

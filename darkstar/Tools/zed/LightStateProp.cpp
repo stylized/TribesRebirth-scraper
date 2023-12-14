@@ -23,7 +23,7 @@ CLightStateProp::CLightStateProp() : CPropertyPage(CLightStateProp::IDD)
 	m_duration = 0.0f;
 	m_colorString = _T("");
 	//}}AFX_DATA_INIT
-   m_color.set( 0.f, 0.f, 0.f );
+	m_color.set( 0.f, 0.f, 0.f );
 }
 
 CLightStateProp::~CLightStateProp()
@@ -34,7 +34,7 @@ void CLightStateProp::DoDataExchange(CDataExchange* pDX)
 {
 	CPropertyPage::DoDataExchange(pDX);
 	//{{AFX_DATA_MAP(CLightStateProp)
-   DDX_Control(pDX, IDC_LD_COLORPICK, m_colorButton );
+	DDX_Control(pDX, IDC_LD_COLORPICK, m_colorButton );
 	DDX_Text(pDX, IDC_EDIT1, m_duration);
 	DDX_Text(pDX, IDC_LD_COLOREDIT, m_colorString);
 	//}}AFX_DATA_MAP
@@ -51,83 +51,83 @@ END_MESSAGE_MAP()
 /////////////////////////////////////////////////////////////////////////////
 // CLightStateProp message handlers
 
-void CLightStateProp::OnLdColorpick() 
+void CLightStateProp::OnLdColorpick()
 {
-   CColorDialog  Dialog;
-   COLORREF       Color;
-   
-   Dialog.m_cc.lStructSize = sizeof(CHOOSECOLOR);
-   Dialog.m_cc.Flags = CC_FULLOPEN | CC_ENABLEHOOK;
+	CColorDialog  Dialog;
+	COLORREF       Color;
 
-   // create the color to set in the dialog
-   Color = 0;
-   Color |= ( ( 0xff & int( m_color.blue * 255 ) ) << 16 );
-   Color |= ( ( 0xff & int( m_color.green * 255 ) ) << 8 );
-   Color |= ( ( 0xff & int( m_color.red * 255 ) ) );
-   Dialog.m_cc.rgbResult = Color;
-   Dialog.m_cc.Flags |= CC_RGBINIT;
-   
-   // create a color dialog
-   if( Dialog.DoModal() == IDOK)
-   {
-      Color = Dialog.GetColor();
-      
-      float blue, green, red;
+	Dialog.m_cc.lStructSize = sizeof(CHOOSECOLOR);
+	Dialog.m_cc.Flags = CC_FULLOPEN | CC_ENABLEHOOK;
 
-      red = float( Color & 0xFF) / 255.F;
-      green = float( ( Color >> 8 ) & 0xFF ) / 255.F;
-      blue = float( ( Color >> 16 ) & 0xFF ) / 255.F;
+	// create the color to set in the dialog
+	Color = 0;
+	Color |= ( ( 0xff & int( m_color.blue * 255 ) ) << 16 );
+	Color |= ( ( 0xff & int( m_color.green * 255 ) ) << 8 );
+	Color |= ( ( 0xff & int( m_color.red * 255 ) ) );
+	Dialog.m_cc.rgbResult = Color;
+	Dialog.m_cc.Flags |= CC_RGBINIT;
 
-      // set the member data fields
-      m_color.blue = blue;
-      m_color.red = red;
-      m_color.green = green;
-   
-      m_colorString.Format( "%f, %f, %f", red, green, blue );
+	// create a color dialog
+	if( Dialog.DoModal() == IDOK)
+	{
+		Color = Dialog.GetColor();
 
-      // set the string
-      GetDlgItem( IDC_LD_COLOREDIT )->SetWindowText( m_colorString );
-   }
+		float blue, green, red;
 
-   // redraw the little button
-   m_colorButton.RedrawWindow();
+		red = float( Color & 0xFF) / 255.F;
+		green = float( ( Color >> 8 ) & 0xFF ) / 255.F;
+		blue = float( ( Color >> 16 ) & 0xFF ) / 255.F;
+
+		// set the member data fields
+		m_color.blue = blue;
+		m_color.red = red;
+		m_color.green = green;
+
+		m_colorString.Format( "%f, %f, %f", red, green, blue );
+
+		// set the string
+		GetDlgItem( IDC_LD_COLOREDIT )->SetWindowText( m_colorString );
+	}
+
+	// redraw the little button
+	m_colorButton.RedrawWindow();
 }
 
-BOOL CLightStateProp::OnInitDialog() 
+BOOL CLightStateProp::OnInitDialog()
 {
-   // set the ptr for the button
-   m_colorButton.SetDialog( this );
-   
-   // set the color string
-   m_colorString.Format( "%f, %f, %f", m_color.red,
-      m_color.green, m_color.blue );
-      
+	// set the ptr for the button
+	m_colorButton.SetDialog( this );
+
+	// set the color string
+	m_colorString.Format( "%f, %f, %f", m_color.red,
+		m_color.green, m_color.blue );
+
 	CPropertyPage::OnInitDialog();
-	
-	return TRUE;  
+
+	return TRUE;
 }
 
 // ----------------------------------------------------------
 
 void CMyColorButton::SetDialog( CLightStateProp * pDialog )
 {
-   m_dialog = pDialog;
+	m_dialog = pDialog;
 }
 
 // ----------------------------------------------------------
 
 void CMyColorButton::DrawItem( LPDRAWITEMSTRUCT lpDrawItemStruct )
 {
-   COLORREF       Color;
-   
-   ColorF col = m_dialog->m_color;
+	COLORREF       Color;
 
-   // create the color to set in the dialog
-   Color = 0;
-   Color |= ( ( 0xff & int( col.blue * 255 ) ) << 16 );
-   Color |= ( ( 0xff & int( col.green * 255 ) ) << 8 );
-   Color |= ( ( 0xff & int( col.red * 255 ) ) );
-   
+	ColorF col = m_dialog->m_color;
+
+	// create the color to set in the dialog
+	Color = 0;
+	Color |= ( ( 0xff & int( col.blue * 255 ) ) << 16 );
+	Color |= ( ( 0xff & int( col.green * 255 ) ) << 8 );
+	Color |= ( ( 0xff & int( col.red * 255 ) ) );
+
 	// get a cdc
 	CDC* pDC = CDC::FromHandle(lpDrawItemStruct->hDC );
 
@@ -152,14 +152,14 @@ void CMyColorButton::DrawItem( LPDRAWITEMSTRUCT lpDrawItemStruct )
 
 //----------------------------------------------------------
 
-void CLightStateProp::OnChangeLdColoredit() 
+void CLightStateProp::OnChangeLdColoredit()
 {
-   // get the text      
-   GetDlgItem( IDC_LD_COLOREDIT )->GetWindowText( m_colorString );
-   
-   sscanf( LPCTSTR( m_colorString ), "%f, %f, %f",
-      &m_color.red, &m_color.green, &m_color.blue );
+	// get the text
+	GetDlgItem( IDC_LD_COLOREDIT )->GetWindowText( m_colorString );
 
-   // redraw the button
-   m_colorButton.RedrawWindow();
+	sscanf( LPCTSTR( m_colorString ), "%f, %f, %f",
+		&m_color.red, &m_color.green, &m_color.blue );
+
+	// redraw the button
+	m_colorButton.RedrawWindow();
 }

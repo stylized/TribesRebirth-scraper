@@ -30,8 +30,8 @@ public:
 	CString	m_directionString;
 	//}}AFX_DATA
 
-   int m_lightType;
-   int m_falloff;
+	int m_lightType;
+	int m_falloff;
 
 // Overrides
 	// ClassWizard generate virtual function overrides

@@ -19,7 +19,7 @@ public:
 	void DoDialog(CThredBrush* Brush);
 	CCreateCylDialog(CWnd* pParent = NULL);   // standard constructor
 
-    int m_Ring;
+	 int m_Ring;
 
 // Dialog Data
 	//{{AFX_DATA(CCreateCylDialog)
@@ -59,9 +59,9 @@ protected:
 	//}}AFX_MSG
 	DECLARE_MESSAGE_MAP()
 
-    double  xtextureratio;
-    double  ytextureratio;
-    double  ztextureratio;
+	 double  xtextureratio;
+	 double  ytextureratio;
+	 double  ztextureratio;
 
 };
 

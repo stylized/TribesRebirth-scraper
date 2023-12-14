@@ -45,9 +45,9 @@ GFXBitmap* ITRTextureCache::nextBitmap()
 		return bitmaps[bitmapIndex++];
 
 	// Allocate a new bitmap
-   GFXBitmap *bm = new GFXBitmap;
-   bm->stride = 256;
-   bm->bitDepth = 8;
+	GFXBitmap *bm = new GFXBitmap;
+	bm->stride = 256;
+	bm->bitDepth = 8;
 	bm->imageSize = 256 * 256;
 
 	bitmaps.push_back(bm);
@@ -90,7 +90,7 @@ GFXBitmap* ITRTextureCache::getTexture(Handle h)
 	dm->imageSize = dm->width * dm->height;
 	dm->pBits = (BYTE*) &header->data;
 	return dm;
-}	
+}
 
 
 //----------------------------------------------------------------------------
@@ -189,10 +189,10 @@ ITRTextureCache::Handle ITRTextureCache::buildTexture(Handle handle,
 			// values for left and right edge.
 			UInt16* mb = mapBits + (y * mapStride) + x;
 			int lightLeft = mb[0] & alphaMask;
-			int lightLeftStep = ((mb[mapStride] & alphaMask) - 
+			int lightLeftStep = ((mb[mapStride] & alphaMask) -
 				lightLeft) >> lightScale;
 			int lightRight = mb[1] & alphaMask;
-			int lightRightStep = ((mb[mapStride + 1] & alphaMask) - 
+			int lightRightStep = ((mb[mapStride + 1] & alphaMask) -
 				lightRight) >> lightScale;
 
 			// Convert light map coor to texture coor.

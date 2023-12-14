@@ -24,29 +24,29 @@
 
 class Polyhedron
 {
-   Point3D  centroid;
-   Point3D *pVerts; /* 3-D vertices of polyhedron. */
-   int	   nVerts;			 /* number of 3-D vertices.  */
-   int      nAllocVerts;
+	Point3D  centroid;
+	Point3D *pVerts; /* 3-D vertices of polyhedron. */
+	int	   nVerts;			 /* number of 3-D vertices.  */
+	int      nAllocVerts;
 public:
-   Polyhedron();
-   Polyhedron( point3ds *_pVerts, int _nVerts );
-   ~Polyhedron();
+	Polyhedron();
+	Polyhedron( point3ds *_pVerts, int _nVerts );
+	~Polyhedron();
 
-   void              Grow( int growAmount );
-   void              AddVerts( point3ds *_pVerts, int _nVerts );
-   void              AddVerts( Point3D *_pVerts, int _nVerts );
-   void              AddVerts( Polyhedron * pPoly );
-   void              AddVert( const Point3D &Vert );
-   void              Scale( RealD scale );
-   double            Hp( Point3D &A, int *pIndex );
+	void              Grow( int growAmount );
+	void              AddVerts( point3ds *_pVerts, int _nVerts );
+	void              AddVerts( Point3D *_pVerts, int _nVerts );
+	void              AddVerts( Polyhedron * pPoly );
+	void              AddVert( const Point3D &Vert );
+	void              Scale( RealD scale );
+	double            Hp( Point3D &A, int *pIndex );
 
-   int               GetNVerts() const;
-   const Point3D &   GetVert( int index ) const;
-   const Point3D &   GetCentroid() const;
-   RealD             GetRadius() const;
-   void              Reset();
-   void              Dump();
+	int               GetNVerts() const;
+	const Point3D &   GetVert( int index ) const;
+	const Point3D &   GetCentroid() const;
+	RealD             GetRadius() const;
+	void              Reset();
+	void              Dump();
 };
 
 //-------------------------------------------------------------------------
@@ -55,13 +55,13 @@ public:
 //
 //-------------------------------------------------------------------------
 
-inline Polyhedron::Polyhedron() 
+inline Polyhedron::Polyhedron()
 {
-   nVerts = 0; 
-   nAllocVerts = POLYHEDRON_ALLOC_SIZE; 
-   pVerts = new Point3D[nAllocVerts]; 
-   centroid.set();
-   AssertFatal( pVerts != 0, "Out of memory!" );
+	nVerts = 0;
+	nAllocVerts = POLYHEDRON_ALLOC_SIZE;
+	pVerts = new Point3D[nAllocVerts];
+	centroid.set();
+	AssertFatal( pVerts != 0, "Out of memory!" );
 }
 
 //-------------------------------------------------------------------------
@@ -72,11 +72,11 @@ inline Polyhedron::Polyhedron()
 
 inline Polyhedron::Polyhedron( point3ds *_pVerts, int _nVerts )
 {
-   nVerts = 0; 
-   pVerts = 0;
-   nAllocVerts = 0; 
-   centroid.set();
-   AddVerts( _pVerts, _nVerts );
+	nVerts = 0;
+	pVerts = 0;
+	nAllocVerts = 0;
+	centroid.set();
+	AddVerts( _pVerts, _nVerts );
 }
 
 //-------------------------------------------------------------------------
@@ -87,7 +87,7 @@ inline Polyhedron::Polyhedron( point3ds *_pVerts, int _nVerts )
 
 inline Polyhedron::~Polyhedron()
 {
-   delete pVerts;
+	delete pVerts;
 }
 
 //-------------------------------------------------------------------------
@@ -98,8 +98,8 @@ inline Polyhedron::~Polyhedron()
 
 inline void Polyhedron::Reset()
 {
-   centroid.set();
-   nVerts = 0;
+	centroid.set();
+	nVerts = 0;
 }
 
 //-------------------------------------------------------------------------
@@ -110,16 +110,16 @@ inline void Polyhedron::Reset()
 
 inline void Polyhedron::Grow( int growAmount )
 {
-   if( nVerts + growAmount > nAllocVerts )
-      {
-      nAllocVerts = ((nVerts + growAmount + POLYHEDRON_ALLOC_SIZE - 1) / 
-         POLYHEDRON_ALLOC_SIZE) * POLYHEDRON_ALLOC_SIZE;
-      Point3D * newpVerts = new Point3D[nAllocVerts];
-      AssertFatal( newpVerts, "Out of memory!" );
-      memcpy( newpVerts, pVerts, nVerts * sizeof( Point3D ) );
-      delete pVerts;
-      pVerts = newpVerts;
-      }
+	if( nVerts + growAmount > nAllocVerts )
+		{
+		nAllocVerts = ((nVerts + growAmount + POLYHEDRON_ALLOC_SIZE - 1) /
+			POLYHEDRON_ALLOC_SIZE) * POLYHEDRON_ALLOC_SIZE;
+		Point3D * newpVerts = new Point3D[nAllocVerts];
+		AssertFatal( newpVerts, "Out of memory!" );
+		memcpy( newpVerts, pVerts, nVerts * sizeof( Point3D ) );
+		delete pVerts;
+		pVerts = newpVerts;
+		}
 }
 
 //-------------------------------------------------------------------------
@@ -130,7 +130,7 @@ inline void Polyhedron::Grow( int growAmount )
 
 inline void Polyhedron::AddVerts( Polyhedron * pPoly )
 {
-   AddVerts( pPoly->pVerts , pPoly->nVerts );
+	AddVerts( pPoly->pVerts , pPoly->nVerts );
 }
 
 //-------------------------------------------------------------------------
@@ -141,8 +141,8 @@ inline void Polyhedron::AddVerts( Polyhedron * pPoly )
 
 inline void Polyhedron::AddVert( const Point3D & Vert )
 {
-   Grow( 1 );
-   pVerts[nVerts++] = Vert;
+	Grow( 1 );
+	pVerts[nVerts++] = Vert;
 }
 
 //-------------------------------------------------------------------------
@@ -152,17 +152,17 @@ inline void Polyhedron::AddVert( const Point3D & Vert )
 //-------------------------------------------------------------------------
 
 inline int Polyhedron::GetNVerts() const
-{ 
-   return nVerts; 
+{
+	return nVerts;
 }
 inline const Point3D & Polyhedron::GetVert( int index ) const
-{ 
-   return pVerts[index]; 
+{
+	return pVerts[index];
 }
 
 inline const Point3D & Polyhedron::GetCentroid() const
 {
-   return centroid;
+	return centroid;
 }
 
 #endif

@@ -2,7 +2,7 @@
 // Description Proxy object to mediate a connection to a button control.
 //              Currently only functionality to support miinimal check/radio
 //              button support is implemented.
-//    
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -25,35 +25,35 @@
 
 class GWButtonProxy : public GWControlProxy {
   public:
-   bool getCheck() const;
-   void setCheck(const bool in_state) const;
+	bool getCheck() const;
+	void setCheck(const bool in_state) const;
 };
 
 
 class GWRadioGroup {
   private:
-   bool           m_buttonsAttached;
+	bool           m_buttonsAttached;
 
-   GWButtonProxy* m_pButtons;
-   HWND           m_parentHWnd;
-   UInt16         m_firstId;
-   UInt16         m_lastId;
-   
+	GWButtonProxy* m_pButtons;
+	HWND           m_parentHWnd;
+	UInt16         m_firstId;
+	UInt16         m_lastId;
+
   public:
-   GWRadioGroup();
-   ~GWRadioGroup();
-   
-   bool attach(const HWND in_parentHWnd,
-                       const UInt16 in_firstId,
-                       const UInt16 in_lastId);
-   
-   UInt16 getCheckedId() const;
-   bool   setChecked(const UInt16 in_id) const;
-   void   setEnable(const bool in_enable) const;
+	GWRadioGroup();
+	~GWRadioGroup();
+
+	bool attach(const HWND in_parentHWnd,
+							  const UInt16 in_firstId,
+							  const UInt16 in_lastId);
+
+	UInt16 getCheckedId() const;
+	bool   setChecked(const UInt16 in_id) const;
+	void   setEnable(const bool in_enable) const;
 };
 
 #define RADIOGROUP_ATTACH(proxy, firstCtrlId, lastCtrlId) \
-   proxy.attach(this->getHandle(), firstCtrlId, lastCtrlId);
+	proxy.attach(this->getHandle(), firstCtrlId, lastCtrlId);
 
 #ifdef __BORLANDC__
 #pragma option -a.

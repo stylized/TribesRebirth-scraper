@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -23,76 +23,76 @@ void wrapText(GFXFont *font, const char *txt, Int32 lineWidth, Vector<Int32> &st
 class DLLAPI TextWrap : public ActiveCtrl
 {
 private:
-   typedef ActiveCtrl Parent;
+	typedef ActiveCtrl Parent;
 
 protected:
-   Int32 fontNameTag;
-   Int32 fontNameTagDisabled;
+	Int32 fontNameTag;
+	Int32 fontNameTagDisabled;
 
-   // if textTag is > 0, the text displayed by textWrap
-   // is retrieved through SimTagDictionary 
-   Int32 textTag;
+	// if textTag is > 0, the text displayed by textWrap
+	// is retrieved through SimTagDictionary
+	Int32 textTag;
 
-   Resource<GFXFont> hFont;
-   Resource<GFXFont> hFontDisabled;
+	Resource<GFXFont> hFont;
+	Resource<GFXFont> hFontDisabled;
 
-   char *text;
-   Int32 totalTextLen;
-   Int32 lineSpacing;
+	char *text;
+	Int32 totalTextLen;
+	Int32 lineSpacing;
 
-   Vector<Int32> startLineOffset;
-   Vector<Int32> lineLen;
+	Vector<Int32> startLineOffset;
+	Vector<Int32> lineLen;
 
-   bool enabled;
-   bool ignoreClick;
+	bool enabled;
+	bool ignoreClick;
 
-   Point2I inset;
+	Point2I inset;
 
-   void variableChanged(const char *newValue);
+	void variableChanged(const char *newValue);
 
-public:   
-   enum AlignmentType {
-      LeftJustify,
-      RightJustify,
-      CenterJustify,                              
-   };
+public:
+	enum AlignmentType {
+		LeftJustify,
+		RightJustify,
+		CenterJustify,
+	};
 
-   AlignmentType alignment;
-   Int32 textVPosDelta;
+	AlignmentType alignment;
+	Int32 textVPosDelta;
 
-   TextWrap();
+	TextWrap();
 
-   bool pointInControl(Point2I &parentCoordPoint);
+	bool pointInControl(Point2I &parentCoordPoint);
 
-   void ignoreMouseClick(bool tf) {ignoreClick = tf;}
-   void enable(bool tf) { enabled = tf; setUpdate();}
+	void ignoreMouseClick(bool tf) {ignoreClick = tf;}
+	void enable(bool tf) { enabled = tf; setUpdate();}
 
-   void setFont(Int32 tag);
-   void setFontDisabled(Int32 tag);
+	void setFont(Int32 tag);
+	void setFontDisabled(Int32 tag);
 
-   void setText(const char *txt = NULL);
-   char *getText() { return text; }
-   void setLineSpacing(Int32 spacing) {lineSpacing = spacing;}
+	void setText(const char *txt = NULL);
+	char *getText() { return text; }
+	void setLineSpacing(Int32 spacing) {lineSpacing = spacing;}
 
-   Int32 getFontTag() { return fontNameTag; }
-   Int32 getMinYExtent() { int numLines = startLineOffset.size();
-                           if (!numLines || !(bool)hFont) return 0;
-                           return (numLines * hFont->getHeight() + (numLines - 1)*lineSpacing) + inset.y + inset.y; }
+	Int32 getFontTag() { return fontNameTag; }
+	Int32 getMinYExtent() { int numLines = startLineOffset.size();
+									if (!numLines || !(bool)hFont) return 0;
+									return (numLines * hFont->getHeight() + (numLines - 1)*lineSpacing) + inset.y + inset.y; }
 
-   void onRender(GFXSurface *sfc, Point2I offset, const Box2I &updateRect);
-   void setUpdate();
-   void editResized();
+	void onRender(GFXSurface *sfc, Point2I offset, const Box2I &updateRect);
+	void setUpdate();
+	void editResized();
 
-   bool onAdd();
-   void onRemove();
-   void resize(const Point2I &newPosition, const Point2I &newExtent);
+	bool onAdd();
+	void onRemove();
+	void resize(const Point2I &newPosition, const Point2I &newExtent);
 
-   void inspectRead(Inspect *insp);
-   void inspectWrite(Inspect *insp);
+	void inspectRead(Inspect *insp);
+	void inspectWrite(Inspect *insp);
 
-   DECLARE_PERSISTENT(TextWrap);
-   Persistent::Base::Error write( StreamIO &sio, int, int );
-   Persistent::Base::Error read( StreamIO &sio, int, int );
+	DECLARE_PERSISTENT(TextWrap);
+	Persistent::Base::Error write( StreamIO &sio, int, int );
+	Persistent::Base::Error read( StreamIO &sio, int, int );
 };
 
 };

@@ -5,7 +5,7 @@
 // $Version$
 //   $Date:   15 Sep 1995 10:27:12  $
 //   $Log:   R:\darkstar\develop\ts\vcs\ts_mesh.h_v  $
-//   
+//
 
 //---------------------------------------------------------------------------
 
@@ -39,494 +39,494 @@ class DLLAPI ShapeInstance : public RenderItem
 friend PartInstance;
 
 public:
-   class Thread;
+	class Thread;
 
-   //--------------------------------------
-   class DLLAPI PluginObjectInstance : public ObjectInstance
-   {
-   public:
-      RenderItem *         fpItem;
-      TMat3F               fObjectOffset;
-         
-      void render( ShapeInstance *pShapeInst, RenderContext & rc );
+	//--------------------------------------
+	class DLLAPI PluginObjectInstance : public ObjectInstance
+	{
+	public:
+		RenderItem *         fpItem;
+		TMat3F               fObjectOffset;
 
-      PluginObjectInstance( RenderItem * pItem, TMat3F const & offset )
-      {
-         fpItem = pItem;
-         fObjectOffset = offset;
-      }
-   };
+		void render( ShapeInstance *pShapeInst, RenderContext & rc );
 
-   //--------------------------------------
-   class ShapeObjectInstance : public ObjectInstance
-   {
-   private:
-      void selectThread( ShapeInstance *pShapeInst );
+		PluginObjectInstance( RenderItem * pItem, TMat3F const & offset )
+		{
+			fpItem = pItem;
+			fObjectOffset = offset;
+		}
+	};
 
-      Shape::SubSequence const * findSubSequence( Shape::Sequence const & seq );
-      Shape::SubSequence const * findSubSequence( int seqIndex );
+	//--------------------------------------
+	class ShapeObjectInstance : public ObjectInstance
+	{
+	private:
+		void selectThread( ShapeInstance *pShapeInst );
 
-      Shape const &              getShape() const;
-      ShapeInstance const &      getShapeInst() const;
+		Shape::SubSequence const * findSubSequence( Shape::Sequence const & seq );
+		Shape::SubSequence const * findSubSequence( int seqIndex );
 
-   public:
+		Shape const &              getShape() const;
+		ShapeInstance const &      getShapeInst() const;
 
-      int                  fFrameIndex;
-      int                  fMatIndex;
+	public:
 
-      Shape::Object const &fObject;
-      
-      Thread *             fpThread;
-      const Shape *        fpShape;
+		int                  fFrameIndex;
+		int                  fMatIndex;
 
-      Bool                 fVisible;
-      Bool                 fActive; // turns on & off animation on this object (on by default)
+		Shape::Object const &fObject;
 
-      void animate( ShapeInstance *pShapeInst );
-      void render( ShapeInstance *pShapeInst, RenderContext & rc );
+		Thread *             fpThread;
+		const Shape *        fpShape;
 
-      bool collideLineObj( const TMat3F & trans, const Point3F & a, const Point3F & b,
-                                    ObjectInfo & oi );
-      bool collideLine( CollisionSurface &, ObjectInfo &);
-      bool collidePlaneObj( const TMat3F & trans, const Point3F & normal, float k,
-                                    ObjectInfo & oi );
-      bool collidePlane( CollisionSurface &, ObjectInfo &);
-      bool collideTubeObj( const TMat3F & trans, const Point3F & a, const Point3F & b, float radius,
-                                 ObjectInfo & oi );
-      bool collideTube( CollisionSurface &, ObjectInfo & );
-      bool collideSphereObj( const TMat3F & trans, const Point3F & center, float radius,
-                                    ObjectInfo & oi );
-      bool collideSphere( CollisionSurfaceList &, ObjectInfo & );
-      bool collideBoxObj( const TMat3F & trans, const Point3F & radii, const TMat3F & boxToShape,
-                                ObjectInfo & oi);
-      bool collideBoxObj(TMat3F & trans, const Point3F & radii,
-                                 Point3F & aOverlap, Point3F & bOverlap);
-      bool collideShapeObj( const TMat3F & nodeToShape, const TMat3F & shapeToOtherShape,
-                                  objectList & otherOL, objectList & thisOL);
+		Bool                 fVisible;
+		Bool                 fActive; // turns on & off animation on this object (on by default)
 
-      void getObject( const TMat3F & nodeToShape, objectList & ol);
+		void animate( ShapeInstance *pShapeInst );
+		void render( ShapeInstance *pShapeInst, RenderContext & rc );
 
-      void getBox( ShapeInstance *pShapeInst, Box3F & box);
+		bool collideLineObj( const TMat3F & trans, const Point3F & a, const Point3F & b,
+												ObjectInfo & oi );
+		bool collideLine( CollisionSurface &, ObjectInfo &);
+		bool collidePlaneObj( const TMat3F & trans, const Point3F & normal, float k,
+												ObjectInfo & oi );
+		bool collidePlane( CollisionSurface &, ObjectInfo &);
+		bool collideTubeObj( const TMat3F & trans, const Point3F & a, const Point3F & b, float radius,
+											ObjectInfo & oi );
+		bool collideTube( CollisionSurface &, ObjectInfo & );
+		bool collideSphereObj( const TMat3F & trans, const Point3F & center, float radius,
+												ObjectInfo & oi );
+		bool collideSphere( CollisionSurfaceList &, ObjectInfo & );
+		bool collideBoxObj( const TMat3F & trans, const Point3F & radii, const TMat3F & boxToShape,
+										  ObjectInfo & oi);
+		bool collideBoxObj(TMat3F & trans, const Point3F & radii,
+											Point3F & aOverlap, Point3F & bOverlap);
+		bool collideShapeObj( const TMat3F & nodeToShape, const TMat3F & shapeToOtherShape,
+											 objectList & otherOL, objectList & thisOL);
 
-      void getPolys( ShapeInstance *pShapeInst, const TMat3F * nodeToShape,
-                             unpackedFaceList & fl);
+		void getObject( const TMat3F & nodeToShape, objectList & ol);
 
-      ShapeObjectInstance( Shape::Object const & object, const Shape *pshp );
-   };
+		void getBox( ShapeInstance *pShapeInst, Box3F & box);
 
-   //--------------------------------------
-   class PathPoint
-   {
-   public:
-      int               fSequence;
-      Shape::Transition const *  fpTransition;
-      RealF             fPosition;
-      int               fRepeatCount;
+		void getPolys( ShapeInstance *pShapeInst, const TMat3F * nodeToShape,
+									  unpackedFaceList & fl);
 
-      PathPoint( int seq, Shape::Transition const * trans, RealF pos, int count )
-      {
-         fSequence = seq;
-         fpTransition = trans;
-         fPosition = pos;
-         fRepeatCount = count;
-      }
-   };
+		ShapeObjectInstance( Shape::Object const & object, const Shape *pshp );
+	};
 
-   //--------------------------------------
-   class NodeInstance
-   {
-   public:
-      TMat3F *             fpTransform;
-      TMat3F const *       fpParentTransform;
-      Bool                 fVisible;
-      Bool                 fActive;
+	//--------------------------------------
+	class PathPoint
+	{
+	public:
+		int               fSequence;
+		Shape::Transition const *  fpTransition;
+		RealF             fPosition;
+		int               fRepeatCount;
 
-      Shape::Node const &  fNode;
-      
-      NodeInstance *       fpNext;
-      NodeInstance *       fpChild;
-      
-      NodeInstance *       fpNextDetail; // not used by shapeInst, but by partInst
-      TMat3F*              fpMatOverride[2];
-      
-      Thread *             fpThread;
+		PathPoint( int seq, Shape::Transition const * trans, RealF pos, int count )
+		{
+			fSequence = seq;
+			fpTransition = trans;
+			fPosition = pos;
+			fRepeatCount = count;
+		}
+	};
 
-      VectorPtr<ObjectInstance*> fObjectList;
+	//--------------------------------------
+	class NodeInstance
+	{
+	public:
+		TMat3F *             fpTransform;
+		TMat3F const *       fpParentTransform;
+		Bool                 fVisible;
+		Bool                 fActive;
 
-      void getPathTransform( PathPoint const & pp, TMat3F * pathTransform );
-      void addToPathTransform( TMat3F * nextTransform,
-                     TMat3F * prevTransform, TMat3F * totalTransform);
-      void accumulatePathTransform( PathPoint const & pp, PathPoint const & prevPP,
-                     TMat3F * prevTransform, TMat3F * totalTransform );
-      void selectThread( ShapeInstance *pShapeInst );
-      void animateRoot( ShapeInstance *pShapeInst );
-      void animateRootUndo( ShapeInstance *pShapeInst );
-      void animateThis( ShapeInstance *pShapeInst );
-      void animate( ShapeInstance *pShapeInst, bool checkSiblings );
-      void render( ShapeInstance *pShapeInst, RenderContext & rc, Bool renderSiblings );
+		Shape::Node const &  fNode;
 
-      // puts a list of collisions w/ line & object bounding-boxes into oList
-      void collideLineParts(const Point3F & a, const Point3F & b,
-                                    objectList & oList, bool checkSiblings);
+		NodeInstance *       fpNext;
+		NodeInstance *       fpChild;
 
-      // puts a list of collisions w/ line & object bounding-boxes into oList
-      void collidePlaneParts(const Point3F & normal, float k,
-                                   objectList & oList, bool checkSiblings);
+		NodeInstance *       fpNextDetail; // not used by shapeInst, but by partInst
+		TMat3F*              fpMatOverride[2];
 
-      // puts a list of collisions w/ tube & object bounding-boxes into oList
-      void collideTubeParts(const Point3F & a, const Point3F & b, float radius,
-                                    objectList & oList, bool checkSiblings);
+		Thread *             fpThread;
 
-      // puts a list of collisions w/ sphere & object bounding-boxes into oList 
-      void collideSphereParts(const Point3F & center, float radius,
-                                    objectList & oList, bool checkSiblings);
+		VectorPtr<ObjectInstance*> fObjectList;
 
-      // puts a list of collisions w/ box & object bounding-boxes into oList
-      void collideBoxParts(const Point3F & radii, const TMat3F & boxToShape,
-                                    objectList & oList, bool checkSiblings);
+		void getPathTransform( PathPoint const & pp, TMat3F * pathTransform );
+		void addToPathTransform( TMat3F * nextTransform,
+							TMat3F * prevTransform, TMat3F * totalTransform);
+		void accumulatePathTransform( PathPoint const & pp, PathPoint const & prevPP,
+							TMat3F * prevTransform, TMat3F * totalTransform );
+		void selectThread( ShapeInstance *pShapeInst );
+		void animateRoot( ShapeInstance *pShapeInst );
+		void animateRootUndo( ShapeInstance *pShapeInst );
+		void animateThis( ShapeInstance *pShapeInst );
+		void animate( ShapeInstance *pShapeInst, bool checkSiblings );
+		void render( ShapeInstance *pShapeInst, RenderContext & rc, Bool renderSiblings );
 
-      // puts a list of collisions of objects in "otherOL" (from other shape)
-      // with this object into "thisOL"
-      void collideShapeParts(const TMat3F & toOtherShape, objectList & otherOL, 
-                                    objectList &thisOL, bool checkSiblings);
+		// puts a list of collisions w/ line & object bounding-boxes into oList
+		void collideLineParts(const Point3F & a, const Point3F & b,
+												objectList & oList, bool checkSiblings);
 
-      void getObjects( objectList & ol, bool getSiblings);
+		// puts a list of collisions w/ line & object bounding-boxes into oList
+		void collidePlaneParts(const Point3F & normal, float k,
+											  objectList & oList, bool checkSiblings);
 
-      void AddChild( NodeInstance * pNodeInst );
-      void AddSibling( NodeInstance * pNodeInst );
+		// puts a list of collisions w/ tube & object bounding-boxes into oList
+		void collideTubeParts(const Point3F & a, const Point3F & b, float radius,
+												objectList & oList, bool checkSiblings);
 
-      void AddDependentObject( ObjectInstance * pObj );
+		// puts a list of collisions w/ sphere & object bounding-boxes into oList
+		void collideSphereParts(const Point3F & center, float radius,
+												objectList & oList, bool checkSiblings);
 
-      void AddPluginObject( RenderItem * pItem, 
-         TMat3F const & offset );
-      void RemovePluginObject( RenderItem * pItem );
+		// puts a list of collisions w/ box & object bounding-boxes into oList
+		void collideBoxParts(const Point3F & radii, const TMat3F & boxToShape,
+												objectList & oList, bool checkSiblings);
 
-      Shape::SubSequence const * findSubSequence( Shape::Sequence const & seq );
-      Shape::SubSequence const * findSubSequence( int seqIndex );
+		// puts a list of collisions of objects in "otherOL" (from other shape)
+		// with this object into "thisOL"
+		void collideShapeParts(const TMat3F & toOtherShape, objectList & otherOL,
+												objectList &thisOL, bool checkSiblings);
 
-      Shape const &              getShape() const;
-      ShapeInstance const &      getShapeInst() const;
+		void getObjects( objectList & ol, bool getSiblings);
 
-      NodeInstance( Shape::Node const & node, TMat3F *pTransform );
-      NodeInstance( Shape::Node const & node, TMat3F *pTransform,
-         TMat3F const *pParentTransform );
-      ~NodeInstance();
-   };
+		void AddChild( NodeInstance * pNodeInst );
+		void AddSibling( NodeInstance * pNodeInst );
+
+		void AddDependentObject( ObjectInstance * pObj );
+
+		void AddPluginObject( RenderItem * pItem,
+			TMat3F const & offset );
+		void RemovePluginObject( RenderItem * pItem );
+
+		Shape::SubSequence const * findSubSequence( Shape::Sequence const & seq );
+		Shape::SubSequence const * findSubSequence( int seqIndex );
+
+		Shape const &              getShape() const;
+		ShapeInstance const &      getShapeInst() const;
+
+		NodeInstance( Shape::Node const & node, TMat3F *pTransform );
+		NodeInstance( Shape::Node const & node, TMat3F *pTransform,
+			TMat3F const *pParentTransform );
+		~NodeInstance();
+	};
 
 //-------------------------------------- ShapeInstance
 public:
-   //--------------------------------------
-   class DLLAPI Thread
-   {
-   public:
-      enum States
-      {
-         Invalid,
-         NoTransition,
-         TransitionPending,
-         InTransition,
-      };
-      class saveState
-      {
-         public :
-            States               fState;
-            RealF                fPosition;
-            Shape::Sequence const * fpSequence;
-            bool                  fDifferentSubscriberList;
-      };
+	//--------------------------------------
+	class DLLAPI Thread
+	{
+	public:
+		enum States
+		{
+			Invalid,
+			NoTransition,
+			TransitionPending,
+			InTransition,
+		};
+		class saveState
+		{
+			public :
+				States               fState;
+				RealF                fPosition;
+				Shape::Sequence const * fpSequence;
+				bool                  fDifferentSubscriberList;
+		};
 
-   private:
-      int                   fPriority;  // Normally set to sequence pri.
-      States               fState;
-      saveState            fSaveState;
-      RealF                fTimeScale; // time scaling & direction control
+	private:
+		int                   fPriority;  // Normally set to sequence pri.
+		States               fState;
+		saveState            fSaveState;
+		RealF                fTimeScale; // time scaling & direction control
 
-      RealF                fPosition;  // position in current sequence or transition
+		RealF                fPosition;  // position in current sequence or transition
 
-      Shape::Sequence const *    fpSequence;
-      Shape::Transition const *  fpTransition;
-      Shape::Transition const *  fpForwardTransition;
-      Shape::Transition const *  fpBackwardTransition;
-      // The forward transition is the one that will be followed
-      // if we are moving forward -- startSequence is current sequence and endSequence
-      // is target sequence.  backward transition is the one that will be followed
-      // if we are moving backwards -- endSequence is current sequence and startSequence
-      // is target sequence.
-      // fpTransition variable is ignored unless state is InTransition.
-      // fpForward/backwardTransition are ignored unless state is TransitionPending.
-      // fpSequence variable is ignored unless state is NoTransition.
+		Shape::Sequence const *    fpSequence;
+		Shape::Transition const *  fpTransition;
+		Shape::Transition const *  fpForwardTransition;
+		Shape::Transition const *  fpBackwardTransition;
+		// The forward transition is the one that will be followed
+		// if we are moving forward -- startSequence is current sequence and endSequence
+		// is target sequence.  backward transition is the one that will be followed
+		// if we are moving backwards -- endSequence is current sequence and startSequence
+		// is target sequence.
+		// fpTransition variable is ignored unless state is InTransition.
+		// fpForward/backwardTransition are ignored unless state is TransitionPending.
+		// fpSequence variable is ignored unless state is NoTransition.
 
-      // list of nodes and objects controlled by this thread:
-      IndexList            fSubscriberList;
-      Bool                 fSubscriberListValid;
-      Bool                 fIsDirty;
+		// list of nodes and objects controlled by this thread:
+		IndexList            fSubscriberList;
+		Bool                 fSubscriberListValid;
+		Bool                 fIsDirty;
 
-      Vector<PathPoint>    fPath;
+		Vector<PathPoint>    fPath;
 
-      ShapeInstance &      fShapeInst;
-      
-   protected:
-      void AdvancePositionNoTransition( RealF deltaPosition );
-      void AdvancePositionTransitionPending( RealF deltaPosition );
-      void AdvancePositionInTransition( RealF deltaPosition );
+		ShapeInstance &      fShapeInst;
 
-   public:
+	protected:
+		void AdvancePositionNoTransition( RealF deltaPosition );
+		void AdvancePositionTransitionPending( RealF deltaPosition );
+		void AdvancePositionInTransition( RealF deltaPosition );
 
-      Shape const &               getShape() const;
-      ShapeInstance const &       getShapeInst() const;
-      States                      getState() const;
-      RealF                       getTimeScale () const;
-      Shape::Sequence const &     getSequence() const;
-      RealF                       getPosition() const;
-      Shape::Transition const &   getTransition() const;
-      Shape::Transition const &   getForwardTransition() const;
-      Shape::Transition const &   getBackwardTransition() const;
+	public:
 
-      Bool IsSubscriber( int subscriberIndex );
-      Bool isDirty(void)   { return fIsDirty; }
-      void setDirty(void)   { fIsDirty = true; }
-      void setClean(void)   { fIsDirty = false; }
-      void UpdateSubscriberList();
-      void invalidateSubscriberList() { fSubscriberListValid=false; }
+		Shape const &               getShape() const;
+		ShapeInstance const &       getShapeInst() const;
+		States                      getState() const;
+		RealF                       getTimeScale () const;
+		Shape::Sequence const &     getSequence() const;
+		RealF                       getPosition() const;
+		Shape::Transition const &   getTransition() const;
+		Shape::Transition const &   getForwardTransition() const;
+		Shape::Transition const &   getBackwardTransition() const;
 
-      IndexList const & getSequenceSubscriberList( Shape::Sequence const *pSeq ) const;
+		Bool IsSubscriber( int subscriberIndex );
+		Bool isDirty(void)   { return fIsDirty; }
+		void setDirty(void)   { fIsDirty = true; }
+		void setClean(void)   { fIsDirty = false; }
+		void UpdateSubscriberList();
+		void invalidateSubscriberList() { fSubscriberListValid=false; }
 
-      int SetTransition( Shape::Transition const *pTrans );
-      int TransitionToSequence( int newSeq );
-      int GetSequenceIndex( char *sequence );
-      void SetSequence( char *sequence, RealF startTime = 0.0f, bool updateSSL = true );
-      void SetSequence( int sequenceIndex, RealF startTime = 0.0f, bool updateSSL = true );
+		IndexList const & getSequenceSubscriberList( Shape::Sequence const *pSeq ) const;
 
-      void setStatus(int state, RealF _fTimeScale, RealF _fPosition,
-         int sequence, int transition, int forwardTransition, int backwardTransition);
-      void getStatus(int &state, RealF &_fTimeScale, RealF &_fPosition,
-         int &sequence, int &transition, int &forwardTransition, int &backwardTransition);
+		int SetTransition( Shape::Transition const *pTrans );
+		int TransitionToSequence( int newSeq );
+		int GetSequenceIndex( char *sequence );
+		void SetSequence( char *sequence, RealF startTime = 0.0f, bool updateSSL = true );
+		void SetSequence( int sequenceIndex, RealF startTime = 0.0f, bool updateSSL = true );
 
-      void SetTime( RealF newTime );
-      void SetPosition( RealF newPosition );
-      void setPriority(int p);
-      int getPriority (void) {return fPriority;}
+		void setStatus(int state, RealF _fTimeScale, RealF _fPosition,
+			int sequence, int transition, int forwardTransition, int backwardTransition);
+		void getStatus(int &state, RealF &_fTimeScale, RealF &_fPosition,
+			int &sequence, int &transition, int &forwardTransition, int &backwardTransition);
 
-      void setTimeScale( RealF scale );
+		void SetTime( RealF newTime );
+		void SetPosition( RealF newPosition );
+		void setPriority(int p);
+		int getPriority (void) {return fPriority;}
 
-      void AdvanceTime( RealF deltaTime );
-      void AdvancePosition( RealF deltaPosition, Bool startPath = TRUE );
-      void AdvanceTimeUndo();
-      
-      int findTriggerFrames( const Shape &shp, int *vals, int max_vals, bool bidirectional = false );
+		void setTimeScale( RealF scale );
 
-      Vector<PathPoint>::const_iterator PathBegin() const;
-      Vector<PathPoint>::const_iterator PathEnd() const;
+		void AdvanceTime( RealF deltaTime );
+		void AdvancePosition( RealF deltaPosition, Bool startPath = TRUE );
+		void AdvanceTimeUndo();
 
-      int operator < (Thread const &);
-      Thread( ShapeInstance &shapeInst );
-   };
+		int findTriggerFrames( const Shape &shp, int *vals, int max_vals, bool bidirectional = false );
+
+		Vector<PathPoint>::const_iterator PathBegin() const;
+		Vector<PathPoint>::const_iterator PathEnd() const;
+
+		int operator < (Thread const &);
+		Thread( ShapeInstance &shapeInst );
+	};
 
 //-------------------------------------- ShapeInstance Public
 public:
-   objectList                        potentialObjList;
-   SortableVectorPtr<ObjectInfo*>   sortedObjListPtrs;
+	objectList                        potentialObjList;
+	SortableVectorPtr<ObjectInfo*>   sortedObjListPtrs;
 
-   // the following 6 funcs collide w/ shape objects only...used by the next 4 funcs
-   void collideLineParts(int dl, const Point3F & a, const Point3F & b, 
-                           const TMat3F * toShape,objectList & ol);
+	// the following 6 funcs collide w/ shape objects only...used by the next 4 funcs
+	void collideLineParts(int dl, const Point3F & a, const Point3F & b,
+									const TMat3F * toShape,objectList & ol);
 
-   void collidePlaneParts(int dl, const Point3F & normal, float k,
-                          const TMat3F * toShape,objectList & ol);
+	void collidePlaneParts(int dl, const Point3F & normal, float k,
+								  const TMat3F * toShape,objectList & ol);
 
-   void collideTubeParts(int dl, const Point3F & a, const Point3F & b, float radius,
-                           const TMat3F * toShape,objectList & ol);
+	void collideTubeParts(int dl, const Point3F & a, const Point3F & b, float radius,
+									const TMat3F * toShape,objectList & ol);
 
-   void collideSphereParts(int dl, const Point3F & a, float radius,
-                           const TMat3F * toShape,objectList & ol);
+	void collideSphereParts(int dl, const Point3F & a, float radius,
+									const TMat3F * toShape,objectList & ol);
 
-   void collideBoxParts(int dl, const Point3F & radii,
-                           const TMat3F * toShape,objectList & ol);
+	void collideBoxParts(int dl, const Point3F & radii,
+									const TMat3F * toShape,objectList & ol);
 
-   void collideShapeParts(int dl, int otherDL, ShapeInstance & otherShape, 
-                           const TMat3F * toThisShape, objectList & ol);
+	void collideShapeParts(int dl, int otherDL, ShapeInstance & otherShape,
+									const TMat3F * toThisShape, objectList & ol);
 
-   // the prefered collision interface
-   // Note:  these routines ignore fRootDeltaTransform.  So fRootDeltaTransform
-   // should be folded into the "toShape" transform when calling thse methods.
-   // See the SimCollisionTS3Image for an example of this. 
-   bool collideLine(int dl, const Point3F &a, const Point3F & b, 
-                           const TMat3F * toShape, CollisionSurfaceList * list,
-                           bool faceData=true);
+	// the prefered collision interface
+	// Note:  these routines ignore fRootDeltaTransform.  So fRootDeltaTransform
+	// should be folded into the "toShape" transform when calling thse methods.
+	// See the SimCollisionTS3Image for an example of this.
+	bool collideLine(int dl, const Point3F &a, const Point3F & b,
+									const TMat3F * toShape, CollisionSurfaceList * list,
+									bool faceData=true);
 
-   bool collidePlane(int dl, const Point3F &normal, float k,
-                           const TMat3F * toShape, CollisionSurfaceList * list,
-                           bool faceData=true);
+	bool collidePlane(int dl, const Point3F &normal, float k,
+									const TMat3F * toShape, CollisionSurfaceList * list,
+									bool faceData=true);
 
-   bool collideTube(int dl, const Point3F &a, const Point3F & b, float radius,
-                           const TMat3F * toShape, CollisionSurfaceList * list,
-                           bool faceData=true);
+	bool collideTube(int dl, const Point3F &a, const Point3F & b, float radius,
+									const TMat3F * toShape, CollisionSurfaceList * list,
+									bool faceData=true);
 
-   bool collideSphere(int dl, const Point3F &a,float radius,
-                           const TMat3F * toShape, CollisionSurfaceList * list,
-                           bool faceData=true);
+	bool collideSphere(int dl, const Point3F &a,float radius,
+									const TMat3F * toShape, CollisionSurfaceList * list,
+									bool faceData=true);
 
-   bool collideBox(int dl, const Point3F &radii,
-                           const TMat3F * toShape, CollisionSurfaceList * list,
-                           bool faceData=true);
+	bool collideBox(int dl, const Point3F &radii,
+									const TMat3F * toShape, CollisionSurfaceList * list,
+									bool faceData=true);
 
-   bool collideShape(int dl,int otherDL, ShapeInstance & otherShape,
-                           const TMat3F * toThisShape, CollisionSurfaceList * list,
-                           bool faceData=true);
+	bool collideShape(int dl,int otherDL, ShapeInstance & otherShape,
+									const TMat3F * toThisShape, CollisionSurfaceList * list,
+									bool faceData=true);
 
-   void getObjects(int dl, objectList & ol);
+	void getObjects(int dl, objectList & ol);
 
-   void getPolys(int dl, unpackedFaceList & fl);
+	void getPolys(int dl, unpackedFaceList & fl);
 
 protected:
-   class ThreadList : public SortableVectorPtr<Thread*>
-   {
-      bool     forceListDirty;
-   public:
-      // a list of threads, sorted by priority
-      void insertThread( Thread * );
-      void removeThread( Thread * );
-      bool checkDirtyAndSort( bool doCleaning = true );
-      void forceDirty()  { forceListDirty = true;  }
-      Thread * selectThread( int index );
-      ThreadList()  { forceDirty();  }
-   };
+	class ThreadList : public SortableVectorPtr<Thread*>
+	{
+		bool     forceListDirty;
+	public:
+		// a list of threads, sorted by priority
+		void insertThread( Thread * );
+		void removeThread( Thread * );
+		bool checkDirtyAndSort( bool doCleaning = true );
+		void forceDirty()  { forceListDirty = true;  }
+		Thread * selectThread( int index );
+		ThreadList()  { forceDirty();  }
+	};
 
-   Vector<TMat3F>             fTransformList;
-   ThreadList                 fThreadList;
-   VectorPtr<NodeInstance*>   fNodeInstanceList;
-   // for each sequence, keep a list of nodes which use that sequence:
-   VectorPtr<IndexList*>      fSequenceSubscriberLists;  
+	Vector<TMat3F>             fTransformList;
+	ThreadList                 fThreadList;
+	VectorPtr<NodeInstance*>   fNodeInstanceList;
+	// for each sequence, keep a list of nodes which use that sequence:
+	VectorPtr<IndexList*>      fSequenceSubscriberLists;
 
-   int                        fDetailLevel;  // the detail level for the shape
-   int                        fLastAnimatedDetailLevel;
+	int                        fDetailLevel;  // the detail level for the shape
+	int                        fLastAnimatedDetailLevel;
 
-   Shape const *              fpShape;
-   MaterialList const *       fpMaterialList;
+	Shape const *              fpShape;
+	MaterialList const *       fpMaterialList;
 
-   Resource<MaterialList>     frMaterialList;
-   Resource<Shape>            frShape;
-   int *fMaterialRemap;
-   NodeInstance *             fAlwaysNode;
-   
-   // set by selectDetail(), to true if the detail level is zero and
-   // fDrawFlatPerspective is true
-   bool                       fDrawFlatPerspectiveDetail;
-   // fDrawFlatPerspective defaults to false.
-   // If it is true, and detail 0 is selected, then flat shaded textures
-   // will be drawn perspective corrected
-   bool                       fDrawFlatPerspective;
-   float                      perspectiveScale;
-   float                      detailScale;
-   bool                       fAlwaysAlpha;
-   float                      fAlwaysAlphaValue;
-   static MaterialList *      fAlwaysMat;
+	Resource<MaterialList>     frMaterialList;
+	Resource<Shape>            frShape;
+	int *fMaterialRemap;
+	NodeInstance *             fAlwaysNode;
 
-   // in ts_shapeinst these are always true
-   // derived classes, however, can turn off animation and detail control
-   // see ts_partinstance for an example
-   // note:  If detail control turned off, node 1 is always top of shape tree
-   //        (other than bounds node).  selectDetail wil still select detail
-   //        levels just the same.  getDetail() iterates through details to find
-   //        the right one (chooses the last one if too few).
-   //        If animation control turned off, ignore animate() and animateRoot()
-   //        asserts on thread creation and animateDetail()
-   bool                       fUseAnimation;
-   bool                       fUseDetails;
-   Int8                       fUseOverride;
+	// set by selectDetail(), to true if the detail level is zero and
+	// fDrawFlatPerspective is true
+	bool                       fDrawFlatPerspectiveDetail;
+	// fDrawFlatPerspective defaults to false.
+	// If it is true, and detail 0 is selected, then flat shaded textures
+	// will be drawn perspective corrected
+	bool                       fDrawFlatPerspective;
+	float                      perspectiveScale;
+	float                      detailScale;
+	bool                       fAlwaysAlpha;
+	float                      fAlwaysAlphaValue;
+	static MaterialList *      fAlwaysMat;
+
+	// in ts_shapeinst these are always true
+	// derived classes, however, can turn off animation and detail control
+	// see ts_partinstance for an example
+	// note:  If detail control turned off, node 1 is always top of shape tree
+	//        (other than bounds node).  selectDetail wil still select detail
+	//        levels just the same.  getDetail() iterates through details to find
+	//        the right one (chooses the last one if too few).
+	//        If animation control turned off, ignore animate() and animateRoot()
+	//        asserts on thread creation and animateDetail()
+	bool                       fUseAnimation;
+	bool                       fUseDetails;
+	Int8                       fUseOverride;
 public:
-   
 
-   TMat3F                     fRootDeltaTransform;
-   TMat3F                     fRootDeltaTransformUndo;
 
-   static int                 minDetail;
-   static int                 maxDetail;
+	TMat3F                     fRootDeltaTransform;
+	TMat3F                     fRootDeltaTransformUndo;
 
-   Shape const &         getShape() const;
-   Resource<Shape> const &getShapeResource() const { return frShape; }
-   NodeInstance *        getDetail() { return getDetail(fDetailLevel); }
-   NodeInstance *        getDetail(int dl);
-   NodeInstance *        getNode(int);
-   int                   getNumNodes();
-   MaterialList const &  getMaterialList() const;
-   void                  setMaterialList(MaterialList *matList);
+	static int                 minDetail;
+	static int                 maxDetail;
 
-   int *getMaterialRemap() { return fMaterialRemap; }
-   void setMaterialRemap( int index, int val );
+	Shape const &         getShape() const;
+	Resource<Shape> const &getShapeResource() const { return frShape; }
+	NodeInstance *        getDetail() { return getDetail(fDetailLevel); }
+	NodeInstance *        getDetail(int dl);
+	NodeInstance *        getNode(int);
+	int                   getNumNodes();
+	MaterialList const &  getMaterialList() const;
+	void                  setMaterialList(MaterialList *matList);
 
-   IndexList const &     getSequenceSubscriberList( Shape::Sequence const *pSeq ) const;
+	int *getMaterialRemap() { return fMaterialRemap; }
+	void setMaterialRemap( int index, int val );
 
-   Shape::Sequence const &  getSequence( int ) const;
+	IndexList const &     getSequenceSubscriberList( Shape::Sequence const *pSeq ) const;
 
-   void            animateRoot();
-   void            animateRootUndo();
-   void            animate();
-   void            animateDetail(int dl);
-   virtual void    render( RenderContext & rc );
+	Shape::Sequence const &  getSequence( int ) const;
 
-   void            pushRootDeltaXform(void) {fRootDeltaTransformUndo = fRootDeltaTransform;}
-   void            setDetailScale(float scale);
-   float            getDetailScale() { return detailScale; }
-   void            setPerspectiveScale(float scale);
-   void            setAlphaAlways(bool on, float val=0.5f)
-                            { fAlwaysAlpha = on; fAlwaysAlphaValue = val; }
-   bool            getAlwaysAlpha() const { return fAlwaysAlpha; }
-   float           getAlwaysAlphaValue() const { return fAlwaysAlphaValue; }
-   static void     setAlwaysMat(MaterialList * mat) { fAlwaysMat = mat; }
-   static MaterialList * getAlwaysMat() { return fAlwaysMat; }
+	void            animateRoot();
+	void            animateRootUndo();
+	void            animate();
+	void            animateDetail(int dl);
+	virtual void    render( RenderContext & rc );
 
-   int             getNodeAtCurrentDetail(const char * nodeName);
-   void            setDetailLevel(int detailLevel);
-   int             getDetailLevel() {return fDetailLevel;}
-   int             selectDetail( RenderContext & rc, int minDetail = -1, int maxDetail = -1 );
-   int             findTriggerFrames( int *vals, int max_vals, bool bidirectional = false );
-   bool            isPerspective() const { return (fDrawFlatPerspectiveDetail); }
+	void            pushRootDeltaXform(void) {fRootDeltaTransformUndo = fRootDeltaTransform;}
+	void            setDetailScale(float scale);
+	float            getDetailScale() { return detailScale; }
+	void            setPerspectiveScale(float scale);
+	void            setAlphaAlways(bool on, float val=0.5f)
+									 { fAlwaysAlpha = on; fAlwaysAlphaValue = val; }
+	bool            getAlwaysAlpha() const { return fAlwaysAlpha; }
+	float           getAlwaysAlphaValue() const { return fAlwaysAlphaValue; }
+	static void     setAlwaysMat(MaterialList * mat) { fAlwaysMat = mat; }
+	static MaterialList * getAlwaysMat() { return fAlwaysMat; }
 
-   Thread *        CreateThread();
-   void            DestroyThread( Thread * pThread );
+	int             getNodeAtCurrentDetail(const char * nodeName);
+	void            setDetailLevel(int detailLevel);
+	int             getDetailLevel() {return fDetailLevel;}
+	int             selectDetail( RenderContext & rc, int minDetail = -1, int maxDetail = -1 );
+	int             findTriggerFrames( int *vals, int max_vals, bool bidirectional = false );
+	bool            isPerspective() const { return (fDrawFlatPerspectiveDetail); }
 
-   Thread *        selectThread( int nodeIndex );
-   Thread *        getThread(int threadNum) { return fThreadList[threadNum]; }
-   int             threadCount() { return fThreadList.size(); }
+	Thread *        CreateThread();
+	void            DestroyThread( Thread * pThread );
 
-   const char *    getShapeName()
-     { if ((bool)frShape)
-          return frShape.getFileName();
-       else
-          return NULL;
-     }
+	Thread *        selectThread( int nodeIndex );
+	Thread *        getThread(int threadNum) { return fThreadList[threadNum]; }
+	int             threadCount() { return fThreadList.size(); }
 
-   void            UpdateSequenceSubscriberLists();
+	const char *    getShapeName()
+	  { if ((bool)frShape)
+			 return frShape.getFileName();
+		 else
+			 return NULL;
+	  }
 
-   TMat3F const &  getTransform( int index ) const;
+	void            UpdateSequenceSubscriberLists();
 
-   void            init();
-   
-   // a partial initialization -- do not call, used by exporter only
-   void            init(TSShape * pShape) { fpShape=pShape; fMaterialRemap=NULL; init(); }
+	TMat3F const &  getTransform( int index ) const;
 
-   void AddPluginObject( char *node, RenderItem * pItem, TMat3F const & offset );
-   void RemovePluginObject( char *node, RenderItem * pItem );
+	void            init();
 
-   void insertOverride(const char* name,int index, TMat3F* );
-   void setOverride(Int8 xx) { fUseOverride = xx; }
-   Int8 getOverride() { return fUseOverride; }
-   void resetActiveFlag();
-   void clearThreadOptimizations()     { fThreadList.forceDirty();  }
-   void setDetailsAnimateSame()        { fLastAnimatedDetailLevel = -1000; }
-   void clrDetailsAnimateSame()        { fLastAnimatedDetailLevel = -999; }
-   bool detailsAnimateSame()           { return(fLastAnimatedDetailLevel == -1000); }
-   bool lastDetailDifferent(int fromThisOne);
-   void setLastAnimatedDetail(int dl)  { if ( !detailsAnimateSame() ) 
-                                                fLastAnimatedDetailLevel = dl; }
+	// a partial initialization -- do not call, used by exporter only
+	void            init(TSShape * pShape) { fpShape=pShape; fMaterialRemap=NULL; init(); }
 
-   ShapeInstance( Resource<Shape> const & shape, 
-      Resource<MaterialList> const & mats, ResourceManager &rm );
-   ShapeInstance( Resource<Shape> const & shape, 
-      ResourceManager &rm);
-   ShapeInstance() { } // constructor that does not initialization -- not for casual use
-   ~ShapeInstance();
+	void AddPluginObject( char *node, RenderItem * pItem, TMat3F const & offset );
+	void RemovePluginObject( char *node, RenderItem * pItem );
+
+	void insertOverride(const char* name,int index, TMat3F* );
+	void setOverride(Int8 xx) { fUseOverride = xx; }
+	Int8 getOverride() { return fUseOverride; }
+	void resetActiveFlag();
+	void clearThreadOptimizations()     { fThreadList.forceDirty();  }
+	void setDetailsAnimateSame()        { fLastAnimatedDetailLevel = -1000; }
+	void clrDetailsAnimateSame()        { fLastAnimatedDetailLevel = -999; }
+	bool detailsAnimateSame()           { return(fLastAnimatedDetailLevel == -1000); }
+	bool lastDetailDifferent(int fromThisOne);
+	void setLastAnimatedDetail(int dl)  { if ( !detailsAnimateSame() )
+																fLastAnimatedDetailLevel = dl; }
+
+	ShapeInstance( Resource<Shape> const & shape,
+		Resource<MaterialList> const & mats, ResourceManager &rm );
+	ShapeInstance( Resource<Shape> const & shape,
+		ResourceManager &rm);
+	ShapeInstance() { } // constructor that does not initialization -- not for casual use
+	~ShapeInstance();
 };
 
 
@@ -540,147 +540,147 @@ public:
 
 //------------------------------------------------------------------
 
-inline Shape const & 
+inline Shape const &
 ShapeInstance::ShapeObjectInstance::getShape() const
 {
 //   return fpThread->getShape();
-     return *fpShape;
+	  return *fpShape;
 }
 
-inline ShapeInstance const & 
+inline ShapeInstance const &
 ShapeInstance::ShapeObjectInstance::getShapeInst() const
 {
-   return fpThread->getShapeInst();
+	return fpThread->getShapeInst();
 }
 
 //------------------------------------------------------------------
-inline Shape const & 
+inline Shape const &
 ShapeInstance::NodeInstance::getShape() const
 {
-   return fpThread->getShape();
+	return fpThread->getShape();
 }
 
-inline ShapeInstance const & 
+inline ShapeInstance const &
 ShapeInstance::NodeInstance::getShapeInst() const
 {
-   return fpThread->getShapeInst();
+	return fpThread->getShapeInst();
 }
 
-   //------------------------------------------------------------------
+	//------------------------------------------------------------------
 
-inline void 
+inline void
 ShapeInstance::Thread::setTimeScale( RealF scale )
 {
-   fTimeScale = scale;
+	fTimeScale = scale;
 }
 
-inline Shape const & 
+inline Shape const &
 ShapeInstance::Thread::getShape() const
 {
-   return fShapeInst.getShape();
+	return fShapeInst.getShape();
 }
 
-inline ShapeInstance const & 
+inline ShapeInstance const &
 ShapeInstance::Thread::getShapeInst() const
 {
-   return fShapeInst;
+	return fShapeInst;
 }
 
-inline ShapeInstance::Thread::States 
+inline ShapeInstance::Thread::States
 ShapeInstance::Thread::getState() const
 {
-   return fState;
+	return fState;
 }
 
-inline Shape::Sequence const & 
+inline Shape::Sequence const &
 ShapeInstance::Thread::getSequence() const
 {
-   return *fpSequence;
+	return *fpSequence;
 }
-   
-inline RealF 
+
+inline RealF
 ShapeInstance::Thread::getTimeScale() const
 {
-   return fTimeScale;
+	return fTimeScale;
 }
 
-inline RealF 
+inline RealF
 ShapeInstance::Thread::getPosition() const
 {
-   return fPosition;
+	return fPosition;
 }
 
-inline Shape::Transition const & 
+inline Shape::Transition const &
 ShapeInstance::Thread::getTransition() const
 {
-   return *fpTransition;
+	return *fpTransition;
 }
 
-inline Shape::Transition const & 
+inline Shape::Transition const &
 ShapeInstance::Thread::getForwardTransition() const
 {
-   return *fpForwardTransition;
+	return *fpForwardTransition;
 }
 
-inline Shape::Transition const & 
+inline Shape::Transition const &
 ShapeInstance::Thread::getBackwardTransition() const
 {
-   return *fpBackwardTransition;
+	return *fpBackwardTransition;
 }
 
-   //------------------------------------------------------------------
+	//------------------------------------------------------------------
 
-inline Shape const & 
+inline Shape const &
 ShapeInstance::getShape() const
 {
-   return *fpShape;
+	return *fpShape;
 }
 
 inline ShapeInstance::NodeInstance * ShapeInstance::getNode(int i)
 {
-      return fNodeInstanceList[i];
+		return fNodeInstanceList[i];
 }
 
 inline int ShapeInstance::getNumNodes()
 {
-      return fNodeInstanceList.size();
+		return fNodeInstanceList.size();
 }
 
-inline MaterialList const & 
+inline MaterialList const &
 ShapeInstance::getMaterialList() const
 {
-   return *fpMaterialList;
+	return *fpMaterialList;
 }
 
 inline void ShapeInstance::setMaterialList(MaterialList *matList)
 {
-   fpMaterialList = matList;
-   frMaterialList = 0;
+	fpMaterialList = matList;
+	frMaterialList = 0;
 }
 
-inline Shape::Sequence const & 
+inline Shape::Sequence const &
 ShapeInstance::getSequence( int index ) const
 {
-   return fpShape->getSequence( index );              
+	return fpShape->getSequence( index );
 }
 
-inline TMat3F const & 
+inline TMat3F const &
 ShapeInstance::getTransform( int index ) const
 {
-   return fTransformList[index];
-}
-   
-inline void ShapeInstance::setMaterialRemap( int index, int val )
-{    
-   if ( fMaterialRemap )
-   {
-      AssertFatal( index >= 0 && index < fpShape->fnDefaultMaterials, 
-                   "material index out of range" );
-      fMaterialRemap[ index ] = val;
-   }
+	return fTransformList[index];
 }
 
-   //------------------------------------------------------------------
+inline void ShapeInstance::setMaterialRemap( int index, int val )
+{
+	if ( fMaterialRemap )
+	{
+		AssertFatal( index >= 0 && index < fpShape->fnDefaultMaterials,
+						 "material index out of range" );
+		fMaterialRemap[ index ] = val;
+	}
+}
+
+	//------------------------------------------------------------------
 }; // namespace TS
 
 //

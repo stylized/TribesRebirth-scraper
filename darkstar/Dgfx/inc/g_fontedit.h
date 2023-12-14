@@ -56,16 +56,16 @@ class GFXFontEdit : public GFXFont
 
 	int  getCharTableIndex(int ascii);
 	int  getCharTableLookupSize()  { return(charTableLookupSize); }
-				    
+
 	bool changeASCII(int oldASCII, int newASCII);
 	int asciiOfIthChar(int i);
 	int asciiOfPrevChar(int asciiOfCurrent, int amount);
 	int asciiOfNextChar(int asciiOfCurrent, int amount);
-    int findNextAvailableASCII(int ascii, int direction);
-	
+	 int findNextAvailableASCII(int ascii, int direction);
+
 	int heightMetric() { return(getBaseline() + getMaxCharBaseline()); }
 	GFXBitmap *getBitmap(int ascii);
-    GFXBitmap *getBitmapAbsolute(int charTableIndex);
+	 GFXBitmap *getBitmapAbsolute(int charTableIndex);
 	static GFXFontEdit *load(const char *in_name);
 	static GFXFontEdit *loadOldFont(const char *in_name);
 	Bool GFXFontEdit::save(const char *in_name);

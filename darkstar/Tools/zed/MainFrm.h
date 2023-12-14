@@ -25,17 +25,17 @@ class CMainFrame : public CMDIFrameWnd
 {
 	DECLARE_DYNAMIC(CMainFrame)
 public:
-    void UpdateGeneralStatus(char* text);
-    void UpdateRenderInfo();
-    void UpdateBrushInfoPOS(ThredPoint position);
-    void UpdateBrushInfoSIZE(ThredPoint size);
-    void UpdateBrushInfoROTATION(double rotation);
+	 void UpdateGeneralStatus(char* text);
+	 void UpdateRenderInfo();
+	 void UpdateBrushInfoPOS(ThredPoint position);
+	 void UpdateBrushInfoSIZE(ThredPoint size);
+	 void UpdateBrushInfoROTATION(double rotation);
 	void UpdateGridSize(int GridSize, int SnapOn);
 	CFrameWnd* CreateNewGameViewFrame(CRuntimeClass* pViewClass,  CDocTemplate* pTemplate, CDocument* pDoc, CFrameWnd* pOther);
 	void MakeNewView(CRuntimeClass* pViewRuntimeClass);
 	void LoadComboBox();
 	BOOL CreateStyleBar();
-   	BOOL CreateTextureView();
+		BOOL CreateTextureView();
 	BOOL CreateObjectView();
 	BOOL CreateGroupView();
 	BOOL CreateLightView();
@@ -81,7 +81,7 @@ protected:  // control bar embedded members
 // Generated message map functions
 protected:
 	//{{AFX_MSG(CMainFrame)
-   afx_msg void OnViewMaterialProperties();
+	afx_msg void OnViewMaterialProperties();
 	afx_msg int OnCreate(LPCREATESTRUCT lpCreateStruct);
 	afx_msg void OnView4views();
 	afx_msg void OnUpdateView4views(CCmdUI* pCmdUI);

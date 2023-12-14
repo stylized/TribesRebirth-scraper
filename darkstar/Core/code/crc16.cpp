@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -70,16 +70,16 @@ static const UInt16 csg_initReflected = 0xFFFF;
 static const UInt16 csg_xorot         = 0xFFFF;
 
 UInt16 computeCRC16(const UInt8* in_pData,
-                    const UInt32 dataLength)
+						  const UInt32 dataLength)
 {
-   sg_crc16Table[0] = 0;
+	sg_crc16Table[0] = 0;
 
-   UInt32 crc = 0;
-   for (UInt32 i = 0; i < dataLength; i++) {
-      crc = (crc >> 31) | (crc << 1);
-      crc ^= in_pData[i];
-   }
+	UInt32 crc = 0;
+	for (UInt32 i = 0; i < dataLength; i++) {
+		crc = (crc >> 31) | (crc << 1);
+		crc ^= in_pData[i];
+	}
 
-   return UInt16(crc ^ (crc >> 16));
+	return UInt16(crc ^ (crc >> 16));
 }
 

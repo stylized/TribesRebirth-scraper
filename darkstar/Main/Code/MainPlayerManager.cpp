@@ -10,58 +10,58 @@
 class PlayerAddEvent : public SimEvent
 {
 public:
-   int pid;
-   char name[MaxPlayerNameLen];
+	int pid;
+	char name[MaxPlayerNameLen];
 
-   PlayerAddEvent();
+	PlayerAddEvent();
 
-   static void post(SimManager *manager, MainPlayerManager::PlayerRep *pr, int destManagerId);
+	static void post(SimManager *manager, MainPlayerManager::PlayerRep *pr, int destManagerId);
 
-   void pack(SimManager *manager, Net::PacketStream *ps, BitStream *bs);
-   void unpack(SimManager *manager, Net::PacketStream *ps, BitStream *bs);
+	void pack(SimManager *manager, Net::PacketStream *ps, BitStream *bs);
+	void unpack(SimManager *manager, Net::PacketStream *ps, BitStream *bs);
 
-   DECLARE_PERSISTENT(PlayerAddEvent);
+	DECLARE_PERSISTENT(PlayerAddEvent);
 };
 
 IMPLEMENT_PERSISTENT_TAG(PlayerAddEvent, PlayerAddEventType);
 
 PlayerAddEvent::PlayerAddEvent()
 {
-   type = PlayerAddEventType;
-   flags.set(SimEvent::Ordered);
+	type = PlayerAddEventType;
+	flags.set(SimEvent::Ordered);
 }
 
 void PlayerAddEvent::post(SimManager *manager, MainPlayerManager::PlayerRep *pr, int destManagerId)
 {
-   PlayerAddEvent *ev = new PlayerAddEvent();
+	PlayerAddEvent *ev = new PlayerAddEvent();
 
-   ev->pid = pr->id;
-   strcpy(ev->name, pr->name);
+	ev->pid = pr->id;
+	strcpy(ev->name, pr->name);
 
-   ev->address.objectId = MainPlayerManagerId;
-   ev->address.managerId = destManagerId;
+	ev->address.objectId = MainPlayerManagerId;
+	ev->address.managerId = destManagerId;
 
-   manager->postCurrentEvent(ev);
+	manager->postCurrentEvent(ev);
 }
 
 void PlayerAddEvent::pack(SimManager *manager, Net::PacketStream *ps, BitStream *bs)
 {
-   manager;
-   ps;
+	manager;
+	ps;
 
-   bs->write(pid);
-   bs->writeString(name);
+	bs->write(pid);
+	bs->writeString(name);
 }
 
 void PlayerAddEvent::unpack(SimManager *manager, Net::PacketStream *ps, BitStream *bs)
 {
-   manager;
-   ps;
+	manager;
+	ps;
 
-   bs->read(&pid);
-   bs->readString(name);
+	bs->read(&pid);
+	bs->readString(name);
 
-   address.objectId = MainPlayerManagerId;
+	address.objectId = MainPlayerManagerId;
 }
 
 //---------------------------------------------------------------
@@ -69,52 +69,52 @@ void PlayerAddEvent::unpack(SimManager *manager, Net::PacketStream *ps, BitStrea
 class PlayerRemoveEvent : public SimEvent
 {
 public:
-   int pid;
+	int pid;
 
-   PlayerRemoveEvent();
+	PlayerRemoveEvent();
 
-   static void post(SimManager *manager, int removeId, int destManagerId);
+	static void post(SimManager *manager, int removeId, int destManagerId);
 
-   void pack(SimManager *manager, Net::PacketStream *ps, BitStream *bs);
-   void unpack(SimManager *manager, Net::PacketStream *ps, BitStream *bs);
+	void pack(SimManager *manager, Net::PacketStream *ps, BitStream *bs);
+	void unpack(SimManager *manager, Net::PacketStream *ps, BitStream *bs);
 
-   DECLARE_PERSISTENT(PlayerRemoveEvent);
+	DECLARE_PERSISTENT(PlayerRemoveEvent);
 };
 
 IMPLEMENT_PERSISTENT_TAG(PlayerRemoveEvent, PlayerRemoveEventType);
 
 PlayerRemoveEvent::PlayerRemoveEvent()
 {
-   type = PlayerRemoveEventType;
-   flags.set(SimEvent::Ordered);
+	type = PlayerRemoveEventType;
+	flags.set(SimEvent::Ordered);
 }
 
 void PlayerRemoveEvent::post(SimManager *manager, int removeId, int destManagerId)
 {
-   PlayerRemoveEvent *ev = new PlayerRemoveEvent();
+	PlayerRemoveEvent *ev = new PlayerRemoveEvent();
 
-   ev->pid = removeId;
-   ev->address.objectId = MainPlayerManagerId;
-   ev->address.managerId = destManagerId;
+	ev->pid = removeId;
+	ev->address.objectId = MainPlayerManagerId;
+	ev->address.managerId = destManagerId;
 
-   manager->postCurrentEvent(ev);
+	manager->postCurrentEvent(ev);
 }
 
 void PlayerRemoveEvent::pack(SimManager *manager, Net::PacketStream *ps, BitStream *bs)
 {
-   manager;
-   ps;
+	manager;
+	ps;
 
-   bs->write(pid);
+	bs->write(pid);
 }
 
 void PlayerRemoveEvent::unpack(SimManager *manager, Net::PacketStream *ps, BitStream *bs)
 {
-   manager;
-   ps;
+	manager;
+	ps;
 
-   bs->read(&pid);
-   address.objectId = MainPlayerManagerId;
+	bs->read(&pid);
+	address.objectId = MainPlayerManagerId;
 }
 
 
@@ -123,122 +123,122 @@ void PlayerRemoveEvent::unpack(SimManager *manager, Net::PacketStream *ps, BitSt
 
 MainPlayerManager::MainPlayerManager(bool onServer)
 {
-   isServer = onServer;
-   id = MainPlayerManagerId;
+	isServer = onServer;
+	id = MainPlayerManagerId;
 }
 
 void MainPlayerManager::playerAdded(int playerId, const char *playerName)
 {
-   CMDConsole *con = CMDConsole::getLocked();
-   con->printf("Server: Player \"%s\" added - id = %d", playerName, playerId);
+	CMDConsole *con = CMDConsole::getLocked();
+	con->printf("Server: Player \"%s\" added - id = %d", playerName, playerId);
 
-   PlayerRep p;
-   p.id = playerId;
-   p.player = NULL;
+	PlayerRep p;
+	p.id = playerId;
+	p.player = NULL;
 
-   strncpy(p.name, playerName, MaxPlayerNameLen-1);
-   p.name[MaxPlayerNameLen-1] = 0;
+	strncpy(p.name, playerName, MaxPlayerNameLen-1);
+	p.name[MaxPlayerNameLen-1] = 0;
 
-   Vector<PlayerRep>::iterator i;
-   for(i = playerList.begin(); i != playerList.end(); i++)
-   {
-      PlayerAddEvent::post(manager, &p, (*i).id);
-      PlayerAddEvent::post(manager, i, playerId);
-   }
-   playerList.push_back(p);
-   PlayerAddEvent::post(manager, &p, playerId);
+	Vector<PlayerRep>::iterator i;
+	for(i = playerList.begin(); i != playerList.end(); i++)
+	{
+		PlayerAddEvent::post(manager, &p, (*i).id);
+		PlayerAddEvent::post(manager, i, playerId);
+	}
+	playerList.push_back(p);
+	PlayerAddEvent::post(manager, &p, playerId);
 }
 
 void MainPlayerManager::playerDropped(int playerId)
 {
-   Vector<PlayerRep>::iterator i;
-   for(i = playerList.begin(); i != playerList.end();)
-   {
-      if((*i).id == playerId)
-      {
-         CMDConsole *con = CMDConsole::getLocked();
-         con->printf("Server: Player \"%s\" dropped - id = %d", (*i).name, (*i).id);
+	Vector<PlayerRep>::iterator i;
+	for(i = playerList.begin(); i != playerList.end();)
+	{
+		if((*i).id == playerId)
+		{
+			CMDConsole *con = CMDConsole::getLocked();
+			con->printf("Server: Player \"%s\" dropped - id = %d", (*i).name, (*i).id);
 
-         i->player->deleteObject();
-         playerList.erase(i);
-      }
-      else
-      {
-         PlayerRemoveEvent::post(manager, playerId, (*i).id);
-         i++;
-      }
-   }
+			i->player->deleteObject();
+			playerList.erase(i);
+		}
+		else
+		{
+			PlayerRemoveEvent::post(manager, playerId, (*i).id);
+			i++;
+		}
+	}
 }
 
 bool MainPlayerManager::processQuery(SimQuery *)
 {
-   return false;
+	return false;
 }
 
 bool MainPlayerManager::processEvent(const SimEvent *event)
 {
-   CMDConsole *con = CMDConsole::getLocked();
-   switch (event->type)
-   {
-      case PlayerAddEventType:
-         PlayerRep pr;
-         PlayerAddEvent *fpae;
+	CMDConsole *con = CMDConsole::getLocked();
+	switch (event->type)
+	{
+		case PlayerAddEventType:
+			PlayerRep pr;
+			PlayerAddEvent *fpae;
 
-         if(isServer)
-            return false;
+			if(isServer)
+				return false;
 
-         fpae = (PlayerAddEvent *) event;
+			fpae = (PlayerAddEvent *) event;
 
-         pr.id = fpae->pid;
-         strcpy(pr.name, fpae->name);
-         pr.player = NULL;
-         playerList.push_back(pr);
-         con->printf("%s joined the game.", pr.name);
-         break;
+			pr.id = fpae->pid;
+			strcpy(pr.name, fpae->name);
+			pr.player = NULL;
+			playerList.push_back(pr);
+			con->printf("%s joined the game.", pr.name);
+			break;
 
-      case PlayerRemoveEventType:
-         int id;
-         if(isServer)
-            return false;
-         id = ((PlayerRemoveEvent *) event)->pid;
-         Vector<PlayerRep>::iterator i;
-         for(i = playerList.begin(); i != playerList.end(); i++)
-            if((*i).id == id)
-            {
-               con->printf("%s dropped.", (*i).name);
-               playerList.erase(i);
-               break;
-            }
-         break;
-   }
-   return false;
+		case PlayerRemoveEventType:
+			int id;
+			if(isServer)
+				return false;
+			id = ((PlayerRemoveEvent *) event)->pid;
+			Vector<PlayerRep>::iterator i;
+			for(i = playerList.begin(); i != playerList.end(); i++)
+				if((*i).id == id)
+				{
+					con->printf("%s dropped.", (*i).name);
+					playerList.erase(i);
+					break;
+				}
+			break;
+	}
+	return false;
 }
 
 void MainPlayerManager::reset()
 {
-   playerList.setSize(0);
+	playerList.setSize(0);
 }
 
 void MainPlayerManager::dropInGame(int playerId)
 {
 	MainPlayer *player = new MainPlayer();
-   Net::PacketStream *pStream = (Net::PacketStream *) manager->findObject(playerId);   
-   Net::GhostManager *gm = (Net::GhostManager *) pStream->getGhostManager();
+	Net::PacketStream *pStream = (Net::PacketStream *) manager->findObject(playerId);
+	Net::GhostManager *gm = (Net::GhostManager *) pStream->getGhostManager();
 
-   player->setGhostInfo(gm, playerId);
-   PlayerRep *pr = findPlayer(playerId);
+	player->setGhostInfo(gm, playerId);
+	PlayerRep *pr = findPlayer(playerId);
 
-   pr->player = player;
+	pr->player = player;
 
-   manager->addObject(player);
-   gm->setScopeObject(player);
+	manager->addObject(player);
+	gm->setScopeObject(player);
 }
 
 MainPlayerManager::PlayerRep *MainPlayerManager::findPlayer(int id)
 {
-   Vector<PlayerRep>::iterator i;
-   for(i = playerList.begin(); i != playerList.end(); i++)
-      if(i->id == id)
-         return i;
-   return NULL;
+	Vector<PlayerRep>::iterator i;
+	for(i = playerList.begin(); i != playerList.end(); i++)
+		if(i->id == id)
+			return i;
+	return NULL;
 }

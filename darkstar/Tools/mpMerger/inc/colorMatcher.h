@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -23,61 +23,61 @@
 
 class ColorMatcher {
   protected:
-   GFXPalette const* m_pMatchPalette;
-   UInt32            m_matchStart;
-   UInt32            m_matchEnd;
-   UInt32 m_chosenWeights[256];
+	GFXPalette const* m_pMatchPalette;
+	UInt32            m_matchStart;
+	UInt32            m_matchEnd;
+	UInt32 m_chosenWeights[256];
 
   public:
-   ColorMatcher();
-   virtual ~ColorMatcher();
+	ColorMatcher();
+	virtual ~ColorMatcher();
 
-   void setMatchPalette(const GFXPalette*  in_pPalette,
-                        const UInt32 in_matchStart,
-                        const UInt32 in_matchEnd);
-   virtual void setZeroColor(const PALETTEENTRY& in_rZeroColor);
+	void setMatchPalette(const GFXPalette*  in_pPalette,
+								const UInt32 in_matchStart,
+								const UInt32 in_matchEnd);
+	virtual void setZeroColor(const PALETTEENTRY& in_rZeroColor);
 
-   virtual UInt8 matchColor(const PALETTEENTRY& in_rMatch) = 0;
+	virtual UInt8 matchColor(const PALETTEENTRY& in_rMatch) = 0;
 
-   const UInt32* getChosenFreqs() const { return m_chosenWeights; }
+	const UInt32* getChosenFreqs() const { return m_chosenWeights; }
 };
 
 
 class RGBColorMatcher : public ColorMatcher {
-   UInt8*   m_pMatchAlreadyFound;
-   UInt8*   m_pMatchArray;
+	UInt8*   m_pMatchAlreadyFound;
+	UInt8*   m_pMatchArray;
 
-   UInt32   m_zeroColor;
-   bool     m_zeroing;
+	UInt32   m_zeroColor;
+	bool     m_zeroing;
 
   public:
-   RGBColorMatcher();
-   ~RGBColorMatcher();
+	RGBColorMatcher();
+	~RGBColorMatcher();
 
-   void setZeroColor(const PALETTEENTRY& in_rZeroColor);
+	void setZeroColor(const PALETTEENTRY& in_rZeroColor);
 
-   UInt8 matchColor(const PALETTEENTRY& in_rMatch);
+	UInt8 matchColor(const PALETTEENTRY& in_rMatch);
 };
 
 //-------------------------------------- Same as RGB, but uses palettes BitVector...
 //
 class RGBBVColorMatcher : public ColorMatcher {
-   UInt8*   m_pMatchAlreadyFound;
-   UInt8*   m_pMatchArray;
+	UInt8*   m_pMatchAlreadyFound;
+	UInt8*   m_pMatchArray;
 
   public:
-   RGBBVColorMatcher();
-   ~RGBBVColorMatcher();
+	RGBBVColorMatcher();
+	~RGBBVColorMatcher();
 
-   UInt8 matchColor(const PALETTEENTRY& in_rMatch);
+	UInt8 matchColor(const PALETTEENTRY& in_rMatch);
 };
 
 class AlphaColorMatcher : public ColorMatcher {
   public:
-    AlphaColorMatcher();
-   ~AlphaColorMatcher();
+	 AlphaColorMatcher();
+	~AlphaColorMatcher();
 
-   UInt8 matchColor(const PALETTEENTRY& in_rMatch);
+	UInt8 matchColor(const PALETTEENTRY& in_rMatch);
 };
 
 #ifdef __BORLANDC__

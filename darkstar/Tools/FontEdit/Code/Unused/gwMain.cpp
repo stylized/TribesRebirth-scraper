@@ -1,6 +1,6 @@
 //--------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -54,10 +54,10 @@ bool GWMain::processMessage()
 	while(1)
 	{
 #if PEEK_AT_MESSAGES
-	    if (PeekMessage(&currentMsg, NULL, 0, 0, PM_NOREMOVE)) {
+		 if (PeekMessage(&currentMsg, NULL, 0, 0, PM_NOREMOVE)) {
 #endif
 			// Get pending message
-	    	if (!GetMessage(&currentMsg, NULL, 0, 0)) {
+		 	if (!GetMessage(&currentMsg, NULL, 0, 0)) {
 				exitCode = currentMsg.wParam;
 				return false;
 			}
@@ -68,12 +68,12 @@ bool GWMain::processMessage()
 				if (IsDialogMessage(currentMsg.hwnd,&currentMsg))
 					return true;
 			// Normal translate/dispatch
-	        TranslateMessage(&currentMsg);
-	        DispatchMessage(&currentMsg);
+			  TranslateMessage(&currentMsg);
+			  DispatchMessage(&currentMsg);
 			return true;
 
 #if PEEK_AT_MESSAGES
-	    }
+		 }
 		else
 			onIdle();
 #endif

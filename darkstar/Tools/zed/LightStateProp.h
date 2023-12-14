@@ -14,12 +14,12 @@ class CLightStateProp;
 
 class CMyColorButton : public CButton
 {
-   public: 
-      void DrawItem( LPDRAWITEMSTRUCT lpDrawItemStruct );
-      void SetDialog( class CLightStateProp * pDialog );
-      
-   private:
-      class CLightStateProp * m_dialog;
+	public:
+		void DrawItem( LPDRAWITEMSTRUCT lpDrawItemStruct );
+		void SetDialog( class CLightStateProp * pDialog );
+
+	private:
+		class CLightStateProp * m_dialog;
 };
 
 class CLightStateProp : public CPropertyPage
@@ -34,12 +34,12 @@ public:
 // Dialog Data
 	//{{AFX_DATA(CLightStateProp)
 	enum { IDD = IDD_LIGHTSTATEPROP };
-   CMyColorButton m_colorButton;
+	CMyColorButton m_colorButton;
 	float	m_duration;
 	CString	m_colorString;
 	//}}AFX_DATA
 
-   ColorF m_color;
+	ColorF m_color;
 
 // Overrides
 	// ClassWizard generate virtual function overrides

@@ -11,7 +11,7 @@ class SimSkyPlanet;
 
 class SkyPlugin: public SimConsolePlugin
 {
-   SimSkyPlanet *lastSkyPlanet;
+	SimSkyPlanet *lastSkyPlanet;
 
 public:
 	void init();

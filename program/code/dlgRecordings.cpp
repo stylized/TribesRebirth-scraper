@@ -14,20 +14,20 @@ class RecordingsDelegate : public Delegate
 {
 
 private:
-   typedef Delegate Parent;
-   Control *curGui;
-   
-   SimTime demoTime;
-   
+	typedef Delegate Parent;
+	Control *curGui;
+
+	SimTime demoTime;
+
 public:
-   void onNewContentControl(Control *oldGui, Control *newGui);
-   DECLARE_PERSISTENT(RecordingsDelegate);
-   RecordingsDelegate() { curGui = NULL; }
+	void onNewContentControl(Control *oldGui, Control *newGui);
+	DECLARE_PERSISTENT(RecordingsDelegate);
+	RecordingsDelegate() { curGui = NULL; }
 };
 
 void RecordingsDelegate::onNewContentControl(Control *, Control *newGui)
 {
-   curGui = newGui;
+	curGui = newGui;
 }
 
 IMPLEMENT_PERSISTENT(RecordingsDelegate);

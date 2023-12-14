@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -30,13 +30,13 @@ struct ITRMetricsInfo
 		int planes;
 		int polys;
 		int outsideBits;
-      int currentLeaf;
+		int currentLeaf;
 		int textureCache;
 		int pixels;
-      int numInteriorLinks;
+		int numInteriorLinks;
 
-      int surfTransformCacheHits;
-      int surfTransformCacheMisses;
+		int surfTransformCacheHits;
+		int surfTransformCacheMisses;
 		//
 		void incLeafs() { leafs++; }
 		void incSurfaces() { surfaces++; }
@@ -63,9 +63,9 @@ struct ITRMetricsInfo
 		void incPolys() { polys++; }
 		void reset();
 	} collision;
-   
-   int numRenderedInteriors;
-   void reset();
+
+	int numRenderedInteriors;
+	void reset();
 };
 
 extern ITRMetricsInfo ITRMetrics;

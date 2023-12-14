@@ -37,7 +37,7 @@ private:
 	float radius,radius2x;
 	Point3F vec[3];
 
-   BitVector *foundSurfaces;
+	BitVector *foundSurfaces;
 	PlaneStack planeStack;
 	Vector<Point3F> pointStack;
 
@@ -58,7 +58,7 @@ private:
 	void collideSphere(int node);
 	void collideLeaf(int node);
 	bool collideLine(int node,int plane,const Point3F& start,const Point3F& end);
-   void collideTube(int node,int plane,float start,float end);
+	void collideTube(int node,int plane,float start,float end);
 	bool collide(const ITRGeometry::Surface& surface, int surfaceIndex);
 	bool collide(const ITRGeometry::Surface& surface,const Point3F& normal,
 		const SphereF& sphere);
@@ -101,7 +101,7 @@ public:
 	bool collide(const Point3F& start,const Point3F& end);
 	bool collide(const Point3F& center,float radius);
 	bool collide(const Box3F& box);
-   bool collide(const float rad, const Point3F& start,const Point3F& end);
+	bool collide(const float rad, const Point3F& start,const Point3F& end);
 };
 
 

@@ -1,7 +1,7 @@
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 
 #include <sim.h>
@@ -22,9 +22,9 @@
 
 #define RADIUS			0.5f
 #define FOCALLENGTH	0.1f
-	
 
-//--------------------------------------------------------------------------- 
+
+//---------------------------------------------------------------------------
 
 IMPLEMENT_PERSISTENT(SimMoveObject);
 
@@ -50,7 +50,7 @@ SimMoveObject::~SimMoveObject()
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 void SimMoveObject::update(SimTime dt)
 {
@@ -77,7 +77,7 @@ void SimMoveObject::update(SimTime dt)
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 const Point3F &SimMoveObject::getPos (void)
 {
@@ -97,40 +97,40 @@ void SimMoveObject::setPos(Point3F pos)
 void SimMoveObject::setActionMap(const char* file)
 {
 	ResourceManager *rm = SimResource::get(manager);
-   actionMap = rm->load(file);
+	actionMap = rm->load(file);
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 bool SimMoveObject::processArguments(int argc, const char **argv)
 {
-   if (argc >= 1)
-   	setActionMap(argv[0]);
+	if (argc >= 1)
+		setActionMap(argv[0]);
 
-   if (argc >= 2) {
-      float f[3];
-   	memset(f,0,sizeof(f));
-      for (int i = 0; i < argc-1  &&  i < 3; i++)
-         sscanf(argv[i+1], "%f", &f[i]);
-   	setPos(Point3F(f[0], f[1], f[2]));
-   }
-   return true;
+	if (argc >= 2) {
+		float f[3];
+		memset(f,0,sizeof(f));
+		for (int i = 0; i < argc-1  &&  i < 3; i++)
+			sscanf(argv[i+1], "%f", &f[i]);
+		setPos(Point3F(f[0], f[1], f[2]));
+	}
+	return true;
 }
 
 bool SimMoveObject::onAdd()
 {
-   if (Parent::onAdd() == false) 
-      return false;
+	if (Parent::onAdd() == false)
+		return false;
 
 	lastUpdate = manager->getCurrentTime();
 	addToSet(SimCameraSetId);
 	addToSet(SimFrameEndNotifySetId);
-   
+
 	SimContainer* root = findObject(manager,SimRootContainerId,root);
 	root->addObject(this);
-   
-   return true;
+
+	return true;
 }
 
 bool SimMoveObject::processEvent(const SimEvent* event)
@@ -155,13 +155,13 @@ bool SimMoveObject::processEvent(const SimEvent* event)
 				SimActionHandler::find (manager)->pop(this,actionMap);
 			return true;
 		case SimObjectTransformEventType: {
-			const SimObjectTransformEvent* ev = 
+			const SimObjectTransformEvent* ev =
 				static_cast<const SimObjectTransformEvent*>(event);
 			setPos(ev->tmat.p);
-         return true;
+			return true;
 		}
 		case SimActionEventType: {
-			const SimActionEvent* ep = 
+			const SimActionEvent* ep =
 				static_cast<const SimActionEvent*>(event);
 			switch(ep->action) {
 				case IDACTION_SETSPEED:
@@ -208,7 +208,7 @@ bool SimMoveObject::processEvent(const SimEvent* event)
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 bool SimMoveObject::processQuery(SimQuery* query)
 {
@@ -219,21 +219,21 @@ bool SimMoveObject::processQuery(SimQuery* query)
 			qp->cameraInfo.fov = 90 * M_PI / 360.0f;
 			qp->cameraInfo.nearPlane = 0.1f;
 			qp->cameraInfo.farPlane = getFarPlane();
-         qp->cameraInfo.tmat = getTransform();
-	      return true;
+			qp->cameraInfo.tmat = getTransform();
+			return true;
 		}
 		case SimCollisionImageQueryType: {
 			SimCollisionImageQuery* qp = static_cast<SimCollisionImageQuery*>(query);
-         qp->count = 1;
+			qp->count = 1;
 			qp->image[0] = &collisionImage;
 			collisionImage.transform = getTransform();
-	      return true;
+			return true;
 		}
-      case SimObjectTransformQueryType: {
+		case SimObjectTransformQueryType: {
 			SimObjectTransformQuery *q = static_cast<SimObjectTransformQuery *>(query);
 			q->tmat = getTransform();
-	      return true;
-      }
+			return true;
+		}
 		default:
 			return Parent::processQuery(query);
 	}
@@ -246,21 +246,21 @@ bool SimMoveObject::processQuery(SimQuery* query)
 
 float SimMoveObject::getFarPlane()
 {
-   if (manager == NULL)
-      return DEFAULT_FAR_PLANE;
+	if (manager == NULL)
+		return DEFAULT_FAR_PLANE;
 
-   Sky* pSky = (Sky*)manager->findObject(TribesSkyId);
-   if (pSky != NULL) {
-      // Use the sky distance, plus a tad.   
-      return pSky->getDistance() * 1.1f;      
-   }
+	Sky* pSky = (Sky*)manager->findObject(TribesSkyId);
+	if (pSky != NULL) {
+		// Use the sky distance, plus a tad.
+		return pSky->getDistance() * 1.1f;
+	}
 
-   SimTerrain* pTerrain = (SimTerrain*)manager->findObject(SimTerrainId);
-   if (pTerrain != NULL) {
-      // Use the terrain visible distance, plus a tad
-      return pTerrain->getVisibleDistance() * 1.1f;      
-   }
+	SimTerrain* pTerrain = (SimTerrain*)manager->findObject(SimTerrainId);
+	if (pTerrain != NULL) {
+		// Use the terrain visible distance, plus a tad
+		return pTerrain->getVisibleDistance() * 1.1f;
+	}
 
-   // else, well, crap.
-   return DEFAULT_FAR_PLANE;
+	// else, well, crap.
+	return DEFAULT_FAR_PLANE;
 }

@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
 // Description: Console plugin to test dynamic lights...
-//    
+//
 // $Workfile: $
 // $Revision: $
 // $Author:   $
@@ -25,9 +25,9 @@
 class TestDLightPlugin : public SimConsolePlugin
 {
 	enum CallbackID {
-      NewLinearLight,
-      LinearLightFromObject
-   };
+		NewLinearLight,
+		LinearLightFromObject
+	};
 
 public:
 	void COREAPI init();

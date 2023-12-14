@@ -97,7 +97,7 @@ protected:
 	//}}AFX_MSG
 	DECLARE_MESSAGE_MAP()
 
-    CTHREDDoc*  pDoc;
+	 CTHREDDoc*  pDoc;
 };
 /////////////////////////////////////////////////////////////////////////////
 

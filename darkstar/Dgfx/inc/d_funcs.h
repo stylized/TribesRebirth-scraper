@@ -1,11 +1,11 @@
 //================================================================
-//   
+//
 // $Workfile:   d_funcs.h  $
 // $Version$
 // $Revision:   1.0  $
-//   
+//
 // DESCRIPTION:
-//   
+//
 // (c) Copyright 1995, Dynamix Inc.   All rights reserved.
 //================================================================
 
@@ -70,21 +70,21 @@ struct FunctionTable
 	void (*fnDrawRect2d) (GFXSurface *io_pSurface, const RectI *in_rect, DWORD in_color );
 	void (*fnDrawRect_f) (GFXSurface *io_pSurface, const RectI *in_rect, float in_w, DWORD in_color );
 
-	void (*fnDrawBitmap2d_f)(GFXSurface *io_pSurface, const GFXBitmap *in_pBM, 
-	               const Point2I *in_at, GFXFlipFlag in_flip);
-	void (*fnDrawBitmap2d_rf)(GFXSurface *io_pSurface, const GFXBitmap *in_pBM, 
-	               const RectI *in_subRegion, const Point2I *in_at, GFXFlipFlag in_flip);
-	void (*fnDrawBitmap2d_sf)(GFXSurface *io_pSurface, const GFXBitmap *in_pBM, 
-	               const Point2I *in_at, const Point2I *in_stretch, GFXFlipFlag in_flip);
-	void (*fnDrawBitmap2d_af)(GFXSurface *io_pSurface, const GFXBitmap *in_pBM, const Point2I *in_at, 
-	               const Point2I *in_stretch, Int32 rotate);
+	void (*fnDrawBitmap2d_f)(GFXSurface *io_pSurface, const GFXBitmap *in_pBM,
+						const Point2I *in_at, GFXFlipFlag in_flip);
+	void (*fnDrawBitmap2d_rf)(GFXSurface *io_pSurface, const GFXBitmap *in_pBM,
+						const RectI *in_subRegion, const Point2I *in_at, GFXFlipFlag in_flip);
+	void (*fnDrawBitmap2d_sf)(GFXSurface *io_pSurface, const GFXBitmap *in_pBM,
+						const Point2I *in_at, const Point2I *in_stretch, GFXFlipFlag in_flip);
+	void (*fnDrawBitmap2d_af)(GFXSurface *io_pSurface, const GFXBitmap *in_pBM, const Point2I *in_at,
+						const Point2I *in_stretch, Int32 rotate);
 
 	Int32 (*fnDrawText_p)(GFXSurface *io_pSurface, GFXFont *in_font, const Point2I *in_atPt, const void *in_string );
 	Int32 (*fnDrawText_r)(GFXSurface *io_pSurface, GFXFont *in_font, const RectI *in_atRect, const void *in_string );
 
 	void (*fnDraw3DBegin)(GFXSurface *io_pSurface);
 	void (*fnDraw3DEnd)(GFXSurface *io_pSurface);
-	
+
 	// New function interface:
 
 	void (*fnAddVertexV)(GFXSurface *io_pSurface, const Point3F *, DWORD);
@@ -112,8 +112,8 @@ struct FunctionTable
 	void (*fnRegisterTexture)(GFXSurface *, GFXTextureHandle,
 		int sizeX, int sizeY, int offsetX, int offsetY, int lightScale,
 		GFXLightMap *map, const GFXBitmap *tex, int mipLevel);
-   void (*fnRegisterTextureCB)(GFXSurface *, GFXTextureHandle,
-                                       GFXCacheCallback cb, int csizeX, 
+	void (*fnRegisterTextureCB)(GFXSurface *, GFXTextureHandle,
+													GFXCacheCallback cb, int csizeX,
 		int csizeY, int lightScale, GFXLightMap *map);
 	Bool (*fnSetTextureHandle)(GFXSurface *, GFXTextureHandle);
 	GFXLightMap * (*fnAllocateLightMap)(GFXSurface *, int pixelSize);
@@ -127,14 +127,14 @@ struct FunctionTable
 	void (*fnSetZTest)(GFXSurface *, int enable);
 	void (*fnClearZBuffer)(GFXSurface *);
 	void (*fnSetTextureWrap)(GFXSurface *, Bool wrapEnable);
-   
-   void (*fnFlushTexture)(GFXSurface*, const GFXBitmap* in_pTexture, const bool in_reload);
+
+	void (*fnFlushTexture)(GFXSurface*, const GFXBitmap* in_pTexture, const bool in_reload);
 	void (*fnSetZMode)(GFXSurface *, bool wBuffer);
 
-   void (*fnSetClipPlanes)(GFXSurface*, const float, const float);
+	void (*fnSetClipPlanes)(GFXSurface*, const float, const float);
 
-   GFXHazeSource (*fnGetHazeSource)(GFXSurface*);
-   float         (*fnGetConstantHaze)(GFXSurface*);
+	GFXHazeSource (*fnGetHazeSource)(GFXSurface*);
+	float         (*fnGetConstantHaze)(GFXSurface*);
 };
 
 struct GFXPolyRenderState

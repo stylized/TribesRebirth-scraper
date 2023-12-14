@@ -1,7 +1,7 @@
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 //#pragma warn -inl
 //#pragma warn -aus
@@ -12,7 +12,7 @@
 #include "simAction.h"
 #include "simGame.h"
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 SimPingObject::SimPingObject()
 {
@@ -32,7 +32,7 @@ SimPingObject::Stats::Stats(SimObjectId id)
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 void SimPingObject::displayStats()
 {
@@ -43,10 +43,10 @@ void SimPingObject::displayStats()
 			console->printf("Ping: Mgr: %d  Sd %f  Td: %f",
 				stats.managerId,stats.simDelta,stats.tickDelta);
 	}
-}	
+}
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 SimPingObject::Stats* SimPingObject::getManagerStats(SimObjectId managerId)
 {
@@ -62,7 +62,7 @@ SimPingObject::Stats* SimPingObject::getManagerStats(SimObjectId managerId)
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 SimPingObject::Stats* SimPingObject::updateStats(const SimPingEvent* ev)
 {
@@ -79,7 +79,7 @@ SimPingObject::Stats* SimPingObject::updateStats(const SimPingEvent* ev)
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 void SimPingObject::ping(SimObjectId managerId)
 {
@@ -98,7 +98,7 @@ void SimPingObject::ping(SimObjectId managerId)
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 bool SimPingObject::processEvent(const SimEvent* event)
 {
@@ -123,7 +123,7 @@ bool SimPingObject::processEvent(const SimEvent* event)
 		}
 
 		case SimActionEventType: {
-			const SimActionEvent* ep = 
+			const SimActionEvent* ep =
 				static_cast<const SimActionEvent*>(event);
 			switch(ep->action) {
 				case Fire:
@@ -148,7 +148,7 @@ bool SimPingObject::processEvent(const SimEvent* event)
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 bool SimPingObject::processQuery(SimQuery* /*query*/)
 {
@@ -157,19 +157,19 @@ bool SimPingObject::processQuery(SimQuery* /*query*/)
 
 
 
-//--------------------------------------------------------------------------- 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
+//---------------------------------------------------------------------------
 
 IMPLEMENT_PERSISTENT_TAG( SimPingEvent, SimPingEventType );
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
-Persistent::Base::Error 
+Persistent::Base::Error
 SimPingEvent::read( StreamIO &sio,int a, int b )
 {
-   SimEvent::read(sio,a,b);
-   sio.read(sizeof(Data),&src);
-   sio.read(sizeof(Data),&dst);
+	SimEvent::read(sio,a,b);
+	sio.read(sizeof(Data),&src);
+	sio.read(sizeof(Data),&dst);
 
 	return (sio.getStatus() == STRM_OK)? Ok: ReadError;
 }
@@ -177,12 +177,12 @@ SimPingEvent::read( StreamIO &sio,int a, int b )
 
 //------------------------------------------------------------------------------
 
-Persistent::Base::Error 
+Persistent::Base::Error
 SimPingEvent::write( StreamIO &sio,int a, int b )
 {
-   SimEvent::write( sio, a, b );
-   sio.write(sizeof(Data),&src);
-   sio.write(sizeof(Data),&dst);
+	SimEvent::write( sio, a, b );
+	sio.write(sizeof(Data),&src);
+	sio.write(sizeof(Data),&dst);
 
 	return (sio.getStatus() == STRM_OK)? Ok: WriteError;
 }

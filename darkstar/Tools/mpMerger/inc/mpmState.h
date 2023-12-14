@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -22,32 +22,32 @@
 #endif
 
 class MPMGlobalState {
-   static MPMGlobalState* sm_mpmGlobalState;
+	static MPMGlobalState* sm_mpmGlobalState;
 
   private:
-   int   m_verbosityLevel;
-   char* m_pResponseFileName;
+	int   m_verbosityLevel;
+	char* m_pResponseFileName;
 
   private:
-   MPMGlobalState();
-   ~MPMGlobalState();
-   
-   // only main should call these...
-  public:
-   static void initGlobalState();
-   static void shutdownGlobalState();
+	MPMGlobalState();
+	~MPMGlobalState();
 
-   void setVerbosityLevel(const int in_verbosity);
-   void setResponseFileName(const char* in_pFileName);
+	// only main should call these...
+  public:
+	static void initGlobalState();
+	static void shutdownGlobalState();
 
-   // Anyone can access this to get to the global options object...
+	void setVerbosityLevel(const int in_verbosity);
+	void setResponseFileName(const char* in_pFileName);
+
+	// Anyone can access this to get to the global options object...
   public:
-   static MPMGlobalState* getGlobalState();
-   
-   // And call these to get the current state...
+	static MPMGlobalState* getGlobalState();
+
+	// And call these to get the current state...
   public:
-   int         getVerbosityLevel() const;
-   const char* getResponseFileName() const;
+	int         getVerbosityLevel() const;
+	const char* getResponseFileName() const;
 };
 
 #ifdef __BORLANDC__

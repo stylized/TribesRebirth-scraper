@@ -17,12 +17,12 @@ class CMyDragListBox : public CDragListBox
 
 class CMyColorButton : public CButton
 {
-   public: 
-      void DrawItem( LPDRAWITEMSTRUCT lpDrawItemStruct );
-      void SetDialog( class CLightDialog * pLightDialog );
-      
-   private:
-      class CLightDialog * m_lightDialog;
+	public:
+		void DrawItem( LPDRAWITEMSTRUCT lpDrawItemStruct );
+		void SetDialog( class CLightDialog * pLightDialog );
+
+	private:
+		class CLightDialog * m_lightDialog;
 };
 
 /////////////////////////////////////////////////////////////////////////////
@@ -35,7 +35,7 @@ public:
 	CLightDialog(CWnd* pParent = NULL);   // standard constructor
 
 	CTHREDDoc *		pDoc;
-		
+
 	// our light array
 	CLightArray* 	mLightArray;
 	CLightArray		mSavedLightArray;
@@ -47,7 +47,7 @@ public:
 	void FillLightInfo( void );
 	void FillStateInfo( void );
 	bool UpdateStateInfo( void );
-   void SetSunValues( CLightState * pLightState, Point3F * pVector );
+	void SetSunValues( CLightState * pLightState, Point3F * pVector );
 
 	// info strings
 	CString m_PositionString;

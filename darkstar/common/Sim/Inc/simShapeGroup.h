@@ -2,7 +2,7 @@
 // Description: A very simple extension of a simGroup.  Simply keeps track of
 //               a SimShapeGroupRep that is added to it.  Only allows [01] of these
 //               to belong to the group at any one time.
-//    
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -28,21 +28,21 @@ class SimShapeGroupRep;
 
 class SimShapeGroup : public SimGroup
 {
-   typedef SimGroup Parent;
+	typedef SimGroup Parent;
 
-   SimShapeGroupRep* m_pGroupRep;
+	SimShapeGroupRep* m_pGroupRep;
 
   public:
-   SimShapeGroup();
+	SimShapeGroup();
 
 	SimObject* addObject(SimObject*);
 	void       removeObject(SimObject*);
-   
-   SimShapeGroupRep* returnGroupRep() const;
-   
-   // We need this object to be persistent, but it is not necessary to override
-   //  read/write...
-   DECLARE_PERSISTENT(SimShapeGroup);
+
+	SimShapeGroupRep* returnGroupRep() const;
+
+	// We need this object to be persistent, but it is not necessary to override
+	//  read/write...
+	DECLARE_PERSISTENT(SimShapeGroup);
 };
 
 #ifdef __BORLANDC__

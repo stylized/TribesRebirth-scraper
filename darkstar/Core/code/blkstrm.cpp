@@ -75,7 +75,7 @@ Bool BlockStream::setPosition(Int32 pos)
 		strm_status = STRM_ILLEGAL_CALL;
 		return false;
 	}
-   Int32 dataSize = getDataSize();
+	Int32 dataSize = getDataSize();
 	if (dataSize && (pos > dataSize) )
 	{
 		pos = dataSize;
@@ -84,9 +84,9 @@ Bool BlockStream::setPosition(Int32 pos)
 
 	// Pos is relative to the start of the block
 	pos += startPos + sizeof(Header);
-	if (pos != currentPos) 
+	if (pos != currentPos)
 	{
-		if (!stream->setPosition(pos)) 
+		if (!stream->setPosition(pos))
 		{
 			currentPos = stream->getPosition();
 			strm_status = STRM_UNKNOWN_ERROR;
@@ -117,15 +117,15 @@ Bool BlockStream::flush()
 //------------------------------------------------------------------------------
 void* BlockStream::lock()
 {
-   if (stream) return (stream->lock());   
-   return (NULL);
-}   
+	if (stream) return (stream->lock());
+	return (NULL);
+}
 
 
 //----------------------------------------------------------------------------
 Bool BlockStream::write(int size,const void* d)
 {
-   AssertFatal(stream != 0,
+	AssertFatal(stream != 0,
 		"BlockStream::write: Stream not open");
 	if (strm_status != STRM_OK)
 		return false;
@@ -133,24 +133,24 @@ Bool BlockStream::write(int size,const void* d)
 	// Make sure the stream is where it's supposed to be
 	// This could be time consuming
 	if (stream->getPosition() != currentPos)
-		if (!stream->setPosition(currentPos)) 
+		if (!stream->setPosition(currentPos))
 		{
 			strm_status = STRM_UNKNOWN_ERROR;
 			return false;
 		}
 
-   Int32 dataSize = getDataSize();
-	if (dataSize && (currentPos + size > startPos + dataSize + (int)sizeof(Header)) ) 
+	Int32 dataSize = getDataSize();
+	if (dataSize && (currentPos + size > startPos + dataSize + (int)sizeof(Header)) )
 	{
 		AssertFatal(0,"BlockStream::write: Write passed end of block");
 		strm_status = STRM_EOS;
-		if ((size = startPos + dataSize + sizeof(Header) - currentPos) <= 0) 
+		if ((size = startPos + dataSize + sizeof(Header) - currentPos) <= 0)
 		{
 			lastBytes = 0;
 			return false;
 		}
 	}
-	if (!stream->write(size,d)) 
+	if (!stream->write(size,d))
 	{
 		currentPos = stream->getPosition();
 		strm_status = STRM_UNKNOWN_ERROR;
@@ -177,8 +177,8 @@ Bool BlockStream::read(int size,void* d)
 			return false;
 		}
 
-   Int32 dataSize = getDataSize();
-	if (dataSize && currentPos + size > startPos + dataSize + (int)sizeof(Header)) 
+	Int32 dataSize = getDataSize();
+	if (dataSize && currentPos + size > startPos + dataSize + (int)sizeof(Header))
 	{
 		strm_status = STRM_EOS;
 		if ((size = startPos + dataSize + sizeof(Header) - currentPos) <= 0) {
@@ -186,7 +186,7 @@ Bool BlockStream::read(int size,void* d)
 			return false;
 		}
 	}
-	if (!stream->read(size,d)) 
+	if (!stream->read(size,d))
 	{
 		currentPos = stream->getPosition();
 		strm_status = STRM_UNKNOWN_ERROR;
@@ -245,7 +245,7 @@ Bool BlockRWStream::open(StreamIO& s,Int32 id,Int32 size, Bool dwordAlign)
 		"BlockRWStream::open: Cannot open a block with undefined size "
 		"on a stream that is not repositionable");
 	startPos = stream->getPosition();
-	if (!stream->write(sizeof(Header),&header)) 
+	if (!stream->write(sizeof(Header),&header))
 	{
 		stream = 0;
 		startPos = 0;
@@ -299,7 +299,7 @@ void BlockRWStream::close()
 	if ( !getDataSize() )
 	{
 		// No size was given
-      // if align on DWORD header.size == ALIGN_DWORD otherwise 0
+		// if align on DWORD header.size == ALIGN_DWORD otherwise 0
 		header.size = header.size | (currentPos - startPos - sizeof(Header));
 		if (!stream->setPosition(startPos) ||
 			!stream->write(sizeof(Header),&header))

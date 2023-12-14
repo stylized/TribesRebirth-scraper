@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -59,40 +59,40 @@ namespace Sfx
 //------------------------------------------------------------------------------
 struct Metrics
 {
-   DWORD nHardwareMixed;
-   DWORD nSoftwareMixed;
-   DWORD nStreaming;
-   DWORD nStarved;
-   DWORD nBuffers;
-   DWORD msTimerPeriod;
-   char  channels[256];
+	DWORD nHardwareMixed;
+	DWORD nSoftwareMixed;
+	DWORD nStreaming;
+	DWORD nStarved;
+	DWORD nBuffers;
+	DWORD msTimerPeriod;
+	char  channels[256];
 };
 
-  
+
 //------------------------------------------------------------------------------
 struct Profile
 {
-   DWORD id;                     // profile identifier
-   DWORD flags;                  // looping, streaming, etc
-   float baseVolume;             // base volume 
+	DWORD id;                     // profile identifier
+	DWORD flags;                  // looping, streaming, etc
+	float baseVolume;             // base volume
 
-   //-------------------------------------- 3D information
-   DWORD     coneInsideAngle;    // degrees 0-360
-   DWORD     coneOutsideAngle;   // degrees 0-360
-   Vector3F  coneVector;
-   float     coneOutsideVolume;  // max attenuation 1.0 to 0.0 no attenuation
-   float     minDistance;        // in YOUR world units
-   float     maxDistance;        // in YOUR world units
-};   
+	//-------------------------------------- 3D information
+	DWORD     coneInsideAngle;    // degrees 0-360
+	DWORD     coneOutsideAngle;   // degrees 0-360
+	Vector3F  coneVector;
+	float     coneOutsideVolume;  // max attenuation 1.0 to 0.0 no attenuation
+	float     minDistance;        // in YOUR world units
+	float     maxDistance;        // in YOUR world units
+};
 
 
 //------------------------------------------------------------------------------
 struct Pair
 {
-   DWORD id;                     // pair identifer used to play(id, ...)
-   DWORD profileId;              // profile of sound, how to play it.
-   float priority;               // 1.0 highest priority, 0.0 use distance as priority
-   const char  *name;
+	DWORD id;                     // pair identifer used to play(id, ...)
+	DWORD profileId;              // profile of sound, how to play it.
+	float priority;               // 1.0 highest priority, 0.0 use distance as priority
+	const char  *name;
 };
 
 
@@ -100,24 +100,24 @@ struct Pair
 class DLLAPI Base
 {
 protected:
-   static SimManager *manager;
-   
-   static DWORD soundFlags;
-   static DWORD caps;
-   static DWORD hwMemory;
-   static DWORD nHardwareMixed;
-   static DWORD nSoftwareMixed;
-   static DWORD nStreaming;
-   static DWORD nStarved;
-   static DWORD nBuffers;
-   static DWORD msTimerPeriod;
-   static TMat3F   listenerTransform;
-   static Vector3F listenerVelocity;
-   static Vector3F listenerVector;
+	static SimManager *manager;
 
-   static IDirectSound            *pDirectSound;
-   static IDirectSoundBuffer      *pPrimary;
-   static IDirectSound3DListener  *pListener;
+	static DWORD soundFlags;
+	static DWORD caps;
+	static DWORD hwMemory;
+	static DWORD nHardwareMixed;
+	static DWORD nSoftwareMixed;
+	static DWORD nStreaming;
+	static DWORD nStarved;
+	static DWORD nBuffers;
+	static DWORD msTimerPeriod;
+	static TMat3F   listenerTransform;
+	static Vector3F listenerVelocity;
+	static Vector3F listenerVector;
+
+	static IDirectSound            *pDirectSound;
+	static IDirectSoundBuffer      *pPrimary;
+	static IDirectSound3DListener  *pListener;
 };
 
 
@@ -125,89 +125,89 @@ protected:
 class DLLAPI SoundBuffer: public Base
 {
 private:
-   static DWORD nextHandle;
-   SFX_HANDLE getNextHandle();
+	static DWORD nextHandle;
+	SFX_HANDLE getNextHandle();
 
-   IDirectSoundBuffer   *pBuffer;
-   IDirectSound3DBuffer *p3DBuffer;
-   
-   SFX_HANDLE handle;
-   Profile profile;
-   float priority;
+	IDirectSoundBuffer   *pBuffer;
+	IDirectSound3DBuffer *p3DBuffer;
 
-   const char   *name;
-   DWORD  flags;
-   TMat3F transform;
-   Vector3F velocity;
-   int      time;
+	SFX_HANDLE handle;
+	Profile profile;
+	float priority;
 
-   DWORD bufferSize;
-   DWORD wavePosition;
-   char* pWavePosition;
-   DWORD writeCursor;
-   LONG  csFill;
+	const char   *name;
+	DWORD  flags;
+	TMat3F transform;
+	Vector3F velocity;
+	int      time;
 
-   WAVEFORMATEX *format;
-   char *waveData;
-   DWORD waveSize;
+	DWORD bufferSize;
+	DWORD wavePosition;
+	char* pWavePosition;
+	DWORD writeCursor;
+	LONG  csFill;
 
-   float pan;      // -1.0 to 1,0  -0.5 = 50% right channel attenuation
-   float volume;   // 0.0 to 1.0   0.0 = 0db attenuation  1.0 = 100% attenuation (silence)
-   float targetVolume;
-   INT frequency;  // 100 to 100,000Hz
+	WAVEFORMATEX *format;
+	char *waveData;
+	DWORD waveSize;
 
-   void  closeWav();
-   bool  openWav();
-   bool  restoreBuffer(SoundBuffer *copy=NULL);
-   DWORD getFillSize();
-   void  handleFill();
-   void  adjStopFlags();
-   BYTE  getSilence();
-   float estimateVolume();
-   void  commit2D();
-   void  commit3D();
-   IDirectSoundBuffer* duplicate();
+	float pan;      // -1.0 to 1,0  -0.5 = 50% right channel attenuation
+	float volume;   // 0.0 to 1.0   0.0 = 0db attenuation  1.0 = 100% attenuation (silence)
+	float targetVolume;
+	INT frequency;  // 100 to 100,000Hz
+
+	void  closeWav();
+	bool  openWav();
+	bool  restoreBuffer(SoundBuffer *copy=NULL);
+	DWORD getFillSize();
+	void  handleFill();
+	void  adjStopFlags();
+	BYTE  getSilence();
+	float estimateVolume();
+	void  commit2D();
+	void  commit3D();
+	IDirectSoundBuffer* duplicate();
 
 public:
-   SoundBuffer();
-   ~SoundBuffer();
+	SoundBuffer();
+	~SoundBuffer();
 
-   bool open(const char *name, float priority, const Profile *prof, SoundBuffer *copy = NULL);
-   void close();
-   SFX_HANDLE getHandle()           { return handle; }
-   SFX_HANDLE generateNewHandle()   { return handle = getNextHandle(); }
-   const char *getName()            { return name; }
-   DWORD getProfileID()             { return profile.id; }
-   float getPriority() const;       
+	bool open(const char *name, float priority, const Profile *prof, SoundBuffer *copy = NULL);
+	void close();
+	SFX_HANDLE getHandle()           { return handle; }
+	SFX_HANDLE generateNewHandle()   { return handle = getNextHandle(); }
+	const char *getName()            { return name; }
+	DWORD getProfileID()             { return profile.id; }
+	float getPriority() const;
 
-   void updateStreaming();
-   void setFlag(DWORD f)    { flags |= (f & SFX_USER_MASK); }
-   void clearFlag(DWORD f)  { flags &= ~(f & SFX_USER_MASK); }  
-   DWORD getFlags()         { return flags; }
+	void updateStreaming();
+	void setFlag(DWORD f)    { flags |= (f & SFX_USER_MASK); }
+	void clearFlag(DWORD f)  { flags &= ~(f & SFX_USER_MASK); }
+	DWORD getFlags()         { return flags; }
 
-   void play();
-   void stop();
-   void suspend();
-   void setPan(float p)     { pan = p; flags |= SFX_2D_BUFFER_CHANGE; } 
-   void setVolume(float v)  {
-      volume = profile.baseVolume + v;
-      if (volume > 1.0f)
-         volume = 1.0f;
-      flags |= SFX_2D_BUFFER_CHANGE;
-   }
-   void setFrequency(INT f) { frequency = f; flags |= SFX_2D_BUFFER_CHANGE; }
-   void setTransform(const TMat3F &tmat, const Vector3F &vel);
-   void commit();
+	void play();
+	void stop();
+	void suspend();
+	void setPan(float p)     { pan = p; flags |= SFX_2D_BUFFER_CHANGE; }
+	void setVolume(float v)  {
+		volume = profile.baseVolume + v;
+		if (volume > 1.0f)
+			volume = 1.0f;
+		flags |= SFX_2D_BUFFER_CHANGE;
+	}
+	void setFrequency(INT f) { frequency = f; flags |= SFX_2D_BUFFER_CHANGE; }
+	void setTransform(const TMat3F &tmat, const Vector3F &vel);
+	void commit();
 
-   // used for sound clipping
-   int   getTime() const { return (time); }
-   float getVolume()    { return (volume); }
-   bool  isPlaying()    { return (flags & SFX_PLAYING); }
-   bool  isLooping()    { return (flags & SFX_IS_LOOPING); }
-   bool  isStopped()    { return (flags & SFX_STOPPED); }
-   bool  isSuspended()  { return (flags & SFX_SUSPENDED); }
-   bool  isPurgeable()  { return (flags & SFX_PURGE); }
-};   
+	// used for sound clipping
+	int   getTime() const { return (time); }
+	float getVolume()    { return (volume); }
+	bool  isPlaying()    { return (flags & SFX_PLAYING); }
+	bool  isLooping()    { return (flags & SFX_IS_LOOPING); }
+	bool  isStopped()    { return (flags & SFX_STOPPED); }
+	bool  isSuspended()  { return (flags & SFX_SUSPENDED); }
+	bool  isPurgeable()  { return (flags & SFX_PURGE); }
+};
 
 
 
@@ -216,228 +216,228 @@ class DLLAPI Manager: public SimObject, public Base, public ThreadBase
 {
 //--------------------------------------
 private:
-   typedef SimObject Parent;
-   typedef HRESULT (WINAPI *FN_DirectSoundCreate)(const GUID * lpGUID, LPDIRECTSOUND * ppDS, IUnknown FAR *pUnkOuter );
-   FN_DirectSoundCreate fnDirectSoundCreate;
-   HMODULE hDll;
-   HWND hWnd;
-   LPIA3D pIA3d;
-   bool usingAreal;
-   
-   DWORD frequency;
-   WORD  bitsSample;
-   bool  stereo;
-   float volume;
-   int   maxBuffers;
-   bool  muted;
+	typedef SimObject Parent;
+	typedef HRESULT (WINAPI *FN_DirectSoundCreate)(const GUID * lpGUID, LPDIRECTSOUND * ppDS, IUnknown FAR *pUnkOuter );
+	FN_DirectSoundCreate fnDirectSoundCreate;
+	HMODULE hDll;
+	HWND hWnd;
+	LPIA3D pIA3d;
+	bool usingAreal;
 
-   int threadProcess();     
+	DWORD frequency;
+	WORD  bitsSample;
+	bool  stereo;
+	float volume;
+	int   maxBuffers;
+	bool  muted;
 
-   void cleanup();
-   void updateStreaming();
-   void update3D();
-   bool restore3DInterface();
-   bool restorePrimaryBuffer();
-   bool getCaps();
-   bool threadClose();
+	int threadProcess();
 
-   SoundBuffer* findBuffer(DWORD id);
-   SoundBuffer* findBuffer(SFX_HANDLE handle);
-   SoundBuffer* _alloc(StringTableEntry, float priority, Profile *prof, const TMat3F &tmat);
+	void cleanup();
+	void updateStreaming();
+	void update3D();
+	bool restore3DInterface();
+	bool restorePrimaryBuffer();
+	bool getCaps();
+	bool threadClose();
 
-   SoundBuffer *selectedBuffer;
+	SoundBuffer* findBuffer(DWORD id);
+	SoundBuffer* findBuffer(SFX_HANDLE handle);
+	SoundBuffer* _alloc(StringTableEntry, float priority, Profile *prof, const TMat3F &tmat);
 
-   //--------------------------------------
-   typedef VectorPtr<Profile*> ProfileVector;
-   ProfileVector profile;
+	SoundBuffer *selectedBuffer;
 
-   typedef Vector<Pair*> PairVector;
-   PairVector pair;
+	//--------------------------------------
+	typedef VectorPtr<Profile*> ProfileVector;
+	ProfileVector profile;
 
-   typedef VectorPtr<SoundBuffer*> BufferVector;
-   BufferVector buffer;          
-   CRITICAL_SECTION csManager;
+	typedef Vector<Pair*> PairVector;
+	PairVector pair;
 
-   void  lock();
-   void  unlock();
-   void  prioritize();
+	typedef VectorPtr<SoundBuffer*> BufferVector;
+	BufferVector buffer;
+	CRITICAL_SECTION csManager;
+
+	void  lock();
+	void  unlock();
+	void  prioritize();
 
 //--------------------------------------
 public:
-   static float sm_2dVolumeAtten;
-   static float sm_3dVolumeAtten;
+	static float sm_2dVolumeAtten;
+	static float sm_3dVolumeAtten;
 
-   enum CAPS_ENUM
-   {
-      NATIVE            = (1<<0),
-      CERTIFIED         = (1<<1),
-      USE_HARDWARE_3D   = (1<<2),
-      HAS_HARDWARE_3D   = (1<<3),
-      HAS_AUREAL_3D     = (1<<4),
-      HAS_LIVE_3D       = (1<<5),
-   };
+	enum CAPS_ENUM
+	{
+		NATIVE            = (1<<0),
+		CERTIFIED         = (1<<1),
+		USE_HARDWARE_3D   = (1<<2),
+		HAS_HARDWARE_3D   = (1<<3),
+		HAS_AUREAL_3D     = (1<<4),
+		HAS_LIVE_3D       = (1<<5),
+	};
 
-   //--------------------------------------
-   Manager();   
-   ~Manager();
-   
-   // use extreme care accessing DSound from under SFX.
-   IDirectSound* getDSound() { return (pDirectSound); }
+	//--------------------------------------
+	Manager();
+	~Manager();
 
-   //--------------------------------------
-   void addProfile(Profile *p);
-   void addPair(Pair *p);
-   void removeProfile(DWORD id);
-   void removePair(DWORD id);
-   Profile* findProfile(DWORD id);
-   Pair*    findPair(DWORD id);
-   Pair*    findPair(const char *name);
+	// use extreme care accessing DSound from under SFX.
+	IDirectSound* getDSound() { return (pDirectSound); }
 
-   int  getMaxBuffers();
-   void setMaxBuffers(int n);
-   void mute(bool tf);
-   bool query(int query);
+	//--------------------------------------
+	void addProfile(Profile *p);
+	void addPair(Pair *p);
+	void removeProfile(DWORD id);
+	void removePair(DWORD id);
+	Profile* findProfile(DWORD id);
+	Pair*    findPair(DWORD id);
+	Pair*    findPair(const char *name);
+
+	int  getMaxBuffers();
+	void setMaxBuffers(int n);
+	void mute(bool tf);
+	bool query(int query);
 
 
-   //-------------------------------------- Buffer Manipulation
-   SFX_HANDLE selectHandle(SFX_HANDLE handle);
-   SFX_HANDLE playAt(DWORD id, const TMat3F &tmat, const Vector3F &vel);
-   SFX_HANDLE playAt(StringTableEntry name, float priority, Profile *prof, const TMat3F &tmat, const Vector3F &vel);
-   SFX_HANDLE playRelative(StringTableEntry name, float priority, Profile *prof, Point3F &vec);
+	//-------------------------------------- Buffer Manipulation
+	SFX_HANDLE selectHandle(SFX_HANDLE handle);
+	SFX_HANDLE playAt(DWORD id, const TMat3F &tmat, const Vector3F &vel);
+	SFX_HANDLE playAt(StringTableEntry name, float priority, Profile *prof, const TMat3F &tmat, const Vector3F &vel);
+	SFX_HANDLE playRelative(StringTableEntry name, float priority, Profile *prof, Point3F &vec);
 
-   SFX_HANDLE play(DWORD id);
-   SFX_HANDLE play(const char *name);
-   SFX_HANDLE play(StringTableEntry name, float priority, Profile *prof);
-   SFX_HANDLE play();
-   void stop();
-   void release();
-   void setTransform(const TMat3F &tmat, const Vector3F &vel);
-   void setVolume(float v);
-   void setPan(float p);
-   bool isLooping (void);
+	SFX_HANDLE play(DWORD id);
+	SFX_HANDLE play(const char *name);
+	SFX_HANDLE play(StringTableEntry name, float priority, Profile *prof);
+	SFX_HANDLE play();
+	void stop();
+	void release();
+	void setTransform(const TMat3F &tmat, const Vector3F &vel);
+	void setVolume(float v);
+	void setPan(float p);
+	bool isLooping (void);
 
-   void  setFlag(DWORD f);
-   void  clearFlag(DWORD f);
-   DWORD getFlags();
-   
-   bool isDone();
+	void  setFlag(DWORD f);
+	void  clearFlag(DWORD f);
+	DWORD getFlags();
 
-   //-------------------------------------- System Manipulation
-   void stopAll();
-   void setListenerTransform(const TMat3F &tmat, const Vector3F &vel);
-   void setMasterVolume(float v);
+	bool isDone();
 
-   //-------------------------------------- System Setup
-   bool setFormat(DWORD frequency, WORD bitdepth, bool stereo);
-   bool getFormat(DWORD &frequency, WORD &bitdepth, bool &stereo);
+	//-------------------------------------- System Manipulation
+	void stopAll();
+	void setListenerTransform(const TMat3F &tmat, const Vector3F &vel);
+	void setMasterVolume(float v);
 
-   bool open();
-   bool close();
+	//-------------------------------------- System Setup
+	bool setFormat(DWORD frequency, WORD bitdepth, bool stereo);
+	bool getFormat(DWORD &frequency, WORD &bitdepth, bool &stereo);
 
-   bool isCertified();
-   bool isNative();
-   void getMetrics( Metrics &m);
+	bool open();
+	bool close();
 
-   //--------------------------------------
-   bool processEvent(const SimEvent *event);
-   bool onAdd();
-   void onRemove();
+	bool isCertified();
+	bool isNative();
+	void getMetrics( Metrics &m);
 
-   static Manager* find(SimManager *manager);
-   static SFX_HANDLE Play(SimManager *manager, DWORD id);
-   static SFX_HANDLE Play(SimManager *manager, char *wavFileName);
-   static SFX_HANDLE PlayAt(SimManager *manager, DWORD id, const TMat3F &tmat, const Vector3F &vel);
-   static void Stop(SimManager *manager, SFX_HANDLE handle );
-};   
+	//--------------------------------------
+	bool processEvent(const SimEvent *event);
+	bool onAdd();
+	void onRemove();
+
+	static Manager* find(SimManager *manager);
+	static SFX_HANDLE Play(SimManager *manager, DWORD id);
+	static SFX_HANDLE Play(SimManager *manager, char *wavFileName);
+	static SFX_HANDLE PlayAt(SimManager *manager, DWORD id, const TMat3F &tmat, const Vector3F &vel);
+	static void Stop(SimManager *manager, SFX_HANDLE handle );
+};
 
 
 //------------------------------------------------------------------------------
 inline int Manager::getMaxBuffers()
 {
-   return (maxBuffers);   
-}   
+	return (maxBuffers);
+}
 
 inline bool Manager::isCertified()
 {
-   return ( caps & CERTIFIED );
+	return ( caps & CERTIFIED );
 }
 
 inline bool Manager::isNative()
 {
-   return ( caps & NATIVE );
+	return ( caps & NATIVE );
 }
 
 inline Manager* Manager::find(SimManager *manager)
 {
-   return static_cast<Manager*>(manager->findObject(SimSoundFXObjectId));
+	return static_cast<Manager*>(manager->findObject(SimSoundFXObjectId));
 }
 
 inline SFX_HANDLE Manager::Play(SimManager *manager, DWORD id)
 {
-   Manager *sfx = static_cast<Manager*>(manager->findObject(SimSoundFXObjectId));
-   if (sfx)
-      return sfx->play(id);   
-   else
-      return (SFX_INVALID_HANDLE);
-} 
-  
+	Manager *sfx = static_cast<Manager*>(manager->findObject(SimSoundFXObjectId));
+	if (sfx)
+		return sfx->play(id);
+	else
+		return (SFX_INVALID_HANDLE);
+}
+
 inline SFX_HANDLE Manager::Play(SimManager *manager, char *wavFileName)
 {
-   Manager *sfx = static_cast<Manager*>(manager->findObject(SimSoundFXObjectId));
-   if (sfx)
-      return sfx->play(wavFileName);   
-   else
-      return (SFX_INVALID_HANDLE);
-}   
+	Manager *sfx = static_cast<Manager*>(manager->findObject(SimSoundFXObjectId));
+	if (sfx)
+		return sfx->play(wavFileName);
+	else
+		return (SFX_INVALID_HANDLE);
+}
 
 inline SFX_HANDLE Manager::PlayAt(SimManager *manager, DWORD id, const TMat3F &tmat, const Vector3F &vel)
 {
-   Manager *sfx = static_cast<Manager*>(manager->findObject(SimSoundFXObjectId));
-   if (sfx)
-      return sfx->playAt(id, tmat, vel);
-   else
-      return (SFX_INVALID_HANDLE);
-}   
+	Manager *sfx = static_cast<Manager*>(manager->findObject(SimSoundFXObjectId));
+	if (sfx)
+		return sfx->playAt(id, tmat, vel);
+	else
+		return (SFX_INVALID_HANDLE);
+}
 
 inline void Manager::Stop(SimManager *manager, SFX_HANDLE handle )
 {
-   Manager *sfx = static_cast<Manager*>(manager->findObject(SimSoundFXObjectId));
-   if (sfx)
-   {
-      sfx->selectHandle(handle);
-      sfx->stop();
-   }
-}   
+	Manager *sfx = static_cast<Manager*>(manager->findObject(SimSoundFXObjectId));
+	if (sfx)
+	{
+		sfx->selectHandle(handle);
+		sfx->stop();
+	}
+}
 
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 struct SoundEvent: public SimEvent
 {
-   enum MessageType
-   {
-      Play=0,     // does not use pt
-      Stop,       // does not use pt
-      PlayAt,     // must supply a pt
-   }msg;
-   char name[256];
-   DWORD profileId;
-   Point3F pt;
-   
-   DECLARE_PERSISTENT( Sfx::SoundEvent );
-   void pack(SimManager *manager, Net::PacketStream *ps, BitStream *bstream);
-   void unpack(SimManager *manager, Net::PacketStream *ps, BitStream *bstream);
+	enum MessageType
+	{
+		Play=0,     // does not use pt
+		Stop,       // does not use pt
+		PlayAt,     // must supply a pt
+	}msg;
+	char name[256];
+	DWORD profileId;
+	Point3F pt;
 
-   SoundEvent() { type = SimSoundFXEventType; } 
-   SoundEvent(MessageType _msg, const char *_name, DWORD _profile) 
-   { 
-      type = SimSoundFXEventType;       
-      msg  = _msg;
-      profileId = _profile;
-      strcpy(name, _name);
-      strlwr(name);           
-   }
+	DECLARE_PERSISTENT( Sfx::SoundEvent );
+	void pack(SimManager *manager, Net::PacketStream *ps, BitStream *bstream);
+	void unpack(SimManager *manager, Net::PacketStream *ps, BitStream *bstream);
+
+	SoundEvent() { type = SimSoundFXEventType; }
+	SoundEvent(MessageType _msg, const char *_name, DWORD _profile)
+	{
+		type = SimSoundFXEventType;
+		msg  = _msg;
+		profileId = _profile;
+		strcpy(name, _name);
+		strlwr(name);
+	}
 };
 
 }; // namespace Sfx

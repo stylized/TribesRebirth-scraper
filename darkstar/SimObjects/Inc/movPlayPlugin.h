@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -16,14 +16,14 @@
 class MovPlayPlugin : public SimConsolePlugin
 {
 	enum CallbackID {
-      NewMovPlay,
-      OpenMovie,
-      CloseMovie,
-      PlayMovie,
-      PlayMovieToComp,
-      StopMovie,
-      PauseMovie,
-   };
+		NewMovPlay,
+		OpenMovie,
+		CloseMovie,
+		PlayMovie,
+		PlayMovieToComp,
+		StopMovie,
+		PauseMovie,
+	};
 
 public:
 	void init();

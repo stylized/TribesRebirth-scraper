@@ -20,7 +20,7 @@ public:
 	CCreateSpheroidDialog(CWnd* pParent = NULL);   // standard constructor
 	~CCreateSpheroidDialog();
 
-    int m_HalfSphere;
+	 int m_HalfSphere;
 
 // Dialog Data
 	//{{AFX_DATA(CCreateSpheroidDialog)

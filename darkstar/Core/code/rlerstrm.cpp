@@ -1,11 +1,11 @@
 //================================================================
-//   
+//
 // $Workfile:   rlerstrm.cpp  $
 // $Version$
 // $Revision:   1.2  $
-//   
+//
 // DESCRIPTION:
-//   
+//
 // (c) Copyright Dynamix Inc.   All rights reserved.
 //================================================================
 
@@ -17,8 +17,8 @@
 
 RLERStream::RLERStream()
 {
-   initialize();
-   strm_status = STRM_FLTR_DETACHED;
+	initialize();
+	strm_status = STRM_FLTR_DETACHED;
 }
 
 
@@ -26,8 +26,8 @@ RLERStream::RLERStream()
 
 RLERStream::RLERStream(StreamIO& stream)
 {
-   initialize();
-   attach(stream);
+	initialize();
+	attach(stream);
 }
 
 
@@ -35,8 +35,8 @@ RLERStream::RLERStream(StreamIO& stream)
 
 void RLERStream::initialize()
 {
-   ts = NULL;
-   goalByte = byteCount = buffLen = 0;
+	ts = NULL;
+	goalByte = byteCount = buffLen = 0;
 	curPos  = 0;
 }
 
@@ -45,11 +45,11 @@ void RLERStream::initialize()
 
 void RLERStream::attach(StreamIO &s)
 {
-   detach();
-   ts = &s;
-   goalByte = byteCount = buffLen = 0;
+	detach();
+	ts = &s;
+	goalByte = byteCount = buffLen = 0;
 	curPos  = 0;
-   strm_status = s.getStatus();
+	strm_status = s.getStatus();
 }
 
 
@@ -57,16 +57,16 @@ void RLERStream::attach(StreamIO &s)
 
 void RLERStream::detach()
 {
-   if (!ts) return;
-   flush();
-   ts = NULL;
-   strm_status = STRM_FLTR_DETACHED;
+	if (!ts) return;
+	flush();
+	ts = NULL;
+	strm_status = STRM_FLTR_DETACHED;
 }
 
 
 void RLERStream::close()
 {
-   detach();
+	detach();
 }
 
 //----------------------------------------------------------------------------
@@ -92,9 +92,9 @@ Int32 RLERStream::getCapabilities(StreamCap cap) const
 Int32 RLERStream::getPosition() const
 {
 	if (strm_status != STRM_FLTR_DETACHED)
-      return curPos;
-   else
-      return 0;
+		return curPos;
+	else
+		return 0;
 }
 
 
@@ -106,8 +106,8 @@ Bool RLERStream::setPosition(Int32 pos)
 {
 	Int8	buff[StackBufferSize];
 
-   if (strm_status != STRM_OK)
-      return 0;
+	if (strm_status != STRM_OK)
+		return 0;
 
 	if (pos < curPos)
 	{
@@ -146,7 +146,7 @@ Bool RLERStream::flush()
 Bool RLERStream::write(int, const void*)
 {
 	AssertFatal(0,"RLERStream::write: Cannot write to RLERStream.");
-   strm_status = STRM_ILLEGAL_CALL;
+	strm_status = STRM_ILLEGAL_CALL;
 	return FALSE;
 }
 
@@ -163,8 +163,8 @@ Bool RLERStream::write(int, const void*)
 
 Bool RLERStream::read(int size, void* d)
 {
-   Int8* posnPtr = (Int8*)d;  // position pointer into given array
-   Int8  tlen;                // transfer length
+	Int8* posnPtr = (Int8*)d;  // position pointer into given array
+	Int8  tlen;                // transfer length
 
 	// Check error status and for zero length first.
 
@@ -174,37 +174,37 @@ Bool RLERStream::read(int size, void* d)
 	if (!size)
 		return TRUE;
 
-   while(1)
-   {
+	while(1)
+	{
 		// Read data either from the current run of compressed
 		// or uncompressed data. A buffLen of zero indicates a
 		// compressed run.
 
-      if (!buffLen)
-         for (; byteCount && size; byteCount--,size--,curPos++)
-            *posnPtr++ = goalByte;
-      else
-      {
+		if (!buffLen)
+			for (; byteCount && size; byteCount--,size--,curPos++)
+				*posnPtr++ = goalByte;
+		else
+		{
 			// Read uncompressed runs directly from the
 			// source stream.
 
-         tlen = (buffLen < size) ? buffLen : size;
+			tlen = (buffLen < size) ? buffLen : size;
 
-         if (!ts->read(tlen,posnPtr))
+			if (!ts->read(tlen,posnPtr))
 			{
 				strm_status = ts->getStatus();
 				return FALSE;
 			}
 
-         buffLen  -= tlen;
-         size     -= tlen;
-         posnPtr  += tlen;
+			buffLen  -= tlen;
+			size     -= tlen;
+			posnPtr  += tlen;
 			curPos   += tlen;
-      }
+		}
 
 		// See if we are done, if not read in the next run.
 
-      if (!size)
+		if (!size)
 			return TRUE;
 
 		if (!ts->read(&byteCount))
@@ -216,27 +216,27 @@ Bool RLERStream::read(int size, void* d)
 
 		// High bit indicates a repeat byte run.
 
-      if (byteCount & 128)
-      {
+		if (byteCount & 128)
+		{
 			// Extract the count, and read in the repeat byte.
 
-         byteCount &= 127;
+			byteCount &= 127;
 
-         if (!ts->read(&goalByte))
+			if (!ts->read(&goalByte))
 			{
 				strm_status = ts->getStatus();
 				return FALSE;
 			}
 			curPos++;
-      }
-      else
-      {
+		}
+		else
+		{
 			// The following data is uncompressed,
 			// so set the buffer length.
 
-         buffLen = byteCount;
-         byteCount = 0;
-      }
-   }
+			buffLen = byteCount;
+			byteCount = 0;
+		}
+	}
 }
 

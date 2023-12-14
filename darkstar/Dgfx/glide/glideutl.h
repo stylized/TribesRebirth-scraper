@@ -16,15 +16,15 @@
 **
 ** $Header: /devel/sst1/glide/src/glideutl.h 5     6/12/97 5:19p Pgj $
 ** $Log: /devel/sst1/glide/src/glideutl.h $
- * 
+ *
  * 5     6/12/97 5:19p Pgj
  * Fix bug 578
- * 
+ *
  * 4     3/05/97 9:36p Jdt
  * Removed guFbWriteRegion added guEncodeRLE16
- * 
+ *
  * 3     1/16/97 3:45p Dow
- * Embedded fn protos in ifndef FX_GLIDE_NO_FUNC_PROTO 
+ * Embedded fn protos in ifndef FX_GLIDE_NO_FUNC_PROTO
 */
 
 /* Glide Utility routines */
@@ -42,14 +42,14 @@ extern "C" {
 */
 FX_ENTRY void FX_CALL
 guAADrawTriangleWithClip( const GrVertex *a, const GrVertex
-                         *b, const GrVertex *c);
+								 *b, const GrVertex *c);
 
 FX_ENTRY void FX_CALL
 guDrawTriangleWithClip(
-                       const GrVertex *a,
-                       const GrVertex *b,
-                       const GrVertex *c
-                       );
+							  const GrVertex *a,
+							  const GrVertex *b,
+							  const GrVertex *c
+							  );
 
 FX_ENTRY void FX_CALL
 guDrawPolygonVertexListWithClip( int nverts, const GrVertex vlist[] );
@@ -64,10 +64,10 @@ FX_ENTRY void FX_CALL
 guColorCombineFunction( GrColorCombineFnc_t fnc );
 
 FX_ENTRY int FX_CALL
-guEncodeRLE16( void *dst, 
-               void *src, 
-               FxU32 width, 
-               FxU32 height );
+guEncodeRLE16( void *dst,
+					void *src,
+					FxU32 width,
+					FxU32 height );
 
 FX_ENTRY FxU16 * FX_CALL
 guTexCreateColorMipMap( void );
@@ -100,8 +100,8 @@ guFogGenerateExp2( GrFog_t fogtable[GR_FOG_TABLE_SIZE], float density );
 
 FX_ENTRY void FX_CALL
 guFogGenerateLinear(
-                    GrFog_t fogtable[GR_FOG_TABLE_SIZE],
-                    float nearZ, float farZ );
+						  GrFog_t fogtable[GR_FOG_TABLE_SIZE],
+						  float nearZ, float farZ );
 
 /*
 ** endian stuff
@@ -142,15 +142,15 @@ extern int        __gu_prim_num_verts;
 #  define guPolygonDrawClipped() guDrawPolygonVertexListWithClip( __gu_prim_num_verts, __gu_prim_vertex_array );
 #else
 #  define guPolygonDraw() if ( __gu_prim_num_verts > GU_VTX_MAX_VERTICES ) \
-                            grErrorCallback( "guPolygonEnd (GLIDE.H) : GU_VTX_MAX_VERTICES exceed", FXTRUE ); \
-                          if ( __gu_prim_num_verts < 3 ) \
-                            grErrorCallback( "guPolygonEnd (GLIDE.H) : num_verts< 3", FXTRUE ); \
-                          grDrawPolygonVertexList( __gu_prim_num_verts, __gu_prim_vertex_array );
+									 grErrorCallback( "guPolygonEnd (GLIDE.H) : GU_VTX_MAX_VERTICES exceed", FXTRUE ); \
+								  if ( __gu_prim_num_verts < 3 ) \
+									 grErrorCallback( "guPolygonEnd (GLIDE.H) : num_verts< 3", FXTRUE ); \
+								  grDrawPolygonVertexList( __gu_prim_num_verts, __gu_prim_vertex_array );
 #  define guPolygonDrawClipped() if ( __gu_prim_num_verts > GU_VTX_MAX_VERTICES ) \
-                                   grErrorCallback( "guPolygonEnd (GLIDE.H) : GU_VTX_MAX_VERTICES exceed", FXTRUE ); \
-                                 if ( __gu_prim_num_verts < 3 ) \
-                                   grErrorCallback( "guPolygonEnd (GLIDE.H) : num_verts< 3", FXTRUE ); \
-                                 guDrawPolygonVertexListWithClip( __gu_prim_num_verts, __gu_prim_vertex_array );
+											  grErrorCallback( "guPolygonEnd (GLIDE.H) : GU_VTX_MAX_VERTICES exceed", FXTRUE ); \
+											if ( __gu_prim_num_verts < 3 ) \
+											  grErrorCallback( "guPolygonEnd (GLIDE.H) : num_verts< 3", FXTRUE ); \
+											guDrawPolygonVertexListWithClip( __gu_prim_num_verts, __gu_prim_vertex_array );
 #endif
 
 #define guVertexBegin()
@@ -161,8 +161,8 @@ extern int        __gu_prim_num_verts;
 #define   guVertexRGBA( r, g, b, a )  __gu_prim_current_vtx->r = r; __gu_prim_current_vtx->g = g; __gu_prim_current_vtx->b = b; __gu_prim_current_vtx->a = a;
 #define   guVertexA( a )              __gu_prim_current_vtx->a = a;
 #define   guVertexSTW0( c, s, t, w )  __gu_prim_current_vtx->tmuvtx[(c)]->sow = s; \
-                                      __gu_prim_current_vtx->tmuvtx[(c)]->tow = t; \
-                                      __gu_prim_current_vtx->tmuvtx[(c)]->oow = w;
+												  __gu_prim_current_vtx->tmuvtx[(c)]->tow = t; \
+												  __gu_prim_current_vtx->tmuvtx[(c)]->oow = w;
 #define guVertexEnd() __gu_prim_current_vtx++; __gu_prim_num_verts++;
 
 #endif

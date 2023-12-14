@@ -36,7 +36,7 @@ IMPLEMENT_PERSISTENT_TAG( Turret, FearTurretPersTag );
 inline float m_clamp(float v, float a, float b)
 {
 	return (v < a)? a: (v > b)? b: v;
-}	
+}
 
 //----------------------------------------------------------------------------
 
@@ -71,12 +71,12 @@ Turret::Turret ()
 
 	data = NULL;
 	whirSound = 0;
-   fireSound = 0;
+	fireSound = 0;
 
 	cameraNode = -1;
 	gunNode = -1;
-   fireSequence = -1;
-   powerSequence = -1;
+	fireSequence = -1;
+	powerSequence = -1;
 
 }
 
@@ -90,14 +90,14 @@ Turret::~Turret ()
 
 bool Turret::initResources (GameBase::GameBaseData *in_data)
 {
-   if(!Parent::initResources(in_data))
-      return false;
+	if(!Parent::initResources(in_data))
+		return false;
 
-   data = dynamic_cast<TurretData *>(in_data);
+	data = dynamic_cast<TurretData *>(in_data);
 
 	if (!isGhost())
 		{
-		   DataBlockManager *dbm = (DataBlockManager *) manager->findObject(DataBlockManagerId);
+			DataBlockManager *dbm = (DataBlockManager *) manager->findObject(DataBlockManagerId);
 			if (data->projectile.type != -1)
 			{
 				Projectile::ProjectileData* ptr = static_cast<Projectile::ProjectileData *>
@@ -107,7 +107,7 @@ bool Turret::initResources (GameBase::GameBaseData *in_data)
 			else
 				projectileSpeed = 50;
 		}
-		
+
 	if (!rotationThread)
 		{
 			rotationThread = Parent::createThread (0);
@@ -157,7 +157,7 @@ bool Turret::initResources (GameBase::GameBaseData *in_data)
 				{
 					elevationThread->setTimeScale( 1.0f );
 					elevationThread->SetSequence ("elevate", 0.0);
-					
+
 					const TSShape &ts_shape = image.shape->getShape();
 					int node = ts_shape.findNode ("dummy muzzle");
 					AssertFatal (node != -1, "No dummy muzzle");
@@ -169,16 +169,16 @@ bool Turret::initResources (GameBase::GameBaseData *in_data)
 							const TMat3F &mat = image.shape->getTransform(node);
 							EulerF angles;
 							mat.angles(&angles);
-							
+
 							minElevation = angles.x;
-							
+
 							elevationThread->SetPosition (1.0);
 							image.shape->animate ();
 							const TMat3F &mat2 = image.shape->getTransform(node);
 							mat2.angles(&angles);
-							
+
 							maxElevation = angles.x;
-							
+
 							if (minElevation > M_PI)
 								minElevation -= (float)M_2PI;
 
@@ -201,9 +201,9 @@ bool Turret::initResources (GameBase::GameBaseData *in_data)
 	if (!animThread && image.shape->getShape().lookupName ("fire") != -1 && image.shape->getShape().lookupName ("power") != -1)
 	{
 		animThread = Parent::createThread (0);
-      fireSequence = animThread->GetSequenceIndex("fire");
-      powerSequence = animThread->GetSequenceIndex("power");
-   }
+		fireSequence = animThread->GetSequenceIndex("fire");
+		powerSequence = animThread->GetSequenceIndex("power");
+	}
 
 	setPowerThread();
 
@@ -214,7 +214,7 @@ bool Turret::initResources (GameBase::GameBaseData *in_data)
 		scriptOnAdd();
 
 	cameraNode = image.shape->getShape().findNode("dummy eye");
-   gunNode = image.shape->getShape().findNode("dummy muzzle");
+	gunNode = image.shape->getShape().findNode("dummy muzzle");
 
 	return true;
 }
@@ -238,10 +238,10 @@ bool Turret::onAdd ()
 	if (!Parent::onAdd ())
 		return false;
 
-   if (isGhost() == false) {
-      m_fireState  = Waiting;
-      m_beganState = wg->currentTime;
-   }
+	if (isGhost() == false) {
+		m_fireState  = Waiting;
+		m_beganState = wg->currentTime;
+	}
 
 	return true;
 }
@@ -298,8 +298,8 @@ bool Turret::setPowerThread (void)
 
 void Turret::setTeam(int teamId)
 {
-   Parent::setTeam(teamId);
-   // should nullify its target... if necessary
+	Parent::setTeam(teamId);
+	// should nullify its target... if necessary
 }
 
 bool Turret::isControlable (void)
@@ -312,7 +312,7 @@ bool Turret::isControlable (void)
 bool Turret::setPrimaryTarget (Player *target)
 {
 	primaryTarget = target;
-	
+
 	return true;
 }
 
@@ -322,9 +322,9 @@ float Turret::elevation (float dx, float dy, float dz)
 {
 	float angle = -m_atan (dx, dy);
 	float newX;
-	
+
 	newX = (dx * m_cos (angle)) - (dy * m_sin (angle));
-	
+
 	return m_atan (-dz, newX) - (M_PI /  2);
 }
 
@@ -332,7 +332,7 @@ float Turret::elevation (float dx, float dy, float dz)
 float Turret::rotation (float dx, float dy)
 {
 	float angle = m_atan (dx, dy) + (M_PI / 2);
-	
+
 	return angle;
 }
 
@@ -340,18 +340,18 @@ float Turret::rotation (float dx, float dy)
 bool Turret::inDeadZone (float desRot, float desEle)
 {
 	bool result = false;
-	
+
 	if (desRot > M_PI)
 		desRot -= (float)M_2PI;
-		
+
 	if (maxRotation != minRotation)
 		if ((desRot > 0 && desRot > maxRotation) ||
 			 (desRot < 0 && desRot < minRotation))
 			result = true;
-			
+
 	if (desEle > maxElevation || desEle < minElevation)
 		result = true;
-		
+
 	return result;
 }
 
@@ -359,9 +359,9 @@ bool Turret::inDeadZone (float desRot, float desEle)
 void Turret::leadPosition (Point3F pos, Point3F vel, float dist, Point3F *leadPos)
 {
 	SimTime elapse;
-	
+
 	elapse = dist / projectileSpeed;
-	
+
 	*leadPos = pos + (vel * elapse);
 }
 
@@ -370,7 +370,7 @@ void Turret::wrapRotation (void)
 {
 	while (turretRotation > M_2PI)
 		turretRotation -= M_2PI;
-	
+
 	while (turretRotation < 0)
 		turretRotation += M_2PI;
 }
@@ -380,7 +380,7 @@ void Turret::wrapElevation (void)
 {
 	while (turretElevation < -M_PI)
 		turretElevation += M_2PI;
-		
+
 	while (turretElevation > M_PI)
 		turretElevation -= M_2PI;
 }
@@ -388,252 +388,252 @@ void Turret::wrapElevation (void)
 
 void Turret::shoot (bool playerControlled, Player* targetPlayer)
 {
-   if (data && data->isSustained == false) {
-	   if (data && data->projectile.type == -1)
-	   	{
-	   		if (!isGhost())
-	   			if (const char* script = scriptName("onFire"))
-	   				Console->executef(2, script, scriptThis());
-	   	}
-	   else
-	   	{
-	   		float energy = getEnergy();
-	   		if (waitTime <= manager->getCurrentTime() && data && energy >= data->minGunEnergy && data->projectile.type != -1)
-	   			{
-                  TMat3F muzzleTransform;
-	   				getMuzzleTransform(0, &muzzleTransform);
-	   				Projectile* bullet = createProjectile(data->projectile);
+	if (data && data->isSustained == false) {
+		if (data && data->projectile.type == -1)
+			{
+				if (!isGhost())
+					if (const char* script = scriptName("onFire"))
+						Console->executef(2, script, scriptThis());
+			}
+		else
+			{
+				float energy = getEnergy();
+				if (waitTime <= manager->getCurrentTime() && data && energy >= data->minGunEnergy && data->projectile.type != -1)
+					{
+						TMat3F muzzleTransform;
+						getMuzzleTransform(0, &muzzleTransform);
+						Projectile* bullet = createProjectile(data->projectile);
 
-	   				if (!playerControlled && data->deflection)
-	   					{
-	   						static Random random;
-	   						EulerF angles;
-	   					   muzzleTransform.angles (&angles);
-	   						angles.x += (random.getFloat() - 0.5) * M_2PI * data->deflection;
-	   						angles.z += (random.getFloat() - 0.5) * M_2PI * data->deflection;
-	   						muzzleTransform.set (angles, muzzleTransform.p);
-	   					}
-	   				else
-	   					if (playerControlled)
-	   						{
-	   							Point3F start = muzzleTransform.p;
-	   							muzzleTransform = getEyeTransform ();
-	   							aimedTransform (&muzzleTransform, start);
-	   							muzzleTransform.p = start;
-	   						}
+						if (!playerControlled && data->deflection)
+							{
+								static Random random;
+								EulerF angles;
+								muzzleTransform.angles (&angles);
+								angles.x += (random.getFloat() - 0.5) * M_2PI * data->deflection;
+								angles.z += (random.getFloat() - 0.5) * M_2PI * data->deflection;
+								muzzleTransform.set (angles, muzzleTransform.p);
+							}
+						else
+							if (playerControlled)
+								{
+									Point3F start = muzzleTransform.p;
+									muzzleTransform = getEyeTransform ();
+									aimedTransform (&muzzleTransform, start);
+									muzzleTransform.p = start;
+								}
 
-	   				bullet->initProjectile (muzzleTransform, Point3F (0, 0, 0), getId());
+						bullet->initProjectile (muzzleTransform, Point3F (0, 0, 0), getId());
 
-	   	         if (bullet->isTargetable() == true) {
-	   	            if (targetPlayer != NULL) {
-	   						if (GameBase* mo = targetPlayer->getMountObject())
-	   		               bullet->setTarget(static_cast<ShapeBase*>(mo));
-	   						else
-	   		               bullet->setTarget(targetPlayer);
-                     } else if (playerControlled) {
-                        ShapeBase* pClosest   = NULL;
-                        Point3F    closeHisPos;
-                        float      closestVal = -2.0f;
-                        SimSet::iterator itr;
-                     
-                        Point3F lookDir;
-                        getEyeTransform().getRow(1, &lookDir);
-                        lookDir.normalize();
+						if (bullet->isTargetable() == true) {
+							if (targetPlayer != NULL) {
+								if (GameBase* mo = targetPlayer->getMountObject())
+									bullet->setTarget(static_cast<ShapeBase*>(mo));
+								else
+									bullet->setTarget(targetPlayer);
+							} else if (playerControlled) {
+								ShapeBase* pClosest   = NULL;
+								Point3F    closeHisPos;
+								float      closestVal = -2.0f;
+								SimSet::iterator itr;
 
-                        SimContainerQuery collisionQuery;
-                        SimCollisionInfo  info;
-                        collisionQuery.id     = getId();
-                        collisionQuery.type   = -1;
-                        collisionQuery.mask   = Projectile::csm_collisionMask;
-                        collisionQuery.detail = SimContainerQuery::DefaultDetail;
-                        collisionQuery.box.fMin = getEyeTransform().p;
-                        SimContainer* pRoot = (SimContainer*)manager->findObject(SimRootContainerId);
+								Point3F lookDir;
+								getEyeTransform().getRow(1, &lookDir);
+								lookDir.normalize();
 
-                        SimSet* pSet = dynamic_cast<SimSet*>(manager->findObject(PlayerSetId));
-                        AssertFatal(pSet != NULL, "No player set?");
-                        for (itr = pSet->begin(); itr != pSet->end(); itr++) {
-                           Player* pPlayer = dynamic_cast<Player*>(*itr);
+								SimContainerQuery collisionQuery;
+								SimCollisionInfo  info;
+								collisionQuery.id     = getId();
+								collisionQuery.type   = -1;
+								collisionQuery.mask   = Projectile::csm_collisionMask;
+								collisionQuery.detail = SimContainerQuery::DefaultDetail;
+								collisionQuery.box.fMin = getEyeTransform().p;
+								SimContainer* pRoot = (SimContainer*)manager->findObject(SimRootContainerId);
 
-                           if (!pPlayer || pPlayer->getVisibleToTeam(getTeam()) == false)
-                              continue;
+								SimSet* pSet = dynamic_cast<SimSet*>(manager->findObject(PlayerSetId));
+								AssertFatal(pSet != NULL, "No player set?");
+								for (itr = pSet->begin(); itr != pSet->end(); itr++) {
+									Player* pPlayer = dynamic_cast<Player*>(*itr);
 
-                           collisionQuery.box.fMax = pPlayer->getBoxCenter();
-                           if (pRoot->findLOS(collisionQuery, &info, SimCollisionImageQuery::High) == true) {
-                              if (info.object != (SimObject*)pPlayer)
-                                 continue;
-                           }
+									if (!pPlayer || pPlayer->getVisibleToTeam(getTeam()) == false)
+										continue;
 
-                           Point3F hisPos = pPlayer->getBoxCenter();
-                           hisPos -= getLinearPosition();
-                           hisPos.normalize();
+									collisionQuery.box.fMax = pPlayer->getBoxCenter();
+									if (pRoot->findLOS(collisionQuery, &info, SimCollisionImageQuery::High) == true) {
+										if (info.object != (SimObject*)pPlayer)
+											continue;
+									}
 
-                           float prod = m_dot(hisPos, lookDir);
-                           if (prod > 0.0f && prod > closestVal) {
-                              closestVal = prod;
-                              pClosest   = pPlayer;
-                              closeHisPos = hisPos;
-                           }
-                        }
+									Point3F hisPos = pPlayer->getBoxCenter();
+									hisPos -= getLinearPosition();
+									hisPos.normalize();
 
-                        pSet = dynamic_cast<SimSet*>(manager->findObject(MoveableSetId));
-                        AssertFatal(pSet != NULL, "No moveable set?");
-                        for (itr = pSet->begin(); itr != pSet->end(); itr++) {
-                           if (((*itr)->getType() & VehicleObjectType) == 0)
-                              continue;
+									float prod = m_dot(hisPos, lookDir);
+									if (prod > 0.0f && prod > closestVal) {
+										closestVal = prod;
+										pClosest   = pPlayer;
+										closeHisPos = hisPos;
+									}
+								}
 
-                           ShapeBase* pObject = dynamic_cast<ShapeBase*>(*itr);
-                           
-                           if (pObject->getVisibleToTeam(getTeam()) == false)
-                              continue;
+								pSet = dynamic_cast<SimSet*>(manager->findObject(MoveableSetId));
+								AssertFatal(pSet != NULL, "No moveable set?");
+								for (itr = pSet->begin(); itr != pSet->end(); itr++) {
+									if (((*itr)->getType() & VehicleObjectType) == 0)
+										continue;
 
-                           collisionQuery.box.fMax = pObject->getBoxCenter();
-                           if (pRoot->findLOS(collisionQuery, &info, SimCollisionImageQuery::High) == true) {
-                              if (info.object != (SimObject*)pObject)
-                                 continue;
-                           }
+									ShapeBase* pObject = dynamic_cast<ShapeBase*>(*itr);
 
-                           Point3F hisPos = pObject->getBoxCenter();
-                           hisPos -= getLinearPosition();
-                           hisPos.normalize();
+									if (pObject->getVisibleToTeam(getTeam()) == false)
+										continue;
 
-                           float prod = m_dot(hisPos, lookDir);
-                           if (prod > 0.0f && prod > closestVal) {
-                              closestVal = prod;
-                              closeHisPos = hisPos;
-                              pClosest   = pObject;
-                           }
-                        }
+									collisionQuery.box.fMax = pObject->getBoxCenter();
+									if (pRoot->findLOS(collisionQuery, &info, SimCollisionImageQuery::High) == true) {
+										if (info.object != (SimObject*)pObject)
+											continue;
+									}
 
-                        // We need to find the current FOV, and take the percentage of
-                        //  it specified in the .dat file for this turret.  Only if the
-                        //  do product is greater than this, do we allow the target to
-                        //  be set...
-                        //
-                        float myFov   = (fov / 2.0) * data->targetableFovRatio;
-                        float compCos = cos(myFov);
-                        if (compCos > 0.996f)   // hack for single precision math.  It's very
-                           compCos = 0.996;     // hard to get more precise answers from the dot prod.
+									Point3F hisPos = pObject->getBoxCenter();
+									hisPos -= getLinearPosition();
+									hisPos.normalize();
 
-                        if (pClosest != NULL && closestVal > compCos)
-                           bullet->setTarget(pClosest);
-                     }
-                  }
+									float prod = m_dot(hisPos, lookDir);
+									if (prod > 0.0f && prod > closestVal) {
+										closestVal = prod;
+										closeHisPos = hisPos;
+										pClosest   = pObject;
+									}
+								}
 
-	   				if (data->maxGunEnergy)
-	   					{
-	   						float e;
-	   						e = energy > data->maxGunEnergy ? data->maxGunEnergy : energy;
+								// We need to find the current FOV, and take the percentage of
+								//  it specified in the .dat file for this turret.  Only if the
+								//  do product is greater than this, do we allow the target to
+								//  be set...
+								//
+								float myFov   = (fov / 2.0) * data->targetableFovRatio;
+								float compCos = cos(myFov);
+								if (compCos > 0.996f)   // hack for single precision math.  It's very
+									compCos = 0.996;     // hard to get more precise answers from the dot prod.
 
-                        float pofm = e / float(data->maxGunEnergy);
+								if (pClosest != NULL && closestVal > compCos)
+									bullet->setTarget(pClosest);
+							}
+						}
 
-	   						bullet->setEnergy (e, pofm);
+						if (data->maxGunEnergy)
+							{
+								float e;
+								e = energy > data->maxGunEnergy ? data->maxGunEnergy : energy;
 
-	   						energy -= e;
-	   						setEnergy (energy);
-	   					}
+								float pofm = e / float(data->maxGunEnergy);
 
-                  SimGroup *grp = NULL;
-                  if(SimObject *obj = manager->findObject("MissionCleanup"))
-                     grp = dynamic_cast<SimGroup*>(obj);
-                  if(!manager->registerObject(bullet))
-                     delete bullet;
-                  else
-                  {
-                     if(grp)
-                        grp->addObject(bullet);
-                     else
-                        manager->addObject(bullet);
-                  }
+								bullet->setEnergy (e, pofm);
 
-	   				waitTime = manager->getCurrentTime() + data->reloadDelay;
+								energy -= e;
+								setEnergy (energy);
+							}
 
-	   				if (animThread)
-	   					{
-	   						setFireThread ();
-	   						animThread->SetPosition (0.0);
-	   					}
-	   				
-	   				fireCount++;
-	   				setMaskBits (ShootingMask);
-	   			}
-	   	}
-   } else {
-      if (data && data->projectile.type == -1) {
-         if (!isGhost())
-            if (const char* script = scriptName("onFire"))
-               Console->executef(2, script, scriptThis());
-      }
-      else {
-         float energy = getEnergy();
-         if (waitTime <= manager->getCurrentTime() && data && energy >= data->minGunEnergy && data->projectile.type != -1) {
-            TMat3F muzzleTransform;
-            getMuzzleTransform(0, &muzzleTransform);
-            Projectile* bullet = createProjectile(data->projectile);
+						SimGroup *grp = NULL;
+						if(SimObject *obj = manager->findObject("MissionCleanup"))
+							grp = dynamic_cast<SimGroup*>(obj);
+						if(!manager->registerObject(bullet))
+							delete bullet;
+						else
+						{
+							if(grp)
+								grp->addObject(bullet);
+							else
+								manager->addObject(bullet);
+						}
 
-            if (!playerControlled && data->deflection) {
-               static Random random;
-               EulerF angles;
-               muzzleTransform.angles (&angles);
-               angles.x += (random.getFloat() - 0.5) * M_2PI * data->deflection;
-               angles.z += (random.getFloat() - 0.5) * M_2PI * data->deflection;
-               muzzleTransform.set (angles, muzzleTransform.p);
-            } else if (playerControlled) {
-               Point3F start = muzzleTransform.p;
-               muzzleTransform = getEyeTransform ();
-               aimedTransform (&muzzleTransform, start);
-               muzzleTransform.p = start;
-            }
+						waitTime = manager->getCurrentTime() + data->reloadDelay;
 
-            bullet->initProjectile (muzzleTransform, Point3F (0, 0, 0), getId());
-            AssertFatal(bullet->isSustained() == true, "Error, must be sustained bullet");
-            SimGroup *grp = NULL;
-            if(SimObject *obj = manager->findObject("MissionCleanup"))
-               grp = dynamic_cast<SimGroup*>(obj);
-            if(!manager->registerObject(bullet))
-               delete bullet;
-            else
-            {
-               if(grp)
-                  grp->addObject(bullet);
-               else
-                  manager->addObject(bullet);
-            }
+						if (animThread)
+							{
+								setFireThread ();
+								animThread->SetPosition (0.0);
+							}
 
-            if (animThread) {
-               setFireThread ();
-               animThread->SetPosition (0.0);
-            }
-            
-            fireCount++;
-            setMaskBits (ShootingMask);
+						fireCount++;
+						setMaskBits (ShootingMask);
+					}
+			}
+	} else {
+		if (data && data->projectile.type == -1) {
+			if (!isGhost())
+				if (const char* script = scriptName("onFire"))
+					Console->executef(2, script, scriptThis());
+		}
+		else {
+			float energy = getEnergy();
+			if (waitTime <= manager->getCurrentTime() && data && energy >= data->minGunEnergy && data->projectile.type != -1) {
+				TMat3F muzzleTransform;
+				getMuzzleTransform(0, &muzzleTransform);
+				Projectile* bullet = createProjectile(data->projectile);
 
-            m_fireState  = Firing;
-            m_beganState = wg->currentTime;
+				if (!playerControlled && data->deflection) {
+					static Random random;
+					EulerF angles;
+					muzzleTransform.angles (&angles);
+					angles.x += (random.getFloat() - 0.5) * M_2PI * data->deflection;
+					angles.z += (random.getFloat() - 0.5) * M_2PI * data->deflection;
+					muzzleTransform.set (angles, muzzleTransform.p);
+				} else if (playerControlled) {
+					Point3F start = muzzleTransform.p;
+					muzzleTransform = getEyeTransform ();
+					aimedTransform (&muzzleTransform, start);
+					muzzleTransform.p = start;
+				}
 
-            m_pProjectile = bullet;
-            m_pTarget     = targetPlayer;
-            
-            if (m_pTarget)
-               deleteNotify(m_pTarget);
-         }
-      }
-   }
+				bullet->initProjectile (muzzleTransform, Point3F (0, 0, 0), getId());
+				AssertFatal(bullet->isSustained() == true, "Error, must be sustained bullet");
+				SimGroup *grp = NULL;
+				if(SimObject *obj = manager->findObject("MissionCleanup"))
+					grp = dynamic_cast<SimGroup*>(obj);
+				if(!manager->registerObject(bullet))
+					delete bullet;
+				else
+				{
+					if(grp)
+						grp->addObject(bullet);
+					else
+						manager->addObject(bullet);
+				}
+
+				if (animThread) {
+					setFireThread ();
+					animThread->SetPosition (0.0);
+				}
+
+				fireCount++;
+				setMaskBits (ShootingMask);
+
+				m_fireState  = Firing;
+				m_beganState = wg->currentTime;
+
+				m_pProjectile = bullet;
+				m_pTarget     = targetPlayer;
+
+				if (m_pTarget)
+					deleteNotify(m_pTarget);
+			}
+		}
+	}
 }
 
 void
 Turret::unshoot()
 {
-   AssertFatal(m_pProjectile != NULL, "Error, no projectile?");
+	AssertFatal(m_pProjectile != NULL, "Error, no projectile?");
 
-   m_beganState = wg->currentTime;
-   m_fireState  = Reloading;
+	m_beganState = wg->currentTime;
+	m_fireState  = Reloading;
 
-   m_pProjectile->shutOffProjectile();
-   m_pProjectile = NULL;
-   
-   if (m_pTarget != NULL)
-      clearNotify(m_pTarget);
-   m_pTarget     = NULL;
+	m_pProjectile->shutOffProjectile();
+	m_pProjectile = NULL;
+
+	if (m_pTarget != NULL)
+		clearNotify(m_pTarget);
+	m_pTarget     = NULL;
 }
 
 bool Turret::isTargetable (Player *player, float *minDist, float useRange)
@@ -641,10 +641,10 @@ bool Turret::isTargetable (Player *player, float *minDist, float useRange)
 	if (player && player->getTeam () != getTeam() && player->getVisibleToTeam (getTeam()) && !player->isDead())
 		{
 			if (const char* script = scriptName("verifyTarget")) {
-            const char* pRet = Console->evaluatef("%s(%d);", script, player->getId());
-            if (pRet[0] == 'F' || pRet[0] == 'f')
-               return false;
-         }
+				const char* pRet = Console->evaluatef("%s(%d);", script, player->getId());
+				if (pRet[0] == 'F' || pRet[0] == 'f')
+					return false;
+			}
 
 			Point3F playerPos = player->getLeadCenter();
 			float dist = m_distf (getBoxCenter(), playerPos);
@@ -664,17 +664,17 @@ bool Turret::isTargetable (Player *player, float *minDist, float useRange)
 
 					if (!inDeadZone (rotz, ele))
 						{
-					      SimContainerQuery collisionQuery;
-					      collisionQuery.id = getId();
-					      collisionQuery.type   = -1;
-					      collisionQuery.mask   = SimTerrainObjectType | SimInteriorObjectType;
-					      collisionQuery.detail = SimContainerQuery::DefaultDetail;
-					      collisionQuery.box.fMin = getBoxCenter();
-					      collisionQuery.box.fMax = player->getLeadCenter();
+							SimContainerQuery collisionQuery;
+							collisionQuery.id = getId();
+							collisionQuery.type   = -1;
+							collisionQuery.mask   = SimTerrainObjectType | SimInteriorObjectType;
+							collisionQuery.detail = SimContainerQuery::DefaultDetail;
+							collisionQuery.box.fMin = getBoxCenter();
+							collisionQuery.box.fMax = player->getLeadCenter();
 
-					      SimCollisionInfo collisionInfo;
+							SimCollisionInfo collisionInfo;
 							SimContainer* root = findObject(manager,SimRootContainerId,root);
-					      root->findLOS(collisionQuery, &collisionInfo);
+							root->findLOS(collisionQuery, &collisionInfo);
 							if (!collisionInfo.object || collisionInfo.object == player)
 								{
 									*minDist = dist;
@@ -707,13 +707,13 @@ Player *Turret::chooseTarget (void)
 	while (client)
 		{
 			if(client->ownedObject)
-         {
-			   if (Player *player = dynamic_cast<Player *>(client->ownedObject))
-            {
-				   if (isTargetable (player, &minDist, useRange))
-				   	closePlayer = client->ownedObject;
-            }
-         }
+			{
+				if (Player *player = dynamic_cast<Player *>(client->ownedObject))
+				{
+					if (isTargetable (player, &minDist, useRange))
+						closePlayer = client->ownedObject;
+				}
+			}
 			client = client->nextClient;
 		}
 
@@ -723,154 +723,154 @@ Player *Turret::chooseTarget (void)
 
 void Turret::trackAndFire (Player *closePlayer, float interval)
 {
-   if (data->isSustained == false) {
-	   Vector3F rot = getAngulerPosition();
-	   int aimed = 0;
-	   float old_rot = turretRotation;
-	   float increment = data->speed * interval;
-	   float des_z;
-	   Point3F playerPos;
+	if (data->isSustained == false) {
+		Vector3F rot = getAngulerPosition();
+		int aimed = 0;
+		float old_rot = turretRotation;
+		float increment = data->speed * interval;
+		float des_z;
+		Point3F playerPos;
 
-	   float dist = m_distf (getBoxCenter(), closePlayer->getLeadCenter());
-	   leadPosition (closePlayer->getLeadCenter(), closePlayer->getLeadVelocity(), dist, &playerPos);
+		float dist = m_distf (getBoxCenter(), closePlayer->getLeadCenter());
+		leadPosition (closePlayer->getLeadCenter(), closePlayer->getLeadVelocity(), dist, &playerPos);
 
-	   TMat3F invMat;
-	   getNodeOffset (&invMat, "dummy muzzle", gunNode);
-	   invMat.inverse();
-	   m_mul (Point3F (playerPos.x, playerPos.y, playerPos.z), invMat, &playerPos);
+		TMat3F invMat;
+		getNodeOffset (&invMat, "dummy muzzle", gunNode);
+		invMat.inverse();
+		m_mul (Point3F (playerPos.x, playerPos.y, playerPos.z), invMat, &playerPos);
 
-	   des_z = rotation (-playerPos.x, -playerPos.y);
-	   	
-	   while (des_z < 0)
-	   	des_z += (float)M_2PI;
-	   	
-	   while (des_z > M_2PI)
-	   	des_z -= (float)M_2PI;
-	   	
-	   float diff = des_z - turretRotation;
-	
-	   if (diff > M_PI || diff < -M_PI)
-	   	increment = -increment;
-	   	
-	   if (diff < increment && diff > -increment)
-	   	{
-	   		turretRotation = des_z;
-	   		aimed += 1;
-	   	}
-	   else
-	   	if (diff < 0)
-	   		turretRotation -= increment;
-	   	else
-	   		turretRotation += increment;
-	   		
-	   wrapRotation ();
-	   		
-	   if (turretRotation != old_rot)
-	   	setMaskBits (TRotationMask);
-	
-	   float old_elevation = turretElevation;
-	   float des_y;
-	
-	   increment = data->speed * interval;
-	   des_y = elevation (playerPos.x, playerPos.y, playerPos.z);
-	   diff = des_y - turretElevation;
-	
-	   if (diff > M_PI || diff < -M_PI)
-	   	increment = -increment;
-	
-	   if (diff < increment && diff > -increment)
-	   	{
-	   		turretElevation = des_y;
-	   		aimed += 1;
-	   	}
-	   else
-	   	if (diff < 0)
-	   		turretElevation -= increment;
-	   	else
-	   		turretElevation += increment;
-	   		
-	   wrapElevation ();
-	   		
-	   if (old_elevation != turretElevation)
-	   	setMaskBits (ElevationMask);
-	
-	   if (closePlayer && aimed >= 2 && waitTime <= manager->getCurrentTime())
-	   	shoot (false, closePlayer);
-   } else {
-      Vector3F rot = getAngulerPosition();
-      int aimed = 0;
-      float old_rot = turretRotation;
-      float increment = data->speed * interval;
-      float des_z;
-      Point3F playerPos;
+		des_z = rotation (-playerPos.x, -playerPos.y);
 
-      float dist = m_distf (getBoxCenter(), closePlayer->getLeadCenter());
-      leadPosition (closePlayer->getLeadCenter(), closePlayer->getLeadVelocity(), dist, &playerPos);
+		while (des_z < 0)
+			des_z += (float)M_2PI;
 
-      TMat3F invMat;
-      getNodeOffset (&invMat, "dummy muzzle", gunNode);
-      invMat.inverse();
-      m_mul (Point3F (playerPos.x, playerPos.y, playerPos.z), invMat, &playerPos);
+		while (des_z > M_2PI)
+			des_z -= (float)M_2PI;
 
-      des_z = rotation (-playerPos.x, -playerPos.y);
-         
-      while (des_z < 0)
-         des_z += (float)M_2PI;
-         
-      while (des_z > M_2PI)
-         des_z -= (float)M_2PI;
-         
-      float diff = des_z - turretRotation;
-   
-      if (diff > M_PI || diff < -M_PI)
-         increment = -increment;
-         
-      if (diff < increment && diff > -increment)
-         {
-            turretRotation = des_z;
-            aimed += 1;
-         }
-      else
-         if (diff < 0)
-            turretRotation -= increment;
-         else
-            turretRotation += increment;
-            
-      wrapRotation ();
-            
-      if (turretRotation != old_rot)
-         setMaskBits (TRotationMask);
-   
-      float old_elevation = turretElevation;
-      float des_y;
-   
-      increment = data->speed * interval;
-      des_y = elevation (playerPos.x, playerPos.y, playerPos.z);
-      diff = des_y - turretElevation;
-   
-      if (diff > M_PI || diff < -M_PI)
-         increment = -increment;
-   
-      if (diff < increment && diff > -increment)
-         {
-            turretElevation = des_y;
-            aimed += 1;
-         }
-      else
-         if (diff < 0)
-            turretElevation -= increment;
-         else
-            turretElevation += increment;
-            
-      wrapElevation ();
-            
-      if (old_elevation != turretElevation)
-         setMaskBits (ElevationMask);
-   
-      if (closePlayer && aimed >= 2 && waitTime <= manager->getCurrentTime()) {
-         shoot (false, closePlayer);
-      }
-   }
+		float diff = des_z - turretRotation;
+
+		if (diff > M_PI || diff < -M_PI)
+			increment = -increment;
+
+		if (diff < increment && diff > -increment)
+			{
+				turretRotation = des_z;
+				aimed += 1;
+			}
+		else
+			if (diff < 0)
+				turretRotation -= increment;
+			else
+				turretRotation += increment;
+
+		wrapRotation ();
+
+		if (turretRotation != old_rot)
+			setMaskBits (TRotationMask);
+
+		float old_elevation = turretElevation;
+		float des_y;
+
+		increment = data->speed * interval;
+		des_y = elevation (playerPos.x, playerPos.y, playerPos.z);
+		diff = des_y - turretElevation;
+
+		if (diff > M_PI || diff < -M_PI)
+			increment = -increment;
+
+		if (diff < increment && diff > -increment)
+			{
+				turretElevation = des_y;
+				aimed += 1;
+			}
+		else
+			if (diff < 0)
+				turretElevation -= increment;
+			else
+				turretElevation += increment;
+
+		wrapElevation ();
+
+		if (old_elevation != turretElevation)
+			setMaskBits (ElevationMask);
+
+		if (closePlayer && aimed >= 2 && waitTime <= manager->getCurrentTime())
+			shoot (false, closePlayer);
+	} else {
+		Vector3F rot = getAngulerPosition();
+		int aimed = 0;
+		float old_rot = turretRotation;
+		float increment = data->speed * interval;
+		float des_z;
+		Point3F playerPos;
+
+		float dist = m_distf (getBoxCenter(), closePlayer->getLeadCenter());
+		leadPosition (closePlayer->getLeadCenter(), closePlayer->getLeadVelocity(), dist, &playerPos);
+
+		TMat3F invMat;
+		getNodeOffset (&invMat, "dummy muzzle", gunNode);
+		invMat.inverse();
+		m_mul (Point3F (playerPos.x, playerPos.y, playerPos.z), invMat, &playerPos);
+
+		des_z = rotation (-playerPos.x, -playerPos.y);
+
+		while (des_z < 0)
+			des_z += (float)M_2PI;
+
+		while (des_z > M_2PI)
+			des_z -= (float)M_2PI;
+
+		float diff = des_z - turretRotation;
+
+		if (diff > M_PI || diff < -M_PI)
+			increment = -increment;
+
+		if (diff < increment && diff > -increment)
+			{
+				turretRotation = des_z;
+				aimed += 1;
+			}
+		else
+			if (diff < 0)
+				turretRotation -= increment;
+			else
+				turretRotation += increment;
+
+		wrapRotation ();
+
+		if (turretRotation != old_rot)
+			setMaskBits (TRotationMask);
+
+		float old_elevation = turretElevation;
+		float des_y;
+
+		increment = data->speed * interval;
+		des_y = elevation (playerPos.x, playerPos.y, playerPos.z);
+		diff = des_y - turretElevation;
+
+		if (diff > M_PI || diff < -M_PI)
+			increment = -increment;
+
+		if (diff < increment && diff > -increment)
+			{
+				turretElevation = des_y;
+				aimed += 1;
+			}
+		else
+			if (diff < 0)
+				turretElevation -= increment;
+			else
+				turretElevation += increment;
+
+		wrapElevation ();
+
+		if (old_elevation != turretElevation)
+			setMaskBits (ElevationMask);
+
+		if (closePlayer && aimed >= 2 && waitTime <= manager->getCurrentTime()) {
+			shoot (false, closePlayer);
+		}
+	}
 }
 
 
@@ -888,8 +888,8 @@ void Turret::extend (float interval)
 
 			if (animThread->getPosition () == 0.0 && data && data->activationSound != -1)
 				{
-			      if(isGhost())
-			         TSFX::PlayAt(data->activationSound, getTransform(), Point3F(0, 0, 0));
+					if(isGhost())
+						TSFX::PlayAt(data->activationSound, getTransform(), Point3F(0, 0, 0));
 
 					if (whirSound)
 						{
@@ -919,7 +919,7 @@ void Turret::retract (float interval)
 {
 	if (!isGhost() && state != RETRACTED && state != RETRACTING)
 		setMaskBits (StateMask);
-		
+
 	if (!animThread || !setPowerThread ())
 		state = RETRACTED;
 	else
@@ -935,8 +935,8 @@ void Turret::retract (float interval)
 
 					if (animThread->getPosition () == 1.0 && data && data->deactivateSound != -1)
 						{
-					      if(isGhost())
-					         TSFX::PlayAt(data->deactivateSound, getTransform(), Point3F(0, 0, 0));
+							if(isGhost())
+								TSFX::PlayAt(data->deactivateSound, getTransform(), Point3F(0, 0, 0));
 
 							if (whirSound)
 								{
@@ -1000,21 +1000,21 @@ void Turret::retract (float interval)
 
 bool Turret::onSimRenderQueryImage(SimRenderQueryImage* query)
 {
-   bool retVal = Parent::processQuery(query);
+	bool retVal = Parent::processQuery(query);
 
-   if (query->count != 0 && query->image[0]->itype != SimRenderImage::Translucent) {
-      query->image[0]->itype = SimRenderImage::Translucent;
-      ((ShadowRenderImage*)query->image[0])->setSortValue(query->renderContext->getCamera()); // does nothing if not translucent
-   }
+	if (query->count != 0 && query->image[0]->itype != SimRenderImage::Translucent) {
+		query->image[0]->itype = SimRenderImage::Translucent;
+		((ShadowRenderImage*)query->image[0])->setSortValue(query->renderContext->getCamera()); // does nothing if not translucent
+	}
 
-   return retVal;
+	return retVal;
 }
 
 bool Turret::processQuery(SimQuery* query)
 {
 	switch (query->type)
 		{
-         onQuery(SimRenderQueryImage);
+			onQuery(SimRenderQueryImage);
 
 			default:
 				return Parent::processQuery (query);
@@ -1022,15 +1022,15 @@ bool Turret::processQuery(SimQuery* query)
 }
 
 bool Turret::getWeaponAmmoType(ProjectileDataType& out_rPrimary,
-                          ProjectileDataType& out_rSecondary)
+								  ProjectileDataType& out_rSecondary)
 {
-   if (data == NULL)
-      return false;
+	if (data == NULL)
+		return false;
 
-   out_rPrimary = data->projectile;
-   out_rSecondary.type = -1;
+	out_rPrimary = data->projectile;
+	out_rSecondary.type = -1;
 
-   return true;
+	return true;
 }
 
 //---------------------------------------------------------------------------
@@ -1052,137 +1052,137 @@ void Turret::serverProcess (DWORD time)
 {
 	Parent::serverProcess(time);
 
-   if (data->isSustained == false) {
-	   if (!getControlClient() && getState () == StaticBase::Enabled && isActive())
-	   	{
-	   		targetsTracked = 0;
-	   		Player *closePlayer = chooseTarget ();
+	if (data->isSustained == false) {
+		if (!getControlClient() && getState () == StaticBase::Enabled && isActive())
+			{
+				targetsTracked = 0;
+				Player *closePlayer = chooseTarget ();
 
-	   		if (targetsTracked)
-	   			sleepTime = manager->getCurrentTime() + 3.0;
+				if (targetsTracked)
+					sleepTime = manager->getCurrentTime() + 3.0;
 
-	   		if (closePlayer)
-	   			{
-	   				if (state == EXTENDED)
-	   					trackAndFire (closePlayer, 0.032);
-	   				else
-	   					extend (0.032);
-	   			}
-	   		else
-	   			if (!targetsTracked && manager->getCurrentTime() > sleepTime)
-	   				{
-	   					if (state != RETRACTED)
-	   						{
-	   							retract (0.032);
-	   						}
-	   				}
-	   	}
-	
-	   if (!getControlClient())
-	   	updateMove (NULL, 0.032);
-	   else
-	   	updateSkip++;
-   } else {
-      switch (m_fireState) {
-        case Waiting: {
-         serverProcessWaiting(time);
-         }
-         break;
+				if (closePlayer)
+					{
+						if (state == EXTENDED)
+							trackAndFire (closePlayer, 0.032);
+						else
+							extend (0.032);
+					}
+				else
+					if (!targetsTracked && manager->getCurrentTime() > sleepTime)
+						{
+							if (state != RETRACTED)
+								{
+									retract (0.032);
+								}
+						}
+			}
 
-        case Firing: {
-         serverProcessFiring(time);
-         }
-         break;
-         
-        case Reloading: {
-         serverProcessReloading(time);
-         }
-         break;
-         
-        default:
-         AssertFatal(0, "invalid state");
-      }
+		if (!getControlClient())
+			updateMove (NULL, 0.032);
+		else
+			updateSkip++;
+	} else {
+		switch (m_fireState) {
+		  case Waiting: {
+			serverProcessWaiting(time);
+			}
+			break;
 
-      if (m_fireState == Firing) {
-         float e = getEnergy();
-         e -= data->energyRate * 0.032;
-         if(e < 0.0) {
-            unshoot();
-            e = 0.0;
-         }
-         setEnergy(e);
-      }
-   }
+		  case Firing: {
+			serverProcessFiring(time);
+			}
+			break;
+
+		  case Reloading: {
+			serverProcessReloading(time);
+			}
+			break;
+
+		  default:
+			AssertFatal(0, "invalid state");
+		}
+
+		if (m_fireState == Firing) {
+			float e = getEnergy();
+			e -= data->energyRate * 0.032;
+			if(e < 0.0) {
+				unshoot();
+				e = 0.0;
+			}
+			setEnergy(e);
+		}
+	}
 }
 
 void Turret::clientProcess (DWORD curTime)
 {
 	Parent::clientProcess(curTime);
 
-   if (getControlClient() == int(manager->getId()))
-   {
-	   while (lastProcessTime < curTime)
-		   {
-		      DWORD endTick = (lastProcessTime + 32) & ~0x1F;
+	if (getControlClient() == int(manager->getId()))
+	{
+		while (lastProcessTime < curTime)
+			{
+				DWORD endTick = (lastProcessTime + 32) & ~0x1F;
 				if(endTick > curTime)
-		         endTick = curTime;
+					endTick = curTime;
 
-		      if (PlayerMove *pm = cg.psc->getClientMove(lastProcessTime))
+				if (PlayerMove *pm = cg.psc->getClientMove(lastProcessTime))
 					updateMove (pm, 0.001 * (endTick - lastProcessTime));
 
-		      lastProcessTime = endTick;
+				lastProcessTime = endTick;
 			}
-   }
+	}
 	else
 	{
 		updateMove (NULL, 0.001 * (curTime - lastProcessTime));
-      lastProcessTime = curTime;
+		lastProcessTime = curTime;
 	}
 }
 
 //---------------------------------------------------------------------------
 bool Turret::cameraZoomAndCrosshairsEnabled()
 {
-   return true;
+	return true;
 }
 
 void Turret::getCameraTransform(float camDist, TMat3F *transform)
 {
-   if(!image.shape)
-      return;
-   image.shape->animate();
+	if(!image.shape)
+		return;
+	image.shape->animate();
 	int node = cameraNode;
-   if(node != -1)
-   {
-      const TMat3F &nodeTrans = image.shape->getTransform(node);
-      TMat3F mat1(EulerF(turretElevation, 0, turretRotation), nodeTrans.p);
-      m_mul(mat1, getTransform(), transform);
-	   validateEyePoint (transform, camDist * 1.3);
-   }
-   else
-      *transform = getTransform();
+	if(node != -1)
+	{
+		const TMat3F &nodeTrans = image.shape->getTransform(node);
+		TMat3F mat1(EulerF(turretElevation, 0, turretRotation), nodeTrans.p);
+		m_mul(mat1, getTransform(), transform);
+		validateEyePoint (transform, camDist * 1.3);
+	}
+	else
+		*transform = getTransform();
 }
 
 bool Turret::getMuzzleTransform(int, TMat3F *transform)
 {
-   if(!image.shape)
-      return false;
-   image.shape->animate();
-   int node = gunNode;
-   if(node != -1)
-   {
-      const TMat3F &nodeTrans = image.shape->getTransform(node);
-      TMat3F mat1(EulerF(turretElevation, 0, turretRotation), nodeTrans.p);
-      m_mul(mat1, getTransform(), transform);
-   }
-   else
-      *transform = getTransform();
-   return true;
+	if(!image.shape)
+		return false;
+	image.shape->animate();
+	int node = gunNode;
+	if(node != -1)
+	{
+		const TMat3F &nodeTrans = image.shape->getTransform(node);
+		TMat3F mat1(EulerF(turretElevation, 0, turretRotation), nodeTrans.p);
+		m_mul(mat1, getTransform(), transform);
+	}
+	else
+		*transform = getTransform();
+	return true;
 }
 
 const TMat3F &Turret::getEyeTransform (void)
 {
-   static TMat3F ret;
+	static TMat3F ret;
 	TMat3F temp;
 
 	int node = cameraNode;
@@ -1193,7 +1193,7 @@ const TMat3F &Turret::getEyeTransform (void)
 	else
 		temp.identity();
 	m_mul(temp, getTransform(), &ret);
-   return ret;
+	return ret;
 }
 
 
@@ -1202,8 +1202,8 @@ void Turret::getNodeOffset (TMat3F *trans, char *nodeName, int Node)
 	TSShapeInstance *si = image.shape;
 
 	if(si)
-	   {
-	      int node;
+		{
+			int node;
 
 			if (Node == -1)
 				node = si->getShape().findNode(nodeName);
@@ -1217,220 +1217,220 @@ void Turret::getNodeOffset (TMat3F *trans, char *nodeName, int Node)
 					nodeTrans.p = si->getTransform (node).p;
 					m_mul (nodeTrans, getTransform(), trans);
 				}
-	   }
+		}
 }
 
 void Turret::updateMove (PlayerMove *move, float interval)
 {
-   if (data->isSustained == false) {
-	   if (getControlClient() && state != EXTENDED)
-	   	{
-	   		if (!isGhost())
-	   			extend (interval);
-	   	}
+	if (data->isSustained == false) {
+		if (getControlClient() && state != EXTENDED)
+			{
+				if (!isGhost())
+					extend (interval);
+			}
 
 		if (state != EXTENDED)
 			move = NULL;
 
-	   float oTR = turretRotation;
-	   float oTE = turretElevation;
+		float oTR = turretRotation;
+		float oTE = turretElevation;
 
-	   if (move && (!animThread || animThread->getPriority() != -1 ||
-	   		animThread->getPosition() >= 1.0))
-	   	{
+		if (move && (!animThread || animThread->getPriority() != -1 ||
+				animThread->getPosition() >= 1.0))
+			{
 #if 0
-	   		float maxSpeed = data->speed * data->speedModifier * interval;
-	   		float moveFrac = interval * 32;
+				float maxSpeed = data->speed * data->speedModifier * interval;
+				float moveFrac = interval * 32;
 #else
-	   		float maxSpeed = data->speed * data->speedModifier;
-	   		float moveFrac = interval * 16;
+				float maxSpeed = data->speed * data->speedModifier;
+				float moveFrac = interval * 16;
 #endif
-	   		float pitch = m_clamp(move->pitch,-maxSpeed,maxSpeed);
-	   		float turn = m_clamp(move->turnRot,-maxSpeed,maxSpeed);
-	   		turretElevation += pitch * moveFrac;
-	   		turretRotation += turn * moveFrac;
+				float pitch = m_clamp(move->pitch,-maxSpeed,maxSpeed);
+				float turn = m_clamp(move->turnRot,-maxSpeed,maxSpeed);
+				turretElevation += pitch * moveFrac;
+				turretRotation += turn * moveFrac;
 
-	   		wrapElevation ();
-	   		if (maxElevation != minElevation)
-	   			{
-	   				if (turretElevation > maxElevation)
-	   					turretElevation = maxElevation;
-	   			
-	   				if (turretElevation < minElevation)
-	   					turretElevation = minElevation;
-	   			}
-	
-	   		wrapRotation ();
-	   		if (maxRotation != minRotation)
-	   			{
-	   				if (turretRotation > maxRotation)
-	   					turretRotation = maxRotation;
-	   			
-	   				if (turretRotation < minRotation)
-	   					turretRotation = minRotation;
-	   			}
-	   	
-	   		if (move->trigger)
-	   			{
-	   				if (!isGhost ())
-	   					shoot (true);
-	   			}
-	   	
-	   		if (move->jumpAction && !isGhost())
-            {
-               const char *fn = scriptName("jump");
-               if(fn)
-                  Console->executef(2, fn, scriptThis());
-            }
-	   	}
+				wrapElevation ();
+				if (maxElevation != minElevation)
+					{
+						if (turretElevation > maxElevation)
+							turretElevation = maxElevation;
 
-	   if (elevationThread && maxElevation != minElevation)
-	   	elevationThread->SetPosition ((turretElevation - minElevation) / (maxElevation - minElevation));
-	   	
-	   if (rotationThread)
-	   	{
-	   		if (!isEqual (maxRotation, minRotation))
-	   			rotationThread->SetPosition ((turretRotation - minRotation) / (maxRotation - minRotation));
-	   		else
-	   			rotationThread->SetPosition (turretRotation / M_2PI);
-	   	}
+						if (turretElevation < minElevation)
+							turretElevation = minElevation;
+					}
 
-	   // this is for the firing anim...
-	   if (animThread && state == EXTENDED)
-	   	animThread->AdvanceTime (interval);
+				wrapRotation ();
+				if (maxRotation != minRotation)
+					{
+						if (turretRotation > maxRotation)
+							turretRotation = maxRotation;
 
-	   // this is for the power anim...
-	   if (animThread && isGhost())
-	   	{
-	   		if (state == EXTENDING)
-	   			extend (interval);
-	   		else
-	   			if (state == RETRACTING)
-	   				retract (interval);
-	   	}
+						if (turretRotation < minRotation)
+							turretRotation = minRotation;
+					}
 
-	   if (!isGhost ())
-	   	{
-	   		// Need to animate on the server to get the
-	   		// node transforms.
-	   		image.shape->animate ();
+				if (move->trigger)
+					{
+						if (!isGhost ())
+							shoot (true);
+					}
 
-	   		if (oTE != turretElevation)
-	   			setMaskBits (ElevationMask);
-	   		if (oTR != turretRotation)
-	   			setMaskBits (TRotationMask);
-	   	}
+				if (move->jumpAction && !isGhost())
+				{
+					const char *fn = scriptName("jump");
+					if(fn)
+						Console->executef(2, fn, scriptThis());
+				}
+			}
+
+		if (elevationThread && maxElevation != minElevation)
+			elevationThread->SetPosition ((turretElevation - minElevation) / (maxElevation - minElevation));
+
+		if (rotationThread)
+			{
+				if (!isEqual (maxRotation, minRotation))
+					rotationThread->SetPosition ((turretRotation - minRotation) / (maxRotation - minRotation));
+				else
+					rotationThread->SetPosition (turretRotation / M_2PI);
+			}
+
+		// this is for the firing anim...
+		if (animThread && state == EXTENDED)
+			animThread->AdvanceTime (interval);
+
+		// this is for the power anim...
+		if (animThread && isGhost())
+			{
+				if (state == EXTENDING)
+					extend (interval);
+				else
+					if (state == RETRACTING)
+						retract (interval);
+			}
+
+		if (!isGhost ())
+			{
+				// Need to animate on the server to get the
+				// node transforms.
+				image.shape->animate ();
+
+				if (oTE != turretElevation)
+					setMaskBits (ElevationMask);
+				if (oTR != turretRotation)
+					setMaskBits (TRotationMask);
+			}
 
 	} else {
-	   if (getControlClient() && state != EXTENDED) {
-	      if (!isGhost())
-	         extend (interval);
-	   }
+		if (getControlClient() && state != EXTENDED) {
+			if (!isGhost())
+				extend (interval);
+		}
 
 		if (state != EXTENDED)
 			move = NULL;
 
-	   float oTR = turretRotation;
-	   float oTE = turretElevation;
+		float oTR = turretRotation;
+		float oTE = turretElevation;
 
-	   if (move && (!animThread || animThread->getPriority() != -1 ||
-	   		animThread->getPosition() >= 1.0))
-	   {
-	   	float maxSpeed = data->speed * interval;
-	   	float pitch = m_clamp(move->pitch,-maxSpeed,maxSpeed);
-	   	float turn = m_clamp(move->turnRot,-maxSpeed,maxSpeed);
-	   	float moveFrac = interval * 32;
-	   	turretElevation += pitch * moveFrac;
-	   	turretRotation += turn * moveFrac;
+		if (move && (!animThread || animThread->getPriority() != -1 ||
+				animThread->getPosition() >= 1.0))
+		{
+			float maxSpeed = data->speed * interval;
+			float pitch = m_clamp(move->pitch,-maxSpeed,maxSpeed);
+			float turn = m_clamp(move->turnRot,-maxSpeed,maxSpeed);
+			float moveFrac = interval * 32;
+			turretElevation += pitch * moveFrac;
+			turretRotation += turn * moveFrac;
 
-	   	wrapElevation ();
-	   	if (maxElevation != minElevation) {
-	   		if (turretElevation > maxElevation)
-	   			turretElevation = maxElevation;
-	   	
-	   		if (turretElevation < minElevation)
-	   			turretElevation = minElevation;
-	   	}
-	
-	   	wrapRotation ();
-	   	if (maxRotation != minRotation) {
-	   		if (turretRotation > maxRotation)
-	   			turretRotation = maxRotation;
-	   	
-	   		if (turretRotation < minRotation)
-	   			turretRotation = minRotation;
-	   	}
-	
-	   	if (move->trigger && m_fireState == Waiting) {
-	   		if (!isGhost ())
-	   			shoot(true, NULL);
-	   	} else if (!move->trigger && m_fireState == Firing) {
-	   		if (!isGhost())
-	   			unshoot();
-         }
-	
-	   	if (move->jumpAction && !isGhost()) {
-            if (m_fireState == Firing)
-               unshoot();
+			wrapElevation ();
+			if (maxElevation != minElevation) {
+				if (turretElevation > maxElevation)
+					turretElevation = maxElevation;
 
-            const char *fn = scriptName("jump");
-            if(fn)
-               Console->executef(2, fn, scriptThis());
-         }
-	   }
+				if (turretElevation < minElevation)
+					turretElevation = minElevation;
+			}
 
-	   if (elevationThread && maxElevation != minElevation)
-	   	elevationThread->SetPosition ((turretElevation - minElevation) / (maxElevation - minElevation));
-	   	
-	   if (rotationThread) {
-	   	if (!isEqual (maxRotation, minRotation))
-	   		rotationThread->SetPosition ((turretRotation - minRotation) / (maxRotation - minRotation));
-	   	else
-	   		rotationThread->SetPosition (turretRotation / M_2PI);
-	   }
+			wrapRotation ();
+			if (maxRotation != minRotation) {
+				if (turretRotation > maxRotation)
+					turretRotation = maxRotation;
 
-	   // this is for the firing anim...
-	   if (animThread && state == EXTENDED)
-	   	animThread->AdvanceTime (interval);
+				if (turretRotation < minRotation)
+					turretRotation = minRotation;
+			}
 
-	   // this is for the power anim...
-	   if (animThread && isGhost()) {
-	   	if (state == EXTENDING)
-	   		extend (interval);
-	   	else if (state == RETRACTING)
-	   	   retract (interval);
-	   }
+			if (move->trigger && m_fireState == Waiting) {
+				if (!isGhost ())
+					shoot(true, NULL);
+			} else if (!move->trigger && m_fireState == Firing) {
+				if (!isGhost())
+					unshoot();
+			}
 
-	   if (!isGhost ()) {
-	   	// Need to animate on the server to get the
-	   	// node transforms.
-	   	image.shape->animate ();
+			if (move->jumpAction && !isGhost()) {
+				if (m_fireState == Firing)
+					unshoot();
 
-	   	if (oTE != turretElevation)
-	   		setMaskBits (ElevationMask);
-	   	if (oTR != turretRotation)
-	   		setMaskBits (TRotationMask);
-	   }
-   }
+				const char *fn = scriptName("jump");
+				if(fn)
+					Console->executef(2, fn, scriptThis());
+			}
+		}
+
+		if (elevationThread && maxElevation != minElevation)
+			elevationThread->SetPosition ((turretElevation - minElevation) / (maxElevation - minElevation));
+
+		if (rotationThread) {
+			if (!isEqual (maxRotation, minRotation))
+				rotationThread->SetPosition ((turretRotation - minRotation) / (maxRotation - minRotation));
+			else
+				rotationThread->SetPosition (turretRotation / M_2PI);
+		}
+
+		// this is for the firing anim...
+		if (animThread && state == EXTENDED)
+			animThread->AdvanceTime (interval);
+
+		// this is for the power anim...
+		if (animThread && isGhost()) {
+			if (state == EXTENDING)
+				extend (interval);
+			else if (state == RETRACTING)
+				retract (interval);
+		}
+
+		if (!isGhost ()) {
+			// Need to animate on the server to get the
+			// node transforms.
+			image.shape->animate ();
+
+			if (oTE != turretElevation)
+				setMaskBits (ElevationMask);
+			if (oTR != turretRotation)
+				setMaskBits (TRotationMask);
+		}
+	}
 }
 
 
 void Turret::serverUpdateMove(PlayerMove *moves, int moveCount)
 {
-   while(moveCount--)
+	while(moveCount--)
 		{
-		   updateMove (&lastPlayerMove, 0.032);
+			updateMove (&lastPlayerMove, 0.032);
 
-	      updateSkip--;
+			updateSkip--;
 			if(updateSkip < 1)
 				updateSkip = 1;
-				
-	      lastPlayerMove = *moves++;
+
+			lastPlayerMove = *moves++;
 		}
 
 
-   if(updateSkip > 3)
-      updateSkip = 1;
+	if(updateSkip > 3)
+		updateSkip = 1;
 }
 
 
@@ -1438,8 +1438,8 @@ void Turret::serverUpdateMove(PlayerMove *moves, int moveCount)
 
 void Turret::buildScopeAndCameraInfo(Net::GhostManager *cr, CameraInfo *camInfo)
 {
-   Parent::buildScopeAndCameraInfo(cr,camInfo);
-}	
+	Parent::buildScopeAndCameraInfo(cr,camInfo);
+}
 
 
 //----------------------------------------------------------------------------
@@ -1461,8 +1461,8 @@ void Turret::readPacketData(BitStream *bstream)
 	fc = bstream->readInt (2);
 	if (fc != fireCount)
 		{
-         if (data->isSustained == false)
-	         TSFX::PlayAt(data->fireSound, getTransform(), Point3F(0, 0, 0));
+			if (data->isSustained == false)
+				TSFX::PlayAt(data->fireSound, getTransform(), Point3F(0, 0, 0));
 
 			if (animThread)
 				{
@@ -1473,17 +1473,17 @@ void Turret::readPacketData(BitStream *bstream)
 
 	fireCount = fc;
 
-   if (bstream->readFlag()) {
-      if (fireSound == 0)
-         fireSound = TSFX::PlayAt(data->fireSound, getTransform(), Point3F(0, 0, 0));
-   } else if (fireSound != 0) {
+	if (bstream->readFlag()) {
+		if (fireSound == 0)
+			fireSound = TSFX::PlayAt(data->fireSound, getTransform(), Point3F(0, 0, 0));
+	} else if (fireSound != 0) {
 		Sfx::Manager::Stop (manager, fireSound);
-      fireSound = 0;
-   }
+		fireSound = 0;
+	}
 
 	int newState;
 	newState = bstream->readInt (4);
-	
+
 	if (animThread)
 		{
 			if (newState == RETRACTING && state == EXTENDED)
@@ -1500,7 +1500,7 @@ void Turret::readPacketData(BitStream *bstream)
 		}
 
 	state = newState;
-	
+
 	bstream->read (&energy);
 }
 
@@ -1509,13 +1509,13 @@ void Turret::writePacketData(BitStream *bstream)
 	bstream->write(turretRotation);
 	bstream->write(turretElevation);
 	bstream->writeInt (fireCount, 2);
-   bstream->writeFlag(m_fireState == Firing);
+	bstream->writeFlag(m_fireState == Firing);
 	bstream->writeInt (state, 4);
 	bstream->write (energy);
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 void Turret::inspectRead(Inspect *i)
 {
@@ -1529,11 +1529,11 @@ void Turret::inspectWrite(Inspect *i)
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 DWORD Turret::packUpdate(Net::GhostManager *g, DWORD mask, BitStream *stream)
 {
-   bool myClient = getControlClient() == int(g->getOwner()->getId());
+	bool myClient = getControlClient() == int(g->getOwner()->getId());
 	if (myClient && !(mask & (InitialUpdate | BaseStateMask)))
 		{
 			stream->writeFlag (true);
@@ -1559,9 +1559,9 @@ DWORD Turret::packUpdate(Net::GhostManager *g, DWORD mask, BitStream *stream)
 	if (stream->writeFlag (mask & StateMask))
 		stream->writeInt (state, 4);
 
-   stream->writeFlag(m_fireState == Firing);
+	stream->writeFlag(m_fireState == Firing);
 
-   return 0;
+	return 0;
 }
 
 void Turret::unpackUpdate(Net::GhostManager *g, BitStream *stream)
@@ -1609,8 +1609,8 @@ void Turret::unpackUpdate(Net::GhostManager *g, BitStream *stream)
 			int fc;
 			fc = stream->readInt (2);
 			if (manager && fc != fireCount)
-            if (data && data->isSustained == false)
-		         TSFX::PlayAt(data->fireSound, getTransform(), Point3F(0, 0, 0));
+				if (data && data->isSustained == false)
+					TSFX::PlayAt(data->fireSound, getTransform(), Point3F(0, 0, 0));
 
 			fireCount = fc;
 
@@ -1641,25 +1641,25 @@ void Turret::unpackUpdate(Net::GhostManager *g, BitStream *stream)
 				state = newState;
 		}
 
-   if (stream->readFlag()) {
-      if (data && fireSound == 0)
-         fireSound = TSFX::PlayAt(data->fireSound, getTransform(), Point3F(0, 0, 0));
-   } else if (fireSound != 0) {
+	if (stream->readFlag()) {
+		if (data && fireSound == 0)
+			fireSound = TSFX::PlayAt(data->fireSound, getTransform(), Point3F(0, 0, 0));
+	} else if (fireSound != 0) {
 		Sfx::Manager::Stop (manager, fireSound);
-      fireSound = 0;
-   }
+		fireSound = 0;
+	}
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 Persistent::Base::Error Turret::read(StreamIO &sio, int, int)
 {
 	Parent::read (sio, 0, 0);
-	
+
 	DWORD vers;
 	sio.read(&vers);
-	
+
 	return (sio.getStatus() == STRM_OK)? Ok: ReadError;
 }
 
@@ -1667,10 +1667,10 @@ Persistent::Base::Error Turret::read(StreamIO &sio, int, int)
 Persistent::Base::Error Turret::write(StreamIO &sio, int, int)
 {
 	Parent::write (sio, 0, 0);
-	
+
 	// version number
 	sio.write(DWORD(0));
-	
+
 	return (sio.getStatus() == STRM_OK)? Ok: WriteError;
 }
 
@@ -1679,7 +1679,7 @@ Persistent::Base::Error Turret::write(StreamIO &sio, int, int)
 
 int Turret::getDatGroup()
 {
-   return DataBlockManager::TurretDataType;
+	return DataBlockManager::TurretDataType;
 }
 
 //-----------------------------------------------------------------------------------
@@ -1699,20 +1699,20 @@ Turret::TurretData::TurretData() : SensorData()
 	whirSound = -1;
 
 	deflection = 0.0;
-   targetableFovRatio = 0.5;
+	targetableFovRatio = 0.5;
 
-   isSustained = false;
-   reloadDelay = 0.0;
+	isSustained = false;
+	reloadDelay = 0.0;
 }
 
 void Turret::TurretData::pack(BitStream *stream)
 {
-   Parent::pack(stream);
+	Parent::pack(stream);
 
-   stream->write (sizeof (projectile), &projectile);
-   stream->write(gunRange);
-   stream->write(speed);
-   stream->write(speedModifier);
+	stream->write (sizeof (projectile), &projectile);
+	stream->write(gunRange);
+	stream->write(speed);
+	stream->write(speedModifier);
 	stream->write (FOV);	// needed on client?
 
 	sg.dbm->writeBlockId(stream, DataBlockManager::SoundDataType, fireSound);
@@ -1723,17 +1723,17 @@ void Turret::TurretData::pack(BitStream *stream)
 // these fields aren't used on the client anyway...
 //	stream->write(reloadDelay);
 
-   stream->writeFlag(isSustained);
+	stream->writeFlag(isSustained);
 }
 
 void Turret::TurretData::unpack(BitStream *stream)
 {
-   Parent::unpack(stream);
+	Parent::unpack(stream);
 
-   stream->read (sizeof (projectile), &projectile);
-   stream->read(&gunRange);
-   stream->read(&speed);
-   stream->read(&speedModifier);
+	stream->read (sizeof (projectile), &projectile);
+	stream->read(&gunRange);
+	stream->read(&speed);
+	stream->read(&speedModifier);
 	stream->read (&FOV);
 
 	fireSound = cg.dbm->readBlockId(stream, DataBlockManager::SoundDataType);
@@ -1742,165 +1742,165 @@ void Turret::TurretData::unpack(BitStream *stream)
 	whirSound = cg.dbm->readBlockId(stream, DataBlockManager::SoundDataType);
 
 //	stream->read(&reloadDelay);
-   isSustained = stream->readFlag();
+	isSustained = stream->readFlag();
 }
 
 void
 Turret::onDeleteNotify(SimObject* io_pDelete)
 {
-   if (io_pDelete == (SimObject*)m_pTarget)
-      m_pTarget = NULL;
+	if (io_pDelete == (SimObject*)m_pTarget)
+		m_pTarget = NULL;
 
-   Parent::onDeleteNotify(io_pDelete);
+	Parent::onDeleteNotify(io_pDelete);
 }
 
 void
 Turret::serverProcessWaiting(DWORD in_currTime)
 {
-   Parent::serverProcess(in_currTime);
+	Parent::serverProcess(in_currTime);
 
-   if (!getControlClient() && getState () == StaticBase::Enabled && isActive()) {
-      targetsTracked = 0;
-      Player *closePlayer = chooseTarget ();
+	if (!getControlClient() && getState () == StaticBase::Enabled && isActive()) {
+		targetsTracked = 0;
+		Player *closePlayer = chooseTarget ();
 
-      if (targetsTracked)
-         sleepTime = manager->getCurrentTime() + 3.0;
+		if (targetsTracked)
+			sleepTime = manager->getCurrentTime() + 3.0;
 
-      if (closePlayer) {
-         if (state == EXTENDED) 
-            trackAndFire(closePlayer, 0.032);
-         else
-            extend (0.032);
+		if (closePlayer) {
+			if (state == EXTENDED)
+				trackAndFire(closePlayer, 0.032);
+			else
+				extend (0.032);
 
-      } else if (!targetsTracked && manager->getCurrentTime() > sleepTime) {
-         if (state != RETRACTED)
-            retract (0.032);
-      }
-   }
-   
-   if (!getControlClient())
-      updateMove (NULL, 0.032);
-   else
-      updateSkip++;
+		} else if (!targetsTracked && manager->getCurrentTime() > sleepTime) {
+			if (state != RETRACTED)
+				retract (0.032);
+		}
+	}
+
+	if (!getControlClient())
+		updateMove (NULL, 0.032);
+	else
+		updateSkip++;
 }
 
 void
 Turret::serverProcessReloading(DWORD in_currTime)
 {
-   if (in_currTime >= m_beganState + DWORD(data->reloadDelay * 1000.0f)) {
-      m_beganState = in_currTime;
-      m_fireState  = Waiting;
-   }
+	if (in_currTime >= m_beganState + DWORD(data->reloadDelay * 1000.0f)) {
+		m_beganState = in_currTime;
+		m_fireState  = Waiting;
+	}
 }
 
 void
 Turret::serverProcessFiring(DWORD in_currTime)
 {
-   if (!getControlClient() && getState () == StaticBase::Enabled && isActive()) {
-      AssertFatal(m_pProjectile != NULL, "Must have projectile");
+	if (!getControlClient() && getState () == StaticBase::Enabled && isActive()) {
+		AssertFatal(m_pProjectile != NULL, "Must have projectile");
 
-      if (m_pTarget == NULL) {
-         // Lost our target, or player mount just ended...
-         unshoot();
-         return;
-      }
+		if (m_pTarget == NULL) {
+			// Lost our target, or player mount just ended...
+			unshoot();
+			return;
+		}
 
-      if (in_currTime >= m_beganState + data->firingTime) {
-         // If the firing time runs out, we switch to reloading...
-         unshoot();
-         return;
-      }
-   
-      float useRange = data->gunRange == -1 ? data->iRange : data->gunRange;
-      float minDist  = useRange;
-      if (isTargetable(m_pTarget, &minDist, useRange) == false) {
-         unshoot();
-         return;
-      }
+		if (in_currTime >= m_beganState + data->firingTime) {
+			// If the firing time runs out, we switch to reloading...
+			unshoot();
+			return;
+		}
 
-      // Guess we're still good, track the player...
-      float interval = 0.032;
-	   Vector3F rot = getAngulerPosition();
-	   int aimed = 0;
-	   float old_rot = turretRotation;
-	   float increment = data->speed * interval;
-	   float des_z;
-	   Point3F playerPos;
+		float useRange = data->gunRange == -1 ? data->iRange : data->gunRange;
+		float minDist  = useRange;
+		if (isTargetable(m_pTarget, &minDist, useRange) == false) {
+			unshoot();
+			return;
+		}
 
-	   float dist = m_distf (getBoxCenter(), m_pTarget->getLeadCenter());
-	   leadPosition (m_pTarget->getLeadCenter(), m_pTarget->getLeadVelocity(), dist, &playerPos);
+		// Guess we're still good, track the player...
+		float interval = 0.032;
+		Vector3F rot = getAngulerPosition();
+		int aimed = 0;
+		float old_rot = turretRotation;
+		float increment = data->speed * interval;
+		float des_z;
+		Point3F playerPos;
 
-	   TMat3F invMat;
-	   getNodeOffset (&invMat, "dummy muzzle", gunNode);
-	   invMat.inverse();
-	   m_mul (Point3F (playerPos.x, playerPos.y, playerPos.z), invMat, &playerPos);
+		float dist = m_distf (getBoxCenter(), m_pTarget->getLeadCenter());
+		leadPosition (m_pTarget->getLeadCenter(), m_pTarget->getLeadVelocity(), dist, &playerPos);
 
-	   des_z = rotation (-playerPos.x, -playerPos.y);
-	   	
-	   while (des_z < 0)
-	   	des_z += (float)M_2PI;
-	   	
-	   while (des_z > M_2PI)
-	   	des_z -= (float)M_2PI;
-	   	
-	   float diff = des_z - turretRotation;
-	
-	   if (diff > M_PI || diff < -M_PI)
-	   	increment = -increment;
-	   	
-	   if (diff < increment && diff > -increment)
-	   	{
-	   		turretRotation = des_z;
-	   		aimed += 1;
-	   	}
-	   else
-	   	if (diff < 0)
-	   		turretRotation -= increment;
-	   	else
-	   		turretRotation += increment;
-	   		
-	   wrapRotation ();
-	   		
-	   if (turretRotation != old_rot)
-	   	setMaskBits (TRotationMask);
-	
-	   float old_elevation = turretElevation;
-	   float des_y;
-	
-	   increment = data->speed * interval;
-	   des_y = elevation (playerPos.x, playerPos.y, playerPos.z);
-	   diff = des_y - turretElevation;
-	
-	   if (diff > M_PI || diff < -M_PI)
-	   	increment = -increment;
-	
-	   if (diff < increment && diff > -increment)
-	   	{
-	   		turretElevation = des_y;
-	   		aimed += 1;
-	   	}
-	   else
-	   	if (diff < 0)
-	   		turretElevation -= increment;
-	   	else
-	   		turretElevation += increment;
-	   		
-	   wrapElevation ();
-	   		
-	   if (old_elevation != turretElevation)
-	   	setMaskBits (ElevationMask);
-   }
+		TMat3F invMat;
+		getNodeOffset (&invMat, "dummy muzzle", gunNode);
+		invMat.inverse();
+		m_mul (Point3F (playerPos.x, playerPos.y, playerPos.z), invMat, &playerPos);
 
-   if (m_pProjectile)
-      m_pProjectile->updateImageTransform(getEyeTransform());
+		des_z = rotation (-playerPos.x, -playerPos.y);
+
+		while (des_z < 0)
+			des_z += (float)M_2PI;
+
+		while (des_z > M_2PI)
+			des_z -= (float)M_2PI;
+
+		float diff = des_z - turretRotation;
+
+		if (diff > M_PI || diff < -M_PI)
+			increment = -increment;
+
+		if (diff < increment && diff > -increment)
+			{
+				turretRotation = des_z;
+				aimed += 1;
+			}
+		else
+			if (diff < 0)
+				turretRotation -= increment;
+			else
+				turretRotation += increment;
+
+		wrapRotation ();
+
+		if (turretRotation != old_rot)
+			setMaskBits (TRotationMask);
+
+		float old_elevation = turretElevation;
+		float des_y;
+
+		increment = data->speed * interval;
+		des_y = elevation (playerPos.x, playerPos.y, playerPos.z);
+		diff = des_y - turretElevation;
+
+		if (diff > M_PI || diff < -M_PI)
+			increment = -increment;
+
+		if (diff < increment && diff > -increment)
+			{
+				turretElevation = des_y;
+				aimed += 1;
+			}
+		else
+			if (diff < 0)
+				turretElevation -= increment;
+			else
+				turretElevation += increment;
+
+		wrapElevation ();
+
+		if (old_elevation != turretElevation)
+			setMaskBits (ElevationMask);
+	}
+
+	if (m_pProjectile)
+		m_pProjectile->updateImageTransform(getEyeTransform());
 }
 
 void
 Turret::onPowerStateChange(GameBase* generator)
 {
-   if (isGhost() == false && isPowered() == false && m_fireState == Firing) {
-      unshoot();
-   }
+	if (isGhost() == false && isPowered() == false && m_fireState == Firing) {
+		unshoot();
+	}
 
-   Parent::onPowerStateChange(generator);
+	Parent::onPowerStateChange(generator);
 }

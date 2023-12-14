@@ -27,13 +27,13 @@ CMatCanvas::CMatCanvas()
 	m_pMaterial = 0;
 	m_pSurface = 0;
 
-    m_renderContext = new TSRenderContext;
-    m_GSceneLights = new TSSceneLighting;
+	 m_renderContext = new TSRenderContext;
+	 m_GSceneLights = new TSSceneLighting;
 }
 
 void CMatCanvas::Create(CWnd* parent,CRect pos,UINT in_winId)
 {
- 	const char* cName = AfxRegisterWndClass(CS_OWNDC | 
+ 	const char* cName = AfxRegisterWndClass(CS_OWNDC |
  			CS_HREDRAW | CS_VREDRAW | CS_BYTEALIGNCLIENT,
  			::LoadCursor(NULL,IDC_ARROW));
 	Base::Create(cName, "Canvas" ,WS_VISIBLE, pos, parent, in_winId,NULL);
@@ -49,19 +49,19 @@ void CMatCanvas::Create(CWnd* parent,CRect pos,UINT in_winId)
 //	RectF worldView(Point2F(-pos.Width()/max_dim, pos.Height()/max_dim),
 //			            Point2F(pos.Width()/max_dim, -pos.Height()/max_dim));
 	RectF worldView(Point2F(0, 0),
-			            Point2F(pos.Width(), pos.Height()));
+							Point2F(pos.Width(), pos.Height()));
 
-    m_pTSCamera = new TSPerspectiveCamera(screenView, worldView, 1.F, 1.0E4f);
+	 m_pTSCamera = new TSPerspectiveCamera(screenView, worldView, 1.F, 1.0E4f);
 
-    m_renderContext->setSurface(m_pSurface);
-    m_renderContext->setPointArray(&DefaultPointArray);
-    m_renderContext->setCamera(m_pTSCamera);
-    m_renderContext->setLights(m_GSceneLights);
+	 m_renderContext->setSurface(m_pSurface);
+	 m_renderContext->setPointArray(&DefaultPointArray);
+	 m_renderContext->setCamera(m_pTSCamera);
+	 m_renderContext->setLights(m_GSceneLights);
 
-    m_renderContext->getSurface()->setHazeSource(GFX_HAZE_NONE);
+	 m_renderContext->getSurface()->setHazeSource(GFX_HAZE_NONE);
 //    m_renderContext->getSurface()->setShadeSource(GFX_SHADE_NONE);
-    m_renderContext->getSurface()->setAlphaSource(GFX_ALPHA_NONE);
-    m_renderContext->getSurface()->setTransparency(FALSE);
+	 m_renderContext->getSurface()->setAlphaSource(GFX_ALPHA_NONE);
+	 m_renderContext->getSurface()->setTransparency(FALSE);
 
 }
 
@@ -70,17 +70,17 @@ CMatCanvas::~CMatCanvas()
 	// We don't own the bitmap;
 	delete m_pSurface;
 
-    if (m_renderContext)
-    {
+	 if (m_renderContext)
+	 {
 		delete m_renderContext;
-        m_renderContext = NULL;
-    }
+		  m_renderContext = NULL;
+	 }
 
-    if (m_pTSCamera)
-    {
-        delete m_pTSCamera;
-        m_pTSCamera = NULL;
-    }
+	 if (m_pTSCamera)
+	 {
+		  delete m_pTSCamera;
+		  m_pTSCamera = NULL;
+	 }
 
 }
 
@@ -145,7 +145,7 @@ Point2I dpvPoints[4] =
 	Point2I(0,0),
 };
 
-Point4I* pVPoints[4] = 
+Point4I* pVPoints[4] =
 {
 	&vPoints[0],
 	&vPoints[1],
@@ -153,7 +153,7 @@ Point4I* pVPoints[4] =
 	&vPoints[3],
 };
 
-Point2I* dpVPoints[4] = 
+Point2I* dpVPoints[4] =
 {
 	&dpvPoints[0],
 	&dpvPoints[1],
@@ -168,15 +168,15 @@ void CMatCanvas::Refresh()
 	GetWindowRect(wsize);
 	Point2I zero(0,0);
 	Point2I stretch(wsize.Width(),wsize.Height());
-    
-    m_renderContext->lock();
-    m_renderContext->getSurface()->clear(0);
-    m_renderContext->getSurface()->draw3DBegin();
+
+	 m_renderContext->lock();
+	 m_renderContext->getSurface()->clear(0);
+	 m_renderContext->getSurface()->draw3DBegin();
 
 	if (!m_pMaterial)
 		m_pSurface->drawRect2d_f(&RectI(zero,stretch),0);
 	else
-      switch ((m_pMaterial->fParams.fFlags & TSMaterial::MatFlags)) {
+		switch ((m_pMaterial->fParams.fFlags & TSMaterial::MatFlags)) {
 			case TSMaterial::MatNull:
 				m_pSurface->drawRect2d_f(&RectI(zero,stretch),0);
 				break;
@@ -188,35 +188,35 @@ void CMatCanvas::Refresh()
 				break;
 
 			case TSMaterial::MatTexture:
-              {
+				  {
 				if (m_pMaterial->getTextureMap() != 0)
-                {
-                  if (stretchit)
-                  {
-                    m_renderContext->getSurface()->drawBitmap2d(m_pMaterial->getTextureMap(), &zero, &stretch);
-                  } else {
-                    m_renderContext->getSurface()->drawBitmap2d(m_pMaterial->getTextureMap(), &zero);
-                  }
+					 {
+						if (stretchit)
+						{
+						  m_renderContext->getSurface()->drawBitmap2d(m_pMaterial->getTextureMap(), &zero, &stretch);
+						} else {
+						  m_renderContext->getSurface()->drawBitmap2d(m_pMaterial->getTextureMap(), &zero);
+						}
 				}
 				break;
 			}
 		}
-    m_renderContext->getSurface()->update();
-    m_renderContext->getSurface()->draw3DEnd();
-    m_renderContext->unlock();
+	 m_renderContext->getSurface()->update();
+	 m_renderContext->getSurface()->draw3DEnd();
+	 m_renderContext->unlock();
 }
 
 void CMatCanvas::Lockit()
 {
-    m_renderContext->lock();
-    m_renderContext->getSurface()->draw3DBegin();
+	 m_renderContext->lock();
+	 m_renderContext->getSurface()->draw3DBegin();
 }
 
 void CMatCanvas::Unlockit()
 {
-    m_renderContext->getSurface()->update();
-    m_renderContext->getSurface()->draw3DEnd();
-    m_renderContext->unlock();
+	 m_renderContext->getSurface()->update();
+	 m_renderContext->getSurface()->draw3DEnd();
+	 m_renderContext->unlock();
 }
 
 void CMatCanvas::DrawFilledRect(RectI* therect, int colorindex)

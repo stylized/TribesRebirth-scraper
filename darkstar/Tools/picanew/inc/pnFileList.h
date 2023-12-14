@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -25,33 +25,33 @@
 class PNUnquantizedImage;
 
 struct PNFileEntry {
-   char*  pFileName;
-   UInt32 fileWeight;
+	char*  pFileName;
+	UInt32 fileWeight;
 
-   PNUnquantizedImage* pUQImage;
-   UInt32 __bogus;
+	PNUnquantizedImage* pUQImage;
+	UInt32 __bogus;
 };
 
 class PNFileList {
   private:
-   Vector<PNFileEntry> m_fileEntries;
+	Vector<PNFileEntry> m_fileEntries;
 
   public:
-   PNFileList();
-   ~PNFileList();
-   
-   void processFileString(const char* in_pFileLine);
-   
-   int getNumFiles() const { return m_fileEntries.size(); }
-   PNFileEntry& getFile(const int in_index);
+	PNFileList();
+	~PNFileList();
+
+	void processFileString(const char* in_pFileLine);
+
+	int getNumFiles() const { return m_fileEntries.size(); }
+	PNFileEntry& getFile(const int in_index);
 };
 
 inline PNFileEntry&
 PNFileList::getFile(const int in_index)
 {
-   AssertFatal(in_index >= 0 && in_index < m_fileEntries.size(), "Out of bounds index");
-   
-   return m_fileEntries[in_index];
+	AssertFatal(in_index >= 0 && in_index < m_fileEntries.size(), "Out of bounds index");
+
+	return m_fileEntries[in_index];
 }
 
 #ifdef __BORLANDC__

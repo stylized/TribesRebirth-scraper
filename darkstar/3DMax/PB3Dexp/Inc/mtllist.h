@@ -22,23 +22,23 @@ struct SMtl;
 
 //-------------------------------------------------------------------
 
-struct MEntry 
-   { 
-   SMtl *sm; 
-   Mtl *m; 
-   };
+struct MEntry
+	{
+	SMtl *sm;
+	Mtl *m;
+	};
 
-class MeshMtlList: public Tab<MEntry> 
+class MeshMtlList: public Tab<MEntry>
 {
 public:
 	void AddMtl(Mtl *m);
 	void ReallyAddMtl(Mtl *m);
 	int FindMtl(Mtl *m);
 	int FindSName(char *nam);
-	~MeshMtlList() 
-      {
-		for (int i=0; i<Count(); i++) 
-         {
+	~MeshMtlList()
+		{
+		for (int i=0; i<Count(); i++)
+			{
 			FreeMatRefs((*this)[i].sm);
 			delete (*this)[i].sm;
 			}

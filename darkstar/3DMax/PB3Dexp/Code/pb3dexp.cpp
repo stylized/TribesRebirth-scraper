@@ -41,7 +41,7 @@ static int Alert(int s1, int s2 = IDS_TH_EXP, int option = MB_OK) {
 //------------------------------------------------------
 // Our main plugin class:
 
-class _DTSExport : public SceneExport 
+class _DTSExport : public SceneExport
 	{
 public:
 						_DTSExport();
@@ -64,21 +64,21 @@ public:
 
 int controlsInit = FALSE;
 
-BOOL WINAPI DllMain(HINSTANCE hinstDLL,ULONG fdwReason,LPVOID lpvReserved) 
+BOOL WINAPI DllMain(HINSTANCE hinstDLL,ULONG fdwReason,LPVOID lpvReserved)
 	{
 	hInstance = hinstDLL;
 
-	if ( !controlsInit ) 
+	if ( !controlsInit )
 		{
 		controlsInit = TRUE;
-		
+
 		// jaguar controls
 		InitCustomControls(hInstance);
 
 		// initialize Chicago controls
 		InitCommonControls();
 		}
-	switch(fdwReason) 
+	switch(fdwReason)
 		{
 		case DLL_PROCESS_ATTACH:
 			break;
@@ -126,7 +126,7 @@ LibClassDesc(int i) {
 	}
 
 // Return version so can detect obsolete DLLs
-__declspec( dllexport ) ULONG 
+__declspec( dllexport ) ULONG
 LibVersion() { return VERSION_3DSMAX; }
 
 //
@@ -157,7 +157,7 @@ const TCHAR *
 _DTSExport::LongDesc() {			// Long ASCII description (i.e. "Targa 2.0 Image File")
 	return GetString(IDS_TH_FILETYPE_LONG);
 	}
-	
+
 const TCHAR *
 _DTSExport::ShortDesc() {			// Short ASCII description (i.e. "Targa")
 	return GetString(IDS_TH_FILETYPE_SHORT);
@@ -194,18 +194,18 @@ _DTSExport::ShowAbout(HWND hWnd) {			// Optional
 
 //------------------------------------------------------
 
-int _dts_save(const TCHAR *filename, ExpInterface *ei, Interface *gi, 
-				  _DTSExport *exp) 
+int _dts_save(const TCHAR *filename, ExpInterface *ei, Interface *gi,
+				  _DTSExport *exp)
 {
 	//-----------------------------------------------
 	// Make sure there are nodes we're interested in!
-	// Ask the scene to enumerate all its nodes so we 
+	// Ask the scene to enumerate all its nodes so we
 	// can determine if there are any we can use:
 	SceneEnumProc myScene(ei->theScene);
 
 	//------------------
 	// Any useful nodes?
-	if ( !myScene.numShapes() ) 
+	if ( !myScene.numShapes() )
 	{
 		Alert(IDS_TH_NODATATOEXPORT);
 		return 1;
@@ -215,15 +215,15 @@ int _dts_save(const TCHAR *filename, ExpInterface *ei, Interface *gi,
 		Alert(IDS_TH_TOO_MANY);
 		return 1;
 	}
-	
+
 
 	//------------------------------------------
 	// open a file to save the exported shape to:
-	
+
 	FILE *fp = fopen( filename, "wb" );
-	
-   if ( !fp )
-   {
+
+	if ( !fp )
+	{
 		Alert(IDS_TH_CANTCREATE);
 		return(0);
 	}
@@ -235,15 +235,15 @@ int _dts_save(const TCHAR *filename, ExpInterface *ei, Interface *gi,
 	//---------------------------------------
 	// close the file and report any problems:
 
-	fclose( fp );	
-	
-	return 1;	
+	fclose( fp );
+
+	return 1;
 }
 
-int _DTSExport::DoExport(const TCHAR *filename,ExpInterface *ei,Interface *gi) 
+int _DTSExport::DoExport(const TCHAR *filename,ExpInterface *ei,Interface *gi)
 {
 	int status;
-		
+
 	status = _dts_save(filename, ei, gi, this);
 
 	if (status == 0)

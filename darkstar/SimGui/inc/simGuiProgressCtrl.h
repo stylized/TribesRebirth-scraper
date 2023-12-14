@@ -1,7 +1,7 @@
 //------------------------------------------------------------------------------
-// Description 
+// Description
 //    Simple progress control
-//    
+//
 // $Workfile$ SimGuiProgressCtrl.h
 // $Revision$ 1.0
 // $Author  $ Robert Mobbs (robert.mobbs@dynamix.com)
@@ -19,39 +19,39 @@
 
 namespace SimGui
 {
-   class ProgressCtrl : public ActiveCtrl
-   {
-      private   :
-         int iRangeHi, iRangeLo;
-         int iPos, iIncrement;
+	class ProgressCtrl : public ActiveCtrl
+	{
+		private   :
+			int iRangeHi, iRangeLo;
+			int iPos, iIncrement;
 
-         typedef ActiveCtrl Parent;
+			typedef ActiveCtrl Parent;
 
-      protected :
-      public    :
-         ProgressCtrl();
+		protected :
+		public    :
+			ProgressCtrl();
 
-         // Progress bar interactive controls
-         void setStep(int);
-         void setRange(int, int);
-         int  stepIt();
-         int  offsetPos(int);
+			// Progress bar interactive controls
+			void setStep(int);
+			void setRange(int, int);
+			int  stepIt();
+			int  offsetPos(int);
 
 			void setPercentDone(float percentDone);  //a float between 0.0f and 1.0f
 
-         void onRender(GFXSurface *, Point2I, const Box2I &);
-  
-         void inspectRead (Inspect *);
-         void inspectWrite(Inspect *);
+			void onRender(GFXSurface *, Point2I, const Box2I &);
 
-         DECLARE_PERSISTENT(ProgressCtrl);
+			void inspectRead (Inspect *);
+			void inspectWrite(Inspect *);
 
-         Persistent::Base::Error read (StreamIO &, int, int);
-         Persistent::Base::Error write(StreamIO &, int, int);
+			DECLARE_PERSISTENT(ProgressCtrl);
+
+			Persistent::Base::Error read (StreamIO &, int, int);
+			Persistent::Base::Error write(StreamIO &, int, int);
 
 			//script function method
-		   virtual void setScriptValue(const char *value);
-   };   
+			virtual void setScriptValue(const char *value);
+	};
 };
 
 #endif //_H_SIMGUIPROGRESSCTRL

@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -19,15 +19,15 @@ namespace SimGui
 class DLLAPI TestButton : public SimpleText
 {
 private:
-   typedef SimpleText Parent;
+	typedef SimpleText Parent;
 
-public:   
-   TestButton();
+public:
+	TestButton();
 
-   void onRender(GFXSurface *sfc, Point2I offset, const Box2I &updateRect);
-   void drawBorder(GFXSurface *sfc, RectI &r, int color);
-   
-   DECLARE_PERSISTENT(TestButton);
+	void onRender(GFXSurface *sfc, Point2I offset, const Box2I &updateRect);
+	void drawBorder(GFXSurface *sfc, RectI &r, int color);
+
+	DECLARE_PERSISTENT(TestButton);
 };
 
 };

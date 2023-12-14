@@ -1,6 +1,6 @@
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 #ifndef _ESFTRAIL_H_
 #define _ESFTRAIL_H_
@@ -57,8 +57,8 @@ class DLLAPI ESFTrailImage : public SimRenderImage
 	void selectDetail(const Point3F & camPos);
 
 public:
-	void init(int _numParticles, float _duration, 
-	                  float _speed = 0, float _radius = 0, float _spread = 0);
+	void init(int _numParticles, float _duration,
+							float _speed = 0, float _radius = 0, float _spread = 0);
 	void setPos(const Point3F & pos, const Point3F & backend);
 	void setDrift(const Point3F & _drift);
 	void setColors(const ColorF & _birth, const ColorF & _death, int _numColors);

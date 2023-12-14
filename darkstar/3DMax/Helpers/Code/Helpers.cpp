@@ -16,19 +16,19 @@
 HINSTANCE hInstance    = NULL;
 BOOL      controlsInit = FALSE;
 
-BOOL WINAPI DllMain(HINSTANCE hinstDLL,ULONG fdwReason,LPVOID lpvReserved) 
+BOOL WINAPI DllMain(HINSTANCE hinstDLL,ULONG fdwReason,LPVOID lpvReserved)
 {
-	switch(fdwReason) 
-    {
+	switch(fdwReason)
+	 {
 		case DLL_PROCESS_ATTACH:
-	        if (controlsInit == FALSE && hinstDLL) 
-            {
-    	        hInstance    = hinstDLL;
-		        controlsInit = TRUE;
-	        
-                InitCommonControls();
-                InitCustomControls(hInstance);
-            }
+			  if (controlsInit == FALSE && hinstDLL)
+				{
+	 	        hInstance    = hinstDLL;
+				  controlsInit = TRUE;
+
+					 InitCommonControls();
+					 InitCustomControls(hInstance);
+				}
 			break;
 
 		case DLL_THREAD_ATTACH:
@@ -39,38 +39,38 @@ BOOL WINAPI DllMain(HINSTANCE hinstDLL,ULONG fdwReason,LPVOID lpvReserved)
 
 		case DLL_PROCESS_DETACH:
 			break;
-    }
-	
-    return(TRUE);
+	 }
+
+	 return(TRUE);
 }
 
-LPCTSTR DLLEXPORT LibDescription() 
-{ 
-    return _T("Sequence helper objects"); 
-}
-
-INT DLLEXPORT LibNumberClasses() 
+LPCTSTR DLLEXPORT LibDescription()
 {
-    return (2);
+	 return _T("Sequence helper objects");
 }
 
-ClassDesc * DLLEXPORT LibClassDesc(int iIndex) 
+INT DLLEXPORT LibNumberClasses()
+{
+	 return (2);
+}
+
+ClassDesc * DLLEXPORT LibClassDesc(int iIndex)
 {
 	switch(iIndex)
-    {
-        case 0 : 
-            return (GetSequenceDesc());
-        case 1 : 
-            return (GetTransitionDesc());
-        default: 
-            return (0);
-    }
+	 {
+		  case 0 :
+				return (GetSequenceDesc());
+		  case 1 :
+				return (GetTransitionDesc());
+		  default:
+				return (0);
+	 }
 }
 
 // Return version so can detect obsolete DLLs
-ULONG DLLEXPORT LibVersion() 
-{ 
-    return (VERSION_3DSMAX); 
+ULONG DLLEXPORT LibVersion()
+{
+	 return (VERSION_3DSMAX);
 }
 
 LPTSTR GetString(int iStringID)
@@ -78,9 +78,9 @@ LPTSTR GetString(int iStringID)
 	static TCHAR szBuf[BUFSIZ];
 
 	if (hInstance)
-    {
+	 {
 		return (LoadString(hInstance, iStringID, szBuf, BUFSIZ) ? szBuf : NULL);
-    }
+	 }
 
 	return (NULL);
 }

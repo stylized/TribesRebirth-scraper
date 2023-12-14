@@ -105,12 +105,12 @@ extern "C" {
 
 typedef struct _DSETUP_CB_UPGRADEINFO
 {
-    DWORD UpgradeFlags;
+	 DWORD UpgradeFlags;
 } DSETUP_CB_UPGRADEINFO;
 
 typedef struct _DSETUP_CB_FILECOPYERROR
 {
-    DWORD dwError;
+	 DWORD dwError;
 } DSETUP_CB_FILECOPYERROR;
 
 
@@ -120,26 +120,26 @@ typedef struct _DSETUP_CB_FILECOPYERROR
 //
 #ifndef UNICODE_ONLY
 typedef struct _DIRECTXREGISTERAPPA {
-    DWORD    dwSize;
-    DWORD    dwFlags;
-    LPSTR    lpszApplicationName;
-    LPGUID   lpGUID;
-    LPSTR    lpszFilename;
-    LPSTR    lpszCommandLine;
-    LPSTR    lpszPath;
-    LPSTR    lpszCurrentDirectory;
+	 DWORD    dwSize;
+	 DWORD    dwFlags;
+	 LPSTR    lpszApplicationName;
+	 LPGUID   lpGUID;
+	 LPSTR    lpszFilename;
+	 LPSTR    lpszCommandLine;
+	 LPSTR    lpszPath;
+	 LPSTR    lpszCurrentDirectory;
 } DIRECTXREGISTERAPPA, *PDIRECTXREGISTERAPPA, *LPDIRECTXREGISTERAPPA;
 #endif //!UNICODE_ONLY
 #ifndef ANSI_ONLY
 typedef struct _DIRECTXREGISTERAPPW {
-    DWORD    dwSize;
-    DWORD    dwFlags;
-    LPWSTR   lpszApplicationName;
-    LPGUID   lpGUID;
-    LPWSTR   lpszFilename;
-    LPWSTR   lpszCommandLine;
-    LPWSTR   lpszPath;
-    LPWSTR   lpszCurrentDirectory;
+	 DWORD    dwSize;
+	 DWORD    dwFlags;
+	 LPWSTR   lpszApplicationName;
+	 LPGUID   lpGUID;
+	 LPWSTR   lpszFilename;
+	 LPWSTR   lpszCommandLine;
+	 LPWSTR   lpszPath;
+	 LPWSTR   lpszCurrentDirectory;
 } DIRECTXREGISTERAPPW, *PDIRECTXREGISTERAPPW, *LPDIRECTXREGISTERAPPW;
 #endif //!ANSI_ONLY
 #ifdef UNICODE
@@ -160,19 +160,19 @@ typedef LPDIRECTXREGISTERAPPA LPDIRECTXREGISTERAPP;
 INT
 WINAPI
 DirectXSetupA(
-    HWND  hWnd,
-    LPSTR lpszRootPath,
-    DWORD dwFlags
-    );
+	 HWND  hWnd,
+	 LPSTR lpszRootPath,
+	 DWORD dwFlags
+	 );
 #endif //!UNICODE_ONLY
 #ifndef ANSI_ONLY
 INT
 WINAPI
 DirectXSetupW(
-    HWND   hWnd,
-    LPWSTR lpszRootPath,
-    DWORD  dwFlags
-    );
+	 HWND   hWnd,
+	 LPWSTR lpszRootPath,
+	 DWORD  dwFlags
+	 );
 #endif //!ANSI_ONLY
 #ifdef UNICODE
 #define DirectXSetup  DirectXSetupW
@@ -184,21 +184,21 @@ DirectXSetupW(
 INT
 WINAPI
 DirectXDeviceDriverSetupA(
-    HWND  hWnd,
-    LPSTR lpszDriverClass,
-    LPSTR lpszDriverPath,
-    DWORD dwFlags
-    );
+	 HWND  hWnd,
+	 LPSTR lpszDriverClass,
+	 LPSTR lpszDriverPath,
+	 DWORD dwFlags
+	 );
 #endif //!UNICODE_ONLY
 #ifndef ANSI_ONLY
 INT
 WINAPI
 DirectXDeviceDriverSetupW(
-    HWND   hWnd,
-    LPWSTR lpszDriverClass,
-    LPWSTR lpszDriverPath,
-    DWORD  dwFlags
-    );
+	 HWND   hWnd,
+	 LPWSTR lpszDriverClass,
+	 LPWSTR lpszDriverPath,
+	 DWORD  dwFlags
+	 );
 #endif //!ANSI_ONLY
 #ifdef UNICODE
 #define DirectXDeviceDriverSetup  DirectXDeviceDriverSetupW
@@ -210,17 +210,17 @@ DirectXDeviceDriverSetupW(
 INT
 WINAPI
 DirectXRegisterApplicationA(
-    HWND                  hWnd,
-    LPDIRECTXREGISTERAPPA lpDXRegApp
-    );
+	 HWND                  hWnd,
+	 LPDIRECTXREGISTERAPPA lpDXRegApp
+	 );
 #endif //!UNICODE_ONLY
 #ifndef ANSI_ONLY
 INT
 WINAPI
 DirectXRegisterApplicationW(
-    HWND                  hWnd,
-    LPDIRECTXREGISTERAPPW lpDXRegApp
-    );
+	 HWND                  hWnd,
+	 LPDIRECTXREGISTERAPPW lpDXRegApp
+	 );
 #endif //!ANSI_ONLY
 #ifdef UNICODE
 #define DirectXRegisterApplication  DirectXRegisterApplicationW
@@ -231,9 +231,9 @@ DirectXRegisterApplicationW(
 INT
 WINAPI
 DirectXUnRegisterApplication(
-    HWND     hWnd,
-    LPGUID   lpGUID
-    );
+	 HWND     hWnd,
+	 LPGUID   lpGUID
+	 );
 
 //
 // Function Pointers
@@ -249,10 +249,10 @@ typedef INT (WINAPI * LPDIRECTXREGISTERAPPLICATION)(HWND, LPDIRECTXREGISTERAPPA)
 #endif // UNICODE
 
 typedef DWORD (FAR PASCAL * DSETUP_CALLBACK)(DWORD Reason,
-                                  DWORD MsgType,       /* Same as flags to MessageBox */
-                                  LPSTR szMessage,
-                                  LPSTR szName,
-                                  void *pInfo);
+											 DWORD MsgType,       /* Same as flags to MessageBox */
+											 LPSTR szMessage,
+											 LPSTR szName,
+											 void *pInfo);
 
 INT WINAPI DirectXSetupSetCallback(DSETUP_CALLBACK Callback);
 INT WINAPI DirectXSetupGetVersion(DWORD *lpdwVersion, DWORD *lpdwMinorVersion);

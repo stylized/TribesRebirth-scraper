@@ -35,12 +35,12 @@ void GridEdgeTable::setRasterData(int scale,int scanLevel,
 
 void GridEdgeTable::buildTables(const TSCamera& cam)
 {
-   const TSOrthographicCamera *camPtr = dynamic_cast<const TSOrthographicCamera *>(&cam);
-   if(camPtr)
-   {
-      buildTablesOrtho(*camPtr);
-      return;
-   }
+	const TSOrthographicCamera *camPtr = dynamic_cast<const TSOrthographicCamera *>(&cam);
+	if(camPtr)
+	{
+		buildTablesOrtho(*camPtr);
+		return;
+	}
 	TMat3F mat = cam.getTOC();
 	mat.inverse();
 
@@ -60,19 +60,19 @@ void GridEdgeTable::buildTables(const TSCamera& cam)
 	// Build an octagon around the camera (in camera space)
 	//
 	float sd1 = visibleDistance;
-   float height = visibleDistance * .41421356;
+	float height = visibleDistance * .41421356;
 
 	// DMM - No longer Used?
-   //float sd2 = sd1 * 0.707106f; // 1/sqrt(2)
-	
-   opoints[0].x = sd1; opoints[0].y = height;
-   opoints[1].x = sd1; opoints[1].y = -height;
-   opoints[2].x = height; opoints[2].y = -sd1;
-   opoints[3].x = -height; opoints[3].y = -sd1;
-   opoints[4].x = -sd1; opoints[4].y = -height;
-   opoints[5].x = -sd1; opoints[5].y = height;
-   opoints[6].x = -height; opoints[6].y = sd1;
-   opoints[7].x = height; opoints[7].y = sd1;
+	//float sd2 = sd1 * 0.707106f; // 1/sqrt(2)
+
+	opoints[0].x = sd1; opoints[0].y = height;
+	opoints[1].x = sd1; opoints[1].y = -height;
+	opoints[2].x = height; opoints[2].y = -sd1;
+	opoints[3].x = -height; opoints[3].y = -sd1;
+	opoints[4].x = -sd1; opoints[4].y = -height;
+	opoints[5].x = -sd1; opoints[5].y = height;
+	opoints[6].x = -height; opoints[6].y = sd1;
+	opoints[7].x = height; opoints[7].y = sd1;
 
 	opoints[0].z = opoints[1].z = opoints[2].z = opoints[3].z =
 	opoints[4].z = opoints[5].z = opoints[6].z = opoints[7].z = -mat.p.z;
@@ -164,7 +164,7 @@ void GridEdgeTable::buildEdgeTables(const Poly3I& poly)
 		offset.y = d1.camera.y - (d2.camera.y << 1);
 
 		d2.edgeTable.starty = (d1.edgeTable.starty + offset.y) >> 1;
-		int endy = (d1.edgeTable.starty + offset.y + 
+		int endy = (d1.edgeTable.starty + offset.y +
 			d1.edgeTable.edges.size() - 1) >> 1;
 		int size = endy - d2.edgeTable.starty + 1;
 
@@ -208,17 +208,17 @@ struct Raster
   int xp,xi,dy;
 
   void startLeft(const Point3I& tp,const Point3I& bp) {
-    dy = bp.y - tp.y;
-    xi = ((bp.x - tp.x) << 16) / dy;
-    xp = (tp.x << 16) - xi + 0xffff;
+	 dy = bp.y - tp.y;
+	 xi = ((bp.x - tp.x) << 16) / dy;
+	 xp = (tp.x << 16) - xi + 0xffff;
   }
   void startRight(const Point3I& tp,const Point3I& bp) {
-    dy = bp.y - tp.y;
-    xi = ((bp.x - tp.x) << 16) / dy;
-    xp = (tp.x << 16) - xi + 0xffff;
+	 dy = bp.y - tp.y;
+	 xi = ((bp.x - tp.x) << 16) / dy;
+	 xp = (tp.x << 16) - xi + 0xffff;
   }
   int pos() {
-    return (xp += xi) >> 16;
+	 return (xp += xi) >> 16;
   }
 };
 

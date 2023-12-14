@@ -42,31 +42,31 @@ END_MESSAGE_MAP()
 /////////////////////////////////////////////////////////////////////////////
 // TScaleDialog message handlers
 
-void TScaleDialog::OnChangeTexturescale() 
+void TScaleDialog::OnChangeTexturescale()
 {
-    char  mybuf[80];
+	 char  mybuf[80];
 
-    ((CEdit*)GetDlgItem(IDC_TEXTURESCALE))->GetWindowText(mybuf, 80);
+	 ((CEdit*)GetDlgItem(IDC_TEXTURESCALE))->GetWindowText(mybuf, 80);
 
 	tscale = atof(mybuf);
-	
-    if (tscale == 0.F)
-      tscale = 1.F;
+
+	 if (tscale == 0.F)
+		tscale = 1.F;
 }
 
-BOOL TScaleDialog::OnInitDialog() 
+BOOL TScaleDialog::OnInitDialog()
 {
-    char  mybuf[80];
+	 char  mybuf[80];
 
-    sprintf(&(mybuf[0]), "%6.3f", tscale);
+	 sprintf(&(mybuf[0]), "%6.3f", tscale);
 
 	CDialog::OnInitDialog();
-	
+
 	// Init variables if necessary...
-    ((CEdit*)GetDlgItem(IDC_TEXTURESCALE))->ReplaceSel((LPCTSTR)&(mybuf[0]), TRUE);
+	 ((CEdit*)GetDlgItem(IDC_TEXTURESCALE))->ReplaceSel((LPCTSTR)&(mybuf[0]), TRUE);
 	((CEdit*)GetDlgItem(IDC_TEXTURESCALE))->SetSel(0, -1, FALSE);
-    ((CEdit*)GetDlgItem(IDC_TEXTURESCALE))->SetFocus();
+	 ((CEdit*)GetDlgItem(IDC_TEXTURESCALE))->SetFocus();
 
 	return FALSE;  // return TRUE unless you set the focus to a control
-	              // EXCEPTION: OCX Property Pages should return FALSE
+					  // EXCEPTION: OCX Property Pages should return FALSE
 }

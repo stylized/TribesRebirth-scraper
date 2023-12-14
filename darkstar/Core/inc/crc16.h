@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -22,7 +22,7 @@
 #endif
 
 UInt16 computeCRC16(const UInt8* in_pData,
-                    const UInt32 in_dataLength);
+						  const UInt32 in_dataLength);
 
 #ifdef __BORLANDC__
 #pragma option -a.

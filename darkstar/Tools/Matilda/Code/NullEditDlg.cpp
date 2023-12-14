@@ -47,10 +47,10 @@ int NullEditDlg::DoModal ( void )
 	return ( CDialog::DoModal() );
 }
 
-BOOL NullEditDlg::OnInitDialog() 
+BOOL NullEditDlg::OnInitDialog()
 {
 	CDialog::OnInitDialog();
-   InitCommonProps();	
+	InitCommonProps();
 	return TRUE;
 }
 

@@ -41,8 +41,8 @@ public:
 	~GWCanvas();
 
 	GFXSurface* getSurface();
-   bool create(LPCSTR wname, DWORD style,const Point2I& pos, const Point2I size, GWWindow* parent,int id);
-   bool createMDIChild(LPCSTR wname, DWORD style,const Point2I& pos, const Point2I size, GWWindow* parent,int id);
+	bool create(LPCSTR wname, DWORD style,const Point2I& pos, const Point2I size, GWWindow* parent,int id);
+	bool createMDIChild(LPCSTR wname, DWORD style,const Point2I& pos, const Point2I size, GWWindow* parent,int id);
 	bool attach(HWND);
 	void detach();
 	void destroyWindow();
@@ -58,9 +58,9 @@ public:
 	void setMode(GFX_SM_MODE mode);
 	GFX_SM_MODE getMode();
 	void flip();
-   void adjSurfaceSize(int adj);
-   const Resolution* getResolution();
-   const Resolution* enumResolution(bool reset);
+	void adjSurfaceSize(int adj);
+	const Resolution* getResolution();
+	const Resolution* enumResolution(bool reset);
 
 	virtual void paint();
 	virtual void lock();
@@ -113,12 +113,12 @@ inline GFX_SM_MODE GWCanvas::getMode()
 
 inline const Resolution* GWCanvas::getResolution()
 {
-   return manager.getResolution(0);
+	return manager.getResolution(0);
 }
 
 inline const Resolution* GWCanvas::enumResolution(bool reset)
 {
-   return (manager.enumResolution(reset));
+	return (manager.enumResolution(reset));
 }
 
 

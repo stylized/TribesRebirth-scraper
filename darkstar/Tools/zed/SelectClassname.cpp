@@ -170,10 +170,10 @@ char** CSelectClassname::GetClassname()
 
 
 
-BOOL CSelectClassname::OnInitDialog() 
+BOOL CSelectClassname::OnInitDialog()
 {
 	CDialog::OnInitDialog();
-	
+
 	int CurrentString = 0;
 	int DataNumber;
 	// add the stuff to our clistbox
@@ -182,20 +182,20 @@ BOOL CSelectClassname::OnInitDialog()
 		m_ListBox.SetItemData(DataNumber, (DWORD)ClassnameList[CurrentString] );
 		CurrentString++;
 	}
-	
+
 	return TRUE;  // return TRUE unless you set the focus to a control
-	              // EXCEPTION: OCX Property Pages should return FALSE
+					  // EXCEPTION: OCX Property Pages should return FALSE
 }
 
-void CSelectClassname::OnSelchangeList1() 
+void CSelectClassname::OnSelchangeList1()
 {
 	int Sel = m_ListBox.GetCurSel();
 	ClassnameString = (char**)m_ListBox.GetItemData(Sel);
 }
 
-void CSelectClassname::OnDblclkList1() 
+void CSelectClassname::OnDblclkList1()
 {
-	EndDialog(IDOK);	
+	EndDialog(IDOK);
 }
 
 

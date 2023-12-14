@@ -49,16 +49,16 @@ typedef union {
 	char c;
 	int i;
 	const char *s;
-   char *str;
+	char *str;
 	double f;
 	ASTNode *decl;
 	StmtNode *stmt;
 	ExprNode *expr;
-   SlotAssignListNode *slist;
-   VarNode *var;
-   SlotDecl slot;
-   ObjectBlockDecl odcl;
-   AssignDecl asn;
+	SlotAssignListNode *slist;
+	VarNode *var;
+	SlotDecl slot;
+	ObjectBlockDecl odcl;
+	AssignDecl asn;
 } YYSTYPE;
 #define opMDASN	304
 #define opNDASN	305

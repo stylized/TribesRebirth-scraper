@@ -1,4 +1,4 @@
-// 
+//
 // bmpinfo.cpp
 //
 
@@ -20,7 +20,7 @@ int main(int argc, char **argv)
 		return(0);
 	}
 	fprintf(stderr, "width:         %d\n"
-	                "height:        %d\n"
+						 "height:        %d\n"
 					"stride:        %d\n"
 					"bitDepth:      %d\n"
 					"imageSize:     %d\n"
@@ -35,7 +35,7 @@ int main(int argc, char **argv)
 		fprintf(stderr, "pBits:         Valid\n");
 	else
 		fprintf(stderr, "pBits:         NULL\n");
-		
+
 	if (bitmap->pPalette)
 {
 		fprintf(stderr, "Palette:       Included\n");

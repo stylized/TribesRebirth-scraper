@@ -409,9 +409,9 @@ static int CMD_base[] = {
  */
 
 #ifdef STRICT
-extern HINSTANCE hInst;	
+extern HINSTANCE hInst;
 #else
-extern HANDLE hInst;	
+extern HANDLE hInst;
 #endif
 
 #endif	/* LEX_WINDOWS */
@@ -451,7 +451,7 @@ extern	char* m_textmsg YY_ARGS((int id, const char* str, char* cls));
 #define	YY_DECL	static
 #else
 /* define all variables as global to allow other modules to access them */
-#define	YY_DECL	
+#define	YY_DECL
 #endif
 
 /*
@@ -589,7 +589,7 @@ YY_DECL	int	CMDlineno = 1;		/* line number */
  * CMDtext[CMDleng:CMD_end-1] contains pushed-back characters.
  * When the user action routine is active,
  * CMD_save contains CMDtext[CMDleng], which is set to '\0'.
- * Things are different when YY_PRESERVE is defined. 
+ * Things are different when YY_PRESERVE is defined.
  */
 static	CMD_state_t CMD_sbuf [YYLMAX+1];	/* state buffer */
 static	int	CMD_end = 0;		/* end of pushback */
@@ -673,7 +673,7 @@ YYDECL {
 
 	hRes_table = LoadResource (hInst,
 		FindResource (hInst, "UD_RES_CMDLEX", "CMDLEXTBL"));
-	
+
 	/*
 	 * return an error code if any
 	 * of the resources did not load
@@ -681,7 +681,7 @@ YYDECL {
 
 	if (hRes_table == NULL)
 		return (0);
-	
+
 	/*
 	 * the following code will lock the resources
 	 * into fixed memory locations for the scanner
@@ -833,7 +833,7 @@ YYDECL {
 
 		/* look up next state */
 		while ((CMDbase = CMD_base[CMDst]+(unsigned char)c) > CMD_nxtmax
-		    || CMD_check[CMDbase] != (CMD_state_t) CMDst) {
+			 || CMD_check[CMDbase] != (CMD_state_t) CMDst) {
 			if (CMDst == CMD_endst)
 				goto CMD_jammed;
 			CMDst = CMD_default[CMDst];
@@ -861,7 +861,7 @@ YYDECL {
   CMD_found:
 	YY_DEBUG(m_textmsg(1551, "<final state %d, i = %d>\n", "I num1 num2"), CMDst, i);
 	CMDoleng = i;		/* save length for REJECT */
-	
+
 	/* pushback look-ahead RHS */
 	if ((c = (int)(CMD_la_act[CMDfmin]>>9) - 1) >= 0) { /* trailing context? */
 		unsigned char *bv = CMD_look + c*YY_LA_SIZE;
@@ -1273,40 +1273,40 @@ unput(c)
 static const char *scanBuffer;
 static const char *fileName;
 static int scanIndex;
- 
+
 void CMDerror(char * s, ...)
 {
-   s;
-   CMDConsole::getLocked()->printf("%s Line: %d - Syntax error.",
-      fileName, lineIndex);
+	s;
+	CMDConsole::getLocked()->printf("%s Line: %d - Syntax error.",
+		fileName, lineIndex);
 }
 
 void SetScanBuffer(const char *sb, const char *fn)
 {
-   scanBuffer = sb;
-   fileName = fn;
-   scanIndex = 0;
-   lineIndex = 1;
+	scanBuffer = sb;
+	fileName = fn;
+	scanIndex = 0;
+	lineIndex = 1;
 }
 
 int CMDgetc()
 {
-   int ret = scanBuffer[scanIndex];
-   if(ret)
-      scanIndex++;
-   else
-      ret = -1;
-   return ret;
+	int ret = scanBuffer[scanIndex];
+	if(ret)
+		scanIndex++;
+	else
+		ret = -1;
+	return ret;
 }
 
 int CMDwrap()
 {
-   return 1;
+	return 1;
 }
 
 static int Sc_ScanVar()
 {
-   CMDtext[CMDleng] = 0;
+	CMDtext[CMDleng] = 0;
 	CMDlval.s = stringTable.insert(CMDtext);
 	return(VAR);
 }
@@ -1316,89 +1316,89 @@ static int Sc_ScanVar()
 
 static int charConv(int in)
 {
-   switch(in)
-   {
-      case 'n':
-         return '\n';
-      case 't':
-         return '\t';
-      default:
-         return in;
-   }
+	switch(in)
+	{
+		case 'n':
+			return '\n';
+		case 't':
+			return '\t';
+		default:
+			return in;
+	}
 }
 
 static int getHexDigit(char c)
 {
-   if(c >= '0' && c <= '9')
-      return c - '0';
-   if(c >= 'A' && c <= 'F')
-      return c - 'A' + 10;
-   if(c >= 'a' && c <= 'f')
-      return c - 'a' + 10;
-   return -1;
+	if(c >= '0' && c <= '9')
+		return c - '0';
+	if(c >= 'A' && c <= 'F')
+		return c - 'A' + 10;
+	if(c >= 'a' && c <= 'f')
+		return c - 'a' + 10;
+	return -1;
 }
 
 static int Sc_ScanString()
 {
 	CMDtext[CMDleng - 1] = 0;
-   int len = CMDleng - 1;
-   int i;
-   for(i = 1; i < len;)
-   {
-      if(CMDtext[i] == '\\')
-      {
-         if(CMDtext[i+1] == 'x')
-         {
-            int dig1 = getHexDigit(CMDtext[i+2]);
-            if(dig1 == -1)
-               return -1;
+	int len = CMDleng - 1;
+	int i;
+	for(i = 1; i < len;)
+	{
+		if(CMDtext[i] == '\\')
+		{
+			if(CMDtext[i+1] == 'x')
+			{
+				int dig1 = getHexDigit(CMDtext[i+2]);
+				if(dig1 == -1)
+					return -1;
 
-            int dig2 = getHexDigit(CMDtext[i+3]);
-            if(dig2 == -1)
-               return -1;
-            CMDtext[i] = dig1 * 16 + dig2;
-            memmove(CMDtext + i + 1, CMDtext + i + 4, len - i - 3);
-            len -= 3;
-            i++;
-         }
-         else
-         {
-            CMDtext[i] = charConv(CMDtext[i+1]);
-            memmove(CMDtext + i + 1, CMDtext + i + 2, len - i - 1);
-            len--;
-            i++;
-         }
-      }
-      else
-         i++;
-   }
+				int dig2 = getHexDigit(CMDtext[i+3]);
+				if(dig2 == -1)
+					return -1;
+				CMDtext[i] = dig1 * 16 + dig2;
+				memmove(CMDtext + i + 1, CMDtext + i + 4, len - i - 3);
+				len -= 3;
+				i++;
+			}
+			else
+			{
+				CMDtext[i] = charConv(CMDtext[i+1]);
+				memmove(CMDtext + i + 1, CMDtext + i + 2, len - i - 1);
+				len--;
+				i++;
+			}
+		}
+		else
+			i++;
+	}
 
 
 	CMDlval.str = new char[strlen(CMDtext)];
-   strcpy(CMDlval.str, CMDtext + 1);
+	strcpy(CMDlval.str, CMDtext + 1);
 	return(STRATOM);
 }
 
 static int Sc_ScanChar()
 {
-   CMDtext[CMDleng-1] = 0;
+	CMDtext[CMDleng-1] = 0;
 	CMDlval.str = new char[strlen(CMDtext)];
-   strcpy(CMDlval.str, CMDtext + 1);
+	strcpy(CMDlval.str, CMDtext + 1);
 	return(STRATOM);
 }
 
 static int Sc_ScanNum()
 {
-   CMDtext[CMDleng] = 0;
+	CMDtext[CMDleng] = 0;
 	CMDlval.f = atof(CMDtext);
 	return(FLTCONST);
 }
 
 static int Sc_ScanHex()
 {
-   int val = 0;
-   sscanf(CMDtext, "%x", &val);
-   CMDlval.i = val;
-   return INTCONST;
+	int val = 0;
+	sscanf(CMDtext, "%x", &val);
+	CMDlval.i = val;
+	return INTCONST;
 }
 

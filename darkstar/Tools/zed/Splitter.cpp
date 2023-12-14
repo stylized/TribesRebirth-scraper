@@ -21,8 +21,8 @@ IMPLEMENT_DYNCREATE(CSplitter, CSplitterWnd)
 
 BEGIN_MESSAGE_MAP(CSplitter, CSplitterWnd)
 	//{{AFX_MSG_MAP(CSplitter)
-   ON_WM_KILLFOCUS()
-   ON_WM_LBUTTONDBLCLK()
+	ON_WM_KILLFOCUS()
+	ON_WM_LBUTTONDBLCLK()
 	//}}AFX_MSG_MAP
 END_MESSAGE_MAP()
 
@@ -45,24 +45,24 @@ CSplitter::~CSplitter()
 // set the positions for the spliting of the window
 void CSplitter::SetSplitters( double SplitX, double SplitY )
 {
-   // set the private members
-   SplitX = SplitX;
-   SplitY = SplitY;
-   
-   // update them
-   UpdateSplitters();
+	// set the private members
+	SplitX = SplitX;
+	SplitY = SplitY;
+
+	// update them
+	UpdateSplitters();
 }
 
 // update the splitters positions and move
 void CSplitter::UpdateSplitters( void )
 {
-   CRect rect;     
-   
-   GetClientRect( &rect );
-   
-   SetColumnInfo( 0, int( rect.right * SplitX ) , 10 );
-   SetRowInfo( 0, int( rect.bottom * SplitY ), 10 );
-   RecalcLayout();
+	CRect rect;
+
+	GetClientRect( &rect );
+
+	SetColumnInfo( 0, int( rect.right * SplitX ) , 10 );
+	SetRowInfo( 0, int( rect.bottom * SplitY ), 10 );
+	RecalcLayout();
 }
 
 
@@ -71,29 +71,29 @@ void CSplitter::OnLButtonDblClk( UINT flags, CPoint point )
 {
 	SplitX = 0.5;
 	SplitY = 0.5;
-   
-   // update them
-   UpdateSplitters();
+
+	// update them
+	UpdateSplitters();
 }
 
 // get the new split values
 void CSplitter::OnKillFocus( CWnd * pWnd )
 {
-   if( Created )
-   {
-      CRect clientrect;
-      int current, min;
-   
-      GetClientRect( &clientrect );
-   
-      GetColumnInfo( 0, current, min );
-      if( current && clientrect.right )
-	      SplitX = ( double )( double( current ) / double( clientrect.right ) );
-      GetRowInfo( 0, current, min );
-      if( current && clientrect.bottom ) 
-	      SplitY = ( double )( double( current ) / double( clientrect.bottom ) );
-   }
-   CSplitterWnd::OnKillFocus( pWnd );
+	if( Created )
+	{
+		CRect clientrect;
+		int current, min;
+
+		GetClientRect( &clientrect );
+
+		GetColumnInfo( 0, current, min );
+		if( current && clientrect.right )
+			SplitX = ( double )( double( current ) / double( clientrect.right ) );
+		GetRowInfo( 0, current, min );
+		if( current && clientrect.bottom )
+			SplitY = ( double )( double( current ) / double( clientrect.bottom ) );
+	}
+	CSplitterWnd::OnKillFocus( pWnd );
 }
 
 

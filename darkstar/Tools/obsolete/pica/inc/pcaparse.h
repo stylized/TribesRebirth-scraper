@@ -10,10 +10,10 @@
 //               of flags necessary (basically a file count) and a buffer
 //               of the imageFlags is created, then a call to MakeImageFlags
 //               fills the structures, parsing the token list.
-//               
-//      
 //
-//  Author     : Joel Franklin 
+//
+//
+//  Author     : Joel Franklin
 //
 //
 //  Date       : Friday 13th 1997
@@ -27,41 +27,41 @@
 
 struct keywordtable
 {
-    char *keywordname;
-    FLAG (*keywordfunction)(void *, char *, int);
+	 char *keywordname;
+	 FLAG (*keywordfunction)(void *, char *, int);
 };
 
 
 class pca_parse
 {
-    private:
-        
-        COUNTER bufSize;
-        char *TokList;
-        int tokIndex;
-        COUNTER TokListSize;
-        COUNTER FlagNumber;
-        
-        keywordtable *KeyWordTable;
-        void GetNextLine(char *);    
-        COUNTER GetWeight(char *);
-        void FindFlagNumber(void);
-        COUNTER ExpandWildCard(void);
-        COUNTER StringValue(char *);
-        
-        void InitKeywordTable(void);
-        void RegisterKeyword(const char *, FLAG (*)(void *, char *, int));
-        
-        void IsBitmap(char *,allFlags *,COUNTER);
-        
-        
-    public:
-    
-        pca_parse(char *, COUNTER inSize = 50000);
-        ~pca_parse(void);
-        void MakeImageFlags(allFlags *);
-        COUNTER GetFlagNumber(void);
-        COUNTER UpdateFlags(allFlags *, COUNTER);
+	 private:
+
+		  COUNTER bufSize;
+		  char *TokList;
+		  int tokIndex;
+		  COUNTER TokListSize;
+		  COUNTER FlagNumber;
+
+		  keywordtable *KeyWordTable;
+		  void GetNextLine(char *);
+		  COUNTER GetWeight(char *);
+		  void FindFlagNumber(void);
+		  COUNTER ExpandWildCard(void);
+		  COUNTER StringValue(char *);
+
+		  void InitKeywordTable(void);
+		  void RegisterKeyword(const char *, FLAG (*)(void *, char *, int));
+
+		  void IsBitmap(char *,allFlags *,COUNTER);
+
+
+	 public:
+
+		  pca_parse(char *, COUNTER inSize = 50000);
+		  ~pca_parse(void);
+		  void MakeImageFlags(allFlags *);
+		  COUNTER GetFlagNumber(void);
+		  COUNTER UpdateFlags(allFlags *, COUNTER);
 
 };
 

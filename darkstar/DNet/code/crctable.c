@@ -75,11 +75,11 @@ LOCAL void chkparam P_((void));
 LOCAL void chkparam ()
 {
  if ((TB_WIDTH != 2) && (TB_WIDTH != 4))
-    chk_err("chkparam: Width parameter is illegal.");
+	 chk_err("chkparam: Width parameter is illegal.");
  if ((TB_WIDTH == 2) && (TB_POLY & 0xFFFF0000L))
-    chk_err("chkparam: Poly parameter is too wide.");
+	 chk_err("chkparam: Poly parameter is too wide.");
  if ((TB_REVER != FALSE) && (TB_REVER != TRUE))
-    chk_err("chkparam: Reverse parameter is not boolean.");
+	 chk_err("chkparam: Reverse parameter is not boolean.");
 }
 
 /****************************************************************************/
@@ -97,13 +97,13 @@ LOCAL void gentable ()
  WR("/*                                                               */\n");
  WP("/*    Width   : %1lu bytes.                                         */\n",
 
-    (ulong) TB_WIDTH);
+	 (ulong) TB_WIDTH);
  if (TB_WIDTH == 2)
  WP("/*    Poly    : 0x%04lX                                           */\n",
-    (ulong) TB_POLY);
+	 (ulong) TB_POLY);
  else
  WP("/*    Poly    : 0x%08lXL                                      */\n",
-    (ulong) TB_POLY);
+	 (ulong) TB_POLY);
  if (TB_REVER)
  WR("/*    Reverse : TRUE.                                            */\n");
  else
@@ -119,11 +119,11 @@ LOCAL void gentable ()
  WR("/*****************************************************************/\n");
  WR("\n");
  switch (TB_WIDTH)
-   {
-    case 2: WR("unsigned short crctable[256] =\n{\n"); break;
-    case 4: WR("unsigned long  crctable[256] =\n{\n"); break;
-    default: chk_err("gentable: TB_WIDTH is invalid.");
-   }
+	{
+	 case 2: WR("unsigned short crctable[256] =\n{\n"); break;
+	 case 4: WR("unsigned long  crctable[256] =\n{\n"); break;
+	 default: chk_err("gentable: TB_WIDTH is invalid.");
+	}
  chk_err("");
 
  {
@@ -137,13 +137,13 @@ LOCAL void gentable ()
   cm.cm_refin = TB_REVER;
 
   for (i=0; i<256; i++)
-    {
-     WR(" ");
-     WP(form,(ulong) cm_tab(&cm,i));
-     if (i != 255) WR(",");
-     if (((i+1) % perline) == 0) WR("\n");
-     chk_err("");
-    }
+	 {
+	  WR(" ");
+	  WP(form,(ulong) cm_tab(&cm,i));
+	  if (i != 255) WR(",");
+	  if (((i+1) % perline) == 0) WR("\n");
+	  chk_err("");
+	 }
 
  WR("};\n");
  WR("\n");
@@ -165,7 +165,7 @@ generate_table ()
  outfile = fopen(TB_FILE,"w"); chk_err("");
  gentable();
  if (fclose(outfile) != 0)
-    chk_err("main: Couldn't close output file.");
+	 chk_err("main: Couldn't close output file.");
  printf("\nSUCCESS: The table has been successfully written.\n");
 }
 

@@ -1,12 +1,12 @@
 //================================================================
-//   
+//
 // $Workfile:   m_plane.h  $
 // $Revision:   1.9  $
 // $Version$
-//	
+//
 // DESCRIPTION:
 //    Plane classes.
-//	
+//
 // (c) Copyright Dynamix Inc.   All rights reserved.
 //================================================================
 
@@ -25,7 +25,7 @@
 
 //---------------------------------------------------------------------------
 
-typedef enum 
+typedef enum
 {
 	MPlaneOn = 		0,
 	MPlaneInside =	1,
@@ -71,7 +71,7 @@ inline PlaneF::PlaneF()
 }
 
 inline PlaneF::
-   PlaneF( float _x, float _y, float _z, float _d )
+	PlaneF( float _x, float _y, float _z, float _d )
 {
 	x = _x; y = _y; z = _z; d = _d;
 }
@@ -123,7 +123,7 @@ inline Bool PlaneF::isHorizontal()
 
 inline Bool PlaneF::isVertical()
 {
-    return ((x != 0 || y != 0) && z == 0) ? TRUE : FALSE;
+	 return ((x != 0 || y != 0) && z == 0) ? TRUE : FALSE;
 }
 
 inline MPlaneSide PlaneF::whichSide( const Point3F& cp )
@@ -133,14 +133,14 @@ inline MPlaneSide PlaneF::whichSide( const Point3F& cp )
 }
 
 //---------------------------------------------------------------------------
-//	Calculate the coefficients of the plane passing through 
+//	Calculate the coefficients of the plane passing through
 // a point with the given normal.
 
 ////inline void PlaneF::set( const Point3F& p, const Point3F& n )
 inline void PlaneF::set( const Point3F& p, const Point3F& n )
 {
-   x = n.x; y = n.y; z = n.z;
-   normalize();
+	x = n.x; y = n.y; z = n.z;
+	normalize();
 
 	// Calculate the last plane coefficient.
 
@@ -148,7 +148,7 @@ inline void PlaneF::set( const Point3F& p, const Point3F& n )
 }
 
 //---------------------------------------------------------------------------
-//	Calculate the coefficients of the plane passing through 
+//	Calculate the coefficients of the plane passing through
 // three points.  Basically it calculates the normal to the three
 // points then calculates a plane through the middle point with that
 // normal.
@@ -157,11 +157,11 @@ inline void PlaneF::set( const Point3F& k, const Point3F& j, const Point3F& l )
 {
 	Point3F	kj,lj,pv;
 
-   kj = k;
-   kj -= j;
-   lj = l;
-   lj -= j;
-   m_cross( kj, lj, &pv );
+	kj = k;
+	kj -= j;
+	lj = l;
+	lj -= j;
+	m_cross( kj, lj, &pv );
 
 	set(j,pv);
 }

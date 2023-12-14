@@ -22,7 +22,7 @@ extern CMatilda2App theApp;
 HWND    ghDlg;          // Handle to main dialog box
 HACCEL  ghAccelTable;   // Handle to accelerator table
 BOOL WantStretched=false;
- 
+
 
 /////////////////////////////////////////////////////////////////////////////
 // CAboutDlg dialog used for App About
@@ -93,7 +93,7 @@ CMatilda2Dlg::~CMatilda2Dlg()
 		delete gPalette;
 		gPalette = NULL;
 	}
-	
+
 	if (m_copyBuffer != NULL) {
 		for (int i = 0; i < mlEdit.getNumDetailLevels(); i++) {
 			delete [] m_copyBuffer[i]; m_copyBuffer[i]=NULL;
@@ -170,7 +170,7 @@ BOOL CMatilda2Dlg::OnInitDialog()
 	//  when the application's main window is not a dialog
 	SetIcon(m_hIcon, TRUE);			// Set big icon
 	SetIcon(m_hIcon, FALSE);		// Set small icon
-	
+
 	// TODO: Add extra initialization here
 		//load the accelerator table
 	ghDlg = m_hWnd;
@@ -195,14 +195,14 @@ BOOL CMatilda2Dlg::OnInitDialog()
 	if (!cmdLine.IsEmpty()) {
 		OpenTheFile((char *)(LPCTSTR)cmdLine);
 	}
-	
+
 
 	CString buffer;
 	buffer.Format("%d", m_currDetailLevel);
 	m_detailEdit.SetWindowText(buffer);
 
 	// Get the last palette loaded from the system registry, and load it.  If there is
-	// no key set, pass NULL to the loadPalette function, and 
+	// no key set, pass NULL to the loadPalette function, and
 	//
 /*	HKEY	regKey;
 	if (RegOpenKeyEx(HKEY_LOCAL_MACHINE, "Matilda2", 0, KEY_QUERY_VALUE, &regKey) != ERROR_SUCCESS) {
@@ -239,7 +239,7 @@ void CMatilda2Dlg::OnSysCommand(UINT nID, LPARAM lParam)
 //  to draw the icon.  For MFC applications using the document/view model,
 //  this is automatically done for you by the framework.
 
-void CMatilda2Dlg::OnPaint() 
+void CMatilda2Dlg::OnPaint()
 {
 	if (IsIconic())
 	{
@@ -273,10 +273,10 @@ HCURSOR CMatilda2Dlg::OnQueryDragIcon()
 }
 
 
-void CMatilda2Dlg::OnEditasRgb() 
+void CMatilda2Dlg::OnEditasRgb()
 {
 	RGBEditDlg rgbDlg;
-	
+
 	WORD red		= 0;
 	WORD green		= 0;
 	WORD blue		= 0;
@@ -288,7 +288,7 @@ void CMatilda2Dlg::OnEditasRgb()
 	}
 
 	mlEdit.fSetCurrIndex(currSel);
-	
+
 	if (mlEdit.getMatType() == TS::Material::MatRGB) {
 		mlEdit.getRGB(red, green, blue);
 	}
@@ -299,7 +299,7 @@ void CMatilda2Dlg::OnEditasRgb()
 	}
 
 	mlEdit.getCommonProps ( rgbDlg.commonProps );
-	
+
 	int response = rgbDlg.DoModal(&red, &green, &blue, &lightingType);
 
 	if (response == IDOK) {
@@ -310,7 +310,7 @@ void CMatilda2Dlg::OnEditasRgb()
 	}
 }
 
-void CMatilda2Dlg::OnEditasPalette() 
+void CMatilda2Dlg::OnEditasPalette()
 {
 	palEditDlg	palDlg;
 
@@ -323,7 +323,7 @@ void CMatilda2Dlg::OnEditasPalette()
 	}
 
 	mlEdit.fSetCurrIndex(currSel);
-	
+
 	if (mlEdit.getMatType() == TS::Material::MatPalette) {
 		palIndex = mlEdit.getPaletteIndex();
 	}
@@ -333,7 +333,7 @@ void CMatilda2Dlg::OnEditasPalette()
 		lightingType = mlEdit.getMatLighting();
 	}
 	mlEdit.getCommonProps ( palDlg.commonProps );
-	
+
 	int response = palDlg.DoModal(&palIndex, &lightingType);
 
 	if (response == IDOK) {
@@ -344,14 +344,14 @@ void CMatilda2Dlg::OnEditasPalette()
 	}
 }
 
-void CMatilda2Dlg::OnEditasTexture() 
+void CMatilda2Dlg::OnEditasTexture()
 {
 	TEXEditDlg texDlg;
-	
+
 	CString						buffer;
 	TS::Material::ShadingType	lightingType;
 	UInt32						flags = 0;
-			
+
 	int currSel = m_matList.GetCurSel();
 	if (currSel == LB_ERR || (mlEdit.isMaterialListValid() != TRUE)) {
 		return;
@@ -369,7 +369,7 @@ void CMatilda2Dlg::OnEditasTexture()
 		lightingType = mlEdit.getMatLighting();
 	}
 	mlEdit.getCommonProps ( texDlg.commonProps );
-			
+
 	int result = texDlg.DoModal(buffer, &lightingType, &flags );
 
 	if (result == IDOK) {
@@ -391,14 +391,14 @@ void CMatilda2Dlg::OnEditasTexture()
 }
 
 
-void CMatilda2Dlg::OnEditasNull() 
+void CMatilda2Dlg::OnEditasNull()
 {
 	NullEditDlg		nulDlg;
 
 	int currSel = m_matList.GetCurSel();
-	if (currSel == LB_ERR || mlEdit.isMaterialListValid() != TRUE) 
+	if (currSel == LB_ERR || mlEdit.isMaterialListValid() != TRUE)
 		return;
-	
+
 	mlEdit.getCommonProps ( nulDlg.commonProps );
 
 	int result = nulDlg.DoModal();
@@ -424,9 +424,9 @@ void CMatilda2Dlg::UpdateList()
 	AssertFatal(m_currDetailLevel >= 0 &&
 				m_currDetailLevel <= mlEdit.getNumDetailLevels(),
 				"Error: invalid detail Level...:");
-	
+
 	int currSel = m_matList.GetCurSel();
-	
+
 	mlEdit.setDetailLevel(m_currDetailLevel);
 
 	// TODO, find a more efficient way to do this...
@@ -455,12 +455,12 @@ void CMatilda2Dlg::UpdateListMember(int in_index)
 }
 
 
-void CMatilda2Dlg::OnFileExit() 
+void CMatilda2Dlg::OnFileExit()
 {
 	// TODO: Add your command handler code here
 	if (mlEdit.isMaterialListValid() && mlEdit.isSaveAdvised()) {
 		int result = AfxMessageBox("Unsaved work.  Save?",
-								   MB_YESNOCANCEL|MB_ICONQUESTION);
+									MB_YESNOCANCEL|MB_ICONQUESTION);
 		if (result == IDYES) {
 			int result = OnFileSave();
 			if (result == IDCANCEL) {
@@ -477,12 +477,12 @@ void CMatilda2Dlg::OnFileExit()
 }
 
 
-void CMatilda2Dlg::OnFileNew() 
+void CMatilda2Dlg::OnFileNew()
 {
 
 	if (mlEdit.isMaterialListValid() && mlEdit.isSaveAdvised()) {
 		int result = AfxMessageBox("Unsaved work.  Save?",
-								   MB_YESNOCANCEL|MB_ICONQUESTION);
+									MB_YESNOCANCEL|MB_ICONQUESTION);
 		if (result == IDYES) {
 			int result = OnFileSave();
 			if (result == IDCANCEL) {
@@ -507,7 +507,7 @@ void CMatilda2Dlg::OnFileNew()
 
 	mlEdit.fCreateNewList(levels);
 	mlEdit.fSetCurrIndex(0);
-	
+
 	//reset the search path
 	pSearchPath="";
 
@@ -519,7 +519,7 @@ void CMatilda2Dlg::OnFileNew()
 	UpdateList();
 }
 
-int CMatilda2Dlg::OnFileSave() 
+int CMatilda2Dlg::OnFileSave()
 {
 	if (mlEdit.isMaterialListValid() && mlEdit.isSaveAdvised() &&
 		mlEdit.isMatListFileNameGood() == TRUE) {
@@ -528,7 +528,7 @@ int CMatilda2Dlg::OnFileSave()
 				return IDOK;
 			} else {
 				AfxMessageBox("Error Saving Material List!", MB_OK|MB_ICONEXCLAMATION);
-				return IDCANCEL;				
+				return IDCANCEL;
 			}
 		} else {
 			return OnFileSaveas();
@@ -539,7 +539,7 @@ int CMatilda2Dlg::OnFileSave()
 	return IDOK;
 }
 
-int CMatilda2Dlg::OnFileSaveas() 
+int CMatilda2Dlg::OnFileSaveas()
 {
 	const char* szDefaultFile;
 	static const char achDefaultExt[] = "*.dml";
@@ -557,11 +557,11 @@ int CMatilda2Dlg::OnFileSaveas()
 	{
 		szDefaultFile = achDefaultExt;
 	}
-	CFileDialog fileDlg(FALSE, 
-						 szDefaultFile, 
+	CFileDialog fileDlg(FALSE,
+						 szDefaultFile,
 						 NULL,
-                         OFN_OVERWRITEPROMPT,
-	                     "Material List (*.DML)|*.DML|All files (*.*)|*.*||");
+								 OFN_OVERWRITEPROMPT,
+								"Material List (*.DML)|*.DML|All files (*.*)|*.*||");
 
 	int result = fileDlg.DoModal();
 
@@ -582,12 +582,12 @@ int CMatilda2Dlg::OnFileSaveas()
 }
 
 
-void CMatilda2Dlg::OnFileOpen() 
+void CMatilda2Dlg::OnFileOpen()
 {
 
 	if (mlEdit.isMaterialListValid() && mlEdit.isSaveAdvised()) {
 		int result = AfxMessageBox("Unsaved work.  Save?",
-								   MB_YESNOCANCEL|MB_ICONQUESTION);
+									MB_YESNOCANCEL|MB_ICONQUESTION);
 		if (result == IDYES) {
 			int result = OnFileSave();
 			if (result == IDCANCEL) {
@@ -603,12 +603,12 @@ void CMatilda2Dlg::OnFileOpen()
 	mlEdit.fCreateNewList(1);
 	mlEdit.fSetCurrIndex(0);
 	UpdateList();
-	
-	CFileDialog fileDialog(TRUE, 
-						 NULL, 
+
+	CFileDialog fileDialog(TRUE,
+						 NULL,
 						 NULL,
 						 OFN_FILEMUSTEXIST | OFN_HIDEREADONLY,
-                         "Material List (*.DML)|*.DML|All files (*.*)|*.*||");
+								 "Material List (*.DML)|*.DML|All files (*.*)|*.*||");
 	int result = fileDialog.DoModal();
 	if (result == IDCANCEL) {
 		return;
@@ -619,14 +619,14 @@ void CMatilda2Dlg::OnFileOpen()
 //	char tempPath[512];
 //	strncpy (tempPath, fileDialog.GetPathName(), fileDialog.m_ofn.nFileOffset);
 	pSearchPath=fileDialog.GetPathName();
-    int i = pSearchPath.ReverseFind('\\');
+	 int i = pSearchPath.ReverseFind('\\');
 	int i2 = pSearchPath.ReverseFind('/');
 	if (i2 != -1) i=i2;
 	pSearchPath=pSearchPath.Left(i+1);
 
 
 
-   rm.setSearchPath(pSearchPath);
+	rm.setSearchPath(pSearchPath);
 //     rm.add( NULL, pSearchPath );
 //	vrStream.setSearchPath((char *)(LPCTSTR)pSearchPath);
 
@@ -635,7 +635,7 @@ void CMatilda2Dlg::OnFileOpen()
 		AfxMessageBox("Error reading Material List!", MB_OK|MB_ICONEXCLAMATION);
 		return;
 	}
-	
+
 	mlEdit.fSetCurrIndex(0);
 	// Set the detail Slider to the appropriate number of positions...
 	//
@@ -647,7 +647,7 @@ void CMatilda2Dlg::OnFileOpen()
 
 
 //opens the file if given a full path
-void CMatilda2Dlg::OpenTheFile(const char *path) 
+void CMatilda2Dlg::OpenTheFile(const char *path)
 {
 	CString theFile;
 	CString thePath= path;
@@ -682,7 +682,7 @@ void CMatilda2Dlg::OpenTheFile(const char *path)
 		AfxMessageBox("Error reading Material List!", MB_OK|MB_ICONEXCLAMATION);
 		return;
 	}
-	
+
 	mlEdit.fSetCurrIndex(0);
 	// Set the detail Slider to the appropriate number of positions...
 	//
@@ -694,7 +694,7 @@ void CMatilda2Dlg::OpenTheFile(const char *path)
 
 
 
-void CMatilda2Dlg::OnDblclkMaterialList() 
+void CMatilda2Dlg::OnDblclkMaterialList()
 {
 	int editMat = m_matList.GetCurSel();
 
@@ -704,11 +704,11 @@ void CMatilda2Dlg::OnDblclkMaterialList()
 
 	if (mlEdit.isMaterialListValid()) {
 		TS::Material *matToEdit;
-		
+
 		mlEdit.fSetCurrIndex(editMat);
 
 		// Note the returned pointer is to a temporary copy created
-		//	using new.  
+		//	using new.
 		matToEdit = mlEdit.getCurrMat();
 
 		TS::Material::ShadingType	lightType	= (enum TS::Material::ShadingType)(matToEdit->fParams.fFlags &TS::Material::ShadingFlags);
@@ -720,7 +720,7 @@ void CMatilda2Dlg::OnDblclkMaterialList()
 		WORD						green		= matToEdit->fParams.fRGB.fGreen;
 		WORD						blue		= matToEdit->fParams.fRGB.fBlue;
 		CString						texName		= mlEdit.getBitMapName();
-		
+
 		RGBEditDlg		rgbDlg;
 		palEditDlg		palDlg;
 		TEXEditDlg		texDlg;
@@ -761,7 +761,7 @@ void CMatilda2Dlg::OnDblclkMaterialList()
 					ResourceObject *obj= rm.load(texName);
 					if (!obj || !obj->resource) {
 						AfxMessageBox (
-							"MaterialListEdit: Error loading bitmap file", 
+							"MaterialListEdit: Error loading bitmap file",
 							MB_OK, 0);
 					}
 					else {
@@ -780,7 +780,7 @@ void CMatilda2Dlg::OnDblclkMaterialList()
 	}
 }
 
-void CMatilda2Dlg::OnSelchangeMaterialList() 
+void CMatilda2Dlg::OnSelchangeMaterialList()
 {
 	int newSelection = m_matList.GetCurSel();
 
@@ -797,7 +797,7 @@ void CMatilda2Dlg::OnSelchangeMaterialList()
 
 }
 
-void CMatilda2Dlg::OnAppendNew() 
+void CMatilda2Dlg::OnAppendNew()
 {
 	if (mlEdit.isMaterialListValid() != TRUE) {
 		return;
@@ -815,7 +815,7 @@ void CMatilda2Dlg::OnAppendNew()
 // Since there is only one slider in the window, the detail slider, this is
 // all compressed...
 //
-void CMatilda2Dlg::OnHScroll(UINT /*nSBCode*/, UINT /*nPos*/, CScrollBar* pScrollBar) 
+void CMatilda2Dlg::OnHScroll(UINT /*nSBCode*/, UINT /*nPos*/, CScrollBar* pScrollBar)
 {
 	m_currDetailLevel = ((CSliderCtrl *)pScrollBar)->GetPos();
 
@@ -839,7 +839,7 @@ BOOL CMatilda2Dlg::loadPalette(const char *in_palName)
 			delete mlEdit.pGFXPal;
 		}
 		mlEdit.pGFXPal = new GFXPalette;
-		
+
 		CClientDC dc(this);
 		GetSystemPaletteEntries(dc, 0, 255, mlEdit.pGFXPal->palette[0].color);
 
@@ -873,8 +873,8 @@ BOOL CMatilda2Dlg::loadPalette(const char *in_palName)
 		} else {
 			// load dynamix palette into a logical palette and set NOCOLLAPSE flag
 			LOGPALETTE* pDynPal = ( LOGPALETTE*)&(mlEdit.pGFXPal->version);
-			LOGPALETTE* pPal = (LOGPALETTE*) malloc(sizeof(LOGPALETTE) 
-					               	+ 236 * sizeof(PALETTEENTRY));
+			LOGPALETTE* pPal = (LOGPALETTE*) malloc(sizeof(LOGPALETTE)
+											+ 236 * sizeof(PALETTEENTRY));
 
 			pPal->palVersion = 0x300;  // Windows 3.0
 			pPal->palNumEntries = 236; // table size
@@ -932,7 +932,7 @@ BOOL CMatilda2Dlg::loadPalette(const char *in_palName)
 	return TRUE;
 }
 
-void CMatilda2Dlg::OnPaletteChanged(CWnd* pFocusWnd) 
+void CMatilda2Dlg::OnPaletteChanged(CWnd* pFocusWnd)
 {
 	// if we get the focus realize our palette
 	if (pFocusWnd == this || IsChild(pFocusWnd))
@@ -942,7 +942,7 @@ void CMatilda2Dlg::OnPaletteChanged(CWnd* pFocusWnd)
 }
 
 
-BOOL CMatilda2Dlg::OnQueryNewPalette() 
+BOOL CMatilda2Dlg::OnQueryNewPalette()
 {
 	CClientDC dc(this);
 	return RealizeSysPalette( dc );
@@ -950,7 +950,7 @@ BOOL CMatilda2Dlg::OnQueryNewPalette()
 	//return TRUE;
 }
 
-void CMatilda2Dlg::OnDeleteSelected() 
+void CMatilda2Dlg::OnDeleteSelected()
 {
 	int currSelected = 0;
 
@@ -968,7 +968,7 @@ void CMatilda2Dlg::OnDeleteSelected()
 				markBuffer[i] = false;
 			}
 		}
-		
+
 		if (numMarked == 0)
 			return;
 
@@ -990,16 +990,16 @@ void CMatilda2Dlg::OnDeleteSelected()
 }
 
 
-void CMatilda2Dlg::OnPaletteSetcurrentpalette() 
+void CMatilda2Dlg::OnPaletteSetcurrentpalette()
 {
 	int iPalExitStat;
 
 	// use a file dialog to prompt for the palette
-	CFileDialog dlgPalette(	TRUE, 
-							NULL, 
+	CFileDialog dlgPalette(	TRUE,
 							NULL,
-                           	OFN_FILEMUSTEXIST | OFN_HIDEREADONLY,
-       	"Palette Files (*.PPL,*.PAL,*.WPL)|*.PPL;*.PAL;*.WPL|All files (*.*)|*.*||");
+							NULL,
+										OFN_FILEMUSTEXIST | OFN_HIDEREADONLY,
+		 	"Palette Files (*.PPL,*.PAL,*.WPL)|*.PPL;*.PAL;*.WPL|All files (*.*)|*.*||");
 
 	iPalExitStat = dlgPalette.DoModal();
 
@@ -1021,7 +1021,7 @@ void CMatilda2Dlg::OnPaletteSetcurrentpalette()
 	}
 }
 
-void CMatilda2Dlg::OnCopyDetaillevel() 
+void CMatilda2Dlg::OnCopyDetaillevel()
 {
 	copyDetailDlg copyDlg;
 
@@ -1040,11 +1040,11 @@ void CMatilda2Dlg::OnCopyDetaillevel()
 	}
 }
 
-void CMatilda2Dlg::OnEditCopy() 
+void CMatilda2Dlg::OnEditCopy()
 {
 	if (!mlEdit.isMaterialListValid())
 		return;
-	
+
 	if (m_copyBuffer != NULL) {
 		for (int k = 0; k < mlEdit.getNumDetailLevels(); k++) {
 			delete [] m_copyBuffer[k];
@@ -1080,14 +1080,14 @@ void CMatilda2Dlg::OnEditCopy()
 		mlEdit.setDetailLevel(detLevel);
 		int currIndex = 0;
 		for (i = 0; i < m_matList.GetCount(); i++) {
-			
+
 			mlEdit.fSetCurrIndex(i);
 			if (markBuffer[i] == true) {
 				m_copyBuffer[detLevel][currIndex++] = *(mlEdit.getCurrMat());
 			}
 		}
 	}
-	
+
 	m_numCopyItems = numMarked;
 
 	mlEdit.setDetailLevel(origDetail);
@@ -1096,7 +1096,7 @@ void CMatilda2Dlg::OnEditCopy()
 	delete [] markBuffer;
 }
 
-void CMatilda2Dlg::OnEditPaste() 
+void CMatilda2Dlg::OnEditPaste()
 {
 	if (!mlEdit.isMaterialListValid())
 		return;
@@ -1131,7 +1131,7 @@ void CMatilda2Dlg::OnEditPaste()
 	UpdateList();
 }
 
-void CMatilda2Dlg::OnEditPastetoend() 
+void CMatilda2Dlg::OnEditPastetoend()
 {
 	if (!mlEdit.isMaterialListValid())
 		return;
@@ -1156,17 +1156,17 @@ void CMatilda2Dlg::OnEditPastetoend()
 }
 
 
-void CMatilda2Dlg::OnChangelightingflags() 
+void CMatilda2Dlg::OnChangelightingflags()
 {
 	if (!mlEdit.isMaterialListValid())
 		return;
-	
+
 	int origIndex = mlEdit.iGetCurrIndex();
 	int size = mlEdit.iGetListSize();
-	
+
 	CChangeLighting changeLight;
 	TS::Material::ShadingType lightType;
-	
+
 	if (changeLight.DoModal(&lightType) == IDCANCEL)
 		return;
 
@@ -1186,10 +1186,10 @@ void CMatilda2Dlg::OnChangelightingflags()
 	mlEdit.fSetCurrIndex(origIndex);
 }
 
-void CMatilda2Dlg::OnCheck1() 
+void CMatilda2Dlg::OnCheck1()
 {
 	// TODO: Add your control notification handler code here
 	WantStretched= !WantStretched;
 	m_preview.Invalidate();
-	
+
 }

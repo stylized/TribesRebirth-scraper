@@ -42,52 +42,52 @@ Flier::Flier()
 
 bool Flier::initResources(GameBase::GameBaseData *in_data)
 {
-   if(!Parent::initResources(in_data))
-      return false;
-	
-   data = dynamic_cast<FlierData *>(in_data);
+	if(!Parent::initResources(in_data))
+		return false;
+
+	data = dynamic_cast<FlierData *>(in_data);
 
 	if (isGhost() && ((TSShapeInstance *)(image.shape))->getShape().lookupName("jet") != -1)
 	{
-	   tiltThread = Parent::createThread(0);
-	   if (tiltThread)
-		   tiltThread->SetSequence("jet");
+		tiltThread = Parent::createThread(0);
+		if (tiltThread)
+			tiltThread->SetSequence("jet");
 		tiltThread->SetPosition (0.5);
 	}
 	else
-	   tiltThread = NULL;
+		tiltThread = NULL;
 
 	if (isGhost() && ((TSShapeInstance *)(image.shape))->getShape().lookupName("idle") != -1)
 	{
-	   flameThread = Parent::createThread(0);
-	   if (flameThread)
-		   flameThread->SetSequence("idle");
+		flameThread = Parent::createThread(0);
+		if (flameThread)
+			flameThread->SetSequence("idle");
 		flameThread->SetPosition (0);
 	}
 	else
-	   flameThread = NULL;
+		flameThread = NULL;
 
-   if(flameThread)
-   {
-      thrustSequence = flameThread->GetSequenceIndex("thrust");
-      idleSequence = flameThread->GetSequenceIndex("idle");
-   }
+	if(flameThread)
+	{
+		thrustSequence = flameThread->GetSequenceIndex("thrust");
+		idleSequence = flameThread->GetSequenceIndex("idle");
+	}
 
-   if(isGhost())
-	   collisionMask = SimInteriorObjectType | SimTerrainObjectType |
-      					MineObjectType | SimPlayerObjectType | 
+	if(isGhost())
+		collisionMask = SimInteriorObjectType | SimTerrainObjectType |
+							MineObjectType | SimPlayerObjectType |
 							MoveableObjectType |
 							VehicleObjectType | StaticObjectType;
-   else
-      collisionMask = SimInteriorObjectType | SimTerrainObjectType |
-      					MineObjectType | SimPlayerObjectType | 
+	else
+		collisionMask = SimInteriorObjectType | SimTerrainObjectType |
+							MineObjectType | SimPlayerObjectType |
 							TriggerObjectType | MoveableObjectType |
 							VehicleObjectType | StaticObjectType;
 
 	// hack for now... need bbox to terrain collision... hint, hint.
 	collisionImage.sphere.radius /= 4;
 	setMaxAlt ();
-	
+
 	return true;
 }
 
@@ -150,7 +150,7 @@ void Flier::clientProcess (DWORD curTime)
 
 			if (flameThread->getSequence().getIndex(image.shape->getShape()) != index)
 				{
-				   flameThread->SetSequence(index);
+					flameThread->SetSequence(index);
 //					flameThread->SetPosition (0);
 				}
 
@@ -187,16 +187,16 @@ void Flier::serverProcess (DWORD curTime)
 void Flier::setMaxAlt (void)
 {
 	SimContainer *container = getContainer ();
-   SimContainer *root = findObject(manager, SimRootContainerId, root);
-	
+	SimContainer *root = findObject(manager, SimRootContainerId, root);
+
 	while (container != root && !(container->getType () & SimTerrainObjectType))
 		container = container->getContainer();
-	
+
 	if (container->getType () & SimTerrainObjectType)
 		{
 			SimTerrain *terrain = (SimTerrain *)container;
 			GridRange<float> range = terrain->getGridFile()->getHeightRange();
-			
+
 			maxAlt = range.fMax + data->maxAlt + (range.fMax - range.fMin / 2);
 		}
 }
@@ -204,10 +204,10 @@ void Flier::setMaxAlt (void)
 void Flier::setMinAlt (void)
 {
 	Point3F pos = getPos();
-	
-   // look for the terrain z
+
+	// look for the terrain z
 	SimContainer *container = getContainer ();
-   SimContainer *root = findObject(manager, SimRootContainerId, root);
+	SimContainer *root = findObject(manager, SimRootContainerId, root);
 
 	while (container != root && !(container->getType () & SimTerrainObjectType))
 		container = container->getContainer();
@@ -216,32 +216,32 @@ void Flier::setMinAlt (void)
 	if (container->getType () & SimTerrainObjectType)
 		{
 			SimTerrain *terrain = (SimTerrain *)container;
-		   CollisionSurface collisionSurface;
-		   if (terrain->getSurfaceInfo(Point2F(pos.x, pos.y), &collisionSurface))
-	      	terrainHeight = collisionSurface.position.z;
+			CollisionSurface collisionSurface;
+			if (terrain->getSurfaceInfo(Point2F(pos.x, pos.y), &collisionSurface))
+				terrainHeight = collisionSurface.position.z;
 		}
 
-   // look for the zed z
-   SimCollisionInfo info;
-   SimContainerQuery query;
-   query.id = -1;
-   query.type = -1;
-   query.mask = SimInteriorObjectType | StaticObjectType | VehicleObjectType;
-   query.box.fMax.set(pos.x, pos.y, pos.z - 5.0);
-   query.box.fMin.set(pos.x, pos.y, pos.z);
-   float zedHeight = terrainHeight;
-   if (root->findLOS(query, &info))
+	// look for the zed z
+	SimCollisionInfo info;
+	SimContainerQuery query;
+	query.id = -1;
+	query.type = -1;
+	query.mask = SimInteriorObjectType | StaticObjectType | VehicleObjectType;
+	query.box.fMax.set(pos.x, pos.y, pos.z - 5.0);
+	query.box.fMin.set(pos.x, pos.y, pos.z);
+	float zedHeight = terrainHeight;
+	if (root->findLOS(query, &info))
 		{
 			SimObject *object = info.object;
 
 			if (!(object && object->getType() == VehicleObjectType && !(((Vehicle *)object)->getLeadVelocity().lenf())))
 				{
-			      Point3F p;
-			      m_mul(info.surfaces[0].position, info.surfaces.tWorld, &p);
-			      zedHeight = p.z;
+					Point3F p;
+					m_mul(info.surfaces[0].position, info.surfaces.tWorld, &p);
+					zedHeight = p.z;
 				}
-	   }
-	
+		}
+
 	float newZ = zedHeight > terrainHeight ? zedHeight : terrainHeight;
 
 	if (!hasFocus || speed < data->maxSpeed / 3)
@@ -259,7 +259,7 @@ void Flier::setMinAlt (void)
 					rot.x = rot.y = 0;
 					setRot (rot);
 				}
-				
+
 			pos.z = newZ;
 			setPos (pos);
 			if (!isGhost())
@@ -276,11 +276,11 @@ const Point3F &Flier::getLeadVelocity (void)
 {
 	static Point3F temp;
 	Point3F rot = getRot();
-	
+
 	RMat3F rmat (EulerF (rot.x, rot.y, rot.z));
-	
+
 	m_mul (Point3F (0, speed, lift), rmat, &temp);
-	
+
 	return temp;
 }
 
@@ -344,7 +344,7 @@ bool Flier::updateMove(PlayerMove *move, float interval)
 	yRot -= (M_PI / 32) * (lateralThrust / (data->maxVertical / 2));
 	braking = false;
 	thrusting = false;
-	
+
 	if (move)
 		{
 			float speedScale = 1 - (speed / data->maxSpeed);
@@ -353,7 +353,7 @@ bool Flier::updateMove(PlayerMove *move, float interval)
 
 			pitchChange = (-move->pitch * speedScale) * 0.25 * adjust;
 			turn = (move->turnRot  * speedScale) * 0.25 * adjust;
-	
+
 			if (move->trigger)
 				{
 					if (!isGhost ())
@@ -442,7 +442,7 @@ bool Flier::updateMove(PlayerMove *move, float interval)
 			desiredRot.x = 0;
 			desiredRot.y = 0;
 		}
-		
+
 	if (desiredSpeed < data->minSpeed)
 		desiredSpeed = data->minSpeed;
 
@@ -467,15 +467,15 @@ bool Flier::updateMove(PlayerMove *move, float interval)
 			if (speed < maxSpeed)
 				speed = maxSpeed;
 		}
-		
+
 	if (speed < maxSpeed)
 		{
 			speed += data->accel * adjust;
-			
+
 			if (speed > maxSpeed)
 				speed = maxSpeed;
 		}
-	
+
 	if (oldPos.z > maxAlt && pitchChange < 0)
 		pitchChange = 0;
 
@@ -484,7 +484,7 @@ bool Flier::updateMove(PlayerMove *move, float interval)
 			rot.x -= pitchChange;
 			rot.y -= turn / 2;
 		}
-	
+
 	if (data)
 		{
 			if (rot.y < -data->maxBank)
@@ -525,7 +525,7 @@ bool Flier::updateMove(PlayerMove *move, float interval)
 
 	if (oldPos.z > maxAlt)
 		desiredRot.x = 0;
-	
+
 	if (rot.x < desiredRot.x)
 		{
 			rot.x += 0.0125 * adjust;
@@ -553,7 +553,7 @@ bool Flier::updateMove(PlayerMove *move, float interval)
 				if (rot.y < desiredRot.y)
 					rot.y = desiredRot.y;
 			}
-	
+
 	setRot (rot);
 	dynamics (adjust);
 	TMat3F mat = getTransform ();
@@ -592,7 +592,7 @@ bool Flier::processCollision(SimMovementInfo *info)
 	bool surfaceCollide = false;
 
 	// Strip out mounted players first.
-   int i;
+	int i;
 	for (i = 0; i < info->collisionList.size(); i++)
 		{
 			SimCollisionInfo& sinfo = info->collisionList[i];
@@ -626,10 +626,10 @@ bool Flier::processCollision(SimMovementInfo *info)
 
 							if (damageSpeed < data->maxSpeed / 4)
 								damageSpeed = 0;
-			            float damage = damageSpeed ? data->ramDamage * (damageSpeed / data->maxSpeed) : 0;
+							float damage = damageSpeed ? data->ramDamage * (damageSpeed / data->maxSpeed) : 0;
 							if (damageLevel < data->maxDamage)
-							   pShape->applyDamage(data->ramDamageType, damage, getPos(), getLinearVelocity(), Point3F(0,0,0), getId());
-						   applyDamage(-1, damage / 2, getPos(), getLinearVelocity(), Point3F(0,0,0), getId());
+								pShape->applyDamage(data->ramDamageType, damage, getPos(), getLinearVelocity(), Point3F(0,0,0), getId());
+							applyDamage(-1, damage / 2, getPos(), getLinearVelocity(), Point3F(0,0,0), getId());
 							continue;
 						}
 				}
@@ -669,7 +669,7 @@ bool Flier::processCollision(SimMovementInfo *info)
 					if (damageSpeed < data->maxSpeed / 3)
 						damageSpeed = 0;
 
-		         float damage = data->maxDamage * data->groundDamageScale * (damageSpeed / data->maxSpeed);
+					float damage = data->maxDamage * data->groundDamageScale * (damageSpeed / data->maxSpeed);
 
 					// only reflect for relatively shallow angles...
 					// and only if moving forward!
@@ -775,7 +775,7 @@ DWORD Flier::packUpdate(Net::GhostManager *g, DWORD mask, BitStream *stream)
 
 void Flier::unpackUpdate(Net::GhostManager *gm, BitStream *stream)
 {
-   Parent::unpackUpdate(gm, stream);
+	Parent::unpackUpdate(gm, stream);
 
 //	landed = stream->readFlag();
 }
@@ -785,9 +785,9 @@ void Flier::unpackUpdate(Net::GhostManager *gm, BitStream *stream)
 Persistent::Base::Error Flier::read(StreamIO &sio, int, int)
 {
 	Parent::read (sio, 0, 0);
-	
-   DWORD vers;
-   sio.read(&vers);
+
+	DWORD vers;
+	sio.read(&vers);
 
 	return (sio.getStatus() == STRM_OK)? Ok: ReadError;
 }
@@ -795,10 +795,10 @@ Persistent::Base::Error Flier::read(StreamIO &sio, int, int)
 
 Persistent::Base::Error Flier::write(StreamIO &sio, int, int)
 {
-   Parent::write(sio, 0, 0);
-	
-   sio.write(DWORD(0));
-	
+	Parent::write(sio, 0, 0);
+
+	sio.write(DWORD(0));
+
 	return (sio.getStatus() == STRM_OK)? Ok: ReadError;
 }
 
@@ -806,19 +806,19 @@ Persistent::Base::Error Flier::write(StreamIO &sio, int, int)
 
 int Flier::getDatGroup()
 {
-   return DataBlockManager::FlierDataType;
+	return DataBlockManager::FlierDataType;
 }
 
 //----------------------------------------------------------------------------
 
 void Flier::FlierData::pack(BitStream *stream)
 {
-   Parent::pack(stream);
-	
-   stream->write(maxBank);
-   stream->write(maxPitch);
+	Parent::pack(stream);
+
+	stream->write(maxBank);
+	stream->write(maxPitch);
 	stream->write (lift);
-   stream->write(maxAlt);
+	stream->write(maxAlt);
 	stream->write (maxVertical);
 	stream->write (accel);
 	stream->write (groundDamageScale);
@@ -826,12 +826,12 @@ void Flier::FlierData::pack(BitStream *stream)
 
 void Flier::FlierData::unpack(BitStream *stream)
 {
-   Parent::unpack(stream);
+	Parent::unpack(stream);
 
-   stream->read(&maxBank);
-   stream->read(&maxPitch);
+	stream->read(&maxBank);
+	stream->read(&maxPitch);
 	stream->read (&lift);
-   stream->read(&maxAlt);
+	stream->read(&maxAlt);
 	stream->read (&maxVertical);
 	stream->read (&accel);
 	stream->read (&groundDamageScale);
@@ -840,29 +840,29 @@ void Flier::FlierData::unpack(BitStream *stream)
 bool
 Flier::processQuery(SimQuery* query)
 {
-   switch (query->type) {
-      onQuery(SimRenderQueryImage);
+	switch (query->type) {
+		onQuery(SimRenderQueryImage);
 
-     default:
-      return Parent::processQuery(query);
-   }
+	  default:
+		return Parent::processQuery(query);
+	}
 }
 
 bool
 Flier::onSimRenderQueryImage(SimRenderQueryImage* query)
 {
-   if (Parent::onSimRenderQueryImage(query) == true) {
-      image.itype = SimRenderImage::Translucent;
+	if (Parent::onSimRenderQueryImage(query) == true) {
+		image.itype = SimRenderImage::Translucent;
 
-      TS::Camera* pCamera = query->renderContext->getCamera();
-   
-      const TMat3F& rTWC = pCamera->getTWC();
-      float cd = rTWC.p.y + image.transform.p.x * rTWC.m[0][1] +
-                            image.transform.p.y * rTWC.m[1][1] +
-                            image.transform.p.z * rTWC.m[2][1];
-      float nd = pCamera->getNearDist();
-      image.sortValue = (cd <= nd) ? 0.99f : nd / cd;
-      return true;
-   }
-   return false;
+		TS::Camera* pCamera = query->renderContext->getCamera();
+
+		const TMat3F& rTWC = pCamera->getTWC();
+		float cd = rTWC.p.y + image.transform.p.x * rTWC.m[0][1] +
+									 image.transform.p.y * rTWC.m[1][1] +
+									 image.transform.p.z * rTWC.m[2][1];
+		float nd = pCamera->getNearDist();
+		image.sortValue = (cd <= nd) ? 0.99f : nd / cd;
+		return true;
+	}
+	return false;
 }

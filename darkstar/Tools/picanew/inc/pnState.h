@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -22,32 +22,32 @@
 #endif
 
 class PNGlobalState {
-   static PNGlobalState* sm_pnGlobalState;
+	static PNGlobalState* sm_pnGlobalState;
 
   private:
-   int   m_verbosityLevel;
-   char* m_pResponseFileName;
+	int   m_verbosityLevel;
+	char* m_pResponseFileName;
 
   private:
-   PNGlobalState();
-   ~PNGlobalState();
-   
-   // only main should call these...
-  public:
-   static void initGlobalState();
-   static void shutdownGlobalState();
+	PNGlobalState();
+	~PNGlobalState();
 
-   void setVerbosityLevel(const int in_verbosity);
-   void setResponseFileName(const char* in_pFileName);
+	// only main should call these...
+  public:
+	static void initGlobalState();
+	static void shutdownGlobalState();
 
-   // Anyone can access this to get to the global options object...
+	void setVerbosityLevel(const int in_verbosity);
+	void setResponseFileName(const char* in_pFileName);
+
+	// Anyone can access this to get to the global options object...
   public:
-   static PNGlobalState* getGlobalState();
-   
-   // And call these to get the current state...
+	static PNGlobalState* getGlobalState();
+
+	// And call these to get the current state...
   public:
-   int         getVerbosityLevel() const;
-   const char* getResponseFileName() const;
+	int         getVerbosityLevel() const;
+	const char* getResponseFileName() const;
 };
 
 #ifdef __BORLANDC__

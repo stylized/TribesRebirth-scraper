@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -19,30 +19,30 @@ namespace SimGui
 class TestRadial : public SimpleText
 {
 private:
-   typedef SimpleText Parent;
+	typedef SimpleText Parent;
 
-   bool set;
+	bool set;
 
-public:   
-   TestRadial();
+public:
+	TestRadial();
 
-   void  onAction();
-   DWORD onMessage(SimObject *sender, DWORD msg);
-   void  onRender(GFXSurface *sfc, Point2I offset, const Box2I &updateRect);
+	void  onAction();
+	DWORD onMessage(SimObject *sender, DWORD msg);
+	void  onRender(GFXSurface *sfc, Point2I offset, const Box2I &updateRect);
 
-   const char *getScriptValue();
-   void setScriptValue(const char *value);
-   virtual void variableChanged(const char *newValue);
+	const char *getScriptValue();
+	void setScriptValue(const char *value);
+	virtual void variableChanged(const char *newValue);
 
-   DECLARE_PERSISTENT(TestRadial);
-   Persistent::Base::Error TestRadial::write( StreamIO &sio, int version, int user);
-   Persistent::Base::Error TestRadial::read( StreamIO &sio, int version, int user);
+	DECLARE_PERSISTENT(TestRadial);
+	Persistent::Base::Error TestRadial::write( StreamIO &sio, int version, int user);
+	Persistent::Base::Error TestRadial::read( StreamIO &sio, int version, int user);
 };
 
 inline TestRadial::TestRadial()
 {
-   active = true;
-   set = false;
+	active = true;
+	set = false;
 }
 
 };

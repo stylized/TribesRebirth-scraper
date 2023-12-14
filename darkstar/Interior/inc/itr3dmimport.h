@@ -26,7 +26,7 @@ namespace ITR3DMImport
 	extern float snapPrecision;
 	extern float textureScale;
 
-   void setMaxMipLevel(const int in_maxMipLevel);
+	void setMaxMipLevel(const int in_maxMipLevel);
 	bool import(const char* file, ITRGeometry*, Vector<UInt32>* volumeMasks);
 
 	extern bool lowDetailInterior;

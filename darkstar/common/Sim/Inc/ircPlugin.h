@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -16,10 +16,10 @@
 
 class IRCPlugin : public SimConsolePlugin
 {
-  
+
 public:
-   void init();
-   const char* consoleCallback(CMDConsole*,int id,int argc,const char *argv[]);
+	void init();
+	const char* consoleCallback(CMDConsole*,int id,int argc,const char *argv[]);
 };
 
 

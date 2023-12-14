@@ -47,5 +47,5 @@ const char *SimConsolePlugin::consoleCallback(CMDConsole*,int,int,const char *[]
 
 void SimConsolePlugin::setManager(SimManager* mgr)
 {
-   manager = mgr;
+	manager = mgr;
 }

@@ -71,13 +71,13 @@ void showPlugin::init()
 	console->addCommand(ShowToolShadowLift,"shadowLift",this);
 	console->addCommand(ShowToolShadowLight,"shadowLight",this);
 	console->addCommand(ShowToolShadows,"shadows",this);
-   
-   // 
+
+	//
 	console->addCommand(GameEndFrame,"Game::EndFrame",this);
 	console->addCommand(LoadMainMenu,"loadMainMenu",this);
-   
+
 	// Debugging
-   console->addVariable(0, "Shape::renderBoundingBox", CMDConsole::Bool, &myGuyRenderImage::renderBounds);
+	console->addVariable(0, "Shape::renderBoundingBox", CMDConsole::Bool, &myGuyRenderImage::renderBounds);
 
 	// make a tripod object
 	showCam = new tripod();
@@ -102,15 +102,15 @@ void showPlugin::init()
 	camDBox = new CamDialog(showCam);
 	manager->addObject(camDBox);
 
-   const EulerF & orbit = showCam->getOrbitRot();
-   console->addVariable(0, "Showcam::XROT", CMDConsole::Float, (float *)(&orbit.x) );
-   console->addVariable(0, "Showcam::ZROT", CMDConsole::Float, (float *)(&orbit.z) );
-   
-   xrotIncrement = 0;
-   zrotIncrement = 0;
-   console->addVariable(0, "Showcam::xInc", CMDConsole::Float, &xrotIncrement );
-   console->addVariable(0, "Showcam::zInc", CMDConsole::Float, &zrotIncrement );
-   console->addVariable(0, "Showcam::dInc", CMDConsole::Float, &distanceIncrement );
+	const EulerF & orbit = showCam->getOrbitRot();
+	console->addVariable(0, "Showcam::XROT", CMDConsole::Float, (float *)(&orbit.x) );
+	console->addVariable(0, "Showcam::ZROT", CMDConsole::Float, (float *)(&orbit.z) );
+
+	xrotIncrement = 0;
+	zrotIncrement = 0;
+	console->addVariable(0, "Showcam::xInc", CMDConsole::Float, &xrotIncrement );
+	console->addVariable(0, "Showcam::zInc", CMDConsole::Float, &zrotIncrement );
+	console->addVariable(0, "Showcam::dInc", CMDConsole::Float, &distanceIncrement );
 }
 
 
@@ -123,10 +123,10 @@ void showPlugin::startFrame()
 void showPlugin::endFrame()
 {
 	// Update console variables.
-   CMDConsole* console = CMDConsole::getLocked();
+	CMDConsole* console = CMDConsole::getLocked();
 
 	// collide with camera focus
-   myGuy *obj;
+	myGuy *obj;
 	obj=dynamic_cast< myGuy *>(showCam->getActor());
 
 	// do collision checking here
@@ -146,7 +146,7 @@ void showPlugin::endFrame()
 		Point3F sl;
 		m_mul(Point3F(0.0f,0.0f,0.0f),camToWorld,&sl);
 		Point3F el;
-		m_mul(Point3F(0.0f,collisionLen,0.0f),camToWorld,&el); 
+		m_mul(Point3F(0.0f,collisionLen,0.0f),camToWorld,&el);
 
 		// now put it into the collision target's object space
 		TMat3F toObj(*(obj->getRot()),*(obj->getPos()));
@@ -228,7 +228,7 @@ void showPlugin::endFrame()
 			float objRad=obj->getSphere();
 			float boxScale;
 			if (radius>0.0f)
-				boxScale = radius / boxRad; 
+				boxScale = radius / boxRad;
 			else
 				boxScale = .015f * objRad/boxRad;
 			boxShape->setScale(Point3F(boxScale,boxScale,boxScale));
@@ -244,27 +244,27 @@ void showPlugin::endFrame()
 		console->setFloatVariable("Coll::hit.z",hitPoint.z);
 	}
 	const Point3F & pos = showCam->getPos();
-   console->setFloatVariable("Showcam::x",pos.x);
-   console->setFloatVariable("Showcam::y",pos.y);
-   console->setFloatVariable("Showcam::z",pos.z);
+	console->setFloatVariable("Showcam::x",pos.x);
+	console->setFloatVariable("Showcam::y",pos.y);
+	console->setFloatVariable("Showcam::z",pos.z);
 
 	console->setFloatVariable("shucks",shucks);
 
-   //    9/98.
-   // rotate the camera using these console variables.  this is a quick fix to get 
-   // the camera rotating, not sure how to do it with the postAction() commands 
-   // which are different now.  
-   if( xrotIncrement!=0.0f || zrotIncrement!=0.0f || distanceIncrement!=0.0f )
-   {   
-      EulerF orbit = showCam->getOrbitRot();
-      orbit.x += xrotIncrement;
-      orbit.z += zrotIncrement;
-      showCam->setOrbitRot(orbit);
-      
-      float dist = showCam->getDistance();
-      dist += distanceIncrement;
-      showCam->setDistance(dist);
-   }
+	//    9/98.
+	// rotate the camera using these console variables.  this is a quick fix to get
+	// the camera rotating, not sure how to do it with the postAction() commands
+	// which are different now.
+	if( xrotIncrement!=0.0f || zrotIncrement!=0.0f || distanceIncrement!=0.0f )
+	{
+		EulerF orbit = showCam->getOrbitRot();
+		orbit.x += xrotIncrement;
+		orbit.z += zrotIncrement;
+		showCam->setOrbitRot(orbit);
+
+		float dist = showCam->getDistance();
+		dist += distanceIncrement;
+		showCam->setDistance(dist);
+	}
 }
 
 //----------------------------------------------------------------------------
@@ -272,13 +272,13 @@ void showPlugin::endFrame()
 void showPlugin::setShape(int newCurrent)
 {
 	if ((newCurrent>=1)&&(newCurrent<=numShapes)) {
-	   curShape=newCurrent;
-	   showCam->setActor(shapes[curShape]);
-	   showCam->setSphere(shapes[curShape]->getSphere());
-	   showCam->setOffset(shapes[curShape]->getCenter());
-      console->setVariable( "ActionTarget", shObjNames[curShape] );
-	   shapeDBox->setObj(shapes[curShape]);
-	   cameraAttached=true;
+		curShape=newCurrent;
+		showCam->setActor(shapes[curShape]);
+		showCam->setSphere(shapes[curShape]->getSphere());
+		showCam->setOffset(shapes[curShape]->getCenter());
+		console->setVariable( "ActionTarget", shObjNames[curShape] );
+		shapeDBox->setObj(shapes[curShape]);
+		cameraAttached=true;
 	}
 	else {
 	  curShape=0;
@@ -291,28 +291,28 @@ void showPlugin::setShape(int newCurrent)
 // test if a is a substring of b
 bool ainb(char *a,char *b)
 {
-   int i;
-   int j=0;
-   for (i=0;i < (int)strlen(b);i++)
-   {
-	   if (a[j]==b[i]) j++;
-	   if (a[j]=='\0') break;
-   }
-   return (a[j]=='\0');
+	int i;
+	int j=0;
+	for (i=0;i < (int)strlen(b);i++)
+	{
+		if (a[j]==b[i]) j++;
+		if (a[j]=='\0') break;
+	}
+	return (a[j]=='\0');
 }
 
 // ainb() was used for this purpose below but didn't work in certain cases:
 //       ainb() thinks "art" is part of the path:  d:\show\exe;..\art
 bool path_in_path ( char * full_path, char * other )
 {
-   char  *cp;
-   while ( (cp = strchr ( full_path, ';' )) != NULL )
-      if ( strnicmp ( full_path, other, cp - full_path ) == 0 )
-         return true;
-      else
-         full_path = cp + 1;
+	char  *cp;
+	while ( (cp = strchr ( full_path, ';' )) != NULL )
+		if ( strnicmp ( full_path, other, cp - full_path ) == 0 )
+			return true;
+		else
+			full_path = cp + 1;
 
-   return stricmp ( full_path, other ) == 0;
+	return stricmp ( full_path, other ) == 0;
 }
 
 bool showPlugin::parseInt(const char *str,const char *cmdName,int &i)
@@ -321,7 +321,7 @@ bool showPlugin::parseInt(const char *str,const char *cmdName,int &i)
   i = strtol(str,&endPtr,10);
   if (*endPtr!='\0')
   {
-    console->printf("%s: cannot convert %s to integer",cmdName,str);
+	 console->printf("%s: cannot convert %s to integer",cmdName,str);
 	 return false;
   }
   return true;
@@ -333,7 +333,7 @@ bool showPlugin::parseFloat(const char *str,const char *cmdName,float &f)
   f = (float) strtod(str,&endPtr);
   if (*endPtr!='\0')
   {
-    console->printf("%s: cannot convert %s to number",cmdName,str);
+	 console->printf("%s: cannot convert %s to number",cmdName,str);
 	 return false;
   }
   return true;
@@ -358,225 +358,225 @@ bool showPlugin::seqInRange(myGuy *obj,int seqNum,char *cmdstr)
 
 const char * showPlugin::consoleCallback(CMDConsole *, int id, int argc, const char *argv[])
 {
-   myGuy      *obj;
+	myGuy      *obj;
 
 	obj = dynamic_cast<myGuy *>(showCam->getActor());
 
-    // The passed-in ID will tell us what type of command 
-    // we wish to execute
+	 // The passed-in ID will tell us what type of command
+	 // we wish to execute
 	switch(id)
 	{
 		case ShowToolLoad:
 		{
-         char        *lpszTmp, *lpszEnd;
-         char        szFullShapePath[256];
-         FileRStream testFile;
-         char        *lpszShapeName, szShapePath[256];
-         char        szSearchPath[256], *lpszNewSearchPath;
+			char        *lpszTmp, *lpszEnd;
+			char        szFullShapePath[256];
+			FileRStream testFile;
+			char        *lpszShapeName, szShapePath[256];
+			char        szSearchPath[256], *lpszNewSearchPath;
 
-         // Check for basic proper syntax
-         if (argc != 2)
-         {
-            console->printf("view ( shapeName );");
-            break;
-         }
+			// Check for basic proper syntax
+			if (argc != 2)
+			{
+				console->printf("view ( shapeName );");
+				break;
+			}
 
-         // Make sure we haven't loaded too many shapes
-         if (numShapes >= MAX_SHAPES)
-         {
-            console->printf("shape buffer is full");
-            break;
-         }
+			// Make sure we haven't loaded too many shapes
+			if (numShapes >= MAX_SHAPES)
+			{
+				console->printf("shape buffer is full");
+				break;
+			}
 
-         // If the given shape name does not end in .DTS, tag the
-         // file extension onto the end
-         if (!ainb(".dts", (char *)argv[1]) && !ainb(".DTS", (char *)argv[1]))
-         {
-            lpszShapeName = new char[strlen(argv[1]) + 5];
-            wsprintf(lpszShapeName, "%s.DTS", argv[1]);
-         }
-         else
-         {
-            lpszShapeName = new char[strlen(argv[1]) + 1];
-            strcpy(lpszShapeName, argv[1]);
-         }
+			// If the given shape name does not end in .DTS, tag the
+			// file extension onto the end
+			if (!ainb(".dts", (char *)argv[1]) && !ainb(".DTS", (char *)argv[1]))
+			{
+				lpszShapeName = new char[strlen(argv[1]) + 5];
+				wsprintf(lpszShapeName, "%s.DTS", argv[1]);
+			}
+			else
+			{
+				lpszShapeName = new char[strlen(argv[1]) + 1];
+				strcpy(lpszShapeName, argv[1]);
+			}
 
-         // Keep track of this shape's number
-         curShape = ++ numShapes;
+			// Keep track of this shape's number
+			curShape = ++ numShapes;
 
-         // Get the default search path from the console environment
-         strcpy(szSearchPath, (char *)console->
-                getVariable("ConsoleWorld::DefaultSearchPath"));
+			// Get the default search path from the console environment
+			strcpy(szSearchPath, (char *)console->
+					 getVariable("ConsoleWorld::DefaultSearchPath"));
 
-         // Check to see if they gave us an absolute path.  If so, we 
-         // don't have to worry about parsing the default paths
-         if (testFile.open(lpszShapeName))
-         {
-            testFile.close();
+			// Check to see if they gave us an absolute path.  If so, we
+			// don't have to worry about parsing the default paths
+			if (testFile.open(lpszShapeName))
+			{
+				testFile.close();
 
-            // If they gave us an absolute path, add it to the default
-            // path string (if it's not already there), then we need to use 
-            //    name without the path.  
-            strcpy(szShapePath, lpszShapeName);
-            
-            char *  lastSlash = strrchr(lpszShapeName, '\\');
-            
-            if( lastSlash != NULL )
-            {
-               lastSlash = & szShapePath [ lastSlash - lpszShapeName ];
-               *lastSlash = '\0';
+				// If they gave us an absolute path, add it to the default
+				// path string (if it's not already there), then we need to use
+				//    name without the path.
+				strcpy(szShapePath, lpszShapeName);
 
-               // copy the new name without absolute path.                 
-               strcpy( lpszShapeName, lastSlash + 1 );
+				char *  lastSlash = strrchr(lpszShapeName, '\\');
 
-               // If this path is not already in the default path list ...
-               // if (!ainb(szShapePath, szSearchPath))
-               if ( ! path_in_path ( szSearchPath, szShapePath ) )
-               {
-                    // Create a buffer big enough to hold the concatenated
-                    // new path (old + ';' + new + '\0')
-                    lpszNewSearchPath = new char[strlen(szSearchPath) + 
-                                                 strlen(szShapePath)  + 2];
+				if( lastSlash != NULL )
+				{
+					lastSlash = & szShapePath [ lastSlash - lpszShapeName ];
+					*lastSlash = '\0';
 
-                    // Format the path
-                    wsprintf(lpszNewSearchPath, 
-                             "%s;%s", szSearchPath, szShapePath);
+					// copy the new name without absolute path.
+					strcpy( lpszShapeName, lastSlash + 1 );
 
-                    // And set the default path
-                    console->setVariable("ConsoleWorld::DefaultSearchPath",
-                                         lpszNewSearchPath);
+					// If this path is not already in the default path list ...
+					// if (!ainb(szShapePath, szSearchPath))
+					if ( ! path_in_path ( szSearchPath, szShapePath ) )
+					{
+						  // Create a buffer big enough to hold the concatenated
+						  // new path (old + ';' + new + '\0')
+						  lpszNewSearchPath = new char[strlen(szSearchPath) +
+																 strlen(szShapePath)  + 2];
 
-                    // Free up the memory
-                    delete [] lpszNewSearchPath;
-                }
-             }
-         }
+						  // Format the path
+						  wsprintf(lpszNewSearchPath,
+									  "%s;%s", szSearchPath, szShapePath);
 
-         // Otherwise, try to auto-complete the absolute file name from
-         // the default directory listing
-         else
-         {
-            // If there is no semicolon on the end of the line, we need
-            // to add one
-            szSearchPath[strlen(szSearchPath) - 1] = ';';
+						  // And set the default path
+						  console->setVariable("ConsoleWorld::DefaultSearchPath",
+													  lpszNewSearchPath);
 
-            // Run through the list of default paths, to see if we can
-            // locate the directory in which the requested file resides
-            for (lpszTmp = szSearchPath; 
-                 (lpszEnd = strchr(lpszTmp,  ';')) != NULL;
-                  lpszTmp = lpszEnd + 1)
-            {
-               *lpszEnd = '\0';
-               wsprintf(szFullShapePath, "%s\\%s", lpszTmp, lpszShapeName);
+						  // Free up the memory
+						  delete [] lpszNewSearchPath;
+					 }
+				 }
+			}
 
-               // If we can open the file, we have the correct path
-               if (testFile.open(szFullShapePath))
-               {
-                  testFile.close();
+			// Otherwise, try to auto-complete the absolute file name from
+			// the default directory listing
+			else
+			{
+				// If there is no semicolon on the end of the line, we need
+				// to add one
+				szSearchPath[strlen(szSearchPath) - 1] = ';';
 
-                  // Copy the completed filename into the shape name
-                  // variable, for later use
-                  delete [] lpszShapeName;
-                  lpszShapeName = new char[strlen(szFullShapePath) + 1];
-                  strcpy(lpszShapeName, szFullShapePath);
-                  break;
-               }
-            }
-         }
+				// Run through the list of default paths, to see if we can
+				// locate the directory in which the requested file resides
+				for (lpszTmp = szSearchPath;
+					  (lpszEnd = strchr(lpszTmp,  ';')) != NULL;
+						lpszTmp = lpszEnd + 1)
+				{
+					*lpszEnd = '\0';
+					wsprintf(szFullShapePath, "%s\\%s", lpszTmp, lpszShapeName);
 
-         bool AllowMultipleShapes = console->getBoolVariable("AllowMultipleShapes");
+					// If we can open the file, we have the correct path
+					if (testFile.open(szFullShapePath))
+					{
+						testFile.close();
 
-         if(!AllowMultipleShapes)
-         {
-             myGuy *oldObj = dynamic_cast<myGuy *>(manager->findObject("showObj"));
-             
-             if(oldObj)
-             {
-                 manager->deleteObject(oldObj);
-             }
-         }
+						// Copy the completed filename into the shape name
+						// variable, for later use
+						delete [] lpszShapeName;
+						lpszShapeName = new char[strlen(szFullShapePath) + 1];
+						strcpy(lpszShapeName, szFullShapePath);
+						break;
+					}
+				}
+			}
 
-         myGuy* obj = new myGuy(lpszShapeName);
-         manager->addObject(obj);
+			bool AllowMultipleShapes = console->getBoolVariable("AllowMultipleShapes");
 
-         if (obj->shape()) 
-         {
-            // make name for shape object and give it to manager
-            shObjNames[curShape] = new char[15];
+			if(!AllowMultipleShapes)
+			{
+				 myGuy *oldObj = dynamic_cast<myGuy *>(manager->findObject("showObj"));
 
-            bool AllowMultipleShapes = console->getBoolVariable( "AllowMultipleShapes" );
-            if( AllowMultipleShapes )
-            {
-               strcpy(shObjNames[curShape],"showObj");
-               itoa(curShape,shObjNames[curShape]+strlen(shObjNames[curShape]),10);
-            }
-            else
-            {
-               strcpy(shObjNames[curShape],"showObj");
-            }
+				 if(oldObj)
+				 {
+					  manager->deleteObject(oldObj);
+				 }
+			}
 
-            manager->assignName(obj,shObjNames[curShape]);
+			myGuy* obj = new myGuy(lpszShapeName);
+			manager->addObject(obj);
 
-            // save the shape name (sic. file name)
-            shapeNames[curShape] = lpszShapeName;
+			if (obj->shape())
+			{
+				// make name for shape object and give it to manager
+				shObjNames[curShape] = new char[15];
 
-            // save a pointer to the object
-            shapes[curShape] = obj;
+				bool AllowMultipleShapes = console->getBoolVariable( "AllowMultipleShapes" );
+				if( AllowMultipleShapes )
+				{
+					strcpy(shObjNames[curShape],"showObj");
+					itoa(curShape,shObjNames[curShape]+strlen(shObjNames[curShape]),10);
+				}
+				else
+				{
+					strcpy(shObjNames[curShape],"showObj");
+				}
 
-            // use tripod object (showCam) to determine
-            // rotation and position of object
-            const Point3F & pos = showCam->getPos();
-            const EulerF & rot = showCam->getRot();
-            TMat3F transMat;
-            transMat.set(rot,pos);
-            Point3F newShapePos;
-            if (showCam->getDistance()==0.0f) {
-            	showCam->setDistance(2.0f*shapes[curShape]->getSphere());
-            }
+				manager->assignName(obj,shObjNames[curShape]);
 
-            m_mul(Point3F(0.0f,showCam->getDistance(),0.0f),transMat,&newShapePos);
+				// save the shape name (sic. file name)
+				shapeNames[curShape] = lpszShapeName;
 
-            if (showCam->hasActor()){
-            	newShapePos.x-=2.0f*shapes[curShape]->getSphere();
-            }
+				// save a pointer to the object
+				shapes[curShape] = obj;
 
-            obj->setPos(newShapePos);
-            obj->setRot(EulerF(0.0f,0.0f,rot.z));
+				// use tripod object (showCam) to determine
+				// rotation and position of object
+				const Point3F & pos = showCam->getPos();
+				const EulerF & rot = showCam->getRot();
+				TMat3F transMat;
+				transMat.set(rot,pos);
+				Point3F newShapePos;
+				if (showCam->getDistance()==0.0f) {
+					showCam->setDistance(2.0f*shapes[curShape]->getSphere());
+				}
 
-            if (showCam->getRelative()){
-            	showCam->setOrbitRot(EulerF(rot.x,rot.y,0.0f));
-            }
+				m_mul(Point3F(0.0f,showCam->getDistance(),0.0f),transMat,&newShapePos);
 
-            // stick to ground by default
-            obj->setStickToGround(true);
+				if (showCam->hasActor()){
+					newShapePos.x-=2.0f*shapes[curShape]->getSphere();
+				}
 
-            // set the current shape
-            setShape(curShape);
+				obj->setPos(newShapePos);
+				obj->setRot(EulerF(0.0f,0.0f,rot.z));
 
-            // if shape has at least 1 anim sequence, automatically create a thread
-            if (shapes[curShape]->numAnimSeq()!=0)
-            {
-            	char *cmdArg[1];
-            	cmdArg[0]="newThread";
-            	console->execute(1,(const char **) cmdArg);
-            }
-         }
-         else
-         {
-            console->printf("view: unable to load shape \"%s\"", lpszShapeName);
-            numShapes--;
-            setShape(0);
-            manager->removeObject(obj);
-         }
+				if (showCam->getRelative()){
+					showCam->setOrbitRot(EulerF(rot.x,rot.y,0.0f));
+				}
 
-         delete [] lpszShapeName;
-         break;
-      }
+				// stick to ground by default
+				obj->setStickToGround(true);
 
-      case ShowToolSaveShape:
-      {
-         if (warnOnDetached(obj,"saveShape"))
-            break;
+				// set the current shape
+				setShape(curShape);
+
+				// if shape has at least 1 anim sequence, automatically create a thread
+				if (shapes[curShape]->numAnimSeq()!=0)
+				{
+					char *cmdArg[1];
+					cmdArg[0]="newThread";
+					console->execute(1,(const char **) cmdArg);
+				}
+			}
+			else
+			{
+				console->printf("view: unable to load shape \"%s\"", lpszShapeName);
+				numShapes--;
+				setShape(0);
+				manager->removeObject(obj);
+			}
+
+			delete [] lpszShapeName;
+			break;
+		}
+
+		case ShowToolSaveShape:
+		{
+			if (warnOnDetached(obj,"saveShape"))
+				break;
 
 			if ((argc!=1)&&(argc!=2))
 			{
@@ -624,7 +624,7 @@ const char * showPlugin::consoleCallback(CMDConsole *, int id, int argc, const c
 			}
 
 			// get the current transition list
-			Vector<TSShape::Transition> &transList = 
+			Vector<TSShape::Transition> &transList =
 				const_cast< Vector<TSShape::Transition> & >(obj->getTransitionList());
 			// get the transition list from disk
 			Vector<TSShape::Transition> const &transListDisk = tempShape->fTransitions;
@@ -706,7 +706,7 @@ const char * showPlugin::consoleCallback(CMDConsole *, int id, int argc, const c
 					  console->printf("goto: no shapes loaded");
 					else
 					  console->printf("goto: shape# must be between 1 and %i",numShapes);
-				}				
+				}
 			}
 			else
 				console->printf("goto: loaded-shape#");
@@ -735,9 +735,9 @@ const char * showPlugin::consoleCallback(CMDConsole *, int id, int argc, const c
 				Vector3F lightDir;
 				m_mul(Vector3F(0.0f,1.0f,0.0f),RMat3F(rot),&lightDir);
 				char *cmdargv[10];
-            
-//				cmdargv[0]="newObject \"lite1\" SimLight Directional 1 1 1 1 0 0"; 
-				cmdargv[0]="newObject"; 
+
+//				cmdargv[0]="newObject \"lite1\" SimLight Directional 1 1 1 1 0 0";
+				cmdargv[0]="newObject";
 				cmdargv[1]= new char[32];
 				strcpy(cmdargv[1],"light");
 				itoa(++showLightNum,cmdargv[1]+strlen(cmdargv[1]),10);
@@ -817,7 +817,7 @@ const char * showPlugin::consoleCallback(CMDConsole *, int id, int argc, const c
 				console->printf("setDetail: detailLevel, or");
 				console->printf("setDetail: minDetail maxDetail");
 			}
-		   break;
+			break;
 		}
 		case ShowToolGetDetail:
 		{
@@ -835,7 +835,7 @@ const char * showPlugin::consoleCallback(CMDConsole *, int id, int argc, const c
 			}
 			else
 				console->printf("getDetail: takes no parameters");
-		   break;
+			break;
 		}
 		case ShowToolNewThread :
 		{
@@ -855,7 +855,7 @@ const char * showPlugin::consoleCallback(CMDConsole *, int id, int argc, const c
 		{
 			if (warnOnDetached(obj,"selectThread"))
 				break;
-	
+
 			if (argc==2)
 			{
 				int threadNum;
@@ -971,7 +971,7 @@ const char * showPlugin::consoleCallback(CMDConsole *, int id, int argc, const c
 				break;
 			}
 
-			console->printf("Transitions for current shape:");	
+			console->printf("Transitions for current shape:");
 			console->printf("  #  From   To  Duration        Transform");
 			for (int i=0;i<obj->getTransitionList().size();i++)
 			{
@@ -995,7 +995,7 @@ const char * showPlugin::consoleCallback(CMDConsole *, int id, int argc, const c
 				console->printf("newTransition:  takes no parameters");
 				break;
 			}
-			
+
 			TSShape::Transition newTran;
 			newTran.fStartSequence=newTran.fEndSequence=obj->getAnimSeq();
 			newTran.fStartPosition=0.0f;
@@ -1098,7 +1098,7 @@ const char * showPlugin::consoleCallback(CMDConsole *, int id, int argc, const c
 					break;
 			}
 
-			TSShape::Transition * trans = const_cast< TSShape::Transition *>	
+			TSShape::Transition * trans = const_cast< TSShape::Transition *>
 				(&(obj->getTransitionList()[transNum]));
 			trans->fStartSequence=startSeq;
 			trans->fEndSequence=endSeq;
@@ -1234,7 +1234,7 @@ const char * showPlugin::consoleCallback(CMDConsole *, int id, int argc, const c
 				console->printf("getDuration: takes no parameters");
 				break;
 			}
-			
+
 			console->printf("animation sequence %i duration:  %f",obj->getAnimSeq(),obj->getAnimDur());
 			break;
 		}
@@ -1489,16 +1489,16 @@ const char * showPlugin::consoleCallback(CMDConsole *, int id, int argc, const c
 			console->setFloatVariable("Perf::msPerFrame",avg);
 			break;
 		}
-	   case GameEndFrame :        // just a stub which sim game expects...
-         break;
-	   case LoadMainMenu :
-         SimGui::Canvas *canvas;
-         canvas = dynamic_cast<SimGui::Canvas *>( manager->findObject( "MainWindow" ) );
-        
-         hMenu = LoadMenu( canvas->getHInstance(), "IDM_MENU1");
-         SetMenu( canvas->getHandle(), hMenu );
-         SetFocus( canvas->getHandle() );
-         break;
+		case GameEndFrame :        // just a stub which sim game expects...
+			break;
+		case LoadMainMenu :
+			SimGui::Canvas *canvas;
+			canvas = dynamic_cast<SimGui::Canvas *>( manager->findObject( "MainWindow" ) );
+
+			hMenu = LoadMenu( canvas->getHInstance(), "IDM_MENU1");
+			SetMenu( canvas->getHandle(), hMenu );
+			SetFocus( canvas->getHandle() );
+			break;
 	}
 	return 0;
 }

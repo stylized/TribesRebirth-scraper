@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -25,17 +25,17 @@ class GFXBitmap;
 
 class PNBMPUQImage : public PNUnquantizedImage {
 
-   PALETTEENTRY* m_pFinalPixels;
+	PALETTEENTRY* m_pFinalPixels;
 
   public:
-   PNBMPUQImage();
-   ~PNBMPUQImage();
+	PNBMPUQImage();
+	~PNBMPUQImage();
 
-   const PALETTEENTRY* getFinalPixels() const;
+	const PALETTEENTRY* getFinalPixels() const;
 
-   void registerColors(PNPopularityTable& in_rPopTable,
-                       const UInt32       in_weight);
-   bool loadFile(const char* in_pFileName);
+	void registerColors(PNPopularityTable& in_rPopTable,
+							  const UInt32       in_weight);
+	bool loadFile(const char* in_pFileName);
 };
 
 

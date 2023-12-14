@@ -19,11 +19,11 @@
 class SimImageTransformQuery : public SimQuery
 {
 public:
-   TMat3F transform;
-   Int32  userData;
+	TMat3F transform;
+	Int32  userData;
 
 	SimImageTransformQuery() { type = SimImageTransformQueryType; }
-};   
+};
 
 
 
@@ -52,7 +52,7 @@ public:
 	// Arguments
 	Detail detail;
 	// Returns
-   int count;
+	int count;
 	SimCollisionImage* image[MaxImage];
 };
 
@@ -64,14 +64,14 @@ class DLLAPI SimCollisionInfo
 public:
 	float time;
 	SimObject* object;
-   SimCollisionImage* image;
-   int imageIndex;
+	SimCollisionImage* image;
+	int imageIndex;
 	CollisionSurfaceList surfaces;
 
 	// Apply transform to point & normal
 	SimCollisionInfo();
 	void transform(TMat3F &m);
-   // void destruct(void )        {  surfaces.~CollisionSurfaceList();   }
+	// void destruct(void )        {  surfaces.~CollisionSurfaceList();   }
 };
 
 class SimCollisionInfoList: private Vector<SimCollisionInfo>
@@ -79,35 +79,35 @@ class SimCollisionInfoList: private Vector<SimCollisionInfo>
 	typedef Vector<SimCollisionInfo> Base;
 
 public:
-   
-	void transform(TMat3F &m);
-   ~SimCollisionInfoList ();
 
-   
-   // 
-   // Special list that has an increment() with construct.  
-   // 
+	void transform(TMat3F &m);
+	~SimCollisionInfoList ();
+
+
+	//
+	// Special list that has an increment() with construct.
+	//
 	typedef SimCollisionInfo * iterator;
 	iterator begin()        {  return Base::begin();      }
 	iterator end()          {  return Base::end();        }
-   int  size() const       {  return Base::size();       }
+	int  size() const       {  return Base::size();       }
 	bool empty() const      {  return Base::empty();      }
-   void clear ( void );
+	void clear ( void );
 	SimCollisionInfo& operator[](int index) { return Base::operator[](index);  }
-   
+
 	SimCollisionInfo& increment (void )  {
 		Base::increment();
 		new(end()-1) SimCollisionInfo();
-      return last ();
+		return last ();
 	}
-   void decrement (void)   {
+	void decrement (void)   {
 		(end()-1)->~SimCollisionInfo ();
-      Base::decrement();
-   }
-   void erase (int index)   {
+		Base::decrement();
+	}
+	void erase (int index)   {
 		operator[] (index).~SimCollisionInfo ();
-      Base::erase(index);
-   }
+		Base::erase(index);
+	}
 	SimCollisionInfo& last()   { return Base::last();     }
 };
 

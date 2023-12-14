@@ -1,7 +1,7 @@
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 #include <sim.h>
 
@@ -14,22 +14,22 @@
 #include "simCollision.h"
 #include "simPersman.h"
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 bool SimPersistManager::createTempVolume (void)
 {
 	char fname[145];
-	
+
 	GetTempPath (134, fname);
 	strcat (fname, "fear.tmp");
-	
+
 //	GetTempFileName (NULL, "Fear", 0, fname);	// this doesn't work...
-	
+
 	if (tempVolume.createVolume (fname))
 		return true;
 	else
 		AssertFatal(0, "Can't open temp volume.");
-		
+
 	return false;
 }
 
@@ -38,7 +38,7 @@ SimPersistManager::SimPersistManager (SimObjectId _id)
 	id = _id;
 
 	next_vid = 1;
-	
+
 	createTempVolume ();
 }
 
@@ -172,7 +172,7 @@ void SimPersistManager::purge (void)
 
 SimObject* SimPersistManager::getObject (const char* name)
 {
-   name;    // fixes param not used WARNING
+	name;    // fixes param not used WARNING
 	return NULL;
 }
 SimObject* SimPersistManager::getObject (SimObjectId ID)
@@ -192,7 +192,7 @@ void SimPersistManager::save_vol (VolumeRWStream *volume, unsigned int vid_mask)
 	// write out header / volume table of contents
 	int size;
 	int count;
-	
+
 	if (!vid_mask)
 		{
 			count = DIDList.size();
@@ -205,7 +205,7 @@ void SimPersistManager::save_vol (VolumeRWStream *volume, unsigned int vid_mask)
 	else
 		{
 			count = 0;
-         iterator i;
+			iterator i;
 			for ( i = DIDList.begin(); i != DIDList.end(); i++)
 				if (!VID_VOL_PART(i->VolID) || VID_VOL_PART(i->VolID) == vid_mask)
 					count++;
@@ -256,7 +256,7 @@ Bool SimPersistManager::saveVol (char *filename)
 
 Bool SimPersistManager::saveGame (char *filename)
 {
-   int i;
+	int i;
 	VolumeRWStream saveVol;
 
 	if (!saveVol.createVolume (filename))
@@ -458,7 +458,7 @@ SimObject* SimPersistManager::restoreObject (unsigned int vID)
 				bptr = Persistent::Base::load(tempVolume,&err);
 			else
 				AssertFatal(0, "Object could not be opened!?.");
-				
+
 			tempVolume.close ();
 		}
 
@@ -536,7 +536,7 @@ void SimPersistManager::timeout (iterator i, bool in_list)
 					else
 						i->VolID = VID_BOTH (i->VolID) | (VID_ORG_PART (i->VolID) << 4);
 
-					// should remove entry from temp storage... 
+					// should remove entry from temp storage...
 				}
 			else
 				{
@@ -547,8 +547,8 @@ void SimPersistManager::timeout (iterator i, bool in_list)
 
 bool SimPersistManager::onAdd()
 {
-   SimTimeEvent::post(this,(float)manager->getCurrentTime() + 0.1f);
-   return Parent::onAdd();
+	SimTimeEvent::post(this,(float)manager->getCurrentTime() + 0.1f);
+	return Parent::onAdd();
 }
 
 bool SimPersistManager::processEvent(const SimEvent *event)
@@ -572,7 +572,7 @@ bool SimPersistManager::processEvent(const SimEvent *event)
 
 						if (i->sim_obj && i->sim_obj->processQuery (&query))
 							i->sphere.center = query.transform.p;
-						
+
 						if (!(i->flags & FLAG_ACTIVE) && i->time < manager->getCurrentTime())
 							{
 								int old_size = DIDList.size ();
@@ -590,7 +590,7 @@ bool SimPersistManager::processEvent(const SimEvent *event)
 				SimTimeEvent::post(this,(float)manager->getCurrentTime() + 0.1f);
 				break;
 		}
-	
+
 	return Parent::processEvent(event);
 }
 
@@ -605,13 +605,13 @@ bool SimPersistManager::processQuery(SimQuery* query)
 					qlook->obj = NULL;
 				else
 					qlook->obj = getObject (qlook->id);
-				
+
 				return ((qlook->obj)!=NULL);
 			}
 
 		default:
 			return false;
 	}
-   //can never reach here
+	//can never reach here
 	//return true;
 }

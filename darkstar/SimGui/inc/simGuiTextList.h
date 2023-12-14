@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -16,94 +16,94 @@
 
 namespace SimGui
 {
-         
+
 class DLLAPI TextList : public ArrayCtrl
 {
 private:
-   typedef ArrayCtrl Parent;
+	typedef ArrayCtrl Parent;
 
 protected:
 	Resource<GFXFont> hFont;
 	Resource<GFXFont> hFontHL;
 
-   Int32 fontNameTag;
-   Int32 fontNameTagHL;
-   Int32 textVPosDelta;
+	Int32 fontNameTag;
+	Int32 fontNameTagHL;
+	Int32 textVPosDelta;
 
 public:
-   struct Entry {
-      Int32 stdTag;  // sim tag dictionary tag.
-      char *text;
-      void *data; // subclass specific entry data
-   };
-   
-   Vector<Entry> textList;
-   bool enumerate;
-   bool noDuplicates;
+	struct Entry {
+		Int32 stdTag;  // sim tag dictionary tag.
+		char *text;
+		void *data; // subclass specific entry data
+	};
+
+	Vector<Entry> textList;
+	bool enumerate;
+	bool noDuplicates;
 
 protected:
-   enum Constants
-   {
-      ENTRY_H_MARGIN = 10,
-      ENTRY_V_MARGIN = 4,
-   };
+	enum Constants
+	{
+		ENTRY_H_MARGIN = 10,
+		ENTRY_V_MARGIN = 4,
+	};
 
-   enum ScrollConst
-   {
-      UP = 0,
-      DOWN = 1,
-   };
+	enum ScrollConst
+	{
+		UP = 0,
+		DOWN = 1,
+	};
 
-   Entry createEntry(Int32 stdTag, const char *text);
+	Entry createEntry(Int32 stdTag, const char *text);
 
 public:
-   TextList();
+	TextList();
 
-   const char *getScriptValue();
-   void setScriptValue(const char *value);
+	const char *getScriptValue();
+	void setScriptValue(const char *value);
 
-   virtual void clearEntry(TextList::Entry *entry);
+	virtual void clearEntry(TextList::Entry *entry);
 
 	void setFont(Int32 tag);
 	void setFontHL(Int32 tag);
 
-   Int32 getNumEntries();
+	Int32 getNumEntries();
 
 
-   // pos is 0 based, ie 0 to (size - 1)
-   void addEntryFront(Int32 stdTag);
-   void addEntryFront(const char *text);  // text is copied
+	// pos is 0 based, ie 0 to (size - 1)
+	void addEntryFront(Int32 stdTag);
+	void addEntryFront(const char *text);  // text is copied
 
-   void addEntryBack(Int32 stdTag);
-   void addEntryBack(const char *text);   // text is copied
+	void addEntryBack(Int32 stdTag);
+	void addEntryBack(const char *text);   // text is copied
 
-   void removeEntryFront();
-   void removeEntryBack();
-   
-   const char* getSelectedText();
-   Int32 getSelectedTag();
-   void deleteSelected();
+	void removeEntryFront();
+	void removeEntryBack();
 
-   void onPreRender();
-   void onRenderCell(GFXSurface *sfc, Point2I offset, Point2I cell, bool selected, bool mouseOver);
+	const char* getSelectedText();
+	Int32 getSelectedTag();
+	void deleteSelected();
 
-   bool onAdd();
-   void onWake();
+	void onPreRender();
+	void onRenderCell(GFXSurface *sfc, Point2I offset, Point2I cell, bool selected, bool mouseOver);
 
-   void clear();
-   void sort();
+	bool onAdd();
+	void onWake();
 
-   Int32 findEntry(const char *text);
+	void clear();
+	void sort();
 
-   void inspectRead(Inspect *);
-   void inspectWrite(Inspect *);
-   void onRemove();
+	Int32 findEntry(const char *text);
 
-   bool becomeFirstResponder();
+	void inspectRead(Inspect *);
+	void inspectWrite(Inspect *);
+	void onRemove();
 
-   DECLARE_PERSISTENT(TextList);
-   Persistent::Base::Error write( StreamIO &sio, int, int );
-   Persistent::Base::Error read( StreamIO &sio, int, int );
+	bool becomeFirstResponder();
+
+	DECLARE_PERSISTENT(TextList);
+	Persistent::Base::Error write( StreamIO &sio, int, int );
+	Persistent::Base::Error read( StreamIO &sio, int, int );
 };
 
 };

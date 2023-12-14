@@ -25,11 +25,11 @@
 
 SimPath::SimPath()
 {
-   spm      = NULL;
-   iPathID  = -1;
-   fEditing = false;
-   isCompressed = false;
-   isLooping = false;
+	spm      = NULL;
+	iPathID  = -1;
+	fEditing = false;
+	isCompressed = false;
+	isLooping = false;
 }
 
 SimPath::~SimPath()
@@ -38,39 +38,39 @@ SimPath::~SimPath()
 
 bool SimPath::onAdd()
 {
-   WaypointList::iterator  iter;
+	WaypointList::iterator  iter;
 
-   Parent::onAdd();
-   
-   if(!isCompressed)
-      compressWaypoints();
+	Parent::onAdd();
 
-   // Get the path manager
-   spm = dynamic_cast<SimPathManager *>
-                     (manager->findObject(SimPathManagerId));
+	if(!isCompressed)
+		compressWaypoints();
 
-   AssertFatal(spm, "simPath::onAdd: cannot locate SimPathManager");
+	// Get the path manager
+	spm = dynamic_cast<SimPathManager *>
+							(manager->findObject(SimPathManagerId));
 
-   // Create our path in the path manager
-   iPathID = spm->addPath(iPathID, isLooping);
+	AssertFatal(spm, "simPath::onAdd: cannot locate SimPathManager");
 
-   AssertFatal(iPathID != -1, "simPath::onAdd: could not add path to manager");
+	// Create our path in the path manager
+	iPathID = spm->addPath(iPathID, isLooping);
 
-   if (waypoint.size() > 0)
-   {
-      // Send all of this path's waypoints to the path manager
-      for (iter = waypoint.begin(); iter < waypoint.end(); iter ++)
-         spm->addWaypoint(iPathID, iter->position, iter->rotation);
-   }
+	AssertFatal(iPathID != -1, "simPath::onAdd: could not add path to manager");
 
-   // allow for an empty path
-   return (true);
+	if (waypoint.size() > 0)
+	{
+		// Send all of this path's waypoints to the path manager
+		for (iter = waypoint.begin(); iter < waypoint.end(); iter ++)
+			spm->addWaypoint(iPathID, iter->position, iter->rotation);
+	}
+
+	// allow for an empty path
+	return (true);
 }
 
 void SimPath::onRemove()
 {
-   // Delete the path and update the clients
-   spm->processEvent(&SimPathEvent(NULL, iPathID));
+	// Delete the path and update the clients
+	spm->processEvent(&SimPathEvent(NULL, iPathID));
 	Parent::onRemove();
 }
 
@@ -189,66 +189,66 @@ void SimPath::uncompressWaypoints()
 
 bool SimPath::processArguments(int argc, const char **argv)
 {
-   return Parent::processArguments(argc,argv);
+	return Parent::processArguments(argc,argv);
 }
 
 bool SimPath::onSimMessageEvent(const SimMessageEvent *)
 {
-   WaypointList::iterator  iter;
-   SimPathManager::Path   *path;
+	WaypointList::iterator  iter;
+	SimPathManager::Path   *path;
 
-   // re-compress the waypoints
-   compressWaypoints();
+	// re-compress the waypoints
+	compressWaypoints();
 
-   // Construct a path object
-   path = new SimPathManager::Path(iPathID, isLooping);
+	// Construct a path object
+	path = new SimPathManager::Path(iPathID, isLooping);
 
-   // Add all of its waypoints
-   for (iter = waypoint.begin(); iter < waypoint.end(); iter ++)
-   {
-      path->waypoints.push_back(new 
-         SimPathManager::Waypoint(iter->position, iter->rotation));
-   }
+	// Add all of its waypoints
+	for (iter = waypoint.begin(); iter < waypoint.end(); iter ++)
+	{
+		path->waypoints.push_back(new
+			SimPathManager::Waypoint(iter->position, iter->rotation));
+	}
 
-   // Construct the path event object
-   spm->processEvent(&SimPathEvent(path, iPathID));
+	// Construct the path event object
+	spm->processEvent(&SimPathEvent(path, iPathID));
 
-   // Send another message event
-   SimMessageEvent::post(this,
-      (float)manager->getCurrentTime() + 5.0f, 0);
+	// Send another message event
+	SimMessageEvent::post(this,
+		(float)manager->getCurrentTime() + 5.0f, 0);
 
-   return (true);
+	return (true);
 }
 
 bool SimPath::onSimEditEvent(const SimEditEvent * event)
 {
-   // Mission editor is getting activated
-   if (isCompressed)
-      uncompressWaypoints();
+	// Mission editor is getting activated
+	if (isCompressed)
+		uncompressWaypoints();
 
-   // send an edit event to each of the markers
+	// send an edit event to each of the markers
 	for(iterator itr = begin(); itr != end(); itr++)
-      SimEditEvent::post(*itr, event->editorId, event->state);
-   
-   // Make sure we only do this once
-   if (fEditing == false)
-   {
-      fEditing = true;
+		SimEditEvent::post(*itr, event->editorId, event->state);
 
-      // Start sending update messages to ourself
-      SimMessageEvent::post(this,
-         (float)manager->getCurrentTime() + 5.0f, 0);
-   }
+	// Make sure we only do this once
+	if (fEditing == false)
+	{
+		fEditing = true;
 
-   return (true);
+		// Start sending update messages to ourself
+		SimMessageEvent::post(this,
+			(float)manager->getCurrentTime() + 5.0f, 0);
+	}
+
+	return (true);
 }
 
 bool SimPath::processEvent(const SimEvent* event)
 {
 	switch(event->type)
-   {
-      onEvent(SimEditEvent);
-      onEvent(SimMessageEvent);
+	{
+		onEvent(SimEditEvent);
+		onEvent(SimMessageEvent);
 	}
 	return Parent::processEvent(event);
 }
@@ -256,26 +256,26 @@ bool SimPath::processEvent(const SimEvent* event)
 bool SimPath::processQuery(SimQuery* query)
 {
 	switch(query->type)
-   {
-      case SimPathQueryType :
-      {
-         SimPathQuery *q = static_cast<SimPathQuery *>(query);
+	{
+		case SimPathQueryType :
+		{
+			SimPathQuery *q = static_cast<SimPathQuery *>(query);
 
-         q->iPathID       = iPathID;
-         q->iNumWaypoints = waypoint.size();
+			q->iPathID       = iPathID;
+			q->iNumWaypoints = waypoint.size();
 
-         return (true);
-      }
+			return (true);
+		}
 
 		case SimWaypointQueryType:
-      {
+		{
 			SimWaypointQuery* q = static_cast<SimWaypointQuery*>(query);
 
 			if (isCompressed)
 				return getCompressedWaypoint(q);
 
 			return getUncompressedWaypoint(q);
-      }
+		}
 	}
 
 	return Parent::processQuery(query);
@@ -292,8 +292,8 @@ enum Flags {
 
 void SimPath::initPersistFields()
 {
-   addField("isLooping", TypeBool, Offset(isLooping, SimPath));
-   addField("isCompressed", TypeBool, Offset(isCompressed, SimPath));
+	addField("isLooping", TypeBool, Offset(isLooping, SimPath));
+	addField("isCompressed", TypeBool, Offset(isCompressed, SimPath));
 }
 
 Persistent::Base::Error SimPath::write(StreamIO &sio, int , int )
@@ -304,17 +304,17 @@ Persistent::Base::Error SimPath::write(StreamIO &sio, int , int )
 	// Make sure the vector is filled in.
 	if (!isCompressed)
 		compressWaypoints();
-   Int32 flags = 0;
-   if(isCompressed)
-      flags |= Compressed;
-   if(isLooping)
-      flags |= Loop;
+	Int32 flags = 0;
+	if(isCompressed)
+		flags |= Compressed;
+	if(isLooping)
+		flags |= Loop;
 	sio.write(flags);
 	sio.write(Int16(waypoint.size()));
 	sio.write(waypoint.size() * sizeof(WaypointList::value_type),
 		waypoint.address());
 
-   sio.write(iPathID);
+	sio.write(iPathID);
 
 	return (sio.getStatus() == STRM_OK) ? Ok: WriteError;
 }
@@ -326,9 +326,9 @@ Persistent::Base::Error SimPath::read(StreamIO &sio, int , int )
 
 	Int32 flags;
 	sio.read(&flags);
-   isCompressed = true;
-   if(flags & Loop)
-      isLooping = true;
+	isCompressed = true;
+	if(flags & Loop)
+		isLooping = true;
 	Int16 size; sio.read(&size);
 	waypoint.setSize(size);
 	sio.read(size * sizeof(WaypointList::value_type),waypoint.address());

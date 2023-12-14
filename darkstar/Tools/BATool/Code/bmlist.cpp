@@ -53,7 +53,7 @@ void BitmapList::SetBitmapArray(GFXBitmapArray *bitmapArray)
 
 GFXBitmap *BitmapList::GetCurrent()
 {
-   	if (current)
+		if (current)
 		return(current->bitmap);
 	else
 		return(NULL);
@@ -148,7 +148,7 @@ int BitmapList::DeleteCurrent()
 		tail = current->prev;
 	else
 		current->next->prev = current->prev;
-	
+
 	current = current->next;
 	delete tmp;
 	count--;
@@ -173,10 +173,10 @@ void BitmapList::ReEvaluateDimensions()
 	while (current)
 	{
 		width  = max(width,  current->bitmap->width);
-		height = max(height, current->bitmap->height);	
+		height = max(height, current->bitmap->height);
 		Skip();
 	}
-}	
+}
 
 ////////////////////////////////////////////////////////////////////////
 

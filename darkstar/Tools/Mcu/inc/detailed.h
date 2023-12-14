@@ -60,8 +60,8 @@ public:
 	void UpdateEditControls(int index);
 	void OnUpdateView(int index);
 	char * FormatDetail( int selIndex, char *s );
-   void AddStatusText(char *s);
-   void ClearStatus();
+	void AddStatusText(char *s);
+	void ClearStatus();
 protected:
 	virtual ~CDetailEditView();
 #ifdef _DEBUG
@@ -90,7 +90,7 @@ protected:
 
 #ifndef _DEBUG  // debug version in detailed.cpp
 inline CMcuDoc* CDetailEditView::GetDocument()
-   { return (CMcuDoc*)m_pDocument; }
+	{ return (CMcuDoc*)m_pDocument; }
 #endif
 
 /////////////////////////////////////////////////////////////////////////////

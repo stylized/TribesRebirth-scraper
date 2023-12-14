@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -38,7 +38,7 @@ int  __cdecl badDeltaCalcCalled(void*);
 
 class rendererManager
 {
-   bool m_ignoreBadRenderers;
+	bool m_ignoreBadRenderers;
 
 public:
 	typedef void (__cdecl *renderSpanFunc)();
@@ -54,32 +54,32 @@ private:
 public:
 	rendererManager();
 
-   void setIgnoreBadRenderers(const bool in_ignore) { m_ignoreBadRenderers = in_ignore; }
-   
+	void setIgnoreBadRenderers(const bool in_ignore) { m_ignoreBadRenderers = in_ignore; }
+
 	inline bool isTransparent() {return ((flags & (renderConstantA | renderTransparent)) != 0); }
 	inline void setRenderFlag(renderFlag f) { flags |= f; }
 	inline void clearRenderFlag(renderFlag f) { flags &= ~f; }
-   inline bool needsShadeMap() { return flags & (renderConstantA | renderInterpS | renderInterpH | renderConstantS); }
+	inline bool needsShadeMap() { return flags & (renderConstantA | renderInterpS | renderInterpH | renderConstantS); }
 
 	inline renderSpanFunc getRenderer()
-   {
-      AssertFatal(m_ignoreBadRenderers == true ||
-                  spanRenderTable[flags] != badRendererCalled,
-                  avar("Error, no renderer installed for those flags: %x", flags));
-      return spanRenderTable[flags];
-   }
+	{
+		AssertFatal(m_ignoreBadRenderers == true ||
+						spanRenderTable[flags] != badRendererCalled,
+						avar("Error, no renderer installed for those flags: %x", flags));
+		return spanRenderTable[flags];
+	}
 	inline int calcDelta(void *calcStruct, Bool isTriangle)
 	{
 		if(isTriangle)
 		{
 			AssertFatal(deltaCalcTriTable[flags & 0xF] != badDeltaCalcCalled,
-                     avar("No tri delta function for current rendering ops: %x", (flags&0xf)));
+							avar("No tri delta function for current rendering ops: %x", (flags&0xf)));
 			return deltaCalcTriTable[flags & 0xF](calcStruct);
 		}
 		else
 		{
 			AssertFatal(deltaCalcPolyTable[flags & 0xF] != badDeltaCalcCalled,
-                     avar("No poly delta function for current rendering ops: %x", (flags&0xf)));
+							avar("No poly delta function for current rendering ops: %x", (flags&0xf)));
 			return deltaCalcPolyTable[flags & 0xF](calcStruct);
 		}
 	}

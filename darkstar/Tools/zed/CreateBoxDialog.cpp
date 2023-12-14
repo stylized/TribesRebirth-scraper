@@ -100,22 +100,22 @@ void CCreateBoxDialog::CreateBox(CThredBrush* Brush)
 	ThredPoint	  Verts[16];
 	ThredPolygon* Polygons;
 
-    CThredBrush*  tempBrush;
+	 CThredBrush*  tempBrush;
 
-    tempBrush = new CThredBrush;
-    *tempBrush = *Brush;
+	 tempBrush = new CThredBrush;
+	 *tempBrush = *Brush;
 
 	// check if we are solid or not
 	if(m_Solid != 0 )
-    {
+	 {
 		tempBrush->AllocateBrushPolygons(12 );
 		tempBrush->AllocateBrushPolyTextures(12 );
-    }
+	 }
 	else
-    {
+	 {
 		tempBrush->AllocateBrushPolygons(6 );
 		tempBrush->AllocateBrushPolyTextures(6 );
-    }
+	 }
 
 	// get our pointer
 	Polygons = tempBrush->mPolygons;
@@ -123,15 +123,15 @@ void CCreateBoxDialog::CreateBox(CThredBrush* Brush)
 	// go through a loop and init the number of verts
 	// for each gon
 	for(int CurrentPoly = 0; CurrentPoly < tempBrush->mNumberOfPolygons; CurrentPoly++ )
-    {
+	 {
 		Polygons[CurrentPoly].NumberOfPoints = 4;
-        tempBrush->mTextureID[CurrentPoly].TextureID = atoi(tempBrush->mName);
-        tempBrush->mTextureID[CurrentPoly].TextureShift.x = 0;
-        tempBrush->mTextureID[CurrentPoly].TextureShift.y = 0;
-        tempBrush->mTextureID[CurrentPoly].TextureFlipH = 0;
-        tempBrush->mTextureID[CurrentPoly].TextureFlipV = 0;
-        tempBrush->mTextureID[CurrentPoly].TextureRotate = 0.F;
-    }
+		  tempBrush->mTextureID[CurrentPoly].TextureID = atoi(tempBrush->mName);
+		  tempBrush->mTextureID[CurrentPoly].TextureShift.x = 0;
+		  tempBrush->mTextureID[CurrentPoly].TextureShift.y = 0;
+		  tempBrush->mTextureID[CurrentPoly].TextureFlipH = 0;
+		  tempBrush->mTextureID[CurrentPoly].TextureFlipV = 0;
+		  tempBrush->mTextureID[CurrentPoly].TextureRotate = 0.F;
+	 }
 
 	// now we actually want to make the box
 	// Vertices 0 to 3 are the 4 corners of the top face
@@ -162,7 +162,7 @@ void CCreateBoxDialog::CreateBox(CThredBrush* Brush)
 	Verts[7].Y = -(m_YSize/2);
 	Verts[7].Z = (m_ZSizeBot/2);
 
-	// Create the polygons		
+	// Create the polygons
 	// Top
 	Polygons[0].Points[0] = Verts[0];
 	Polygons[0].Points[1] = Verts[1];
@@ -234,7 +234,7 @@ void CCreateBoxDialog::CreateBox(CThredBrush* Brush)
 		Verts[15].Z = (m_ZSizeBot/2) - m_Thickness;
 
 
-		// Create the polygons		
+		// Create the polygons
 		// Top
 		Polygons[6].Points[3] = Verts[8];
 		Polygons[6].Points[2] = Verts[9];
@@ -272,11 +272,11 @@ void CCreateBoxDialog::CreateBox(CThredBrush* Brush)
 		Polygons[11].Points[0] = Verts[13];
 	}
 
-    //tempBrush->SplitBrushPolygons (Brush);
-    *Brush = *tempBrush;
+	 //tempBrush->SplitBrushPolygons (Brush);
+	 *Brush = *tempBrush;
 
-    // Set this stuff up for default param placing in dialog box...
-    Brush->BrushType = CThredBrush::BOX_BRUSH;
+	 // Set this stuff up for default param placing in dialog box...
+	 Brush->BrushType = CThredBrush::BOX_BRUSH;
   	Brush->BrushSpecifics.box.m_YSize = m_YSize;
 	Brush->BrushSpecifics.box.m_Solid = m_Solid;
 	Brush->BrushSpecifics.box.m_Thickness = m_Thickness;
@@ -284,21 +284,21 @@ void CCreateBoxDialog::CreateBox(CThredBrush* Brush)
 	Brush->BrushSpecifics.box.m_XSizeTop = m_XSizeTop;
 	Brush->BrushSpecifics.box.m_ZSizeBot = m_ZSizeBot;
 	Brush->BrushSpecifics.box.m_ZSizeTop = m_ZSizeTop;
-	
-    delete tempBrush;
+
+	 delete tempBrush;
 }
 
-void CCreateBoxDialog::OnSolid() 
+void CCreateBoxDialog::OnSolid()
 {
 	m_Picture.SetBitmap(mSolidBitmap );
 }
 
-void CCreateBoxDialog::OnHollow() 
+void CCreateBoxDialog::OnHollow()
 {
-	m_Picture.SetBitmap(mHollowBitmap );	
+	m_Picture.SetBitmap(mHollowBitmap );
 }
 
-BOOL CCreateBoxDialog::OnInitDialog() 
+BOOL CCreateBoxDialog::OnInitDialog()
 {
 	CDialog::OnInitDialog();
 
@@ -306,22 +306,22 @@ BOOL CCreateBoxDialog::OnInitDialog()
 		m_Picture.SetBitmap(mSolidBitmap );
 	else
 		m_Picture.SetBitmap(mHollowBitmap );
-	
+
 	return TRUE;  // return TRUE unless you set the focus to a control
-	              // EXCEPTION: OCX Property Pages should return FALSE
+					  // EXCEPTION: OCX Property Pages should return FALSE
 }
 
-void CCreateBoxDialog::Serialize(CArchive& ar) 
+void CCreateBoxDialog::Serialize(CArchive& ar)
 {
 	if (ar.IsStoring())
-	{	
+	{
 	}
 	else
 	{	// loading code
 	}
 }
 
-void CCreateBoxDialog::OnDefaults() 
+void CCreateBoxDialog::OnDefaults()
 {
 	m_Picture.SetBitmap(mSolidBitmap );
 	m_XSizeTop = 128.0;
@@ -334,73 +334,73 @@ void CCreateBoxDialog::OnDefaults()
 	UpdateData(FALSE);
 }
 
-void CCreateBoxDialog::OnOK() 
+void CCreateBoxDialog::OnOK()
 {
-    CString strMessage;
-    char    data[10];
-    double   val;
+	 CString strMessage;
+	 char    data[10];
+	 double   val;
 
 	// Verify that none of the sizes are < 1
-    ((CEdit*)GetDlgItem(IDC_XSIZETOP))->GetLine(0, data, 10); 
-    val = atof(data);
+	 ((CEdit*)GetDlgItem(IDC_XSIZETOP))->GetLine(0, data, 10);
+	 val = atof(data);
 
-    if (val <= 0.0)
-    {
-      strMessage.Format("Top X Size Must Be > 0");
-      AfxMessageBox(strMessage, MB_OK, 0);
+	 if (val <= 0.0)
+	 {
+		strMessage.Format("Top X Size Must Be > 0");
+		AfxMessageBox(strMessage, MB_OK, 0);
 	  ((CEdit*)GetDlgItem(IDC_XSIZETOP))->SetFocus();
 	  ((CEdit*)GetDlgItem(IDC_XSIZETOP))->SetSel(0, -1, FALSE);
-      return;
-    }
+		return;
+	 }
 
-    ((CEdit*)GetDlgItem(IDC_XSIZEBOT))->GetLine(0, data, 10); 
-    val = atof(data);
+	 ((CEdit*)GetDlgItem(IDC_XSIZEBOT))->GetLine(0, data, 10);
+	 val = atof(data);
 
-    if (val <= 0.0)
-    {
-      strMessage.Format("Bottom X Size Must Be > 0");
-      AfxMessageBox(strMessage, MB_OK, 0);
+	 if (val <= 0.0)
+	 {
+		strMessage.Format("Bottom X Size Must Be > 0");
+		AfxMessageBox(strMessage, MB_OK, 0);
 	  ((CEdit*)GetDlgItem(IDC_XSIZEBOT))->SetFocus();
 	  ((CEdit*)GetDlgItem(IDC_XSIZEBOT))->SetSel(0, -1, FALSE);
-      return;
-    }
+		return;
+	 }
 
-    ((CEdit*)GetDlgItem(IDC_ZSIZETOP))->GetLine(0, data, 10); 
-    val = atof(data);
+	 ((CEdit*)GetDlgItem(IDC_ZSIZETOP))->GetLine(0, data, 10);
+	 val = atof(data);
 
-    if (val <= 0.0)
-    {
-      strMessage.Format("Top Z Size Must Be > 0");
-      AfxMessageBox(strMessage, MB_OK, 0);
+	 if (val <= 0.0)
+	 {
+		strMessage.Format("Top Z Size Must Be > 0");
+		AfxMessageBox(strMessage, MB_OK, 0);
 	  ((CEdit*)GetDlgItem(IDC_ZSIZETOP))->SetFocus();
 	  ((CEdit*)GetDlgItem(IDC_ZSIZETOP))->SetSel(0, -1, FALSE);
-      return;
-    }
+		return;
+	 }
 
-    ((CEdit*)GetDlgItem(IDC_ZSIZEBOT))->GetLine(0, data, 10); 
-    val = atof(data);
+	 ((CEdit*)GetDlgItem(IDC_ZSIZEBOT))->GetLine(0, data, 10);
+	 val = atof(data);
 
-    if (val <= 0.0)
-    {
-      strMessage.Format("Bottom Z Size Must Be > 0");
-      AfxMessageBox(strMessage, MB_OK, 0);
+	 if (val <= 0.0)
+	 {
+		strMessage.Format("Bottom Z Size Must Be > 0");
+		AfxMessageBox(strMessage, MB_OK, 0);
 	  ((CEdit*)GetDlgItem(IDC_ZSIZEBOT))->SetFocus();
 	  ((CEdit*)GetDlgItem(IDC_ZSIZEBOT))->SetSel(0, -1, FALSE);
-      return;
-    }
+		return;
+	 }
 
-    ((CEdit*)GetDlgItem(IDC_YSIZE))->GetLine(0, data, 10); 
-    val = atof(data);
+	 ((CEdit*)GetDlgItem(IDC_YSIZE))->GetLine(0, data, 10);
+	 val = atof(data);
 
-    if (val <= 0.0)
-    {
-      strMessage.Format("Y Size Must Be > 0");
-      AfxMessageBox(strMessage, MB_OK, 0);
+	 if (val <= 0.0)
+	 {
+		strMessage.Format("Y Size Must Be > 0");
+		AfxMessageBox(strMessage, MB_OK, 0);
 	  ((CEdit*)GetDlgItem(IDC_YSIZE))->SetFocus();
 	  ((CEdit*)GetDlgItem(IDC_YSIZE))->SetSel(0, -1, FALSE);
-      return;
-    }
+		return;
+	 }
 
-	
+
 	CDialog::OnOK();
 }

@@ -1,7 +1,7 @@
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 #pragma warn -inl
 #pragma warn -aus
@@ -16,23 +16,23 @@
 #include "FearCam.h"
 #include "Fear.Strings.h"
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 IMPLEMENT_PERSISTENT(FearMission);
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 FearMission::FearMission(const char *name)
 {
-   strcpy(missionName, name);
-   netFlags.set( UseForScoping);
-   netFlags.set( NoGhost);
+	strcpy(missionName, name);
+	netFlags.set( UseForScoping);
+	netFlags.set( NoGhost);
 }
 
 FearMission::FearMission ()
 {
-   missionName[0] = 0;
+	missionName[0] = 0;
 }
 
 FearMission::~FearMission()
@@ -40,7 +40,7 @@ FearMission::~FearMission()
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 void FearMission::loadServerResources ()
 {
@@ -48,17 +48,17 @@ void FearMission::loadServerResources ()
 	manager->addObject (group);
 	manager->assignName (group, "MissionCleanup");
 
-   char nameBuf[256];
+	char nameBuf[256];
 	sprintf (nameBuf, "%s.server.cs", missionName);
 	FileRStream stream;
 	stream.open (nameBuf);
 	if (stream.getStatus() != STRM_OK)
-      strcpy(nameBuf, "default.server.cs");
+		strcpy(nameBuf, "default.server.cs");
 
 	CMDConsole::getLocked()->evaluate( nameBuf );
 
-   sprintf(nameBuf, "%s.mis", missionName);
-   Persistent::Base::Error err;
+	sprintf(nameBuf, "%s.mis", missionName);
+	Persistent::Base::Error err;
 	Persistent::Base* base = Persistent::Base::fileLoad( nameBuf, &err );
 	if (err == Persistent::Base::Ok && base)
 	{
@@ -67,7 +67,7 @@ void FearMission::loadServerResources ()
 		{
 			manager->addObject(obj);
 			manager->assignName(obj, "MissionGroup");
-         obj->setOwnObjects(true);
+			obj->setOwnObjects(true);
 		}
 		else
 		{
@@ -80,27 +80,27 @@ void FearMission::loadClientResources ()
 {
 }
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 void FearMission::onRemove()
 {
 	SimObject *group = manager->findObject("MissionCleanup");
 
-   if(group)
-      group->deleteObject();
-	
+	if(group)
+		group->deleteObject();
+
 	group = manager->findObject("MissionGroup");
 
-   if(group)
-      group->deleteObject();
-   
-   Parent::onRemove();
+	if(group)
+		group->deleteObject();
+
+	Parent::onRemove();
 }
 
 bool FearMission::onAdd()
 {
-   if (Parent::onAdd() == false)
-      return false;
+	if (Parent::onAdd() == false)
+		return false;
 
 	if (!isGhost())
 		loadServerResources ();
@@ -109,26 +109,26 @@ bool FearMission::onAdd()
 
 	if (!id)
 		manager->assignId (this);
-		
+
 	return true;
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 //---------------------------------------------------------------------------
 
 Persistent::Base::Error FearMission::read(StreamIO &sio, int, int)
 {
 	SimNetObject::read (sio, 0, 0);
-	
+
 	int size;
-	
+
 	sio.read (&size);
 	if (size)
 		{
 			sio.read (size, missionName);
-         missionName[size] = 0;
+			missionName[size] = 0;
 		}
 	else
 		missionName[0] = 0;
@@ -140,10 +140,10 @@ Persistent::Base::Error FearMission::read(StreamIO &sio, int, int)
 Persistent::Base::Error FearMission::write(StreamIO &sio, int, int)
 {
 	SimNetObject::write (sio, 0, 0);
-	
+
 	int size;
-	
-   size = strlen(missionName);
+
+	size = strlen(missionName);
 	sio.write (size);
 	if (size)
 		sio.write (size, missionName);

@@ -9,25 +9,25 @@
 
 class RVectorAlloc
 {
-   public:
-      struct Node
-      {
-         int size;
-         Node * next;
-         char arrayStart;
-      };
+	public:
+		struct Node
+		{
+			int size;
+			Node * next;
+			char arrayStart;
+		};
 
-      enum { BlockSize = 1024, ArrayOffset = sizeof(int)+sizeof(Node*) };
+		enum { BlockSize = 1024, ArrayOffset = sizeof(int)+sizeof(Node*) };
 
-   private:
-      static Node * topNode;
+	private:
+		static Node * topNode;
 
-   public:
-      Node * getArray();
-      void   release(Node * node);
-      Node * resize(Node*,int size);
-      
-      ~RVectorAlloc();
+	public:
+		Node * getArray();
+		void   release(Node * node);
+		Node * resize(Node*,int size);
+
+		~RVectorAlloc();
 };
 
 #endif

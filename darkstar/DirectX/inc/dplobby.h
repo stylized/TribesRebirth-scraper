@@ -54,13 +54,13 @@ typedef struct IDirectPlayLobby2    IDirectPlayLobby2A;
  */
 typedef struct DPLAPPINFO
 {
-    DWORD       dwSize;             // Size of this structure
-    GUID        guidApplication;    // GUID of the Application
-    union
-    {
-        LPSTR   lpszAppNameA;       // Pointer to the Application Name
-        LPWSTR  lpszAppName;
-    };
+	 DWORD       dwSize;             // Size of this structure
+	 GUID        guidApplication;    // GUID of the Application
+	 union
+	 {
+		  LPSTR   lpszAppNameA;       // Pointer to the Application Name
+		  LPWSTR  lpszAppName;
+	 };
 
 } DPLAPPINFO, FAR *LPDPLAPPINFO;
 
@@ -77,8 +77,8 @@ typedef const DPLAPPINFO FAR *LPCDPLAPPINFO;
  */
 typedef struct DPCOMPOUNDADDRESSELEMENT
 {
-    GUID                guidDataType;
-    DWORD               dwDataSize;
+	 GUID                guidDataType;
+	 DWORD               dwDataSize;
 	LPVOID				lpData;
 } DPCOMPOUNDADDRESSELEMENT, FAR *LPDPCOMPOUNDADDRESSELEMENT;
 
@@ -99,26 +99,26 @@ typedef const DPCOMPOUNDADDRESSELEMENT FAR *LPCDPCOMPOUNDADDRESSELEMENT;
  * Callback for EnumAddress()
  */
 typedef BOOL (FAR PASCAL *LPDPENUMADDRESSCALLBACK)(
-    REFGUID         guidDataType,
-    DWORD           dwDataSize,
-    LPCVOID         lpData,
-    LPVOID          lpContext);
+	 REFGUID         guidDataType,
+	 DWORD           dwDataSize,
+	 LPCVOID         lpData,
+	 LPVOID          lpContext);
 
 /*
  * Callback for EnumAddressTypes()
  */
 typedef BOOL (FAR PASCAL *LPDPLENUMADDRESSTYPESCALLBACK)(
-    REFGUID         guidDataType,
-    LPVOID          lpContext,
-    DWORD           dwFlags);
+	 REFGUID         guidDataType,
+	 LPVOID          lpContext,
+	 DWORD           dwFlags);
 
 /*
  * Callback for EnumLocalApplications()
  */
 typedef BOOL (FAR PASCAL * LPDPLENUMLOCALAPPLICATIONSCALLBACK)(
-    LPCDPLAPPINFO   lpAppInfo,
-    LPVOID          lpContext,
-    DWORD           dwFlags);
+	 LPCDPLAPPINFO   lpAppInfo,
+	 LPVOID          lpContext,
+	 DWORD           dwFlags);
 
 
 /****************************************************************************
@@ -145,23 +145,23 @@ extern HRESULT WINAPI DirectPlayLobbyCreateA(LPGUID, LPDIRECTPLAYLOBBYA *, IUnkn
 #define INTERFACE IDirectPlayLobby
 DECLARE_INTERFACE_( IDirectPlayLobby, IUnknown )
 {
-    /*  IUnknown Methods	*/
-    STDMETHOD(QueryInterface)       (THIS_ REFIID riid, LPVOID * ppvObj) PURE;
-    STDMETHOD_(ULONG,AddRef)        (THIS) PURE;
-    STDMETHOD_(ULONG,Release)       (THIS) PURE;
+	 /*  IUnknown Methods	*/
+	 STDMETHOD(QueryInterface)       (THIS_ REFIID riid, LPVOID * ppvObj) PURE;
+	 STDMETHOD_(ULONG,AddRef)        (THIS) PURE;
+	 STDMETHOD_(ULONG,Release)       (THIS) PURE;
 
-    /*  IDirectPlayLobby Methods	*/
-    STDMETHOD(Connect)              (THIS_ DWORD, LPDIRECTPLAY2 *, IUnknown FAR *) PURE;
-    STDMETHOD(CreateAddress)        (THIS_ REFGUID, REFGUID, LPCVOID, DWORD, LPVOID, LPDWORD) PURE;
-    STDMETHOD(EnumAddress)          (THIS_ LPDPENUMADDRESSCALLBACK, LPCVOID, DWORD, LPVOID) PURE;
-    STDMETHOD(EnumAddressTypes)     (THIS_ LPDPLENUMADDRESSTYPESCALLBACK, REFGUID, LPVOID, DWORD) PURE;
-    STDMETHOD(EnumLocalApplications)(THIS_ LPDPLENUMLOCALAPPLICATIONSCALLBACK, LPVOID, DWORD) PURE;
-    STDMETHOD(GetConnectionSettings)(THIS_ DWORD, LPVOID, LPDWORD) PURE;
-    STDMETHOD(ReceiveLobbyMessage)  (THIS_ DWORD, DWORD, LPDWORD, LPVOID, LPDWORD) PURE;
-    STDMETHOD(RunApplication)       (THIS_ DWORD, LPDWORD, LPDPLCONNECTION, HANDLE) PURE;
-    STDMETHOD(SendLobbyMessage)     (THIS_ DWORD, DWORD, LPVOID, DWORD) PURE;
-    STDMETHOD(SetConnectionSettings)(THIS_ DWORD, DWORD, LPDPLCONNECTION) PURE;
-    STDMETHOD(SetLobbyMessageEvent) (THIS_ DWORD, DWORD, HANDLE) PURE;
+	 /*  IDirectPlayLobby Methods	*/
+	 STDMETHOD(Connect)              (THIS_ DWORD, LPDIRECTPLAY2 *, IUnknown FAR *) PURE;
+	 STDMETHOD(CreateAddress)        (THIS_ REFGUID, REFGUID, LPCVOID, DWORD, LPVOID, LPDWORD) PURE;
+	 STDMETHOD(EnumAddress)          (THIS_ LPDPENUMADDRESSCALLBACK, LPCVOID, DWORD, LPVOID) PURE;
+	 STDMETHOD(EnumAddressTypes)     (THIS_ LPDPLENUMADDRESSTYPESCALLBACK, REFGUID, LPVOID, DWORD) PURE;
+	 STDMETHOD(EnumLocalApplications)(THIS_ LPDPLENUMLOCALAPPLICATIONSCALLBACK, LPVOID, DWORD) PURE;
+	 STDMETHOD(GetConnectionSettings)(THIS_ DWORD, LPVOID, LPDWORD) PURE;
+	 STDMETHOD(ReceiveLobbyMessage)  (THIS_ DWORD, DWORD, LPDWORD, LPVOID, LPDWORD) PURE;
+	 STDMETHOD(RunApplication)       (THIS_ DWORD, LPDWORD, LPDPLCONNECTION, HANDLE) PURE;
+	 STDMETHOD(SendLobbyMessage)     (THIS_ DWORD, DWORD, LPVOID, DWORD) PURE;
+	 STDMETHOD(SetConnectionSettings)(THIS_ DWORD, DWORD, LPDPLCONNECTION) PURE;
+	 STDMETHOD(SetLobbyMessageEvent) (THIS_ DWORD, DWORD, HANDLE) PURE;
 
 };
 
@@ -174,26 +174,26 @@ DECLARE_INTERFACE_( IDirectPlayLobby, IUnknown )
 #define INTERFACE IDirectPlayLobby2
 DECLARE_INTERFACE_( IDirectPlayLobby2, IDirectPlayLobby )
 {
-    /*  IUnknown Methods	*/
-    STDMETHOD(QueryInterface)       (THIS_ REFIID riid, LPVOID * ppvObj) PURE;
-    STDMETHOD_(ULONG,AddRef)        (THIS) PURE;
-    STDMETHOD_(ULONG,Release)       (THIS) PURE;
+	 /*  IUnknown Methods	*/
+	 STDMETHOD(QueryInterface)       (THIS_ REFIID riid, LPVOID * ppvObj) PURE;
+	 STDMETHOD_(ULONG,AddRef)        (THIS) PURE;
+	 STDMETHOD_(ULONG,Release)       (THIS) PURE;
 
-    /*  IDirectPlayLobby Methods	*/
-    STDMETHOD(Connect)              (THIS_ DWORD, LPDIRECTPLAY2 *, IUnknown FAR *) PURE;
-    STDMETHOD(CreateAddress)        (THIS_ REFGUID, REFGUID, LPCVOID, DWORD, LPVOID, LPDWORD) PURE;
-    STDMETHOD(EnumAddress)          (THIS_ LPDPENUMADDRESSCALLBACK, LPCVOID, DWORD, LPVOID) PURE;
-    STDMETHOD(EnumAddressTypes)     (THIS_ LPDPLENUMADDRESSTYPESCALLBACK, REFGUID, LPVOID, DWORD) PURE;
-    STDMETHOD(EnumLocalApplications)(THIS_ LPDPLENUMLOCALAPPLICATIONSCALLBACK, LPVOID, DWORD) PURE;
-    STDMETHOD(GetConnectionSettings)(THIS_ DWORD, LPVOID, LPDWORD) PURE;
-    STDMETHOD(ReceiveLobbyMessage)  (THIS_ DWORD, DWORD, LPDWORD, LPVOID, LPDWORD) PURE;
-    STDMETHOD(RunApplication)       (THIS_ DWORD, LPDWORD, LPDPLCONNECTION, HANDLE) PURE;
-    STDMETHOD(SendLobbyMessage)     (THIS_ DWORD, DWORD, LPVOID, DWORD) PURE;
-    STDMETHOD(SetConnectionSettings)(THIS_ DWORD, DWORD, LPDPLCONNECTION) PURE;
-    STDMETHOD(SetLobbyMessageEvent) (THIS_ DWORD, DWORD, HANDLE) PURE;
+	 /*  IDirectPlayLobby Methods	*/
+	 STDMETHOD(Connect)              (THIS_ DWORD, LPDIRECTPLAY2 *, IUnknown FAR *) PURE;
+	 STDMETHOD(CreateAddress)        (THIS_ REFGUID, REFGUID, LPCVOID, DWORD, LPVOID, LPDWORD) PURE;
+	 STDMETHOD(EnumAddress)          (THIS_ LPDPENUMADDRESSCALLBACK, LPCVOID, DWORD, LPVOID) PURE;
+	 STDMETHOD(EnumAddressTypes)     (THIS_ LPDPLENUMADDRESSTYPESCALLBACK, REFGUID, LPVOID, DWORD) PURE;
+	 STDMETHOD(EnumLocalApplications)(THIS_ LPDPLENUMLOCALAPPLICATIONSCALLBACK, LPVOID, DWORD) PURE;
+	 STDMETHOD(GetConnectionSettings)(THIS_ DWORD, LPVOID, LPDWORD) PURE;
+	 STDMETHOD(ReceiveLobbyMessage)  (THIS_ DWORD, DWORD, LPDWORD, LPVOID, LPDWORD) PURE;
+	 STDMETHOD(RunApplication)       (THIS_ DWORD, LPDWORD, LPDPLCONNECTION, HANDLE) PURE;
+	 STDMETHOD(SendLobbyMessage)     (THIS_ DWORD, DWORD, LPVOID, DWORD) PURE;
+	 STDMETHOD(SetConnectionSettings)(THIS_ DWORD, DWORD, LPDPLCONNECTION) PURE;
+	 STDMETHOD(SetLobbyMessageEvent) (THIS_ DWORD, DWORD, HANDLE) PURE;
 
-    /*  IDirectPlayLobby2 Methods	*/
-    STDMETHOD(CreateCompoundAddress)(THIS_ LPCDPCOMPOUNDADDRESSELEMENT,DWORD,LPVOID,LPDWORD) PURE;
+	 /*  IDirectPlayLobby2 Methods	*/
+	 STDMETHOD(CreateCompoundAddress)(THIS_ LPCDPCOMPOUNDADDRESSELEMENT,DWORD,LPVOID,LPDWORD) PURE;
 };
 
 /****************************************************************************
@@ -280,7 +280,7 @@ DECLARE_INTERFACE_( IDirectPlayLobby2, IDirectPlayLobby )
  */
 typedef struct _DPLMSG_GENERIC
 {
-    DWORD       dwType;         // Message type
+	 DWORD       dwType;         // Message type
 } DPLMSG_GENERIC, FAR *LPDPLMSG_GENERIC;
 
 /*
@@ -302,7 +302,7 @@ typedef struct _DPLMSG_SETPROPERTY
 
 /*
  *  DPLMSG_SETPROPERTYRESPONSE
- *  Standard message returned by a lobby to confirm a 
+ *  Standard message returned by a lobby to confirm a
  *  DPLMSG_SETPROPERTY message.
  */
 typedef struct _DPLMSG_SETPROPERTYRESPONSE
@@ -404,11 +404,11 @@ typedef struct _DPLMSG_GETPROPERTYRESPONSE
  *
  * Request whether the lobby supports standard.  Lobby with respond with either
  * TRUE or FALSE or may not respond at all.
- * 
+ *
  * Property data is a single BOOL with TRUE or FALSE
  */
 // {762CCDA1-D916-11d0-BA39-00C04FD7ED67}
-DEFINE_GUID(DPLPROPERTY_MessagesSupported, 
+DEFINE_GUID(DPLPROPERTY_MessagesSupported,
 0x762ccda1, 0xd916, 0x11d0, 0xba, 0x39, 0x0, 0xc0, 0x4f, 0xd7, 0xed, 0x67);
 
 /*
@@ -420,7 +420,7 @@ DEFINE_GUID(DPLPROPERTY_MessagesSupported,
  * Property data is a single GUID.
  */
 // {F56920A0-D218-11d0-BA39-00C04FD7ED67}
-DEFINE_GUID(DPLPROPERTY_LobbyGuid, 
+DEFINE_GUID(DPLPROPERTY_LobbyGuid,
 0xf56920a0, 0xd218, 0x11d0, 0xba, 0x39, 0x0, 0xc0, 0x4f, 0xd7, 0xed, 0x67);
 
 /*
@@ -432,7 +432,7 @@ DEFINE_GUID(DPLPROPERTY_LobbyGuid,
  * Property data is the DPLDATA_PLAYERDATA structure
  */
 // {B4319322-D20D-11d0-BA39-00C04FD7ED67}
-DEFINE_GUID(DPLPROPERTY_PlayerGuid, 
+DEFINE_GUID(DPLPROPERTY_PlayerGuid,
 0xb4319322, 0xd20d, 0x11d0, 0xba, 0x39, 0x0, 0xc0, 0x4f, 0xd7, 0xed, 0x67);
 
 /*
@@ -450,13 +450,13 @@ typedef struct _DPLDATA_PLAYERGUID
 /*
  * DPLPROPERTY_PlayerScore
  *
- * Used to send an array of long integers to the lobby indicating the 
+ * Used to send an array of long integers to the lobby indicating the
  * score of a player.
  *
  * Property data is the DPLDATA_PLAYERSCORE structure.
  */
 // {48784000-D219-11d0-BA39-00C04FD7ED67}
-DEFINE_GUID(DPLPROPERTY_PlayerScore, 
+DEFINE_GUID(DPLPROPERTY_PlayerScore,
 0x48784000, 0xd219, 0x11d0, 0xba, 0x39, 0x0, 0xc0, 0x4f, 0xd7, 0xed, 0x67);
 
 /*
@@ -493,8 +493,8 @@ typedef struct _DPLDATA_PLAYERSCORE
  */
 typedef struct _DPADDRESS
 {
-    GUID                guidDataType;
-    DWORD               dwDataSize;
+	 GUID                guidDataType;
+	 DWORD               dwDataSize;
 } DPADDRESS;
 
 typedef DPADDRESS FAR *LPDPADDRESS;
@@ -506,7 +506,7 @@ typedef DPADDRESS FAR *LPDPADDRESS;
  */
 
 // {1318F560-912C-11d0-9DAA-00A0C90A43CB}
-DEFINE_GUID(DPAID_TotalSize, 
+DEFINE_GUID(DPAID_TotalSize,
 0x1318f560, 0x912c, 0x11d0, 0x9d, 0xaa, 0x0, 0xa0, 0xc9, 0xa, 0x43, 0xcb);
 
 /*
@@ -517,7 +517,7 @@ DEFINE_GUID(DPAID_TotalSize,
  */
 
 // {07D916C0-E0AF-11cf-9C4E-00A0C905425E}
-DEFINE_GUID(DPAID_ServiceProvider, 
+DEFINE_GUID(DPAID_ServiceProvider,
 0x7d916c0, 0xe0af, 0x11cf, 0x9c, 0x4e, 0x0, 0xa0, 0xc9, 0x5, 0x42, 0x5e);
 
 /*
@@ -528,7 +528,7 @@ DEFINE_GUID(DPAID_ServiceProvider,
  */
 
 // {59B95640-9667-11d0-A77D-0000F803ABFC}
-DEFINE_GUID(DPAID_LobbyProvider, 
+DEFINE_GUID(DPAID_LobbyProvider,
 0x59b95640, 0x9667, 0x11d0, 0xa7, 0x7d, 0x0, 0x0, 0xf8, 0x3, 0xab, 0xfc);
 
 /*
@@ -539,11 +539,11 @@ DEFINE_GUID(DPAID_LobbyProvider,
  */
 
 // {78EC89A0-E0AF-11cf-9C4E-00A0C905425E}
-DEFINE_GUID(DPAID_Phone, 
+DEFINE_GUID(DPAID_Phone,
 0x78ec89a0, 0xe0af, 0x11cf, 0x9c, 0x4e, 0x0, 0xa0, 0xc9, 0x5, 0x42, 0x5e);
 
 // {BA5A7A70-9DBF-11d0-9CC1-00A0C905425E}
-DEFINE_GUID(DPAID_PhoneW, 
+DEFINE_GUID(DPAID_PhoneW,
 0xba5a7a70, 0x9dbf, 0x11d0, 0x9c, 0xc1, 0x0, 0xa0, 0xc9, 0x5, 0x42, 0x5e);
 
 /*
@@ -554,11 +554,11 @@ DEFINE_GUID(DPAID_PhoneW,
  */
 
 // {F6DCC200-A2FE-11d0-9C4F-00A0C905425E}
-DEFINE_GUID(DPAID_Modem, 
+DEFINE_GUID(DPAID_Modem,
 0xf6dcc200, 0xa2fe, 0x11d0, 0x9c, 0x4f, 0x0, 0xa0, 0xc9, 0x5, 0x42, 0x5e);
 
 // {01FD92E0-A2FF-11d0-9C4F-00A0C905425E}
-DEFINE_GUID(DPAID_ModemW, 
+DEFINE_GUID(DPAID_ModemW,
 0x1fd92e0, 0xa2ff, 0x11d0, 0x9c, 0x4f, 0x0, 0xa0, 0xc9, 0x5, 0x42, 0x5e);
 
 /*
@@ -569,11 +569,11 @@ DEFINE_GUID(DPAID_ModemW,
  */
 
 // {C4A54DA0-E0AF-11cf-9C4E-00A0C905425E}
-DEFINE_GUID(DPAID_INet, 
+DEFINE_GUID(DPAID_INet,
 0xc4a54da0, 0xe0af, 0x11cf, 0x9c, 0x4e, 0x0, 0xa0, 0xc9, 0x5, 0x42, 0x5e);
 
 // {E63232A0-9DBF-11d0-9CC1-00A0C905425E}
-DEFINE_GUID(DPAID_INetW, 
+DEFINE_GUID(DPAID_INetW,
 0xe63232a0, 0x9dbf, 0x11d0, 0x9c, 0xc1, 0x0, 0xa0, 0xc9, 0x5, 0x42, 0x5e);
 
 /*
@@ -592,11 +592,11 @@ DEFINE_GUID(DPAID_INetW,
 
 typedef struct _DPCOMPORTADDRESS
 {
-    DWORD   dwComPort;                  // COM port to use (1-4)
-    DWORD   dwBaudRate;                 // baud rate (100-256k)
-    DWORD   dwStopBits;                 // no. stop bits (1-2)
-    DWORD   dwParity;                   // parity (none, odd, even, mark)
-    DWORD   dwFlowControl;              // flow control (none, xon/xoff, rts, dtr)
+	 DWORD   dwComPort;                  // COM port to use (1-4)
+	 DWORD   dwBaudRate;                 // baud rate (100-256k)
+	 DWORD   dwStopBits;                 // no. stop bits (1-2)
+	 DWORD   dwParity;                   // parity (none, odd, even, mark)
+	 DWORD   dwFlowControl;              // flow control (none, xon/xoff, rts, dtr)
 } DPCOMPORTADDRESS;
 
 typedef DPCOMPORTADDRESS FAR *LPDPCOMPORTADDRESS;
@@ -608,7 +608,7 @@ typedef DPCOMPORTADDRESS FAR *LPDPCOMPORTADDRESS;
  */
 
 // {F2F0CE00-E0AF-11cf-9C4E-00A0C905425E}
-DEFINE_GUID(DPAID_ComPort, 
+DEFINE_GUID(DPAID_ComPort,
 0xf2f0ce00, 0xe0af, 0x11cf, 0x9c, 0x4e, 0x0, 0xa0, 0xc9, 0x5, 0x42, 0x5e);
 
 /****************************************************************************

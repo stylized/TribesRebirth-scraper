@@ -16,7 +16,7 @@ public:
 
 // Attributes
 public:
-   void RotateViews( BOOL fForward = TRUE );
+	void RotateViews( BOOL fForward = TRUE );
 	CSplitter 		m_wndSplitter;
 	// which detail to show in this box
 	CShapeDetail * 	pCurrentDetail;
@@ -46,7 +46,7 @@ protected:
 	afx_msg void OnSize( UINT nType, int cx, int cy );
 	afx_msg void OnPaint( void );
 	//}}AFX_MSG
-   
+
 //	afx_msg LRESULT OnSetText(WPARAM wParam, LPARAM lParam);
 	DECLARE_MESSAGE_MAP()
 };

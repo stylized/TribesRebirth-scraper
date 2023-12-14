@@ -45,7 +45,7 @@ END_MESSAGE_MAP()
 /////////////////////////////////////////////////////////////////////////////
 // AssignPalMatDlg message handlers
 
-void AssignPalMatDlg::OnAsnarray() 
+void AssignPalMatDlg::OnAsnarray()
 {
 	// Browse for a material list
 	UpdateData(TRUE);
@@ -53,10 +53,10 @@ void AssignPalMatDlg::OnAsnarray()
 	CString filter = "Material List Files (*.dml)|*.dml|All Files|*.*||";
 	if(m_pDoc->LoadBrowser(m_strBitmaps, filter, title))
 		UpdateData(FALSE);
-	
+
 }
 
-void AssignPalMatDlg::OnAsnpalette() 
+void AssignPalMatDlg::OnAsnpalette()
 {
 	// Browse for a palette
 	UpdateData(TRUE);
@@ -65,15 +65,15 @@ void AssignPalMatDlg::OnAsnpalette()
 	"Palette Files (*.ppl)|*.ppl|All Files|*.*||";
 	if(m_pDoc->LoadBrowser(m_strPalette, filter, title))
 		UpdateData(FALSE);
-	
+
 }
 
-BOOL AssignPalMatDlg::OnInitDialog() 
+BOOL AssignPalMatDlg::OnInitDialog()
 {
 	CDialog::OnInitDialog();
-	
+
 	// TODO: Add extra initialization here
-	
+
 	return TRUE;  // return TRUE unless you set the focus to a control
-	              // EXCEPTION: OCX Property Pages should return FALSE
+					  // EXCEPTION: OCX Property Pages should return FALSE
 }

@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -23,15 +23,15 @@ class About: public GWDialog
 {
 private:
 	typedef GWDialog Parent;
-   Paltool *paltool;
+	Paltool *paltool;
 
-public:   
-   About();
-   void open(HWND hWnd, Paltool *_paltool);
+public:
+	About();
+	void open(HWND hWnd, Paltool *_paltool);
 
-   //--------------------------------------
+	//--------------------------------------
 	void onCommand(int id, HWND hwndCtl, UINT codeNotify);
-};   
+};
 
 
 

@@ -61,80 +61,80 @@ END_MESSAGE_MAP()
 /////////////////////////////////////////////////////////////////////////////
 // CGridSizeDialog message handlers
 
-void CGridSizeDialog::OnSize16() 
+void CGridSizeDialog::OnSize16()
 {
 	UpdateData();
 	m_GridSize	= 16.0;
 	UpdateData(FALSE);
 }
-void CGridSizeDialog::OnSize32() 
+void CGridSizeDialog::OnSize32()
 {
 	UpdateData();
 	m_GridSize	= 32.0;
 	UpdateData(FALSE);
 }
-void CGridSizeDialog::OnSize64() 
+void CGridSizeDialog::OnSize64()
 {
 	UpdateData();
 	m_GridSize	= 64.0;
 	UpdateData(FALSE);
 }
-void CGridSizeDialog::OnSnap15() 
+void CGridSizeDialog::OnSnap15()
 {
 	UpdateData();
 	m_SnapDegrees = 15.0;
 	UpdateData(FALSE);
 }
-void CGridSizeDialog::OnSnap30() 
+void CGridSizeDialog::OnSnap30()
 {
 	UpdateData();
 	m_SnapDegrees = 30.0;
 	UpdateData(FALSE);
 }
 
-void CGridSizeDialog::OnSnap45() 
+void CGridSizeDialog::OnSnap45()
 {
 	UpdateData();
 	m_SnapDegrees = 45.0;
 	UpdateData(FALSE);
 }
-void CGridSizeDialog::OnSnap60() 
+void CGridSizeDialog::OnSnap60()
 {
 	UpdateData();
 	m_SnapDegrees = 60.0;
 	UpdateData(FALSE);
 }
 
-void CGridSizeDialog::OnSize4() 
+void CGridSizeDialog::OnSize4()
 {
 	UpdateData();
 	m_GridSize	= 4.0;
 	UpdateData(FALSE);
 }
 
-void CGridSizeDialog::OnSize8() 
+void CGridSizeDialog::OnSize8()
 {
 	UpdateData();
 	m_GridSize	= 8.0;
 	UpdateData(FALSE);
 }
 
-BOOL CGridSizeDialog::OnInitDialog() 
+BOOL CGridSizeDialog::OnInitDialog()
 {
 	CDialog::OnInitDialog();
-	
+
 	((CComboBox*)GetDlgItem(IDC_GRIDTYPE))->SetCurSel(m_gridtype);
 
 	return TRUE;  // return TRUE unless you set the focus to a control
-	              // EXCEPTION: OCX Property Pages should return FALSE
+					  // EXCEPTION: OCX Property Pages should return FALSE
 }
 
-void CGridSizeDialog::OnSelchangeGridtype() 
+void CGridSizeDialog::OnSelchangeGridtype()
 {
 	m_gridtype = ((CComboBox*)GetDlgItem(IDC_GRIDTYPE))->GetCurSel();
 }
 
-void CGridSizeDialog::OnSnap25() 
+void CGridSizeDialog::OnSnap25()
 {
 	UpdateData();
 	m_SnapDegrees = 2.5;

@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -74,8 +74,8 @@ public:
 	char& back();
 	const char& back() const;
 
-   char& operator[](int);
-   const char& operator[](int) const;
+	char& operator[](int);
+	const char& operator[](int) const;
 
 	void operator=(const char* p);
 	bool operator==(const char* p) const;

@@ -1,4 +1,4 @@
-;/****************************************************************************\ 
+;/****************************************************************************\
 ;* Copyright 1997 by Rendition, Inc., Mountain View, California
 ;*
 ;*      THIS IS UNPUBLISHED PROPRIETARY SOURCE CODE OF RENDITION, INC.
@@ -24,7 +24,7 @@
 ;* CONTRACT, NEGLIGENCE OR OTHER TORTUOUS ACTION, ARISING OUT OF OR IN
 ;* CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 ;****************************************************************************/
-#ifndef RLFIFOEX_H	
+#ifndef RLFIFOEX_H
 #define RLFIFOEX_H
 
 #include "rlfifo.h"
@@ -41,44 +41,44 @@ extern "C" {
 /* Vertex structure definitions */
 
 /* Note:
-   x,y,i,r,g,b,a,f terms are s15.16 fixed point
-   u,v terms are 32 bit signed with binary point determined by
-     value of UMultiplier/VMultiplier
-   q terms are 8.24 unsigned, with the high 8 bits zero if at all
-     possible
-   bgr or rgb terms have 3 x 8bit RGB or BGR channels in the low 24 bits
+	x,y,i,r,g,b,a,f terms are s15.16 fixed point
+	u,v terms are 32 bit signed with binary point determined by
+	  value of UMultiplier/VMultiplier
+	q terms are 8.24 unsigned, with the high 8 bits zero if at all
+	  possible
+	bgr or rgb terms have 3 x 8bit RGB or BGR channels in the low 24 bits
 */
 
 typedef struct {
-       V_PACKED    argb;
-       V_PACKED    fs; /* Fog Rs Gs Bs */
-       V_SIGNED    x;
-       V_SIGNED    y;
-       V_UNSIGNED  z;
-       V_SIGNED    u;
-       V_SIGNED    v;
-       V_UNSIGNED  q;
+		 V_PACKED    argb;
+		 V_PACKED    fs; /* Fog Rs Gs Bs */
+		 V_SIGNED    x;
+		 V_SIGNED    y;
+		 V_UNSIGNED  z;
+		 V_SIGNED    u;
+		 V_SIGNED    v;
+		 V_UNSIGNED  q;
 } v_kasfxyzuvq;
 
 typedef struct {
-       V_PACKED    rgb;
-       V_SIGNED    s;
-       V_SIGNED    x;
-       V_SIGNED    y;
-       V_UNSIGNED  z;
-       V_SIGNED    u;
-       V_SIGNED    v;
-       V_UNSIGNED  q;
+		 V_PACKED    rgb;
+		 V_SIGNED    s;
+		 V_SIGNED    x;
+		 V_SIGNED    y;
+		 V_UNSIGNED  z;
+		 V_SIGNED    u;
+		 V_SIGNED    v;
+		 V_UNSIGNED  q;
 } v_ksxyzuvq;
 
 typedef struct {
-       V_PACKED    rgb;
-       V_SIGNED    s;
-       V_SIGNED    x;
-       V_SIGNED    y;
-       V_SIGNED    u;
-       V_SIGNED	   v;
-       V_UNSIGNED  q;
+		 V_PACKED    rgb;
+		 V_SIGNED    s;
+		 V_SIGNED    x;
+		 V_SIGNED    y;
+		 V_SIGNED    u;
+		 V_SIGNED	   v;
+		 V_UNSIGNED  q;
 } v_ksxyuvq;
 
 
@@ -98,8 +98,8 @@ typedef struct {
 #define V_FIFO_SPECCOLORRGB_MASK                       0
 #define V_FIFO_SPECCOLORRGB_SHIFT                      0
 #define V_FIFO_SPECCOLORRGB																\
-   V_FIFO_SSMSK(V_FIFO_SPECCOLORRGB_MASK)+V_FIFO_SSOP(V_FIFO_SPECCOLORRGB_OP)			\
-   +V_FIFO_SSSHFT(V_FIFO_SPECCOLORRGB_SHIFT)+V_FIFO_SSREG(V_FIFO_SPECCOLORRGB_REG)
+	V_FIFO_SSMSK(V_FIFO_SPECCOLORRGB_MASK)+V_FIFO_SSOP(V_FIFO_SPECCOLORRGB_OP)			\
+	+V_FIFO_SSSHFT(V_FIFO_SPECCOLORRGB_SHIFT)+V_FIFO_SSREG(V_FIFO_SPECCOLORRGB_REG)
 
 
 #ifdef __cplusplus

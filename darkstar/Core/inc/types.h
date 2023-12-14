@@ -78,8 +78,8 @@ typedef           long Fix16;  // -32767.65536 to 32767.65536 15.16  signed fixe
 typedef const char *StringTableEntry;
 
 typedef struct {
-   Int32    lo;
-   Int32    hi;
+	Int32    lo;
+	Int32    hi;
 } Int64;
 
 //---------------------------------------------------------------------------
@@ -97,18 +97,18 @@ typedef struct {
 // So far, only Borland 5.0 does.
 
 #if ((defined(__BORLANDC__) && (__BORLANDC__ >= 0x500)) || (defined(_MSC_VER) && (_MSC_VER >= 1100)))
-   typedef  bool  Bool;
+	typedef  bool  Bool;
 #else
 #if defined(_MSC_VER) && (_MSC_VER <= 1020)
 // MSVC 4.2 reserves bool,true,false but doesn't define them
 // this disables the resulting warnings
 #pragma warning( disable : 4237 )
-   typedef         int Bool;   // Boolean
-   typedef         int bool;
-   const Bool false = 0;            // TRUE and FALSE
-   const Bool true  = 1;
+	typedef         int Bool;   // Boolean
+	typedef         int bool;
+	const Bool false = 0;            // TRUE and FALSE
+	const Bool true  = 1;
 #else
-   typedef  bool Bool;
+	typedef  bool Bool;
 #endif
 #endif
 
@@ -135,12 +135,12 @@ typedef Fix16  RealX;   // sort of real...
 
 inline Bool IsEqual( RealX a, RealX b )   // same as IsEqual(Int32,Int32)
 {
-   return a == b;
+	return a == b;
 }
 
 inline Bool IsZero( RealX a )    // same as IsZero(Int32)
 {
-   return !a;
+	return !a;
 }
 
 //---------------------------------------------------------------------------
@@ -158,12 +158,12 @@ typedef float  RealF;
 
 inline Bool IsZero( RealF a, RealF equal = EQUAL_F)
 {
-   return a*a < equal*equal;
+	return a*a < equal*equal;
 }
 
 inline Bool IsEqual( RealF a, RealF b , RealF equal = EQUAL_F)
 {
-   return IsZero(a-b,equal);
+	return IsZero(a-b,equal);
 }
 
 //---------------------------------------------------------------------------
@@ -181,12 +181,12 @@ typedef double RealD;
 
 inline Bool IsZero( RealD a, RealD equal = EQUAL_D)
 {
-   return a*a < equal*equal;
+	return a*a < equal*equal;
 }
 
 inline Bool IsEqual( RealD a, RealD b , RealD equal = EQUAL_D)
 {
-   return IsZero(a-b,equal);
+	return IsZero(a-b,equal);
 }
 
 //---------------------------------------------------------------------------
@@ -229,79 +229,79 @@ const UInt32	M_MAX_UINT32 =	0xffffffff;
 
 struct ColorX
 {
-   RealX red;
-   RealX green;
-   RealX blue;
+	RealX red;
+	RealX green;
+	RealX blue;
 
-   ColorX & interpolate( ColorX const &c1, 
-      ColorX const &c2, RealF t1 )
-      {
-      float t2 = 1.0f - t1;
-      red   = RealX(c1.red * t2   + c2.red * t1);
-      green = RealX(c1.green * t2 + c2.green * t1);
-      blue  = RealX(c1.blue * t2  + c2.blue * t1);
-      return *this;
-      }
+	ColorX & interpolate( ColorX const &c1,
+		ColorX const &c2, RealF t1 )
+		{
+		float t2 = 1.0f - t1;
+		red   = RealX(c1.red * t2   + c2.red * t1);
+		green = RealX(c1.green * t2 + c2.green * t1);
+		blue  = RealX(c1.blue * t2  + c2.blue * t1);
+		return *this;
+		}
 };
 
 struct ColorF
 {
-   RealF red;
-   RealF green;
-   RealF blue;
+	RealF red;
+	RealF green;
+	RealF blue;
 
-   void set(RealF r = 0.0f, RealF g = 0.0f, RealF b = 0.0f) 
-   { 
-      red = r; green = g; blue = b; 
-   }
-   ColorF() {}
-   ColorF(RealF r, RealF g, RealF b) { set(r, g, b); }
+	void set(RealF r = 0.0f, RealF g = 0.0f, RealF b = 0.0f)
+	{
+		red = r; green = g; blue = b;
+	}
+	ColorF() {}
+	ColorF(RealF r, RealF g, RealF b) { set(r, g, b); }
 
-   ColorF& interpolate(const ColorF& c1,
-                       const ColorF& c2,
-                       RealF         t1)
-   {
-      float t2 = 1.0f - t1;
-      red   = (c1.red   * t2) + (c2.red   * t1);
-      green = (c1.green * t2) + (c2.green * t1);
-      blue  = (c1.blue  * t2) + (c2.blue  * t1);
-      return *this;
-   }
+	ColorF& interpolate(const ColorF& c1,
+							  const ColorF& c2,
+							  RealF         t1)
+	{
+		float t2 = 1.0f - t1;
+		red   = (c1.red   * t2) + (c2.red   * t1);
+		green = (c1.green * t2) + (c2.green * t1);
+		blue  = (c1.blue  * t2) + (c2.blue  * t1);
+		return *this;
+	}
 
-   ColorF& operator+=(const ColorF &c) 
-   {
-      red += c.red;
-      green += c.green;
-      blue += c.blue;
-      return *this;
-   }
-   ColorF operator+(const ColorF &c) const
-   {
-      return ColorF(red   + c.red,
-                    green + c.green,
-                    blue  + c.blue);
-   }
+	ColorF& operator+=(const ColorF &c)
+	{
+		red += c.red;
+		green += c.green;
+		blue += c.blue;
+		return *this;
+	}
+	ColorF operator+(const ColorF &c) const
+	{
+		return ColorF(red   + c.red,
+						  green + c.green,
+						  blue  + c.blue);
+	}
 
 
-   ColorF& operator*=(const float in_mul) {
-      red   *= in_mul;
-      green *= in_mul;
-      blue  *= in_mul;
-      
-      return *this;
-   }
-   ColorF operator*(const float in_mul) const {
-      return ColorF(red   * in_mul,
-                    green * in_mul,
-                    blue  * in_mul);
-   }
+	ColorF& operator*=(const float in_mul) {
+		red   *= in_mul;
+		green *= in_mul;
+		blue  *= in_mul;
+
+		return *this;
+	}
+	ColorF operator*(const float in_mul) const {
+		return ColorF(red   * in_mul,
+						  green * in_mul,
+						  blue  * in_mul);
+	}
 };
 
 struct GFXColorInfoF
 {
-   float haze;
-   ColorF color;
-   float alpha;
+	float haze;
+	ColorF color;
+	float alpha;
 };
 
 

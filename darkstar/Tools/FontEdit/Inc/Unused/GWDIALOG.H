@@ -19,7 +19,7 @@ class GWDialog: public GWWindow
 public:
 	bool create(LPCSTR name,GWWindow *parent);
 	bool create(int id,GWWindow *parent);
-    LRESULT windowProc(UINT message, WPARAM wParam, LPARAM lParam);
+	 LRESULT windowProc(UINT message, WPARAM wParam, LPARAM lParam);
 };
 
 

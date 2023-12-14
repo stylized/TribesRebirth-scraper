@@ -38,12 +38,12 @@ CBrushAttributesDialog::CBrushAttributesDialog(CWnd* pParent /*=NULL*/)
 	m_BBoxZ = 0.0;
 	//}}AFX_DATA_INIT
 
-    for (int i = 0; i < 32; i++)
-    {
-      m_VolumeDescriptions[i].Format("%d", i);
-    }
+	 for (int i = 0; i < 32; i++)
+	 {
+		m_VolumeDescriptions[i].Format("%d", i);
+	 }
 
-    material_index1 = 0;
+	 material_index1 = 0;
 	material_count = 0;
 	m_pFrame1 = NULL;
 }
@@ -52,7 +52,7 @@ CBrushAttributesDialog::~CBrushAttributesDialog()
 {
   if (m_pFrame1)
   {
-    delete m_pFrame1;
+	 delete m_pFrame1;
   }
 }
 
@@ -86,7 +86,7 @@ END_MESSAGE_MAP()
 /////////////////////////////////////////////////////////////////////////////
 // CBrushAttributesDialog message handlers
 
-void CBrushAttributesDialog::OnPaint() 
+void CBrushAttributesDialog::OnPaint()
 {
 	if (!m_pFrame1)
 		return;
@@ -101,11 +101,11 @@ void CBrushAttributesDialog::OnPaint()
 		m_pFrame1->m_pMaterial = &material_list->getMaterial(material_index1);
 		m_pFrame1->Refresh();
 	}
-	
+
 	// Do not call CDialog::OnPaint() for painting messages
 }
 
-void CBrushAttributesDialog::OnDeltaposBrushMatSpin(NMHDR* pNMHDR, LRESULT* pResult) 
+void CBrushAttributesDialog::OnDeltaposBrushMatSpin(NMHDR* pNMHDR, LRESULT* pResult)
 {
 	NM_UPDOWN* pNMUpDown = (NM_UPDOWN*)pNMHDR;
 
@@ -127,7 +127,7 @@ void CBrushAttributesDialog::OnDeltaposBrushMatSpin(NMHDR* pNMHDR, LRESULT* pRes
 	*pResult = 0;
 }
 
-void CBrushAttributesDialog::OnChangeBrushMatIndex() 
+void CBrushAttributesDialog::OnChangeBrushMatIndex()
 {
 	char	str_val[10];
 	int		tmp;
@@ -142,29 +142,29 @@ void CBrushAttributesDialog::OnChangeBrushMatIndex()
 
 		OnPaint();
 
-        if (m_pFrame1)
-        {
-          char  buf[32];
+		  if (m_pFrame1)
+		  {
+			 char  buf[32];
 
-          if ((m_pFrame1->m_pMaterial->fParams.fFlags & TSMaterial::MatFlags) == TSMaterial::MatTexture)
-          {
-            const GFXBitmap*  bmp = m_pFrame1->m_pMaterial->getTextureMap();
-            sprintf(buf, "(%d x %d)", bmp->width, bmp->height);
-	        ((CEdit*)GetDlgItem(IDC_BRUSH_TSIZEREADOUT))->SetSel(0, -1, FALSE);
-            ((CEdit*)GetDlgItem(IDC_BRUSH_TSIZEREADOUT))->ReplaceSel(buf);
-          } else {
-            sprintf(buf, "Null Texture");
-	        ((CEdit*)GetDlgItem(IDC_BRUSH_TSIZEREADOUT))->SetSel(0, -1, FALSE);
-            ((CEdit*)GetDlgItem(IDC_BRUSH_TSIZEREADOUT))->ReplaceSel(buf);
-          }
-        }
+			 if ((m_pFrame1->m_pMaterial->fParams.fFlags & TSMaterial::MatFlags) == TSMaterial::MatTexture)
+			 {
+				const GFXBitmap*  bmp = m_pFrame1->m_pMaterial->getTextureMap();
+				sprintf(buf, "(%d x %d)", bmp->width, bmp->height);
+			  ((CEdit*)GetDlgItem(IDC_BRUSH_TSIZEREADOUT))->SetSel(0, -1, FALSE);
+				((CEdit*)GetDlgItem(IDC_BRUSH_TSIZEREADOUT))->ReplaceSel(buf);
+			 } else {
+				sprintf(buf, "Null Texture");
+			  ((CEdit*)GetDlgItem(IDC_BRUSH_TSIZEREADOUT))->SetSel(0, -1, FALSE);
+				((CEdit*)GetDlgItem(IDC_BRUSH_TSIZEREADOUT))->ReplaceSel(buf);
+			 }
+		  }
 	}
 }
 
-BOOL CBrushAttributesDialog::OnInitDialog() 
+BOOL CBrushAttributesDialog::OnInitDialog()
 {
 	CDialog::OnInitDialog();
-	
+
 	CWnd *temp = GetDlgItem(IDC_BRUSH_MAT_CANVAS);
 	RECT rect;
 	temp->GetClientRect(&rect);
@@ -181,60 +181,60 @@ BOOL CBrushAttributesDialog::OnInitDialog()
 	((CSpinButtonCtrl*)GetDlgItem(IDC_BRUSH_MAT_SPIN))->SetRange(0, material_count-1);
 	((CSpinButtonCtrl*)GetDlgItem(IDC_BRUSH_MAT_SPIN))->SetPos(atoi(m_Name)/*material_index1*/);
 
-    ((CButton*)GetDlgItem(IDC_ADDRADIO))->SetCheck(m_Additive);
-    ((CButton*)GetDlgItem(IDC_SUBTRACTRADIO))->SetCheck(m_Subtractive);
-    ((CButton*)GetDlgItem(IDC_VOLRADIO))->SetCheck(m_Volume);
+	 ((CButton*)GetDlgItem(IDC_ADDRADIO))->SetCheck(m_Additive);
+	 ((CButton*)GetDlgItem(IDC_SUBTRACTRADIO))->SetCheck(m_Subtractive);
+	 ((CButton*)GetDlgItem(IDC_VOLRADIO))->SetCheck(m_Volume);
 
-    ((CButton*)GetDlgItem(IDC_SHOWVOLRADIO))->SetCheck(m_ShowVolPolys);
-    GetDlgItem(IDC_SHOWVOLRADIO)->EnableWindow(m_Volume);
+	 ((CButton*)GetDlgItem(IDC_SHOWVOLRADIO))->SetCheck(m_ShowVolPolys);
+	 GetDlgItem(IDC_SHOWVOLRADIO)->EnableWindow(m_Volume);
 
-    if (m_pFrame1)
-    {
-      char  buf[32];
-      if ((m_pFrame1->m_pMaterial->fParams.fFlags & TSMaterial::MatFlags) == TSMaterial::MatTexture)
-      {
-        const GFXBitmap*  bmp = m_pFrame1->m_pMaterial->getTextureMap();
-        sprintf(buf, "(%d x %d)", bmp->width, bmp->height);
-	    ((CEdit*)GetDlgItem(IDC_BRUSH_TSIZEREADOUT))->SetSel(0, -1, FALSE);
-        ((CEdit*)GetDlgItem(IDC_BRUSH_TSIZEREADOUT))->ReplaceSel(buf);
-      } else {
-        sprintf(buf, "Null Texture");
-	    ((CEdit*)GetDlgItem(IDC_BRUSH_TSIZEREADOUT))->SetSel(0, -1, FALSE);
-        ((CEdit*)GetDlgItem(IDC_BRUSH_TSIZEREADOUT))->ReplaceSel(buf);
-      }
-    }
+	 if (m_pFrame1)
+	 {
+		char  buf[32];
+		if ((m_pFrame1->m_pMaterial->fParams.fFlags & TSMaterial::MatFlags) == TSMaterial::MatTexture)
+		{
+		  const GFXBitmap*  bmp = m_pFrame1->m_pMaterial->getTextureMap();
+		  sprintf(buf, "(%d x %d)", bmp->width, bmp->height);
+		 ((CEdit*)GetDlgItem(IDC_BRUSH_TSIZEREADOUT))->SetSel(0, -1, FALSE);
+		  ((CEdit*)GetDlgItem(IDC_BRUSH_TSIZEREADOUT))->ReplaceSel(buf);
+		} else {
+		  sprintf(buf, "Null Texture");
+		 ((CEdit*)GetDlgItem(IDC_BRUSH_TSIZEREADOUT))->SetSel(0, -1, FALSE);
+		  ((CEdit*)GetDlgItem(IDC_BRUSH_TSIZEREADOUT))->ReplaceSel(buf);
+		}
+	 }
 
-    unsigned int compbit = 0;
+	 unsigned int compbit = 0;
 
-    for (int i = 0; i < TOTAL_VOLUME_STATES; i++)
-    {
-      ((CListBox*)GetDlgItem(IDC_VOLSELECTION))->AddString((LPCTSTR)m_VolumeDescriptions[i]);
+	 for (int i = 0; i < TOTAL_VOLUME_STATES; i++)
+	 {
+		((CListBox*)GetDlgItem(IDC_VOLSELECTION))->AddString((LPCTSTR)m_VolumeDescriptions[i]);
 
-      if (m_VolumeState & compbit)
-      {
-        ((CListBox*)GetDlgItem(IDC_VOLSELECTION))->SetSel(i);
-      } else {
-        ((CListBox*)GetDlgItem(IDC_VOLSELECTION))->SetSel(i, FALSE);
-      }
+		if (m_VolumeState & compbit)
+		{
+		  ((CListBox*)GetDlgItem(IDC_VOLSELECTION))->SetSel(i);
+		} else {
+		  ((CListBox*)GetDlgItem(IDC_VOLSELECTION))->SetSel(i, FALSE);
+		}
 
-      if (i > 0)
-      {
-        compbit = compbit << 1;
-      } else {
-        compbit = 1;
-      }
-    }
+		if (i > 0)
+		{
+		  compbit = compbit << 1;
+		} else {
+		  compbit = 1;
+		}
+	 }
 
-    if (!m_VolumeState)
-    {
-      ((CListBox*)GetDlgItem(IDC_VOLSELECTION))->SetSel(0);
-    }
+	 if (!m_VolumeState)
+	 {
+		((CListBox*)GetDlgItem(IDC_VOLSELECTION))->SetSel(0);
+	 }
 
 	return TRUE;  // return TRUE unless you set the focus to a control
-	              // EXCEPTION: OCX Property Pages should return FALSE
+					  // EXCEPTION: OCX Property Pages should return FALSE
 }
 
-void CBrushAttributesDialog::OnAddradio() 
+void CBrushAttributesDialog::OnAddradio()
 {
   m_Additive = TRUE;
   m_Subtractive = FALSE;
@@ -245,7 +245,7 @@ void CBrushAttributesDialog::OnAddradio()
   GetDlgItem(IDC_VOLSELECTION)->SendMessage(WM_PAINT, NULL, 0);
 }
 
-void CBrushAttributesDialog::OnSubtractradio() 
+void CBrushAttributesDialog::OnSubtractradio()
 {
   m_Additive = FALSE;
   m_Subtractive = TRUE;
@@ -256,7 +256,7 @@ void CBrushAttributesDialog::OnSubtractradio()
   GetDlgItem(IDC_VOLSELECTION)->SendMessage(WM_PAINT, NULL, 0);
 }
 
-void CBrushAttributesDialog::OnVolradio() 
+void CBrushAttributesDialog::OnVolradio()
 {
   m_Additive = FALSE;
   m_Subtractive = FALSE;
@@ -267,99 +267,99 @@ void CBrushAttributesDialog::OnVolradio()
   GetDlgItem(IDC_VOLSELECTION)->SendMessage(WM_PAINT, NULL, 0);
 }
 
-void CBrushAttributesDialog::OnShowvolradio() 
+void CBrushAttributesDialog::OnShowvolradio()
 {
   if (m_ShowVolPolys)
   {
-    // Turn off the button
-    m_ShowVolPolys = FALSE;
+	 // Turn off the button
+	 m_ShowVolPolys = FALSE;
   } else {
-    m_ShowVolPolys = TRUE;
+	 m_ShowVolPolys = TRUE;
   }
 
-  ((CButton*)GetDlgItem(IDC_SHOWVOLRADIO))->SetCheck(m_ShowVolPolys);	
+  ((CButton*)GetDlgItem(IDC_SHOWVOLRADIO))->SetCheck(m_ShowVolPolys);
 }
 
-BOOL CBrushAttributesDialog::PreCreateWindow(CREATESTRUCT& cs) 
+BOOL CBrushAttributesDialog::PreCreateWindow(CREATESTRUCT& cs)
 {
 	cs.lpszClass = AfxRegisterWndClass(CS_OWNDC | CS_HREDRAW | CS_VREDRAW | CS_BYTEALIGNCLIENT,
 										::LoadCursor(NULL,IDC_ARROW));
-    
+
 	return CDialog::PreCreateWindow(cs);
 }
 
-void CBrushAttributesDialog::OnSelchangeVolselection() 
+void CBrushAttributesDialog::OnSelchangeVolselection()
 {
-    int selection = ((CListBox*)GetDlgItem(IDC_VOLSELECTION))->GetCurSel();
-    int numselected;
-    int selectarray[TOTAL_VOLUME_STATES];
+	 int selection = ((CListBox*)GetDlgItem(IDC_VOLSELECTION))->GetCurSel();
+	 int numselected;
+	 int selectarray[TOTAL_VOLUME_STATES];
 
-    if (selection)
-    {
-      ((CListBox*)GetDlgItem(IDC_VOLSELECTION))->SetSel(0, FALSE);
-    } else {
-      for (int i = 1; i < TOTAL_VOLUME_STATES; i++)
-      {
-        ((CListBox*)GetDlgItem(IDC_VOLSELECTION))->SetSel(i, FALSE);
-      }
-    }
+	 if (selection)
+	 {
+		((CListBox*)GetDlgItem(IDC_VOLSELECTION))->SetSel(0, FALSE);
+	 } else {
+		for (int i = 1; i < TOTAL_VOLUME_STATES; i++)
+		{
+		  ((CListBox*)GetDlgItem(IDC_VOLSELECTION))->SetSel(i, FALSE);
+		}
+	 }
 
-    numselected = ((CListBox*)GetDlgItem(IDC_VOLSELECTION))->GetSelItems(TOTAL_VOLUME_STATES, selectarray);
-    m_VolumeState = 0;
+	 numselected = ((CListBox*)GetDlgItem(IDC_VOLSELECTION))->GetSelItems(TOTAL_VOLUME_STATES, selectarray);
+	 m_VolumeState = 0;
 
-    for (int i = 0; i < numselected; i++)
-    {
-      if (selectarray[i])
-      {
-        // non-item 0 was selected...
-        m_Additive = FALSE;
-        m_Subtractive = FALSE;
-        m_Volume = TRUE;
-        ((CButton*)GetDlgItem(IDC_ADDRADIO))->SetCheck(0);
-        ((CButton*)GetDlgItem(IDC_SUBTRACTRADIO))->SetCheck(0);
-        ((CButton*)GetDlgItem(IDC_VOLRADIO))->SetCheck(1);
+	 for (int i = 0; i < numselected; i++)
+	 {
+		if (selectarray[i])
+		{
+		  // non-item 0 was selected...
+		  m_Additive = FALSE;
+		  m_Subtractive = FALSE;
+		  m_Volume = TRUE;
+		  ((CButton*)GetDlgItem(IDC_ADDRADIO))->SetCheck(0);
+		  ((CButton*)GetDlgItem(IDC_SUBTRACTRADIO))->SetCheck(0);
+		  ((CButton*)GetDlgItem(IDC_VOLRADIO))->SetCheck(1);
 
-        m_VolumeState += (unsigned int)pow(2.0, (double)(selectarray[i]-1.0));
-      } else {
-        // item 0 was selected...
-        m_Additive = TRUE;
-        m_Subtractive = FALSE;
-        m_Volume = FALSE;
-        ((CButton*)GetDlgItem(IDC_ADDRADIO))->SetCheck(1);
-        ((CButton*)GetDlgItem(IDC_SUBTRACTRADIO))->SetCheck(0);
-        ((CButton*)GetDlgItem(IDC_VOLRADIO))->SetCheck(0);
+		  m_VolumeState += (unsigned int)pow(2.0, (double)(selectarray[i]-1.0));
+		} else {
+		  // item 0 was selected...
+		  m_Additive = TRUE;
+		  m_Subtractive = FALSE;
+		  m_Volume = FALSE;
+		  ((CButton*)GetDlgItem(IDC_ADDRADIO))->SetCheck(1);
+		  ((CButton*)GetDlgItem(IDC_SUBTRACTRADIO))->SetCheck(0);
+		  ((CButton*)GetDlgItem(IDC_VOLRADIO))->SetCheck(0);
 
-        m_VolumeState = 0;
-      }
-    }
+		  m_VolumeState = 0;
+		}
+	 }
 //#if 0
-    if (m_VolumeState)
-    {
-      GetDlgItem(IDC_SHOWVOLRADIO)->EnableWindow(TRUE);
-    } else {
-      GetDlgItem(IDC_SHOWVOLRADIO)->EnableWindow(FALSE);
-    }
+	 if (m_VolumeState)
+	 {
+		GetDlgItem(IDC_SHOWVOLRADIO)->EnableWindow(TRUE);
+	 } else {
+		GetDlgItem(IDC_SHOWVOLRADIO)->EnableWindow(FALSE);
+	 }
 //#endif
-    GetDlgItem(IDC_VOLSELECTION)->SendMessage(WM_PAINT, NULL, 0);
+	 GetDlgItem(IDC_VOLSELECTION)->SendMessage(WM_PAINT, NULL, 0);
 }
 
-void CBrushAttributesDialog::OnDefaultbutton() 
+void CBrushAttributesDialog::OnDefaultbutton()
 {
 	m_VolumeState = 0;
-    m_Additive = TRUE;
-    m_Subtractive = FALSE;
-    m_Volume = FALSE;
-    ((CButton*)GetDlgItem(IDC_ADDRADIO))->SetCheck(1);
-    ((CButton*)GetDlgItem(IDC_SUBTRACTRADIO))->SetCheck(0);
-    ((CButton*)GetDlgItem(IDC_VOLRADIO))->SetCheck(0);
-	
-    for (int i = 1; i < TOTAL_VOLUME_STATES; i++)
-    {
-      ((CListBox*)GetDlgItem(IDC_VOLSELECTION))->SetSel(i, FALSE);
-    }
+	 m_Additive = TRUE;
+	 m_Subtractive = FALSE;
+	 m_Volume = FALSE;
+	 ((CButton*)GetDlgItem(IDC_ADDRADIO))->SetCheck(1);
+	 ((CButton*)GetDlgItem(IDC_SUBTRACTRADIO))->SetCheck(0);
+	 ((CButton*)GetDlgItem(IDC_VOLRADIO))->SetCheck(0);
 
-    ((CListBox*)GetDlgItem(IDC_VOLSELECTION))->SetSel(0, TRUE);
+	 for (int i = 1; i < TOTAL_VOLUME_STATES; i++)
+	 {
+		((CListBox*)GetDlgItem(IDC_VOLSELECTION))->SetSel(i, FALSE);
+	 }
 
-    GetDlgItem(IDC_VOLSELECTION)->SendMessage(WM_PAINT, NULL, 0);
+	 ((CListBox*)GetDlgItem(IDC_VOLSELECTION))->SetSel(0, TRUE);
+
+	 GetDlgItem(IDC_VOLSELECTION)->SendMessage(WM_PAINT, NULL, 0);
 }
 

@@ -13,7 +13,7 @@
 class NetPlugin: public SimConsolePlugin
 {
 public:
-   NetPlugin() { }
+	NetPlugin() { }
 	void init();
 	void startFrame();
 	void endFrame();

@@ -1,11 +1,11 @@
 //================================================================
-//   
+//
 // $Workfile:   lzhuff.cpp  $
 // $Version$
 // $Revision:   1.1  $
-//   
+//
 // DESCRIPTION:
-//   
+//
 // (c) Copyright Dynamix Inc.   All rights reserved.
 //================================================================
 
@@ -277,7 +277,7 @@ void LZHuffman::flush()
 {
 	if (d_putlen)
 		d_stream->write(char(d_putbuf >> 8));
-   d_stream->write(UInt8(0));
+	d_stream->write(UInt8(0));
 }
 
 

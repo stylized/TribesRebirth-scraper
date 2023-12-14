@@ -1,9 +1,9 @@
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 //  Done:
 //		Contact mask
 //		Forward on contact
-//		Contact start Delay 
+//		Contact start Delay
 //		Timeout on for AutoBackward
 //		Time scale for motion
 //		Sound { start, moving, stop }
@@ -23,7 +23,7 @@
 //		Currently does no collision on movment
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 #ifdef __BORLANDC__
 #pragma warn -inl
@@ -42,7 +42,7 @@
 static char ShapeInspectString[] = "IDMITR_*";
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 SimMovingInterior::SimMovingInterior()
 {
@@ -66,7 +66,7 @@ SimMovingInterior::~SimMovingInterior()
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 bool SimMovingInterior::setMoveState(SimMovingInterior::State newState)
 {
@@ -210,7 +210,7 @@ bool SimMovingInterior::buildMovementVector(int index)
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 bool SimMovingInterior::processEvent(const SimEvent* event)
 {
@@ -218,10 +218,10 @@ bool SimMovingInterior::processEvent(const SimEvent* event)
 		onEvent(SimMovementCollisionEvent);
 		onEvent(SimMessageEvent);
 		onEvent(SimTimerEvent);
-      onEvent(SimTriggerEvent);
+		onEvent(SimTriggerEvent);
 		//
 		case SimActionEventType: {
-			const SimActionEvent* ep = 
+			const SimActionEvent* ep =
 				static_cast<const SimActionEvent*>(event);
 			switch(ep->action) {
 				case MoveForward:
@@ -237,7 +237,7 @@ bool SimMovingInterior::processEvent(const SimEvent* event)
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 bool SimMovingInterior::onAdd()
 {
@@ -285,7 +285,7 @@ bool SimMovingInterior::onSimMovementCollisionEvent(const SimMovementCollisionEv
 		}
 	}
 	return true;
-}	
+}
 
 
 //----------------------------------------------------------------------------
@@ -308,7 +308,7 @@ bool SimMovingInterior::onSimTimerEvent(const SimTimerEvent* event)
 
 	// We happen to know the base class process timer events:
 	return Parent::onSimTimerEvent(event);
-}	
+}
 
 
 //----------------------------------------------------------------------------
@@ -316,20 +316,20 @@ bool SimMovingInterior::onSimTimerEvent(const SimTimerEvent* event)
 bool SimMovingInterior::onSimTriggerEvent(const SimTriggerEvent* event)
 {
 	switch(event->action) {
-      case SimTriggerEvent::Activate:
-         setMoveState(Forward);
-         break;
-      case SimTriggerEvent::Deactivate:
-         setMoveState(Backward);
-         break;
-      default:
-         return false;
-   }
+		case SimTriggerEvent::Activate:
+			setMoveState(Forward);
+			break;
+		case SimTriggerEvent::Deactivate:
+			setMoveState(Backward);
+			break;
+		default:
+			return false;
+	}
 	return true;
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 void SimMovingInterior::inspectRead(Inspect *sd)
 {
@@ -343,10 +343,10 @@ void SimMovingInterior::inspectRead(Inspect *sd)
 	record.flags.set(Record::AutoForward,f2);
 	record.flags.set(Record::AutoBackward,f3);
 
-   sd->read(IDITG_MITR_TIMESCALE, record.timeScale);
-   sd->read(IDITG_MITR_COLLISIONDELAY, record.collisionDelay);
-   sd->read(IDITG_MITR_FORWARDDELAY, record.forwardDelay);
-   sd->read(IDITG_MITR_BACKWARDDELAY, record.backwardDelay);
+	sd->read(IDITG_MITR_TIMESCALE, record.timeScale);
+	sd->read(IDITG_MITR_COLLISIONDELAY, record.collisionDelay);
+	sd->read(IDITG_MITR_FORWARDDELAY, record.forwardDelay);
+	sd->read(IDITG_MITR_BACKWARDDELAY, record.backwardDelay);
 
 	// See if we need to kickstart
 	switch (state)	{
@@ -363,7 +363,7 @@ void SimMovingInterior::inspectRead(Inspect *sd)
 					Backward);
 			break;
 	}
-}   
+}
 
 void SimMovingInterior::inspectWrite(Inspect *sd)
 {
@@ -376,11 +376,11 @@ void SimMovingInterior::inspectWrite(Inspect *sd)
 	sd->write(IDITG_MITR_AUTOBACKWARD,
 		bool(record.flags.test(Record::AutoBackward)));
 
-   sd->write(IDITG_MITR_TIMESCALE, record.timeScale);
-   sd->write(IDITG_MITR_COLLISIONDELAY, record.collisionDelay);
-   sd->write(IDITG_MITR_FORWARDDELAY, record.forwardDelay);
-   sd->write(IDITG_MITR_BACKWARDDELAY, record.backwardDelay);
-}   
+	sd->write(IDITG_MITR_TIMESCALE, record.timeScale);
+	sd->write(IDITG_MITR_COLLISIONDELAY, record.collisionDelay);
+	sd->write(IDITG_MITR_FORWARDDELAY, record.forwardDelay);
+	sd->write(IDITG_MITR_BACKWARDDELAY, record.backwardDelay);
+}
 
 
 //----------------------------------------------------------------------------

@@ -1,7 +1,7 @@
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 #ifndef _PERSMAN_H_
 #define _PERSMAN_H_
@@ -11,7 +11,7 @@
 #include <volstrm.h>
 #include <tvector.h>
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 
 struct SimPersistAddQuery: public SimQuery
@@ -60,15 +60,15 @@ class SimPersistManager:  public SimSet
 
 	typedef SimSet Parent;
 
-   struct DIDObj
-   {
+	struct DIDObj
+	{
 		SimObjectId	ID;
 		unsigned int	VolID;
 		SphereF		sphere;
 		int			flags;
 		SimTime		time;
 		SimObject	*sim_obj;
-   };
+	};
 
 	Vector<DIDObj>	DIDList;
 	typedef Vector<DIDObj>::iterator iterator;
@@ -91,7 +91,7 @@ public:
 	SimPersistManager (SimObjectId id);
 	~SimPersistManager ();
 
-   bool onAdd();
+	bool onAdd();
 
 	bool processEvent(const SimEvent*);
 	bool processQuery (SimQuery *query);

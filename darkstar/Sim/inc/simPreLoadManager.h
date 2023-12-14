@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -20,55 +20,55 @@
 class SimPreLoadManager : public SimObject
 {
 private:
-   typedef SimObject Parent;
+	typedef SimObject Parent;
 
 protected:
-   enum Constants
-   {
-      INIT_SIZE = 29,
-   };
-   
-   struct Node
-   {
-      StringTableEntry name;
-      ResourceObject *obj;
-      Node *next;
-   };
+	enum Constants
+	{
+		INIT_SIZE = 29,
+	};
 
-   Node **buckets;
-   int numBuckets;
-   int itemCount;
+	struct Node
+	{
+		StringTableEntry name;
+		ResourceObject *obj;
+		Node *next;
+	};
 
-   DataChunker mempool;
+	Node **buckets;
+	int numBuckets;
+	int itemCount;
 
-   Int32 hashString(StringTableEntry string);
-   void insert(StringTableEntry string, ResourceObject *obj);
-   bool lookup(StringTableEntry string);
-   void resize(int newSize);
+	DataChunker mempool;
 
-   void onRemove();
+	Int32 hashString(StringTableEntry string);
+	void insert(StringTableEntry string, ResourceObject *obj);
+	bool lookup(StringTableEntry string);
+	void resize(int newSize);
+
+	void onRemove();
 
 public:
-   SimPreLoadManager();
-   ~SimPreLoadManager();
+	SimPreLoadManager();
+	~SimPreLoadManager();
 
-   static SimPreLoadManager *get(SimManager *manager);
+	static SimPreLoadManager *get(SimManager *manager);
 
-   void preLoad(const char *filename, bool delay = false);                     
-   void preLoadMaterialList(const char *materialListName, bool delay = false);
-   void preLoadMaterialList(const TS::MaterialList *materialList, bool delay = false);
-   void preLoadTSShape(const char *tsshapeName, bool delay = false);
-   
-   void preLoadDelayed();
+	void preLoad(const char *filename, bool delay = false);
+	void preLoadMaterialList(const char *materialListName, bool delay = false);
+	void preLoadMaterialList(const TS::MaterialList *materialList, bool delay = false);
+	void preLoadTSShape(const char *tsshapeName, bool delay = false);
 
-   void getPreLoadedList(Vector<StringTableEntry> &list);
-   void echoPreLoadedList();
+	void preLoadDelayed();
+
+	void getPreLoadedList(Vector<StringTableEntry> &list);
+	void echoPreLoadedList();
 };
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 inline SimPreLoadManager *SimPreLoadManager::get(SimManager *manager)
 {
-   return dynamic_cast<SimPreLoadManager *>(manager->findObject(SimPreLoadManagerId));
+	return dynamic_cast<SimPreLoadManager *>(manager->findObject(SimPreLoadManagerId));
 }
 
 

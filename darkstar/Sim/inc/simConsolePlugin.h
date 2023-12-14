@@ -22,7 +22,7 @@ public:
 	SimConsolePlugin();
 	virtual ~SimConsolePlugin();
 	void init(CMDConsole* con,SimManager* mgr);
-   virtual void setManager(SimManager* mgr);
+	virtual void setManager(SimManager* mgr);
 
 	// Methods added by new plugins
 	virtual const char *consoleCallback(CMDConsole*,int id,int argc,const char *argv[]);

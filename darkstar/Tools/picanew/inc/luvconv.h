@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
 // Description : Prototypes for the LUV conversion functions.
-//    
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -12,10 +12,10 @@
 
 struct COLOR
 {
-   union { double R; double L; double X; };
-   union { double G; double U; double Y; };
-   union { double B; double V; double Z; };
-   int index;
+	union { double R; double L; double X; };
+	union { double G; double U; double Y; };
+	union { double B; double V; double Z; };
+	int index;
 };
 
 void convertRGBtoLUV(COLOR *rgbArray, unsigned long count);

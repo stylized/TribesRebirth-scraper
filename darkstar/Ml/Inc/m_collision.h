@@ -28,7 +28,7 @@ struct DLLAPI CollisionSurface
 	float distance;
 
 	// Data for recovering more info.
-	// The material value is used to store a 
+	// The material value is used to store a
 	// pointer to the TS::Material on the surface.
 	// The other two fields are used differently
 	// depending on the geometry engine.
@@ -83,8 +83,8 @@ public:
 	}
 	void decrement()   { if (count) count--; }
 	CollisionSurface& last()  { return surfaces[count - 1]; }
-   
-#endif   
+
+#endif
 };
 
 

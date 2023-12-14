@@ -1,6 +1,6 @@
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 //
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 #if defined(__BORLANDC__) && (__BORLANDC__ >= 0x500)
 #pragma option -Jg
@@ -15,7 +15,7 @@
 #include <simInput.h>
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 #define ScriptFileExtension		".cs"
 #define DefaultPrompt				"% "
@@ -33,25 +33,25 @@ const char* ShellVarDebug =         "Console::Debug";
 const char* ShellVarLastLineTimeout ="Console::LastLineTimeout";
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 static ResourceTypeConsoleScript			_rescon(".cs");
 
 void* ResourceTypeConsoleScript::construct(StreamIO *stream, int size)
 {
-   ConsoleScript *ret = new ConsoleScript;
-   ret->data = new BYTE[size];
-   stream->read(size, ret->data);
-   ret->size = size;
-   return (void*) ret;
+	ConsoleScript *ret = new ConsoleScript;
+	ret->data = new BYTE[size];
+	stream->read(size, ret->data);
+	ret->size = size;
+	return (void*) ret;
 }
 
 void ResourceTypeConsoleScript::destruct(void *p)
 {
-   delete (ConsoleScript *) p;
+	delete (ConsoleScript *) p;
 }
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 CMDConsole::CMDConsole()
 {
@@ -66,7 +66,7 @@ CMDConsole::CMDConsole()
 	functionState.bufferSize = 0;
 	evalReturn = false;
 	active = false;
-   enabled = true;
+	enabled = true;
 	lastLineTimeout = UInt32(-1);
 	font = 0;
 	defaultFont = 0;
@@ -81,35 +81,35 @@ CMDConsole::CMDConsole()
 CMDConsole* CMDConsole::getLocked()
 {
 	return spLocked;
-}	
+}
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 // Output string to the console
 //
 void __cdecl CMDConsole::printf(const char* fmt,...)
 {
-   EnterCriticalSection( &csPrintf );
+	EnterCriticalSection( &csPrintf );
 	if (!active)
 		lastLineTimeout = GetTickCount();
-   va_list argptr;
+	va_list argptr;
 	char buffer[MaxPrintfLength];
 
-   va_start(argptr, fmt);
-   int cnt = vsprintf(buffer, fmt, argptr);
+	va_start(argptr, fmt);
+	int cnt = vsprintf(buffer, fmt, argptr);
 	AssertFatal(cnt < MaxPrintfLength,
 			"CMDConsole::printf: Overflowed format buffer");
-   va_end(argptr);
+	va_end(argptr);
 	displayList.push_front(buffer);
-   // loop through all the consumers...
-   Vector<CMDConsumer *>::iterator i;
-   for(i = consumerList.begin(); i != consumerList.end(); i++)
-      (*i)->consoleCallback(this, buffer);
+	// loop through all the consumers...
+	Vector<CMDConsumer *>::iterator i;
+	for(i = consumerList.begin(); i != consumerList.end(); i++)
+		(*i)->consoleCallback(this, buffer);
 
-   LeaveCriticalSection( &csPrintf );
+	LeaveCriticalSection( &csPrintf );
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 bool CMDConsole::addCommand(int id,const char* name,CMDCallback::Callback cb, int privilegeLevel)
 {
@@ -122,7 +122,7 @@ bool CMDConsole::addCommand(int id,const char* name,CMDCallback::Callback cb, in
 		cmd.data = "";
 		cmd.callbackFunc = cb;
 		cmd.callbackObj = 0;
-      cmd.privilegeLevel = privilegeLevel;
+		cmd.privilegeLevel = privilegeLevel;
 		commandList.insert(name,cmd);
 		resetCompletion();
 		return true;
@@ -142,7 +142,7 @@ bool CMDConsole::addCommand(int id,const char* name,CMDCallback* cb, int privile
 		cmd.data = "";
 		cmd.callbackFunc = 0;
 		cmd.callbackObj = cb;
-      cmd.privilegeLevel = privilegeLevel;
+		cmd.privilegeLevel = privilegeLevel;
 		commandList.insert(name,cmd);
 		resetCompletion();
 		return true;
@@ -162,7 +162,7 @@ bool CMDConsole::removeCommand(const char* name)
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 bool CMDConsole::addVariable(int id,const char* name,
 	CMDCallback::Callback cb,const char* value)
@@ -265,7 +265,7 @@ bool CMDConsole::addVariable(int id,const char* name,
 		}
 	printf("Console: Variable \"%s\" already registered",name);
 	return false;
-}	
+}
 
 
 bool CMDConsole::removeVariable(const char* name)
@@ -280,35 +280,35 @@ bool CMDConsole::removeVariable(const char* name)
 	return true;
 }
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 // Evaluate all the lines in the given text file.
 // If the echo argument is true, the lines will be printed to the
 // display as they are evaluated.
 //
 bool CMDConsole::evaluate(const char* file,int argc, const char* argv[],bool echo,int privilegeLevel)
 {
-   AssertWarn(file,"CMDConsole: evaluate called with null filename" );
-   if( !file )
-      return false;
-   Resource<ConsoleScript> cs;
-   if(!resManager)
-      return false;
+	AssertWarn(file,"CMDConsole: evaluate called with null filename" );
+	if( !file )
+		return false;
+	Resource<ConsoleScript> cs;
+	if(!resManager)
+		return false;
 
-   MemRWStream fs;
+	MemRWStream fs;
 
-   cs = resManager->load(file, true, false); // block load, check volume first
-   if(!bool(cs))
-      return false;
-   fs.open(cs->size, cs->data);
-   
-   bool result = false;
+	cs = resManager->load(file, true, false); // block load, check volume first
+	if(!bool(cs))
+		return false;
+	fs.open(cs->size, cs->data);
+
+	bool result = false;
 
 	if (fs.getStatus() == STRM_OK) {
 		commandEcho += !echo;
 		result = evaluate(fs,argc,argv,file,echo,privilegeLevel);
 		commandEcho -= !echo;
 	}
-   cs.purge();
+	cs.purge();
 	return result;
 }
 
@@ -360,25 +360,25 @@ bool CMDConsole::evaluate(StreamIO& is,int argc, const char* argv[],const char* 
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 // Process keyboard events from the event handler
 //
 bool CMDConsole::processEvent(const SimEvent *event)
 {
-   if (event->type != SimInputEventType) 
-      return (false);
+	if (event->type != SimInputEventType)
+		return (false);
 
-   // if it's not a KEY event from the primary Keyboard exit
-   const SimInputEvent *ev = (const SimInputEvent*)event;
-   if (!(ev->deviceType == SI_KEYBOARD && 
-         ev->deviceInst == 0 &&
-         ev->objType    == SI_KEY))
-      return (false);
+	// if it's not a KEY event from the primary Keyboard exit
+	const SimInputEvent *ev = (const SimInputEvent*)event;
+	if (!(ev->deviceType == SI_KEYBOARD &&
+			ev->deviceInst == 0 &&
+			ev->objType    == SI_KEY))
+		return (false);
 
 
 	//KeyboardEvent* ev = static_cast<KeyboardEvent*>(event);
 
-   if ( getBoolVariable(ShellVarDisable) || (!active && ev->ascii != KeyActiveConsole) ) 
+	if ( getBoolVariable(ShellVarDisable) || (!active && ev->ascii != KeyActiveConsole) )
 	{
 		// Check for bound keys, bound keys only support
 		// make & break.
@@ -387,16 +387,16 @@ bool CMDConsole::processEvent(const SimEvent *event)
 		key.vcode = ev->objInst;
 		key.state = ev->modifier;
 
-      // force modifier keys to be left or right, since makeKeyEvent() only
-      // sets up modifiers for both left and right.  In order for the console
-      // to distinguish betw. left & right modifier keys, makeKeyEvent() would
-      // have to be modified, along with this code here.
-      if (key.state & SI_CTRL)
-         key.state |= SI_CTRL;
-      if (key.state & SI_ALT)
-         key.state |= SI_ALT;
-      if (key.state & SI_SHIFT)
-         key.state |= SI_SHIFT;
+		// force modifier keys to be left or right, since makeKeyEvent() only
+		// sets up modifiers for both left and right.  In order for the console
+		// to distinguish betw. left & right modifier keys, makeKeyEvent() would
+		// have to be modified, along with this code here.
+		if (key.state & SI_CTRL)
+			key.state |= SI_CTRL;
+		if (key.state & SI_ALT)
+			key.state |= SI_ALT;
+		if (key.state & SI_SHIFT)
+			key.state |= SI_SHIFT;
 		KeyList::iterator itr = keyList.find(key);
 		if (itr != keyList.end()) {
 			int ce = getBoolVariable(ShellVarBindEcho)? 0: 1;
@@ -408,10 +408,10 @@ bool CMDConsole::processEvent(const SimEvent *event)
 		return false;
 	}
 
-	if (ev->action == SI_BREAK) 
-	   return (false);
+	if (ev->action == SI_BREAK)
+		return (false);
 
-	switch(ev->objInst) 
+	switch(ev->objInst)
 	{
 		case DIK_UP:
 			nextHistory(true);
@@ -420,34 +420,34 @@ bool CMDConsole::processEvent(const SimEvent *event)
 			nextHistory(false);
 			break;
 		case DIK_LEFT:
-         if (ev->modifier & SI_CTRL) wordLeft();
-         else moveLeft();
+			if (ev->modifier & SI_CTRL) wordLeft();
+			else moveLeft();
 			break;
 		case DIK_RIGHT:
-         if (ev->modifier & SI_CTRL) wordRight();
+			if (ev->modifier & SI_CTRL) wordRight();
 			else moveRight();
 			break;
-      case DIK_HOME:
-         moveHome();
-         break;
-      case DIK_END:
-         moveEnd();
-         break;
+		case DIK_HOME:
+			moveHome();
+			break;
+		case DIK_END:
+			moveEnd();
+			break;
 		case DIK_DELETE:
-         fwdDelete();
-         break;
+			fwdDelete();
+			break;
 		case DIK_BACK:
 			backspace();
 			break;
 		default:
-			switch(ev->ascii) 
+			switch(ev->ascii)
 			{
 				case KeyActiveConsole:
-               if ( enabled )
-               {
-   					active ^= 1;
-                  inputPriorityChanged();
-               }
+					if ( enabled )
+					{
+						active ^= 1;
+						inputPriorityChanged();
+					}
 					break;
 				case KeyCompleteCommand:
 					completeCommand(!(ev->modifier & SI_SHIFT));
@@ -459,16 +459,16 @@ bool CMDConsole::processEvent(const SimEvent *event)
 					clearLine();
 					break;
 				case KeyBackspace:
-               if (ev->modifier & SI_CTRL)
-					   backspace();
-               else
-					   appendChar(ev->ascii);
+					if (ev->modifier & SI_CTRL)
+						backspace();
+					else
+						appendChar(ev->ascii);
 					break;
 				case KeyDeleteLine:
-               if (ev->modifier & SI_CTRL)
-					   clearLine();
-               else
-					   appendChar(ev->ascii);
+					if (ev->modifier & SI_CTRL)
+						clearLine();
+					else
+						appendChar(ev->ascii);
 					break;
 				default:
 					if (ev->ascii && isprint(ev->ascii))
@@ -476,125 +476,125 @@ bool CMDConsole::processEvent(const SimEvent *event)
 					break;
 			}
 	}
-   return (true);
+	return (true);
 }
 
 
 //------------------------------------------------------------------------------
 bool CMDConsole::processQuery(SimQuery *query)
 {
-   if (query->type == SimInputPriorityQueryType)
-   {
-      SimInputPriorityQuery *q = (SimInputPriorityQuery*)query;
-      q->priority = SI_PRIORITY_FILTER;
-      return (true);
-   }
-   return false;
-}   
+	if (query->type == SimInputPriorityQueryType)
+	{
+		SimInputPriorityQuery *q = (SimInputPriorityQuery*)query;
+		q->priority = SI_PRIORITY_FILTER;
+		return (true);
+	}
+	return false;
+}
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 void CMDConsole::moveLeft()
 {
 	if (linePtr > lineBuffer)
 		linePtr--;
-}	
+}
 
 void CMDConsole::moveRight()
 {
 	if ((linePtr - lineBuffer) < (int)strlen(lineBuffer))
 		linePtr++;
-}	
+}
 
 void CMDConsole::moveHome()
 {
-   linePtr = lineBuffer;
-}	
+	linePtr = lineBuffer;
+}
 
 void CMDConsole::moveEnd()
 {
-   linePtr = &lineBuffer[strlen(lineBuffer)];
-}	
+	linePtr = &lineBuffer[strlen(lineBuffer)];
+}
 
 void CMDConsole::wordRight()
 {
-   char *endPtr = &lineBuffer[strlen(lineBuffer)];
-   char *tempPtr = linePtr;
-   
-   //first skip until we hit a space
-   while ((tempPtr < endPtr) && (*tempPtr != ' ')) tempPtr++;
-   
-   //next skip all the spaces;
-   while ((tempPtr < endPtr) && (*tempPtr == ' ')) tempPtr++;
-   
-   //set the line ptr
-   linePtr = tempPtr;
-}	
+	char *endPtr = &lineBuffer[strlen(lineBuffer)];
+	char *tempPtr = linePtr;
+
+	//first skip until we hit a space
+	while ((tempPtr < endPtr) && (*tempPtr != ' ')) tempPtr++;
+
+	//next skip all the spaces;
+	while ((tempPtr < endPtr) && (*tempPtr == ' ')) tempPtr++;
+
+	//set the line ptr
+	linePtr = tempPtr;
+}
 
 void CMDConsole::wordLeft()
 {
-   //don't go beyond the beginning of the string
-   if (linePtr == lineBuffer) return;
-   
-   char *tempPtr = linePtr;
-   
-   //first skip all the spaces;
-   while ((tempPtr > lineBuffer) && (*(tempPtr - 1) == ' ')) tempPtr--;
-   
-   //next skip until we hit a space
-   while ((tempPtr > lineBuffer) && (*(tempPtr - 1) != ' ')) tempPtr--;
-   
-   //set the line ptr
-   linePtr = tempPtr;
-}	
+	//don't go beyond the beginning of the string
+	if (linePtr == lineBuffer) return;
+
+	char *tempPtr = linePtr;
+
+	//first skip all the spaces;
+	while ((tempPtr > lineBuffer) && (*(tempPtr - 1) == ' ')) tempPtr--;
+
+	//next skip until we hit a space
+	while ((tempPtr > lineBuffer) && (*(tempPtr - 1) != ' ')) tempPtr--;
+
+	//set the line ptr
+	linePtr = tempPtr;
+}
 
 void CMDConsole::fwdDelete()
 {
-   if ((linePtr - lineBuffer) < (int)strlen(lineBuffer))
-   {
+	if ((linePtr - lineBuffer) < (int)strlen(lineBuffer))
+	{
 		char linebuff[MaxLineLength + MaxPromptLength];
-      strcpy(linebuff, linePtr + 1);
-      strcpy(linePtr, linebuff);
-   }
+		strcpy(linebuff, linePtr + 1);
+		strcpy(linePtr, linebuff);
+	}
 	resetCompletion();
 	return;
-}	
+}
 void CMDConsole::backspace()
 {
 	if (linePtr > lineBuffer)
-      if ((linePtr - lineBuffer) < (int)strlen(lineBuffer))
-      {
-   		char linebuff[MaxLineLength + MaxPromptLength];
-         strcpy(linebuff, linePtr);
-         linePtr--;
-         strcpy(linePtr, linebuff);
-      }
-      else
-      {
-   		*--linePtr = '\0';
-      }
+		if ((linePtr - lineBuffer) < (int)strlen(lineBuffer))
+		{
+			char linebuff[MaxLineLength + MaxPromptLength];
+			strcpy(linebuff, linePtr);
+			linePtr--;
+			strcpy(linePtr, linebuff);
+		}
+		else
+		{
+			*--linePtr = '\0';
+		}
 	resetCompletion();
 	return;
-}	
+}
 
 void CMDConsole::appendChar(char c)
 {
 	if (c) {
 		resetCompletion();
-      if ((linePtr - lineBuffer) < (int)strlen(lineBuffer))
-      {
-   		char linebuff[MaxLineLength + MaxPromptLength];
-         strcpy(linebuff, linePtr);
-         *linePtr++ = c;
-         strcpy(linePtr, linebuff);
-      }
-      else
-      {
-   		*linePtr++ = c;
-   		*linePtr = '\0';
-      }
+		if ((linePtr - lineBuffer) < (int)strlen(lineBuffer))
+		{
+			char linebuff[MaxLineLength + MaxPromptLength];
+			strcpy(linebuff, linePtr);
+			*linePtr++ = c;
+			strcpy(linePtr, linebuff);
+		}
+		else
+		{
+			*linePtr++ = c;
+			*linePtr = '\0';
+		}
 	}
-}	
+}
 
 void CMDConsole::clearLine()
 {
@@ -610,10 +610,10 @@ void CMDConsole::stuffLine(const char* line)
 	linePtr = lineBuffer;
 	while (*linePtr != '\0')
 		++linePtr;
-}	
+}
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 void CMDConsole::printAliasList()
 {
@@ -625,15 +625,15 @@ void CMDConsole::printAliasList()
 
 void CMDConsole::printVariableList( char *varName )
 {
-   FindMatch   fm( varName );
+	FindMatch   fm( varName );
 	for (VariableList::iterator itr = variableList.begin();
 		itr != variableList.end(); itr++)
-        fm.findMatch(itr->first.c_str());
-   for ( int i=0; i<fm.numMatches(); i++ )
-   {
-   	printf("%s = \"%s\"",fm.matchList[i],
-   	   getVariable(fm.matchList[i]) );
-   }
+		  fm.findMatch(itr->first.c_str());
+	for ( int i=0; i<fm.numMatches(); i++ )
+	{
+		printf("%s = \"%s\"",fm.matchList[i],
+			getVariable(fm.matchList[i]) );
+	}
 }
 
 void CMDConsole::printHistoryList()
@@ -665,7 +665,7 @@ void CMDConsole::printBindList()
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 void CMDConsole::nextHistory(bool back)
 {
@@ -690,21 +690,21 @@ void CMDConsole::nextHistory(bool back)
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 // Attempts to complete the command in the line buffer
 //
 void CMDConsole::completeCommand(bool forward)
 {
-   // don't try to complete a blank line
-   if (lineBuffer[0] == '\0')
-      return;
+	// don't try to complete a blank line
+	if (lineBuffer[0] == '\0')
+		return;
 
 	// Make sure it's the first word on the line or
 	// it's has the variable prefix
 	//if (*linePtr != '\0')
 	//	return;
-   linePtr = &lineBuffer[strlen(lineBuffer)];
-   
+	linePtr = &lineBuffer[strlen(lineBuffer)];
+
 	char* start = linePtr;
 	bool variable = false;
 	while (start >= lineBuffer && !isspace(*start) &&
@@ -755,9 +755,9 @@ void CMDConsole::resetCompletion()
 	currentCompletion = completionList.end();
 }
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 // Build a sorted list of matching variables or commands and aliases.
-// The list needs to be reset if any variables, commands or aliases 
+// The list needs to be reset if any variables, commands or aliases
 // are delete (the list keeps pointers to them).
 //
 void CMDConsole::buildCompletionList(const char* command,bool variable)
@@ -811,10 +811,10 @@ void CMDConsole::buildCompletionList(const char* command,bool variable)
 	}
 	// Sort
 	completionList.sort();
-}	
+}
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 bool CMDConsole::defineFunction(const char* name)
 {
@@ -833,12 +833,12 @@ bool CMDConsole::defineFunction(const char* name)
 
 void CMDConsole::endFunction()
 {
-   ConsoleScript *script = new ConsoleScript;
+	ConsoleScript *script = new ConsoleScript;
 	// The console script must have it's data
 	// allocated with new.
-   script->data = new unsigned char[functionState.bufferSize];
-   script->size = functionState.bufferSize;
-   strcpy((char *)script->data,functionState.buffer);
+	script->data = new unsigned char[functionState.bufferSize];
+	script->size = functionState.bufferSize;
+	strcpy((char *)script->data,functionState.buffer);
 	free(functionState.buffer);
 
 	if (!resManager->add(ResourceType::typeof(ScriptFileExtension),
@@ -870,19 +870,19 @@ void CMDConsole::appendToFunction(const char* string)
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 void CMDConsole::clearDisplay()
 {
 	while (!displayList.empty())
 		displayList.pop_front();
-}	
+}
 
 void renderLine(GFXSurface *surface, GFXFont *gfxFont, int spacing,
 				Point2I &drawPoint, const char *linebuff)
 {
-   int i;
-   
+	int i;
+
 	if (gfxFont->getStrWidth(linebuff) <= (surface->getWidth() - 4)) {
 		surface->drawText_p(gfxFont, &drawPoint, linebuff);
 	} else {
@@ -896,7 +896,7 @@ void renderLine(GFXSurface *surface, GFXFont *gfxFont, int spacing,
 			line[i] = new char[512];
 			memset(line[i], '\0', 512);
 		}
-		
+
 		unsigned int currIndex = 0;
 		int currLine  = 0;
 		do {
@@ -908,7 +908,7 @@ void renderLine(GFXSurface *surface, GFXFont *gfxFont, int spacing,
 				currIndex++;
 				currLineIndex++;
 			} while (currIndex < strlen(linebuff) &&
-					   gfxFont->getStrWidth(line[currLine]) <= width);
+						gfxFont->getStrWidth(line[currLine]) <= width);
 
 			currLine++;
 			if (currIndex == strlen(linebuff)) {
@@ -937,7 +937,7 @@ void renderLine(GFXSurface *surface, GFXFont *gfxFont, int spacing,
 			delete [] line[i];
 		}
 	}
-	
+
 	// "Advance" the drawing point...
 	drawPoint.y -= spacing;
 }
@@ -946,13 +946,13 @@ void CMDConsole::render(GFXSurface* surface)
 {
 	if (!surface) return;
 
-   AssertWarn(gfxFont, "No GFX font set in console render.\n");
-   if(!bool(gfxFont))
-      return;
+	AssertWarn(gfxFont, "No GFX font set in console render.\n");
+	if(!bool(gfxFont))
+		return;
 
-   surface->setHazeSource(GFX_HAZE_NONE);
-   surface->setAlphaSource(GFX_ALPHA_NONE);
-   surface->setShadeSource(GFX_SHADE_NONE); 
+	surface->setHazeSource(GFX_HAZE_NONE);
+	surface->setAlphaSource(GFX_ALPHA_NONE);
+	surface->setShadeSource(GFX_SHADE_NONE);
 
 	EnterCriticalSection( &csPrintf );
 
@@ -966,17 +966,17 @@ void CMDConsole::render(GFXSurface* surface)
 
 		// Command Line
 		char linebuff[MaxLineLength + MaxPromptLength];
-      if ((linePtr - lineBuffer) < (int)strlen(lineBuffer))
-      {
-         char temp = *linePtr;
-         *linePtr = '\0';
-   		sprintf(linebuff,"%s%s%c%c%s",getVariable(ShellVarPrompt),lineBuffer,caret,temp,linePtr + 1);
-         *linePtr = temp;         
-      }
-      else
-      {
-   		sprintf(linebuff,"%s%s%c",getVariable(ShellVarPrompt),lineBuffer,caret);
-      }
+		if ((linePtr - lineBuffer) < (int)strlen(lineBuffer))
+		{
+			char temp = *linePtr;
+			*linePtr = '\0';
+			sprintf(linebuff,"%s%s%c%c%s",getVariable(ShellVarPrompt),lineBuffer,caret,temp,linePtr + 1);
+			*linePtr = temp;
+		}
+		else
+		{
+			sprintf(linebuff,"%s%s%c",getVariable(ShellVarPrompt),lineBuffer,caret);
+		}
 		renderLine(surface,gfxFont,spacing,drawPoint,linebuff);
 
 		// Display history
@@ -1003,7 +1003,7 @@ void CMDConsole::render(GFXSurface* surface)
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 void CMDConsole::HistoryList::push_front(const char* str)
 {
@@ -1021,9 +1021,9 @@ void CMDConsole::DisplayList::push_front(const char* str)
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 // Internal console commands
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 enum InternalCommands {
 	ConsoleVariable = -1,
@@ -1048,7 +1048,7 @@ enum InternalCommands {
 	CmdTest,
 	CmdQuit,
 	GFXFontLoad,
-   CmdExport,
+	CmdExport,
 };
 
 void CMDConsole::declareInternal()
@@ -1089,7 +1089,7 @@ int CMDConsole::consoleCallback(CMDConsole*,int id,
 				active = getBool(argv[1]);
 			else
 				active ^= 1;
-         inputPriorityChanged();
+			inputPriorityChanged();
 			break;
 		case CmdCls:
 			clearDisplay();
@@ -1117,12 +1117,12 @@ int CMDConsole::consoleCallback(CMDConsole*,int id,
 				else
 					return 1;
 			break;
-      case CmdExport:
-         if ( argc > 2 )
-            exportVariables( argv[1], argv[2], (argc ==4) ? argv[3] : NULL );
-         else
-			   printf("Console:: export variableName file.cs [append]");
-         break;
+		case CmdExport:
+			if ( argc > 2 )
+				exportVariables( argv[1], argv[2], (argc ==4) ? argv[3] : NULL );
+			else
+				printf("Console:: export variableName file.cs [append]");
+			break;
 		case CmdFalse:
 			// Any non-zero value is false
 			return 1;
@@ -1151,10 +1151,10 @@ int CMDConsole::consoleCallback(CMDConsole*,int id,
 		case CmdSet:
 			if (argc > 1)
 			{
-            if ( strchr(argv[1],'*') || strchr(argv[1],'?') )
-               printVariableList((char*)argv[1]);
-            else
-   				setVariable(argv[1],buildString(argc-2,&argv[2]));
+				if ( strchr(argv[1],'*') || strchr(argv[1],'?') )
+					printVariableList((char*)argv[1]);
+				else
+					setVariable(argv[1],buildString(argc-2,&argv[2]));
 			}
 			else
 				printVariableList();
@@ -1181,7 +1181,7 @@ int CMDConsole::consoleCallback(CMDConsole*,int id,
 		// Shell variable callbacks
 		case GFXFontLoad:
 			if (argc != 2) {
-			   printf("Console: set Console::GFXFont <filename>");
+				printf("Console: set Console::GFXFont <filename>");
 				break;
 			}
 			if (loadGFXFont(argv[1]) != true) {
@@ -1194,7 +1194,7 @@ int CMDConsole::consoleCallback(CMDConsole*,int id,
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 // Test arguments and returns console style results (0 == true).
 //
 enum TestOperation {
@@ -1265,26 +1265,26 @@ int CMDConsole::test(const char *v1,const char* op,const char* v2)
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 bool CMDConsole::loadGFXFont(const char *in_fileName)
 {
-	if (resManager) 
+	if (resManager)
 	{
-      if (in_fileName)
-      {
-		   // Make sure it loaded before overiting our current handle.
-		   Resource<GFXFont> fntRes = resManager->load(in_fileName, true);
-		   if (bool(fntRes) == true) {
-		   	gfxFont = fntRes;
-		   	return true;
-		   }
-      }
-      else
-      {
-		   if (bool(gfxFont) == true)
-            gfxFont.unlock();
-      }
+		if (in_fileName)
+		{
+			// Make sure it loaded before overiting our current handle.
+			Resource<GFXFont> fntRes = resManager->load(in_fileName, true);
+			if (bool(fntRes) == true) {
+				gfxFont = fntRes;
+				return true;
+			}
+		}
+		else
+		{
+			if (bool(gfxFont) == true)
+				gfxFont.unlock();
+		}
 	}
 	else
 		printf("Console: No resource manager installed");
@@ -1295,14 +1295,14 @@ bool CMDConsole::loadGFXFont(const char *in_fileName)
 //------------------------------------------------------------------------------
 const char* CMDConsole::makeKeyEvent(const char* string, SimInputEvent *event)
 {
-   // string format:
+	// string format:
 	// [make,break][{ctrl,alt,shift}-]{AlphaNum,VcodeName}
-   event->deviceType = SI_KEYBOARD;      
-   event->deviceInst = 0;
-   event->objType    = SI_KEY;
-   event->ascii      = 0;
-   event->action     = SI_MAKE;
-   event->modifier   = 0;
+	event->deviceType = SI_KEYBOARD;
+	event->deviceInst = 0;
+	event->objType    = SI_KEY;
+	event->ascii      = 0;
+	event->action     = SI_MAKE;
+	event->modifier   = 0;
 
 	const char *ptr = string;
 	while (*ptr != '\0') {
@@ -1335,22 +1335,22 @@ const char* CMDConsole::makeKeyEvent(const char* string, SimInputEvent *event)
 
 		// determine the DIK_CODE
 		int len = ptr - tok;
-      if (len == 1)
-      {
-			if (isupper(*tok)) 
-			   event->modifier |= SI_SHIFT;
-         event->objInst = SimInputManager::getDIK_CODE( *((BYTE*)tok) );
-         event->ascii   = *((BYTE*)tok);
-         break;
-      }
-      else
-      {
-         char buff[256];
-         strncpy(buff, tok, len);
-         buff[len] = 0;
-         event->objInst = SimInputManager::getDIK_CODE( buff );
-         if (event->objInst)
-		      break;
+		if (len == 1)
+		{
+			if (isupper(*tok))
+				event->modifier |= SI_SHIFT;
+			event->objInst = SimInputManager::getDIK_CODE( *((BYTE*)tok) );
+			event->ascii   = *((BYTE*)tok);
+			break;
+		}
+		else
+		{
+			char buff[256];
+			strncpy(buff, tok, len);
+			buff[len] = 0;
+			event->objInst = SimInputManager::getDIK_CODE( buff );
+			if (event->objInst)
+				break;
 		}
 		// Must be garbage.
 		return 0;
@@ -1359,7 +1359,7 @@ const char* CMDConsole::makeKeyEvent(const char* string, SimInputEvent *event)
 	// Eat leftover whites space
 	while (isspace(*ptr)) ptr++;
 	return ptr;
-}	
+}
 
 void CMDConsumer::consoleCallback(CMDConsole *, const char *)
 {
@@ -1369,22 +1369,22 @@ void CMDConsumer::consoleCallback(CMDConsole *, const char *)
 void CMDConsole::addConsumer(CMDConsumer *consumer)
 {
 	EnterCriticalSection( &csPrintf );
-   consumerList.push_back(consumer);
+	consumerList.push_back(consumer);
 	LeaveCriticalSection( &csPrintf );
 }
- 
+
 void CMDConsole::removeConsumer(CMDConsumer *consumer)
 {
 	EnterCriticalSection( &csPrintf );
-   Vector<CMDConsumer *>::iterator i;
-   for(i = consumerList.begin(); i != consumerList.end(); i++)
-   {
-      if((*i) == consumer)
-      {
-         consumerList.erase(i);
-         break;
-      }
-   }
+	Vector<CMDConsumer *>::iterator i;
+	for(i = consumerList.begin(); i != consumerList.end(); i++)
+	{
+		if((*i) == consumer)
+		{
+			consumerList.erase(i);
+			break;
+		}
+	}
 	LeaveCriticalSection( &csPrintf );
 }
 
@@ -1392,77 +1392,77 @@ void CMDConsole::removeConsumer(CMDConsumer *consumer)
 const char* CMDConsole::makeKeyString(const SimInputEvent *event)
 {
 	static char buffer[128];
-	
+
 	if (event->action == SI_BREAK)
 		strcpy(buffer,"break ");
-	else // Make 
+	else // Make
  		strcpy(buffer,"make ");
 	if (event->modifier & SI_CTRL)
 		strcat(buffer,"ctrl-");
 	if (event->modifier & SI_ALT)
 		strcat(buffer,"alt-");
 
-   const DIKCode *dik = SimInputManager::getDIK_STRUCT(event->objInst);
-   if (dik)
-   {
-      // must not have ascii equivalent
-      if (dik->name)   
-      {
-		   if (event->modifier & SI_SHIFT)
-		   	strcat(buffer,"shift-");
-		   strcat(buffer, dik->name);
-      }
-      // must be ascii
+	const DIKCode *dik = SimInputManager::getDIK_STRUCT(event->objInst);
+	if (dik)
+	{
+		// must not have ascii equivalent
+		if (dik->name)
+		{
+			if (event->modifier & SI_SHIFT)
+				strcat(buffer,"shift-");
+			strcat(buffer, dik->name);
+		}
+		// must be ascii
 		char cc[2] = " ";
 		if (event->modifier & SI_SHIFT)
 		{
-		   strcat(buffer,"shift-");
-         cc[0] = dik->upper;
+			strcat(buffer,"shift-");
+			cc[0] = dik->upper;
 		}
-      else
-         cc[0] = dik->lower;
+		else
+			cc[0] = dik->lower;
 		strcat(buffer,cc);
 		return buffer;
-   }
+	}
 
 	// Error
 	strcat(buffer,"UnknownKey");
 	return buffer;
-}   
+}
 
 //------------------------------------------------------------------------------
 // does a wildcard scan for variables and writes them to a file.
 
 bool CMDConsole::exportVariables(const char *varName, const char *filename, const char *flag )
 {
-   flag;
+	flag;
 
-   FindMatch   fm( (char*)varName );
-   for ( VariableList::iterator i=variableList.begin(); i!=variableList.end(); i++ )
-     fm.findMatch(i->first.c_str());
-   if ( fm.numMatches() )
-   {
-      StreamIO *iostrm;
-      if ( flag && !strcmpi(flag,"append") )
-      {
-         iostrm = new FileRWStream(filename);
-         iostrm->setPosition(((FileRWStream*)iostrm)->getSize());
-      }
-      else 
-         iostrm = new FileWStream(filename);
+	FindMatch   fm( (char*)varName );
+	for ( VariableList::iterator i=variableList.begin(); i!=variableList.end(); i++ )
+	  fm.findMatch(i->first.c_str());
+	if ( fm.numMatches() )
+	{
+		StreamIO *iostrm;
+		if ( flag && !strcmpi(flag,"append") )
+		{
+			iostrm = new FileRWStream(filename);
+			iostrm->setPosition(((FileRWStream*)iostrm)->getSize());
+		}
+		else
+			iostrm = new FileWStream(filename);
 
-      for ( int j=0; j<fm.numMatches(); j++ )
-      {
-         char  *buff = (char*)avar("set %s %s\r\n", fm.matchList[j], getVariable(fm.matchList[j]) );
-         iostrm->write( strlen(buff), buff );
-      }
-      iostrm->close();
-      delete iostrm;
-      return true;      
-   }
-   else
-   {
-   	printf("Console::export: variable not found: %s",varName);
-      return false;
-   }
-}   
+		for ( int j=0; j<fm.numMatches(); j++ )
+		{
+			char  *buff = (char*)avar("set %s %s\r\n", fm.matchList[j], getVariable(fm.matchList[j]) );
+			iostrm->write( strlen(buff), buff );
+		}
+		iostrm->close();
+		delete iostrm;
+		return true;
+	}
+	else
+	{
+		printf("Console::export: variable not found: %s",varName);
+		return false;
+	}
+}

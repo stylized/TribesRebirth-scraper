@@ -72,41 +72,41 @@ public:
 // and CShapeState::GetActive accord.
 #define SHAPE_INFO	                                    \
 	/* the entire world.  This IS the document really */	\
-   int     mCurrentTool;                                 \
-   int     mShowBrush;                                   \
-   int     mOldTool;										         \
-   int     mUseGrid;										         \
-   int		mGridType;										      \
-   double  mGridSize;										      \
-   CThredBrush   mRegularBrush;							      \
-   CThredBrush*  mCurrentBrush;							      \
-   CThredBrush*  mBrushList;								      \
-   ThredBox      EditBox;									      \
-   int           edit_state;								      \
-   BOOL          mVolumeShow;								      \
-   BOOL          mFilledVolumeShow;						      \
-   /* our array of brush groups */						      \
-   int mCurrentGroup;										      \
-   int mShow;												         \
-   int mLastOp;	/* DPW - 10/23 */    				      \
-   int mUseRotationSnap;									      \
-   /* our array of entities and entity info */		      \
-   int                 mCurrentEntity;					      \
-   BOOL                mSelectedEntity;				      \
-   int					mShowEntities;						      \
-   /* the array of lights and info for lights */	      \
-   int					mCurrentLight;						      \
-   int					mShowLights;						      \
-   int					mShowEntities3D;						   \
-   int					mShowLights3D;						      \
-   BOOL				mSelectedLight;						      \
-   int                 mAdjustmentMode;				      \
-   int                 mBrushInBuffer;					      \
-   int                 mGroupMovement;					      \
-   TSSceneLighting*	m_GSceneLights;					      \
-   /* our current setting for our grid movement */	      \
-   int mCurrentBrushId;									         \
-   GFXLightMap*        m_LMHandle;
+	int     mCurrentTool;                                 \
+	int     mShowBrush;                                   \
+	int     mOldTool;										         \
+	int     mUseGrid;										         \
+	int		mGridType;										      \
+	double  mGridSize;										      \
+	CThredBrush   mRegularBrush;							      \
+	CThredBrush*  mCurrentBrush;							      \
+	CThredBrush*  mBrushList;								      \
+	ThredBox      EditBox;									      \
+	int           edit_state;								      \
+	BOOL          mVolumeShow;								      \
+	BOOL          mFilledVolumeShow;						      \
+	/* our array of brush groups */						      \
+	int mCurrentGroup;										      \
+	int mShow;												         \
+	int mLastOp;	/* DPW - 10/23 */    				      \
+	int mUseRotationSnap;									      \
+	/* our array of entities and entity info */		      \
+	int                 mCurrentEntity;					      \
+	BOOL                mSelectedEntity;				      \
+	int					mShowEntities;						      \
+	/* the array of lights and info for lights */	      \
+	int					mCurrentLight;						      \
+	int					mShowLights;						      \
+	int					mShowEntities3D;						   \
+	int					mShowLights3D;						      \
+	BOOL				mSelectedLight;						      \
+	int                 mAdjustmentMode;				      \
+	int                 mBrushInBuffer;					      \
+	int                 mGroupMovement;					      \
+	TSSceneLighting*	m_GSceneLights;					      \
+	/* our current setting for our grid movement */	      \
+	int mCurrentBrushId;									         \
+	GFXLightMap*        m_LMHandle;
 
 
 // use this for cut'n and paste'n
@@ -142,7 +142,7 @@ public:
 	BOOL 			mActive;
 
 	// the lights associated with this set
-   CLight * 		pLights;
+	CLight * 		pLights;
 
 	// detail level this light set belongs to
 	class CShapeDetail * pDetail;
@@ -169,7 +169,7 @@ public:
 	BOOL SetInfo( void );
 	BOOL UpdateTitles( void );
 	void DoSettings( void );
-   void ConvertEntities( void );
+	void ConvertEntities( void );
 
 	CString					Name;
 	CLightSet * 			mLightSets;
@@ -178,8 +178,8 @@ public:
 
 	// info for exporting
 	UInt32 m_maximumTexMip;
-   	UInt8 m_linkableFaces;
-    UInt32 m_minPixels;
+		UInt8 m_linkableFaces;
+	 UInt32 m_minPixels;
 
 	// all the info needed ( except light sets ) for this detail
 	CBrushGroupArray mBrushGroupArray;
@@ -216,7 +216,7 @@ public:
 	BOOL RemoveDetail( CShapeDetail * pDetail );
 	void NameDetails( void );
 	BOOL ImportDetail( void );
-   int NumDetails( void );
+	int NumDetails( void );
 
 	// the document this state belongs to
 	CTHREDDoc *				pDoc;
@@ -238,75 +238,75 @@ protected: // create from serialization only
 	// DPW - Added for TS compatibility
 	void releaseTS(void);		// three space cleanup
 
-   int   color_plus, color_minus, color_origin, color_select;
-   int   color_def_brush, color_def_point, color_def_entity;
-   int   line_grid_color, dot_grid_color, color_bbox;
-   int   volume_color;
-			   
-   PALETTEENTRY   color_request;
+	int   color_plus, color_minus, color_origin, color_select;
+	int   color_def_brush, color_def_point, color_def_entity;
+	int   line_grid_color, dot_grid_color, color_bbox;
+	int   volume_color;
 
-   BOOL      mCanUndo;
-   BOOL      mCanRedo;
-   int       mCurrentUndoLevel;
-   int       mCurrentRedoLevel;
-   int       curr_colorchange_selection;
+	PALETTEENTRY   color_request;
 
-   CThredBrush*      mcopylist;
-   CEntityArray      mEntityCopyArray;
-   CLightArray			mLightCopyArray;
+	BOOL      mCanUndo;
+	BOOL      mCanRedo;
+	int       mCurrentUndoLevel;
+	int       mCurrentRedoLevel;
+	int       curr_colorchange_selection;
+
+	CThredBrush*      mcopylist;
+	CEntityArray      mEntityCopyArray;
+	CLightArray			mLightCopyArray;
 
 
 // Attributes
 public:
-    // our main world in bsp form
+	 // our main world in bsp form
 	CConstructiveBsp  * pWorldBsp;
 	int               mViewAxis;
-    int               background_color;
-    CString           m_VolumeDescription[TOTAL_STATES];
+	 int               background_color;
+	 CString           m_VolumeDescription[TOTAL_STATES];
 
-    // Undo & redo arrays
-    CArray<UndoInfo, UndoInfo>  UndoArray;
-    CArray<UndoInfo, UndoInfo>  RedoArray;
+	 // Undo & redo arrays
+	 CArray<UndoInfo, UndoInfo>  UndoArray;
+	 CArray<UndoInfo, UndoInfo>  RedoArray;
 
-    BOOL BuildMaterialList( TS::MaterialList & matList );
-    void  SetSurfaceInfo(GFXSurface* pBuffer);
-    void  SelectAllBrushes();
-    void  ReadAGroup(CThredParser& Parser, CString filename);
-    void  WriteCurrentGroup(CThredParser& Parser);
-    void  PasteBrushes(CThredBrush* copylist);
-    void  CopySelectedBrushes(CThredBrush* brushlist);
+	 BOOL BuildMaterialList( TS::MaterialList & matList );
+	 void  SetSurfaceInfo(GFXSurface* pBuffer);
+	 void  SelectAllBrushes();
+	 void  ReadAGroup(CThredParser& Parser, CString filename);
+	 void  WriteCurrentGroup(CThredParser& Parser);
+	 void  PasteBrushes(CThredBrush* copylist);
+	 void  CopySelectedBrushes(CThredBrush* brushlist);
 	 void  CopySelectedEntities( void );
-    void  PasteEntities( void );
-    void  SelectAllEntities( void );
-    void  StoreUndoInfo();
-    void  ShearCurrentBrushes(Point3F* minbound, Point3F* delta, ShearType wrt);
-    void  SetCurrentBrushesCenters();
-    void  MoveEditBoxCenter(double X, double Y, double Z);
-    void  DoneMoveEditBoxCenter();
-    void  DoneRotateCurrentBrushes();
-    void  RotateCurrentBrushes(double Yaw, double Pitch, double Roll);
-    void  GotoNextEditState();
-    void  GotoPrevEditState();
-    void  DoneMoveCurrentBrushes(int mViewType);
-    void  MoveCurrentBrushes(double X, double Y, double Z);
-    void  ResizeCurrentBrushes(Point3F* minbound, Point3F* delta);
-    void  BuildEditBox(BOOL redo_center);
-    void  DoneMoveBrushCenter(double GridSize);
-    void  MoveBrushCenter(double X, double Y, double Z);
-    void  SetViewPalettes();
-    void  DoTheExport(bool do_optimal, bool do_dialog );
-    void  UpdateBrushInfoSIZE(ThredPoint size);
-    void  UpdateBrushInfoPOS(ThredPoint position);
-    void  UpdateBrushInfoROTATION(double rotation);
-    void  GotoNextBrush();
-    void  GotoPrevBrush();
-    bool  ShouldGotoFourViews();
-    int   InCurrentBrush(ThredBox* box, /*CThredBrush* brush,*/ CPoint mStartPoint, UINT mViewType, CRenderCamera* Camera);
-    void  ForceBrushSelection(CThredBrush* brush);
+	 void  PasteEntities( void );
+	 void  SelectAllEntities( void );
+	 void  StoreUndoInfo();
+	 void  ShearCurrentBrushes(Point3F* minbound, Point3F* delta, ShearType wrt);
+	 void  SetCurrentBrushesCenters();
+	 void  MoveEditBoxCenter(double X, double Y, double Z);
+	 void  DoneMoveEditBoxCenter();
+	 void  DoneRotateCurrentBrushes();
+	 void  RotateCurrentBrushes(double Yaw, double Pitch, double Roll);
+	 void  GotoNextEditState();
+	 void  GotoPrevEditState();
+	 void  DoneMoveCurrentBrushes(int mViewType);
+	 void  MoveCurrentBrushes(double X, double Y, double Z);
+	 void  ResizeCurrentBrushes(Point3F* minbound, Point3F* delta);
+	 void  BuildEditBox(BOOL redo_center);
+	 void  DoneMoveBrushCenter(double GridSize);
+	 void  MoveBrushCenter(double X, double Y, double Z);
+	 void  SetViewPalettes();
+	 void  DoTheExport(bool do_optimal, bool do_dialog );
+	 void  UpdateBrushInfoSIZE(ThredPoint size);
+	 void  UpdateBrushInfoPOS(ThredPoint position);
+	 void  UpdateBrushInfoROTATION(double rotation);
+	 void  GotoNextBrush();
+	 void  GotoPrevBrush();
+	 bool  ShouldGotoFourViews();
+	 int   InCurrentBrush(ThredBox* box, /*CThredBrush* brush,*/ CPoint mStartPoint, UINT mViewType, CRenderCamera* Camera);
+	 void  ForceBrushSelection(CThredBrush* brush);
 	CThredBrush* GetBrushList();  // DPW - 11/14
-    void  DoneShearBrush();	// DPW - 10/23
+	 void  DoneShearBrush();	// DPW - 10/23
 	void  DoneScaleBrush();	// DPW - 10/23
-    void  SelectAPolygon(CPoint pos, CRenderCamera* Camera, TSRenderContext* rc);  // DPW - 11/13
+	 void  SelectAPolygon(CPoint pos, CRenderCamera* Camera, TSRenderContext* rc);  // DPW - 11/13
 	void  MoveSelectedBrushes(double X, double Y, double Z);
 	void  ChangeGridSize(int Increment);
 	void  UpdateGridInformation();
@@ -316,7 +316,7 @@ public:
 	void  DoneRotateBrush();
 	void  OnSelectedTypeCmdUI(CCmdUI* pCmdUI);
 	void  SelectABrush(CPoint point, CRenderCamera& Camera);
-    void  SelectABrushIndependent(CPoint point, CRenderCamera& Camera);
+	 void  SelectABrushIndependent(CPoint point, CRenderCamera& Camera);
 	void  SerializeGroups(CThredParser& Parser);
 	void  SerializeEntities(CThredParser& Parser);
 	void  SerializeBrushList(CThredParser& Parser);
@@ -347,24 +347,24 @@ public:
 	void ResetSelectedEntities( void );
 	void Computelighting( int state );
 
-   void CTHREDDoc::RenderLights( CRenderCamera* Camera, int ViewType, 
-   	double mZoomFactor, TSRenderContext* rc);
-      
-   // lighting stuff
-   void  MoveSelectedLights( double X, double Y, double Z );
-   void  DoneMoveLights( bool useEditBox, int viewType );
-   void  RotateSelectedLights( EulerF & rot, Point3F & center );
-   void DoneRotateSelectedLights( float rotSnap );
-   
+	void CTHREDDoc::RenderLights( CRenderCamera* Camera, int ViewType,
+		double mZoomFactor, TSRenderContext* rc);
+
+	// lighting stuff
+	void  MoveSelectedLights( double X, double Y, double Z );
+	void  DoneMoveLights( bool useEditBox, int viewType );
+	void  RotateSelectedLights( EulerF & rot, Point3F & center );
+	void DoneRotateSelectedLights( float rotSnap );
+
   int SetCurrentLight( CLightEmitter * pEmitter );
-   void  CopySelectedLights( void );
-   void  PasteLights( void );
-   void  SelectAllLights( void );
-   void  SerializeLights( CThredParser &Parser );
-   CLightEmitter * SelectLight(CPoint point, CRenderCamera& Camera, BOOL fClear );
-   void ResetSelectedLights( void );
-   void  DeleteLight( int LightIndex );
-   void ClearSelections();
+	void  CopySelectedLights( void );
+	void  PasteLights( void );
+	void  SelectAllLights( void );
+	void  SerializeLights( CThredParser &Parser );
+	CLightEmitter * SelectLight(CPoint point, CRenderCamera& Camera, BOOL fClear );
+	void ResetSelectedLights( void );
+	void  DeleteLight( int LightIndex );
+	void ClearSelections();
 
 	GFXPalette*     GetPalette();
 	BOOL            LoadBrowser(CString& filename, CString filter, CString title);
@@ -485,12 +485,12 @@ protected:
 	afx_msg void OnDeleteselections();
 	afx_msg void OnFileExportAs();
 	afx_msg void OnLightsEditor();
-   afx_msg void OnUpdateLightsEditor( CCmdUI * pCmdUI );
+	afx_msg void OnUpdateLightsEditor( CCmdUI * pCmdUI );
 	afx_msg void OnLightsPlace();
 	afx_msg void OnLightsShow();
 	afx_msg void OnUpdateLightsShow(CCmdUI * pCmdUI );
-   afx_msg void OnLightsShowFalloffs();
-   afx_msg void OnUpdateLightsShowFalloffs( CCmdUI * pCmdUI );
+	afx_msg void OnLightsShowFalloffs();
+	afx_msg void OnUpdateLightsShowFalloffs( CCmdUI * pCmdUI );
 	afx_msg void OnLightsCopyCurrent();
 	afx_msg void OnUpdateLightsCopyCurrent(CCmdUI * pCmdUI);
 	afx_msg void OnLightsDeleteSelected();
@@ -501,12 +501,12 @@ protected:
 	afx_msg void OnUpdateFileSave(CCmdUI* pCmdUI);
 	afx_msg void OnLockTexturePositions();
 	afx_msg void OnUpdateLockTexturePositions(CCmdUI* pCmdUI);
-   afx_msg void OnUpdateLightsShow3D(CCmdUI* pCmdUI);
-   afx_msg void OnUpdateEntitiesShow3D(CCmdUI* pCmdUI);
-   afx_msg void OnLightsShow3D();
-   afx_msg void OnEntitiesShow3D();
-   afx_msg void OnEntitiesConvert();
-      
+	afx_msg void OnUpdateLightsShow3D(CCmdUI* pCmdUI);
+	afx_msg void OnUpdateEntitiesShow3D(CCmdUI* pCmdUI);
+	afx_msg void OnLightsShow3D();
+	afx_msg void OnEntitiesShow3D();
+	afx_msg void OnEntitiesConvert();
+
 	//}}AFX_MSG
 	DECLARE_MESSAGE_MAP()
 public:
@@ -525,12 +525,12 @@ public:
 	GFXPalette*			m_SPalette;
 	TSLight* 			m_mySun;
 	TSMaterialList*		m_materialList;
-    //GFXBitmap*          m_entityBitmap;
-    TSMaterial          m_entityMaterial;
+	 //GFXBitmap*          m_entityBitmap;
+	 TSMaterial          m_entityMaterial;
 
-    // DPW - Newest 3space stuff (1/2/97)
-    ResourceObject*     m_matresobj;
-    ResourceObject*     m_palresobj;
+	 // DPW - Newest 3space stuff (1/2/97)
+	 ResourceObject*     m_matresobj;
+	 ResourceObject*     m_palresobj;
 
 	double				m_fIntensity;
 	Point3I				m_lightVector;
@@ -539,7 +539,7 @@ public:
 	char				   palVolName[256];
 	char				   matVolName[256];
 
-    //CBitmap             LightBitmap;
+	 //CBitmap             LightBitmap;
 
 //	VolumeListEntry *	m_PalPath;
 //	VolumeListEntry *   m_MatPath;
@@ -548,7 +548,7 @@ public:
 	CLightArray * 		pLightArray;
 	CBrushGroupArray * 	pBrushGroupArray;
 	CEntityArray * 		pEntityArray;
-	
+
 	// SHAPE INFO that is set on a switch of details - major crud way of
 	// doing things but unless we want a complete rewrite, there is no
 	// other way of doing this
@@ -559,7 +559,7 @@ public:
 
 	CEditObject			m_ObjectEdit;
 
-	// the active detail for this document ( the one the user can 
+	// the active detail for this document ( the one the user can
 	//	manipulate)
 	CShapeDetail * 	pActiveDetail;
 
@@ -570,19 +570,19 @@ public:
 	BOOL RemoveState( CShapeState * pState );
 	void NameStates( void );
 	BOOL DetailExist( CShapeDetail * pDetail );
-   int NumDetails();
+	int NumDetails();
 
 	BOOL CheckExport( void );
 	BOOL ExportVolume( VolumeRWStream & Volume, CString ExportFileName,
 		CString Base, BOOL OptimalBuild );
-   bool exportLights( CString & fileName );
-   bool SerializeSettings( CThredParser& Parser, CString & file );
-   bool LoadPalette();
+	bool exportLights( CString & fileName );
+	bool SerializeSettings( CThredParser& Parser, CString & file );
+	bool LoadPalette();
 
 	// option information
 	ITRShapeEdit 		   ShapeInfo;
 	ITRBuildOptions		BuildOptions;
-   ITRLightingOptions   LightOptions;
+	ITRLightingOptions   LightOptions;
 
 	void Properties( void );
 };

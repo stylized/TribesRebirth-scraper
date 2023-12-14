@@ -99,8 +99,8 @@ class MainWindow: public GWCanvas //GWWindow
 	DrawWindow* canvas;
 
 public:
-   MainWindow();
-   ~MainWindow();
+	MainWindow();
+	~MainWindow();
 
 	void render();
 	void onDestroy();
@@ -115,13 +115,13 @@ MainWindow::MainWindow()
 	wClass->registerClass(CS_HREDRAW | CS_VREDRAW | CS_OWNDC,
 		0,0,HBRUSH(HOLLOW_BRUSH));
 
-    if (create(wClass,"GWMain",
-        WS_OVERLAPPEDWINDOW | WS_CLIPCHILDREN,
+	 if (create(wClass,"GWMain",
+		  WS_OVERLAPPEDWINDOW | WS_CLIPCHILDREN,
 		Point2(CW_USEDEFAULT,0),
 		Point2(640,480),
 		NULL,0)) {
-	    show( GWMain::cmdShow );
-	    update();
+		 show( GWMain::cmdShow );
+		 update();
 	}
 	else {
 		AssertFatal(0,"MainWindow:: Could not create main window");
@@ -132,7 +132,7 @@ MainWindow::MainWindow()
 	GFXPalette* palette = new GFXPalette();
 	if (!palette->read("palette.ppl")) {
 		AssertFatal(0,"Error loading palette");
-	   return;
+		return;
 	}
 	setPalette(palette);
 
@@ -197,7 +197,7 @@ void MainWindow::onChar(TCHAR ch, int repeat)
 			//canvas->setMode(GFX_SM_MODE_WINDOW);
 			SetWindowPos(getHandle(),0,0,0,640,480,SWP_NOZORDER);
 			break;
-	    default:
+		 default:
 			Parent::onChar(ch,repeat);
 	}
 }

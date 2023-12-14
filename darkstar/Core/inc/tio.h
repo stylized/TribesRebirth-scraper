@@ -21,8 +21,8 @@
 template <class T>
 inline Bool readVector( StreamIO & sio, int count, T *vec )
 {
-   vec->setSize( count );
-   return sio.read( vec->size() * sizeof(T::value_type), (char*)vec->address() );   
+	vec->setSize( count );
+	return sio.read( vec->size() * sizeof(T::value_type), (char*)vec->address() );
 }
 
 //-----------------------------------------------------------------------------
@@ -30,7 +30,7 @@ inline Bool readVector( StreamIO & sio, int count, T *vec )
 template <class T>
 inline Bool writeVector( StreamIO & sio, T const &vec )
 {
-   return sio.write( vec.size() * sizeof(T::value_type), (char*)vec.address() );   
+	return sio.write( vec.size() * sizeof(T::value_type), (char*)vec.address() );
 }
 
 //-----------------------------------------------------------------------------
@@ -38,15 +38,15 @@ inline Bool writeVector( StreamIO & sio, T const &vec )
 template <class T>
 inline Bool lockVector( StreamIO & sio, int count, T *vec )
 {
-   #if 0
-   if( sio.MemoryMapEnabled() )
-      {
-      vec->referenceArray( count, (T::value_type*)sio.getMapPointer() );
-      return sio.setPosition( sio.getPosition() + vec->size() * sizeof(T) );
-      }
-   else
-   #endif
-      return readVector( sio, count, vec );
+	#if 0
+	if( sio.MemoryMapEnabled() )
+		{
+		vec->referenceArray( count, (T::value_type*)sio.getMapPointer() );
+		return sio.setPosition( sio.getPosition() + vec->size() * sizeof(T) );
+		}
+	else
+	#endif
+		return readVector( sio, count, vec );
 }
 
 //-----------------------------------------------------------------------------

@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -28,76 +28,76 @@ namespace OpenGL {
 class TriCache
 {
   public:
-   enum PolyType {
-      AlwaysBehindConst,
-      AlwaysBehindTexture,
+	enum PolyType {
+		AlwaysBehindConst,
+		AlwaysBehindTexture,
 
-      TwoPass,
-      NormalConst,
-      NormalTex,
-      NormalLightmap,
-      NormalHaze,
+		TwoPass,
+		NormalConst,
+		NormalTex,
+		NormalLightmap,
+		NormalHaze,
 
-      AlphaPoly,
-      AlphaPolyTex
-   };
+		AlphaPoly,
+		AlphaPolyTex
+	};
 
   private:
-   struct AssembledVertex {
-      UInt32 vertexIndex;
-      UInt32 texCoordIndex;
-      UInt32 colorIndex;
-      UInt32 hazeIndex;
-   };
-   
-   struct TriFan {
-      UInt32 vertexStart;
-      UInt32 vertexEnd;
+	struct AssembledVertex {
+		UInt32 vertexIndex;
+		UInt32 texCoordIndex;
+		UInt32 colorIndex;
+		UInt32 hazeIndex;
+	};
 
-      UInt32 tex0;
-      UInt32 tex1;
+	struct TriFan {
+		UInt32 vertexStart;
+		UInt32 vertexEnd;
 
-      GLenum src;
-      GLenum dst;
+		UInt32 tex0;
+		UInt32 tex1;
 
-      DGLColor4F color;
-      UInt32 alphaMode;
-   };
+		GLenum src;
+		GLenum dst;
 
-   Vector<DGLVertex4F> m_vertexBuffer;
-   Vector<Point2F>     m_texCoordBuffer;
-   Vector<DGLColor4F>  m_colorBuffer;
-   Vector<float>       m_hazeBuffer;
+		DGLColor4F color;
+		UInt32 alphaMode;
+	};
 
-   Vector<AssembledVertex> m_assembledBuffer;
+	Vector<DGLVertex4F> m_vertexBuffer;
+	Vector<Point2F>     m_texCoordBuffer;
+	Vector<DGLColor4F>  m_colorBuffer;
+	Vector<float>       m_hazeBuffer;
 
-   Vector<TriFan> m_alwaysBehindConst;
-   Vector<TriFan> m_alwaysBehindTexture;
+	Vector<AssembledVertex> m_assembledBuffer;
 
-   Vector<TriFan> m_twoPass;
-   Vector<TriFan> m_normalConst;
-   Vector<TriFan> m_normalTex;
-   Vector<TriFan> m_normalLight;
-   Vector<TriFan> m_normalHaze;
+	Vector<TriFan> m_alwaysBehindConst;
+	Vector<TriFan> m_alwaysBehindTexture;
 
-   Vector<TriFan> m_alphaPolys;
+	Vector<TriFan> m_twoPass;
+	Vector<TriFan> m_normalConst;
+	Vector<TriFan> m_normalTex;
+	Vector<TriFan> m_normalLight;
+	Vector<TriFan> m_normalHaze;
 
-   UInt32   m_beginIndex;
-   PolyType m_polyType;
+	Vector<TriFan> m_alphaPolys;
+
+	UInt32   m_beginIndex;
+	PolyType m_polyType;
 
   public:
-   TriCache();
-   ~TriCache();
+	TriCache();
+	~TriCache();
 
-   void flushCache(Surface*);
+	void flushCache(Surface*);
 
-   void beginFan(const PolyType);
-   void endFan(Surface*);
+	void beginFan(const PolyType);
+	void endFan(Surface*);
 
-   void addVertex(const float* in_pCoord);
-   void addTexCoord(const float* in_pTexCoord);
-   void addColor(const float* in_pColor);
-   void addHaze(const float in_haze);
+	void addVertex(const float* in_pCoord);
+	void addTexCoord(const float* in_pTexCoord);
+	void addColor(const float* in_pColor);
+	void addHaze(const float in_haze);
 };
 
 } // namespace OpenGL

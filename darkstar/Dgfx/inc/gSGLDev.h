@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -31,36 +31,36 @@ namespace PowerSGL { class Surface; };
 
 class SGLDevice : public GFXDevice {
   private:
-   static bool sm_deviceInitialized;
-   static bool sm_deviceCreated;
+	static bool sm_deviceInitialized;
+	static bool sm_deviceCreated;
 
-   PowerSGL::Surface* m_pSurface;
+	PowerSGL::Surface* m_pSurface;
 
-   // Public pure virtuals from GFXDevice
-   //
+	// Public pure virtuals from GFXDevice
+	//
   public:
-   bool setResolution(Point2I &res);
-   bool enable(GFXPalette *palette, DWORD flags);
-   void disable();
-   bool modeSwitch(bool fullscreen);
+	bool setResolution(Point2I &res);
+	bool enable(GFXPalette *palette, DWORD flags);
+	void disable();
+	bool modeSwitch(bool fullscreen);
 
-   void flip(const RectI *);
-   void lock(const GFXLockMode in_lockMode);
-   void unlock();
-   GFXSurface* getSurface();
-   void messageSurface(const int   in_argc,
-                               const char* in_argv[]);
-                               
+	void flip(const RectI *);
+	void lock(const GFXLockMode in_lockMode);
+	void unlock();
+	GFXSurface* getSurface();
+	void messageSurface(const int   in_argc,
+										 const char* in_argv[]);
+
   protected:
-   SGLDevice(HWND io_hApp, HWND io_hSurface);
+	SGLDevice(HWND io_hApp, HWND io_hSurface);
   public:
-   ~SGLDevice();
+	~SGLDevice();
 
-   static void startup();
-   static void shutdown();
+	static void startup();
+	static void shutdown();
 
-   static GFXDevice* create(HWND io_hApp, HWND io_hSurface);
-   static bool enumerateModes(GFXDeviceDescriptor *dev);
+	static GFXDevice* create(HWND io_hApp, HWND io_hSurface);
+	static bool enumerateModes(GFXDeviceDescriptor *dev);
 
   Int32 getDeviceId() {return GFX_POWERSGL_DEVICE;}
 };

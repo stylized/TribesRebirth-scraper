@@ -20,25 +20,25 @@ class CBspNode;
 class C3DMWorld
 {
 	struct GrayPolygon
-    {
+	 {
 		CString TextureName;
-        int     TextureID;
+		  int     TextureID;
 		int     NumberOfPoints;
-        Point2I mTextureSize;
-        Point2I mTextureOffset;
-        Point2F mTextureUV[MAX_POLYGON_VERTS];
+		  Point2I mTextureSize;
+		  Point2I mTextureOffset;
+		  Point2F mTextureUV[MAX_POLYGON_VERTS];
 		int     Points[MAX_POLYGON_VERTS];
-        UInt32  volumestate;
-        UInt8  mTextureScaleShift;
-        bool   mApplyAmbient;
+		  UInt32  volumestate;
+		  UInt8  mTextureScaleShift;
+		  bool   mApplyAmbient;
 
-        double  constA, constB, constC, constD;
+		  double  constA, constB, constC, constD;
 	};
 
 public:
 
-   static Vector< int > matMap;
-   
+	static Vector< int > matMap;
+
 	// our verts
 	int NumberOfVerts;
 	ThredPoint Verts[MAX_3DM_VERTS];
@@ -46,13 +46,13 @@ public:
 	int NumberOfPolys;
 	GrayPolygon Polygons[MAX_3DM_POLYS];
 
-    CTHREDDoc*      doc;
-    TSMaterialList* matlist;
+	 CTHREDDoc*      doc;
+	 TSMaterialList* matlist;
 
 	// functions we need
 	C3DMWorld();
 	int	AddVert(ThredPoint& Vert);
-    void AddPolygon(ThredPolygon& Poly, int TextureID, Point2I tshift, Point3F normal, double planeoffset);
+	 void AddPolygon(ThredPolygon& Poly, int TextureID, Point2I tshift, Point3F normal, double planeoffset);
 	void DumpWorld(CString& Filename);
 	void Export3DM(CBspNode* TreeTop, CString& Filename, CTHREDDoc* pDoc);
 	void MakeVertsAndPolys(CBspNode* Node);

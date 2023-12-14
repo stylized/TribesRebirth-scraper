@@ -29,8 +29,8 @@ public:
 
 public:
 	CTHREDDoc* m_pDoc;
-    char  m_texturepath[256];
-    char  m_palettepath[256];
+	 char  m_texturepath[256];
+	 char  m_palettepath[256];
 
 // Implementation
 protected:

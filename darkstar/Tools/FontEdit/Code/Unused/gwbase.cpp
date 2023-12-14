@@ -26,7 +26,7 @@ void GWMap::add(GWWindow* win)
 	AssertFatal(windowTail < MaxWindows,
 		"GWMap::add: Ran out of table space");
 	windowList[windowTail].window = win;
-	windowList[windowTail].handle = win->getHandle(); 
+	windowList[windowTail].handle = win->getHandle();
 	windowTail++;
 }
 
@@ -67,19 +67,19 @@ void GWWindowClass::createName()
 void GWWindowClass::registerClass(UINT style,HICON icon,
 	HCURSOR cursor,HBRUSH brush)
 {
-    WNDCLASS wndclass;
-    wndclass.style         = style;
-    wndclass.lpfnWndProc   = DefWindowProc;
-    wndclass.cbClsExtra    = 0;
-    wndclass.cbWndExtra    = 0;
-    wndclass.hInstance     = GWWindow::getHInstance();
-    wndclass.hIcon         = icon;
-    wndclass.hCursor       = cursor? cursor: LoadCursor(NULL,IDC_ARROW);
-    wndclass.hbrBackground = brush? brush: (HBRUSH)GetStockObject(WHITE_BRUSH);
-    wndclass.lpszMenuName  = NULL;
-    wndclass.lpszClassName = className;
-    if ( ! RegisterClass( &wndclass ) )
-        exit( FALSE );
+	 WNDCLASS wndclass;
+	 wndclass.style         = style;
+	 wndclass.lpfnWndProc   = DefWindowProc;
+	 wndclass.cbClsExtra    = 0;
+	 wndclass.cbWndExtra    = 0;
+	 wndclass.hInstance     = GWWindow::getHInstance();
+	 wndclass.hIcon         = icon;
+	 wndclass.hCursor       = cursor? cursor: LoadCursor(NULL,IDC_ARROW);
+	 wndclass.hbrBackground = brush? brush: (HBRUSH)GetStockObject(WHITE_BRUSH);
+	 wndclass.lpszMenuName  = NULL;
+	 wndclass.lpszClassName = className;
+	 if ( ! RegisterClass( &wndclass ) )
+		  exit( FALSE );
 }
 
 GWWindowClass* GWWindowClass::defaultClass()
@@ -94,7 +94,7 @@ GWWindowClass* GWWindowClass::defaultClass()
 //----------------------------------------------------------------------------
 
 LRESULT PASCAL WndProc(HWND hWnd, UINT message, WPARAM wParam,
-                                 LPARAM lParam)
+											LPARAM lParam)
 {
 	GWWindow* window = GWMap::getWindow(hWnd);
 	if (window) {
@@ -102,10 +102,10 @@ LRESULT PASCAL WndProc(HWND hWnd, UINT message, WPARAM wParam,
 			// These two are deliverd through the dlgproc function.
 			// We want to let the default handler deal with it's
 			// own resource initialization before we get to ours.
-			// Actually, we should probably make sure this is a 
+			// Actually, we should probably make sure this is a
 			// dialog window before doing this.
 			return window->GWWindow::windowProc(message,wParam,lParam);
-       return window->windowProc(message,wParam,lParam);
+		 return window->windowProc(message,wParam,lParam);
 	}
 	return DefWindowProc(hWnd,message,wParam,lParam);
 }
@@ -202,13 +202,13 @@ bool GWWindow::create(GWWindowClass* wclass,LPCSTR wname, DWORD style,
 		wclass = GWWindowClass::defaultClass();
 	wid = id;
 	hookCreate(this);
-    hWnd = CreateWindow(wclass->getName(),wname,style,
-        pos.x,pos.y,
-        size.x,size.y,
-        parent? parent->getHandle(): NULL,
-        NULL,
-        hInstance,
-        (LPSTR) this );
+	 hWnd = CreateWindow(wclass->getName(),wname,style,
+		  pos.x,pos.y,
+		  size.x,size.y,
+		  parent? parent->getHandle(): NULL,
+		  NULL,
+		  hInstance,
+		  (LPSTR) this );
 	unhookCreate();
 	return hWnd != 0;
 }
@@ -221,15 +221,15 @@ bool GWWindow::createMDIClient(LPCSTR wname, DWORD style,
 		detach();
 	wid = id;
 	hookCreate(this);
-    hWnd = CreateWindow("MDICLIENT",
-    	                wname,
-    	                style,
-                        pos.x,pos.y,
-                        size.x,size.y,
-                        parent ? parent->getHandle(): NULL,
-                        0,
-                        hInstance,
-                        &ccs);
+	 hWnd = CreateWindow("MDICLIENT",
+	 	                wname,
+	 	                style,
+								pos.x,pos.y,
+								size.x,size.y,
+								parent ? parent->getHandle(): NULL,
+								0,
+								hInstance,
+								&ccs);
 	unhookCreate();
 	return hWnd != 0;
 }
@@ -248,16 +248,16 @@ bool GWWindow::createMDIChild(GWWindowClass* wclass,LPCSTR wname, DWORD style,
 	strcpy(wclass_, wclass->getName());
 	strcpy(wname_, wname);
 
-    hWnd = CreateMDIWindow(wclass_,
-                           wname_,
-                           style,
-                           pos.x,
-                           pos.y,
-                           size.x,
-                           size.y,
-                           parent?parent->getClientHandle(): NULL,
-                           hInstance,
-                           (LPARAM) this );
+	 hWnd = CreateMDIWindow(wclass_,
+									wname_,
+									style,
+									pos.x,
+									pos.y,
+									size.x,
+									size.y,
+									parent?parent->getClientHandle(): NULL,
+									hInstance,
+									(LPARAM) this );
 	unhookCreate();
 	return hWnd != 0;
 }
@@ -280,7 +280,7 @@ GWWindow* GWWindow::getParent()
 HWND GWWindow::getAppHandle()
 {
 	GWWindow *p = this;
-	while( p->getParent() ) 
+	while( p->getParent() )
 		p = p->getParent();
 	return ( p->getHandle() );
 }
@@ -288,12 +288,12 @@ HWND GWWindow::getAppHandle()
 
 HINSTANCE GWWindow::getHInstance()
 {
-   return (hInstance);
-}     
+	return (hInstance);
+}
 
 void GWWindow::setHInstance(HINSTANCE _hInstance)
 {
-   hInstance =  _hInstance;   
+	hInstance =  _hInstance;
 }
 
 void GWWindow::setSize(Point2I size)
@@ -309,8 +309,8 @@ void GWWindow::setClientSize(Point2I size)
 		GetWindowLong(hWnd, GWL_STYLE),
 		GetMenu(hWnd) != NULL,
 		GetWindowLong(hWnd, GWL_EXSTYLE));
-	SetWindowPos(getHandle(), 0, 0, 0, rect.right, rect.bottom, 
-	   SWP_NOZORDER | SWP_NOMOVE);
+	SetWindowPos(getHandle(), 0, 0, 0, rect.right, rect.bottom,
+		SWP_NOZORDER | SWP_NOMOVE);
 }
 
 void GWWindow::setPosition(Point2I pos)
@@ -1065,7 +1065,7 @@ UINT GWWindow::onGetDlgCode(LPMSG lpmsg)
 HBRUSH GWWindow::onCtlColor(HDC hdc, HWND hWndChild, int type)
 {
 	switch (type) {
-    	case CTLCOLOR_MSGBOX:
+	 	case CTLCOLOR_MSGBOX:
 			return FORWARD_WM_CTLCOLORMSGBOX( hdc, hWndChild, defWindowProc);
 		case CTLCOLOR_EDIT:
 			return FORWARD_WM_CTLCOLOREDIT( hdc, hWndChild, defWindowProc);

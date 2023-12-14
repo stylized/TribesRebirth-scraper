@@ -63,24 +63,24 @@ void TPage<IDValue>::defragment()
 
 	// note: bufferAvail doesn't change, but bufferEnd does
 
-   char temp[DefaultBufferSize];
-   char *next = temp;
-   bufferEnd = 0;
-   for( int e = 0; e < entryCount; e++ ) {
-      int size = strlen( entries[e].name ) + 1;
-      strcpy( next, entries[e].name );
-      entries[e].name = &stringBuffer[bufferEnd];
-      bufferEnd += size;
-      next += size;
-   }
+	char temp[DefaultBufferSize];
+	char *next = temp;
+	bufferEnd = 0;
+	for( int e = 0; e < entryCount; e++ ) {
+		int size = strlen( entries[e].name ) + 1;
+		strcpy( next, entries[e].name );
+		entries[e].name = &stringBuffer[bufferEnd];
+		bufferEnd += size;
+		next += size;
+	}
 	memcpy( stringBuffer, temp, bufferEnd );
 }
 
 template<class IDValue>
 class Dictionary
 {
-   typedef TPage<IDValue>  Page;
-   typedef Page::Entry  Entry;
+	typedef TPage<IDValue>  Page;
+	typedef Page::Entry  Entry;
 
 	Page* firstPage;
 
@@ -216,7 +216,7 @@ Bool Dictionary<IDValue>::remove( const char * name )
 	key.name = const_cast<char*>(name);
 	for (Page *page = firstPage; page; page = page->next)
 		{
-      void* vp = bsearch(&key,page->entries,page->entryCount,
+		void* vp = bsearch(&key,page->entries,page->entryCount,
 			sizeof(Entry),Dictionary::compare);
 		if (vp)
 			{
@@ -229,7 +229,7 @@ Bool Dictionary<IDValue>::remove( const char * name )
 				Dictionary::compare);
 			return TRUE;
 			}
-      }
+		}
 	return FALSE;
 }
 
@@ -239,14 +239,14 @@ const IDValue * Dictionary<IDValue>::map(const char* name )
 	Entry key;
 	key.name = const_cast<char*>(name);
 	for (Page *page = firstPage; page; page = page->next)
-      {
+		{
 		void* vp = bsearch(&key,page->entries,page->entryCount,
 			sizeof(Entry),Dictionary::compare);
-      if( vp )
+		if( vp )
 			{
 			return &reinterpret_cast<Entry*>(vp)->id;
 			}
-      }
+		}
 	return 0;
 }
 

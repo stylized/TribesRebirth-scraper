@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -16,33 +16,32 @@
 
 class SimMagnet : public SimMarker
 {
-   private:
-      typedef SimMarker Parent;   	
-   
-      float force;
+	private:
+		typedef SimMarker Parent;
 
-   public:
-      SimMagnet();
-   
-   protected:
-      // default shape for the object
-      Int32 getDefaultShape() { return IDCOMEDIT_SHP_2M_CUBE; }
+		float force;
+
+	public:
+		SimMagnet();
+
+	protected:
+		// default shape for the object
+		Int32 getDefaultShape() { return IDCOMEDIT_SHP_2M_CUBE; }
 
 		// Query Handlers
-      
+
 		// Event Handlers
-      bool onSimTriggerEvent(const SimTriggerEvent *event);
-      
-   public:
+		bool onSimTriggerEvent(const SimTriggerEvent *event);
+
+	public:
 		bool processEvent(const SimEvent *);
 		void inspectRead(Inspect* inspect);
 		void inspectWrite(Inspect* inspect);
-		
-      // Persistent IO
+
+		// Persistent IO
 		DECLARE_PERSISTENT(SimMagnet);
 		Error read(StreamIO &, int version, int);
 		Error write(StreamIO &, int version, int);
-};   
+};
 
 #endif //_SIMMAGNET_H_
-					 		

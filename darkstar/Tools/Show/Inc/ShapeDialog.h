@@ -19,7 +19,7 @@ class TransitionDialog;
 
 class ShapeDialog : public GWDialog, public SimObject
 {
-   typedef SimObject ObjParent;
+	typedef SimObject ObjParent;
 	showPlugin *showTool;
 	myGuy *obj;
 	TransitionDialog *transDBox;
@@ -38,7 +38,7 @@ class ShapeDialog : public GWDialog, public SimObject
 	bool hide;
 public:
 	typedef GWDialog Parent;
-   ShapeDialog(showPlugin * const sp);
+	ShapeDialog(showPlugin * const sp);
 	LRESULT COREAPI windowProc(UINT message, WPARAM wParam, LPARAM lParam);
 	void updateObj();
 	void updateThreads();
@@ -57,11 +57,11 @@ public:
 	void selectSetTransitions(int inTransNum,int forwardTransNum,int backwardTransNum);
 	void setHide(bool newVal);
 	void setObj(myGuy *newObj);
- 
+
 	// sim object procedures
 	bool COREAPI processEvent(const SimEvent*);
 	bool COREAPI processQuery(SimQuery*);
-    bool onAdd();
+	 bool onAdd();
 };
 
 inline void ShapeDialog::setHide(bool newVal)
@@ -74,10 +74,10 @@ inline void ShapeDialog::setHide(bool newVal)
 }
 
 inline void ShapeDialog::setObj(myGuy *newObj)
-{ 
+{
 	obj=newObj;
 	setHide(hide);
 	updateObj();
 }
 
-#endif 
+#endif

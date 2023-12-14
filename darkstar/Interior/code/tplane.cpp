@@ -5,7 +5,7 @@ float TPlaneF::DistancePrecision = TPlaneDefaultPrecision;
 float TPlaneF::NormalPrecision = TPlaneDefaultPrecision;
 
 //---------------------------------------------------------------------------
-//	Calculate the coefficients of the plane passing through 
+//	Calculate the coefficients of the plane passing through
 // three points.  Basically it calculates the normal to the three
 // points then calculates a plane through the middle point with that
 // normal.
@@ -14,11 +14,11 @@ void TPlaneF::set( const Point3F& k, const Point3F& j, const Point3F& l )
 {
 	Point3F	kj,lj,pv;
 
-   kj = k;
-   kj -= j;
-   lj = l;
-   lj -= j;
-   m_cross( kj, lj, &pv );
+	kj = k;
+	kj -= j;
+	lj = l;
+	lj -= j;
+	m_cross( kj, lj, &pv );
 
 	set(j,pv);
 }
@@ -99,7 +99,7 @@ Bool TPlaneF::intersect( const LineSeg& line, Point3F* ip ) const
 	Point3F	dt;
 	Value		t,den;
 
-   line.getVector( &dt );
+	line.getVector( &dt );
 
 	// If den == 0 then the line and plane area parallel.
 
@@ -119,7 +119,7 @@ Bool TPlaneF::intersect( const LineSeg& line, Point3F* ip ) const
 	else
 		if (t > 0 || t < den)
 			return 0;
-	
+
 	ip->x = line.start.x + m_muldiv(dt.x,t,den);
 	ip->y = line.start.y + m_muldiv(dt.y,t,den);
 	ip->z = line.start.z + m_muldiv(dt.z,t,den);
@@ -201,7 +201,7 @@ Bool TPlaneF::split( const Poly& poly, Poly* front, Poly* back ) const
 	fcp = front->points;
 	bcp = back->points;
 	pcp = poly.points;
-	
+
 	bcount = fcount = 0;
 
 	for (ci = poly.numPoints; ci > 0; --ci)

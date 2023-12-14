@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -64,14 +64,14 @@ public:
 	static bool  loaded(SimManager * mgr) { return find(mgr); }
 	static SimExplosionTable* find(SimManager*);
 
-   void onPreLoad(SimPreLoadManager *splm);
+	void onPreLoad(SimPreLoadManager *splm);
 
 	bool processEvent(const SimEvent*);
 	bool processQuery(SimQuery*);
-   
-   bool processArguments(int, const char**);
 
-   DECLARE_PERSISTENT(SimExplosionTable);
+	bool processArguments(int, const char**);
+
+	DECLARE_PERSISTENT(SimExplosionTable);
 };
 
 

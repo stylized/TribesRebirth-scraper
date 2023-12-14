@@ -70,7 +70,7 @@ WORD computeChecksum( char * dataPtr, WORD dataLength )
 {
 	WORD crc = INIT_REFLECTED;
 	while (dataLength--)
-   	crc = crctable[(crc ^ *dataPtr++) & 0xFFL] ^ (crc >> 8);
+		crc = crctable[(crc ^ *dataPtr++) & 0xFFL] ^ (crc >> 8);
 	return crc ^ XOROT;
 }
 
@@ -95,20 +95,20 @@ char *t;
 	p_crc->cm_refot = TRUE;
 	p_crc->cm_xorot = 0xFFFFFFFFL;
 
-   cm_ini(p_crc);
+	cm_ini(p_crc);
 
-   for(i = 0, t=dataPtr; i < dataLength; i++)
-   {
-   	cm_nxt(p_crc,*t++);
-   }
+	for(i = 0, t=dataPtr; i < dataLength; i++)
+	{
+		cm_nxt(p_crc,*t++);
+	}
 
-   crc = (WORD)cm_crc(p_crc);
+	crc = (WORD)cm_crc(p_crc);
 
-   printf("reference CRC %lx\n",(long)crc);
+	printf("reference CRC %lx\n",(long)crc);
 
-   crc = computeChecksum(dataPtr,dataLength);
+	crc = computeChecksum(dataPtr,dataLength);
 
-   printf("table CRC %lx\n",(long)crc);
+	printf("table CRC %lx\n",(long)crc);
 #endif
 }
 

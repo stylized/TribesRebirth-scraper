@@ -4,16 +4,16 @@
 
 #include <simCoordDB.h>
 
-SimCoordinateDB::ObjectListEntry * 
+SimCoordinateDB::ObjectListEntry *
 SimCoordinateDB::addItem(SimContainer * object)
 {
 	// If the new object is open, add to
-   // container list (open list) in addition to object list
+	// container list (open list) in addition to object list
 	if (object->isOpen() && object->getContainerMask())
 		// add to container list (in addition to objectList)
-      // this is so that when we search for containers
-      // that might hold an item, e.g. on update, we only
-      // have to loop through the containers (now called open containers)
+		// this is so that when we search for containers
+		// that might hold an item, e.g. on update, we only
+		// have to loop through the containers (now called open containers)
 		containerList.push_back(object);
 
 	ObjectListEntry * entry;
@@ -44,7 +44,7 @@ SimCoordinateDB::addItem(SimContainer * object)
 	return entry;
 }
 
-bool 
+bool
 SimCoordinateDB::remove(SimContainer * object)
 {
 	int objectIndex = object->getContainerData();
@@ -54,44 +54,44 @@ SimCoordinateDB::remove(SimContainer * object)
 	object->setContainerData(-1);
 	unusedObjEntries++;
 
-   // if object is open, remove from containerList
-   // don't check containerMask (as on addItem) since
-   // mask may have changed
+	// if object is open, remove from containerList
+	// don't check containerMask (as on addItem) since
+	// mask may have changed
 	if (object->isOpen() && !containerList.empty())
 	{
 		SimContainerList::iterator itr;
 		for (itr = containerList.begin();
-		     itr!=containerList.end() && *itr != object;
+			  itr!=containerList.end() && *itr != object;
 			  itr++) ;
-      if (itr!=containerList.end())
-      {
-   		*itr = containerList.last();
-	   	containerList.decrement();         
-      }
+		if (itr!=containerList.end())
+		{
+			*itr = containerList.last();
+			containerList.decrement();
+		}
 	}
 
 	return true;
 }
 
-bool 
+bool
 SimCoordinateDB::removeAll(SimContainer * parent)
 {
 	// Remove the objects and place then into our parent.
-	for (ObjectList::iterator itr = objectList.begin(); 
-	     itr != objectList.end();
-	     itr++ )
+	for (ObjectList::iterator itr = objectList.begin();
+		  itr != objectList.end();
+		  itr++ )
 	{
 		SimContainer * object = (*itr)->object;
 		if (object)
 		{
 			if (parent && !object->isDeleted())
 				parent->addObject(object);
-         else
-   			object->getContainer()->removeObject(object);
+			else
+				object->getContainer()->removeObject(object);
 		}
 	}
 
-   return true;
+	return true;
 }
 
 
@@ -108,10 +108,10 @@ SimCoordinateDB::DimensionList::~DimensionList()
 		delete (*this)[i];
 }
 
-void 
+void
 SimCoordinateDB::DimensionList::addEntries(float minVal, float maxVal,
-	                                       int & minIndex, int & maxIndex,
-	                                       ObjectListEntry * objEntry)
+														int & minIndex, int & maxIndex,
+														ObjectListEntry * objEntry)
 {
 	// add a pair of entries to the db
 
@@ -125,9 +125,9 @@ SimCoordinateDB::DimensionList::addEntries(float minVal, float maxVal,
 	int sz = size();
 	setSize(sz+2);
 	memmove(&(*this)[maxIndex+2],&(*this)[maxIndex],
-	        sizeof(DimensionEntry*)*(sz-maxIndex));
+			  sizeof(DimensionEntry*)*(sz-maxIndex));
 	memmove(&(*this)[minIndex+1],&(*this)[minIndex],
-	        sizeof(DimensionEntry*)*(maxIndex-minIndex));
+			  sizeof(DimensionEntry*)*(maxIndex-minIndex));
 
 	// get bitIndex and bit for object
 	int objIndex = objEntry->object->getContainerData();
@@ -159,7 +159,7 @@ SimCoordinateDB::DimensionList::addEntries(float minVal, float maxVal,
 		(*(*itr)->index) += 2;
 }
 
-void 
+void
 SimCoordinateDB::DimensionList::removeEntries(int minIndex, int maxIndex)
 {
 	// first, get rid of entries data structures
@@ -173,9 +173,9 @@ SimCoordinateDB::DimensionList::removeEntries(int minIndex, int maxIndex)
 
 	// move the list items
 	memmove(&(*this)[minIndex],&(*this)[minIndex+1],
-	        sizeof(DimensionEntry*)*(maxIndex-minIndex-1));
+			  sizeof(DimensionEntry*)*(maxIndex-minIndex-1));
 	memmove(&(*this)[maxIndex-1],&(*this)[maxIndex+1],
-	        sizeof(DimensionEntry*)*(size()-maxIndex-1));
+			  sizeof(DimensionEntry*)*(size()-maxIndex-1));
 	setSize(size()-2);
 
 	// now we need to update indices
@@ -226,10 +226,10 @@ SimCoordinateDB::DimensionList::removeEntries(int minIndex, int maxIndex)
 // *  In case 5, if c=b, c considered less than b (actual value is)
 // ** In case 6, if d=a, d considered less than a (actual value is)
 
-void 
+void
 SimCoordinateDB::DimensionList::updateEntries(int & minIndex, int & maxIndex,
-                                              float minVal, float maxVal,
-                                              int newMinIndex, int newMaxIndex)
+															 float minVal, float maxVal,
+															 int newMinIndex, int newMaxIndex)
 {
 	AssertFatal(minIndex<maxIndex,"updateEntries:  oops1");
 
@@ -249,7 +249,7 @@ SimCoordinateDB::DimensionList::updateEntries(int & minIndex, int & maxIndex,
 	AssertFatal(minIndex<maxIndex,"updateEntries:  oops2");
 }
 
-void 
+void
 SimCoordinateDB::DimensionList::updateEntry(int & index, int newIndex, float val)
 {
 	// first, does the index for this entry have to change?
@@ -269,7 +269,7 @@ SimCoordinateDB::DimensionList::updateEntry(int & index, int newIndex, float val
 		de = (*this)[index];
 		prevPos = &(*this)[index];
 		endPos  = &(*this)[newIndex];
-      AssertFatal(index<=newIndex,"SimCoordDB: corrupt dimension list");
+		AssertFatal(index<=newIndex,"SimCoordDB: corrupt dimension list");
 		for (itr=prevPos; itr++!=endPos; prevPos++)
 		{
 			*prevPos=*itr;
@@ -284,7 +284,7 @@ SimCoordinateDB::DimensionList::updateEntry(int & index, int newIndex, float val
 		de = (*this)[index];
 		prevPos = &(*this)[index];
 		endPos  = &(*this)[newIndex];
-      AssertFatal(index>=newIndex,"SimCoordDB: corrupt dimension list");
+		AssertFatal(index>=newIndex,"SimCoordDB: corrupt dimension list");
 		for (itr=prevPos; itr--!=endPos; prevPos--)
 		{
 			*prevPos=*itr;
@@ -302,43 +302,43 @@ SimCoordinateDB::DimensionList::updateEntry(int & index, int newIndex, float val
 // intersects supplied y and z ranges and if it matches other criteria...
 inline bool
 SimCoordinateDB::DimensionList::isIntersectingYZ(SimCoordinateDB::ObjectListEntry * entry,
-                                                 UInt32 queryID, UInt32 typeMask,
-                                                 int minY, int maxY,
-                                                 float minZ, float maxZ)
+																 UInt32 queryID, UInt32 typeMask,
+																 int minY, int maxY,
+																 float minZ, float maxZ)
 {
-   SimContainer * obj = entry->object;
-   if (!obj->isOpen() && (queryID==obj->getId() || !(typeMask&obj->getType())))
-      return false;
+	SimContainer * obj = entry->object;
+	if (!obj->isOpen() && (queryID==obj->getId() || !(typeMask&obj->getType())))
+		return false;
 
-   if (entry->yminIndex >= maxY || entry->ymaxIndex < minY)
-      return false;
+	if (entry->yminIndex >= maxY || entry->ymaxIndex < minY)
+		return false;
 
-   const Box3F & box = entry->object->getBoundingBox();
-   if (box.fMin.z >= maxZ || box.fMax.z <= minZ)
-      return false;
-      
-   return true;
+	const Box3F & box = entry->object->getBoundingBox();
+	if (box.fMin.z >= maxZ || box.fMax.z <= minZ)
+		return false;
+
+	return true;
 }
 
 // return a list (iList) of objects that intersect box
 // this routine assumes this list is the xList and that the yList is passed in
-void 
+void
 SimCoordinateDB::DimensionList::findIntersections(const Box3F & box,
-                                                  SimCoordinateDB::DimensionList & yList,
-                                                  UInt32 queryID, UInt32 typeMask,
-                                                  UInt32 * bitList,
-                                                  SimContainerList * ilist)
+																  SimCoordinateDB::DimensionList & yList,
+																  UInt32 queryID, UInt32 typeMask,
+																  UInt32 * bitList,
+																  SimContainerList * ilist)
 {
 	DimensionList::iterator minPos,maxPos, itr, endPos;
 	findMinMaxIterators(box.fMin.x,box.fMax.x,minPos,maxPos);
 
-   int ymin = -1, ymax = -1;
+	int ymin = -1, ymax = -1;
 	yList.findMinMaxIndices(box.fMin.y,box.fMax.y,ymin,ymax);
-   
-   float zmin, zmax;
-   zmin = box.fMin.z;
-   zmax = box.fMax.z;
-   
+
+	float zmin, zmax;
+	zmin = box.fMin.z;
+	zmax = box.fMax.z;
+
 	for (itr=begin(); itr!=minPos; itr++)
 		bitList[(*itr)->bitIndex] ^= (*itr)->bit; // toggle bit
 
@@ -349,8 +349,8 @@ SimCoordinateDB::DimensionList::findIntersections(const Box3F & box,
 		bit ^= (*itr)->bit;
 		if ( !(bit & (*itr)->bit) )
 		{
-         ObjectListEntry * entry = (*itr)->entry;
-         if (isIntersectingYZ(entry,queryID,typeMask,ymin,ymax,zmin,zmax))
+			ObjectListEntry * entry = (*itr)->entry;
+			if (isIntersectingYZ(entry,queryID,typeMask,ymin,ymax,zmin,zmax))
 			{
 		  		ilist->increment();
 	  			ilist->last() = entry->object;
@@ -364,8 +364,8 @@ SimCoordinateDB::DimensionList::findIntersections(const Box3F & box,
 		if ( (bitList[(*itr)->bitIndex] & (*itr)->bit) )
 		{
 			bitList[(*itr)->bitIndex] ^= (*itr)->bit; // clear by toggling
-         ObjectListEntry * entry = (*itr)->entry;
-         if (isIntersectingYZ(entry,queryID,typeMask,ymin,ymax,zmin,zmax))
+			ObjectListEntry * entry = (*itr)->entry;
+			if (isIntersectingYZ(entry,queryID,typeMask,ymin,ymax,zmin,zmax))
 			{
 		  		ilist->increment();
 	  			ilist->last() = entry->object;
@@ -379,42 +379,42 @@ SimCoordinateDB::DimensionList::findIntersections(const Box3F & box,
 // intersects supplied y and z ranges and if it matches other criteria...
 inline bool
 SimCoordinateDB::DimensionList::isIntersectingYZ(SimCoordinateDB::ObjectListEntry * entry,
-                                                 const UInt32 queryID, const UInt32 typeMask,
-                                                 float minY, float maxY,
-                                                 float minZ, float maxZ)
+																 const UInt32 queryID, const UInt32 typeMask,
+																 float minY, float maxY,
+																 float minZ, float maxZ)
 {
-   SimContainer * obj = entry->object;
-   if (!obj->isOpen() && (queryID==obj->getId() || !(typeMask&obj->getType())))
-      return false;
+	SimContainer * obj = entry->object;
+	if (!obj->isOpen() && (queryID==obj->getId() || !(typeMask&obj->getType())))
+		return false;
 
-   const Box3F & box = entry->object->getBoundingBox();
+	const Box3F & box = entry->object->getBoundingBox();
 
-   if (box.fMin.y >= maxY || box.fMax.y <= minY ||
-       box.fMin.z >= maxZ || box.fMax.z <= minZ)
-      return false;
-      
-   return true;
+	if (box.fMin.y >= maxY || box.fMax.y <= minY ||
+		 box.fMin.z >= maxZ || box.fMax.z <= minZ)
+		return false;
+
+	return true;
 }
 
 // return a list (iList) of objects that intersect box
 // this routine assumes this list is the xList but doesn't use yList like above version
-void 
+void
 SimCoordinateDB::DimensionList::findIntersections(const Box3F & box,
-                                                  UInt32 queryID, UInt32 typeMask,
-                                                  UInt32 * bitList,
-                                                  SimContainerList * ilist)
+																  UInt32 queryID, UInt32 typeMask,
+																  UInt32 * bitList,
+																  SimContainerList * ilist)
 {
 	DimensionList::iterator minPos,maxPos, itr, endPos;
 	findMinMaxIterators(box.fMin.x,box.fMax.x,minPos,maxPos);
 
-   float ymin, ymax;
+	float ymin, ymax;
 	ymin = box.fMin.y;
-   ymax = box.fMax.y;
-   
-   float zmin, zmax;
-   zmin = box.fMin.z;
-   zmax = box.fMax.z;
-   
+	ymax = box.fMax.y;
+
+	float zmin, zmax;
+	zmin = box.fMin.z;
+	zmax = box.fMax.z;
+
 	for (itr=begin(); itr!=minPos; itr++)
 		bitList[(*itr)->bitIndex] ^= (*itr)->bit; // toggle bit
 
@@ -425,8 +425,8 @@ SimCoordinateDB::DimensionList::findIntersections(const Box3F & box,
 		bit ^= (*itr)->bit;
 		if ( !(bit & (*itr)->bit) )
 		{
-         ObjectListEntry * entry = (*itr)->entry;
-         if (isIntersectingYZ(entry,queryID,typeMask,ymin,ymax,zmin,zmax))
+			ObjectListEntry * entry = (*itr)->entry;
+			if (isIntersectingYZ(entry,queryID,typeMask,ymin,ymax,zmin,zmax))
 			{
 		  		ilist->increment();
 	  			ilist->last() = entry->object;
@@ -440,8 +440,8 @@ SimCoordinateDB::DimensionList::findIntersections(const Box3F & box,
 		if ( (bitList[(*itr)->bitIndex] & (*itr)->bit) )
 		{
 			bitList[(*itr)->bitIndex] ^= (*itr)->bit; // clear by toggling
-         ObjectListEntry * entry = (*itr)->entry;
-         if (isIntersectingYZ(entry,queryID,typeMask,ymin,ymax,zmin,zmax))
+			ObjectListEntry * entry = (*itr)->entry;
+			if (isIntersectingYZ(entry,queryID,typeMask,ymin,ymax,zmin,zmax))
 			{
 		  		ilist->increment();
 	  			ilist->last() = entry->object;
@@ -453,11 +453,11 @@ SimCoordinateDB::DimensionList::findIntersections(const Box3F & box,
 
 // old version of findIntersections -- still used by render
 // this method doesn't know which dimension list it is, and only checks this dim
-void 
+void
 SimCoordinateDB::DimensionList::findIntersections(float min, float max,
-                                                  UInt32 queryID, UInt32 typeMask,
-                                                  UInt32 * bitList,
-                                                  SimContainerList * ilist)
+																  UInt32 queryID, UInt32 typeMask,
+																  UInt32 * bitList,
+																  SimContainerList * ilist)
 {
 	DimensionList::iterator minPos,maxPos, itr, endPos;
 	findMinMaxIterators(min,max,minPos,maxPos);
@@ -474,7 +474,7 @@ SimCoordinateDB::DimensionList::findIntersections(float min, float max,
 		{
 			SimContainer * obj = (*itr)->entry->object;
 			if ( obj->isOpen() ||
-			     ( queryID!=obj->getId() && typeMask&obj->getType()) )
+				  ( queryID!=obj->getId() && typeMask&obj->getType()) )
 			{
 		  		ilist->increment();
 	  			ilist->last() = (*itr)->entry->object;
@@ -490,7 +490,7 @@ SimCoordinateDB::DimensionList::findIntersections(float min, float max,
 			bitList[(*itr)->bitIndex] ^= (*itr)->bit; // clear by toggling
 			SimContainer * obj = (*itr)->entry->object;
 			if ( obj->isOpen() ||
-			     ( queryID!=obj->getId() && typeMask&obj->getType()) )
+				  ( queryID!=obj->getId() && typeMask&obj->getType()) )
 			{
 		  		ilist->increment();
   				ilist->last() = (*itr)->entry->object;
@@ -499,7 +499,7 @@ SimCoordinateDB::DimensionList::findIntersections(float min, float max,
 }
 //------------------------------------------------------------------------------
 
-bool 
+bool
 SimCoordinateDB::DimensionList::findContained1(float minVal,float maxVal, int tag)
 {
 	// assign tag to any entry between minVal and maxVal,
@@ -523,7 +523,7 @@ SimCoordinateDB::DimensionList::findContained1(float minVal,float maxVal, int ta
 
 }
 
-bool 
+bool
 SimCoordinateDB::DimensionList::findContained2(float minVal,float maxVal, int tag)
 {
 	// increment tag of any entry between minVal and maxVal
@@ -541,9 +541,9 @@ SimCoordinateDB::DimensionList::findContained2(float minVal,float maxVal, int ta
 	return gotOne;
 }
 
-void 
+void
 SimCoordinateDB::DimensionList::findContained3(float minVal,float maxVal, int tag,
-                                               SimContainerList * outList)
+															  SimContainerList * outList)
 {
 	// for any entry between minVal and maxVal,
 	// if tag==entry->tag, add to outList
@@ -567,9 +567,9 @@ SimCoordinateDB::DimensionList::findContained3(float minVal,float maxVal, int ta
 	}
 }
 
-void 
-SimCoordinateDB::DimensionList::findContained(float minVal,float maxVal, 
-                                              int tag, SimContainerList * outList)
+void
+SimCoordinateDB::DimensionList::findContained(float minVal,float maxVal,
+															 int tag, SimContainerList * outList)
 {
 	// for any entry between minVal and maxVal,
 	// if tag==entry->tag, add to outList
@@ -597,7 +597,7 @@ SimCoordinateDB::DimensionList::findContained(float minVal,float maxVal,
 // list[loIndex] < val <= list[hiIndex]
 // return index s.t. list[index-1] < val <= list[index]
 // assume list[-1] = - infinity and list[size] = infinity
-int 
+int
 SimCoordinateDB::DimensionList::findPosition(float val, int loIndex, int hiIndex)
 {
 	while (loIndex+1 != hiIndex)
@@ -611,9 +611,9 @@ SimCoordinateDB::DimensionList::findPosition(float val, int loIndex, int hiIndex
 	return hiIndex;
 }
 
-void 
+void
 SimCoordinateDB::DimensionList::findPositions(float minVal, float maxVal,
-		                                      int & minIndex, int & maxIndex)
+														  int & minIndex, int & maxIndex)
 {
 	// Start with and maintain:
 	//    minVal >  list[minIndex-1].val, and
@@ -640,9 +640,9 @@ SimCoordinateDB::DimensionList::findPositions(float minVal, float maxVal,
 
 	int pivotIndex;
 	float pivotVal;
-	while ( minIndex != maxIndex  && 
-	        (maxVal   <= preMaxVal ||
-	        minVal   >  currentMinVal) )
+	while ( minIndex != maxIndex  &&
+			  (maxVal   <= preMaxVal ||
+			  minVal   >  currentMinVal) )
 	{
 		pivotIndex = minIndex + ((maxIndex-minIndex) >> 1);
 		pivotVal = (*this)[pivotIndex]->val;
@@ -670,9 +670,9 @@ SimCoordinateDB::DimensionList::findPositions(float minVal, float maxVal,
 	}
 }
 
-void 
+void
 SimCoordinateDB::DimensionList::findMinMaxIndices(float minVal, float maxVal,
-	                                              int & minIndex, int & maxIndex)
+																 int & minIndex, int & maxIndex)
 {
 	enum { minFound = 0x01, maxFound = 0x02 };
 	int logic = 0;
@@ -728,10 +728,10 @@ SimCoordinateDB::DimensionList::findMinMaxIndices(float minVal, float maxVal,
 	}
 }
 
-void 
+void
 SimCoordinateDB::DimensionList::findMinMaxIterators(float minVal, float maxVal,
-                                                    DimensionList::iterator & minPos,
-                                                    DimensionList::iterator & maxPos)
+																	 DimensionList::iterator & minPos,
+																	 DimensionList::iterator & maxPos)
 {
 	int minIndex=-1,maxIndex=-1;
 	findMinMaxIndices(minVal,maxVal,minIndex,maxIndex);
@@ -743,14 +743,14 @@ SimCoordinateDB::DimensionList::findMinMaxIterators(float minVal, float maxVal,
 		maxPos = &(*this)[maxIndex];
 }
 
-bool 
+bool
 SimCoordinateDB::DimensionList::testEntry(float val, int index)
 {
 	return ( (index==size() || val <= (*this)[index]->val) &&
-	         (index==0 || (*this)[index-1]->val < val) );
+				(index==0 || (*this)[index-1]->val < val) );
 }
 
-void 
+void
 SimCoordinateDB::DimensionList::checkList()
 {
 	for (int i=0; i < size(); i++)
@@ -760,7 +760,7 @@ SimCoordinateDB::DimensionList::checkList()
 	}
 }
 
-int 
+int
 SimCoordinateDB::getInsertionTag()
 {
 	currentTag += 5;
@@ -771,22 +771,22 @@ void
 SimCoordinateDB::scope(SimContainerScopeContext & sc)
 {
 	// Scope all the objects and sub-containers.
-	// This method is a little different then the normal database 
+	// This method is a little different then the normal database
 	// functions in that it recursively operates on nested open
 	// containers.
 	//
-   SimNetObject::CameraInfo *ci = sc.getInfo();
+	SimNetObject::CameraInfo *ci = sc.getInfo();
 
 	for (ObjectList::iterator itr = objectList.begin();
 			itr != objectList.end(); itr++ )
 	{
-      SimContainer * object = (*itr)->object;
+		SimContainer * object = (*itr)->object;
 
-      if (!object)
-         continue;
+		if (!object)
+			continue;
 
-      if ((object->getBoxCenter() - ci->pos).len() > ci->visibleDistance)
-         continue;
+		if ((object->getBoxCenter() - ci->pos).len() > ci->visibleDistance)
+			continue;
 
 		if (object->isOpen())
 		{
@@ -800,28 +800,28 @@ SimCoordinateDB::scope(SimContainerScopeContext & sc)
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 // coordinate based spatial databases:
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 //
 // SimXDB
 //
 
-bool 
+bool
 SimXDB::add(SimContainer * object)
 {
 	ObjectListEntry * entry = addItem(object);
 
 	const Box3F & box = object->getBoundingBox();
 	xList.addEntries(box.fMin.x,box.fMax.x,
-	                 entry->xminIndex,entry->xmaxIndex,
-	                 entry);
+						  entry->xminIndex,entry->xmaxIndex,
+						  entry);
 
 	return true;
 }
 
-bool 
+bool
 SimXDB::remove(SimContainer*object)
 {
 	int objectIndex = object->getContainerData();
@@ -832,7 +832,7 @@ SimXDB::remove(SimContainer*object)
 	return SimCoordinateDB::remove(object);
 }
 
-void 
+void
 SimXDB::update(SimContainer * object)
 {
 	ObjectListEntry * entry = objectList[object->getContainerData()];
@@ -861,24 +861,24 @@ SimXDB::update(SimContainer * object)
 	if (cnt)
 	{
 		cnt->addObject(object);
-      return;
+		return;
 	}
 
 	// Stays in this container, but update dimension lists
 	xList.updateEntries(entry->xminIndex,entry->xmaxIndex,
-	                    boxmin.x,boxmax.x,
-	                    xminIndex,xmaxIndex);
+							  boxmin.x,boxmax.x,
+							  xminIndex,xmaxIndex);
 }
 
-bool 
+bool
 SimXDB::findIntersections(const SimContainerQuery & query, SimContainerList* iList)
 {
 	int startSize = iList->size();
-   xList.findIntersections(query.box,query.id,query.mask,bitList.address(),iList);
+	xList.findIntersections(query.box,query.id,query.mask,bitList.address(),iList);
 	return iList->size()!=startSize;
 }
 
-SimContainer* 
+SimContainer*
 SimXDB::findOpenContainer(const SimContainerQuery& query)
 {
 	int xminIndex=-1,xmaxIndex=-1;
@@ -891,14 +891,14 @@ SimXDB::findOpenContainer(const SimContainerQuery& query)
 
 }
 
-SimContainer* 
+SimContainer*
 SimXDB::findOpenContainer(const SimContainerQuery& query,int xminIndex, int xmaxIndex)
 {
 	const Box3F & queryBox = query.box;
 
 	for (SimContainerList::iterator itr = containerList.begin();
-	     itr != containerList.end();
-	     itr++)
+		  itr != containerList.end();
+		  itr++)
 	{
 		SimContainer * cnt = *itr;
 		if (query.id==cnt->getId() || !(cnt->getContainerMask()&query.type))
@@ -907,11 +907,11 @@ SimXDB::findOpenContainer(const SimContainerQuery& query,int xminIndex, int xmax
 		ObjectListEntry & ole = *objectList[cnt->getContainerData()];
 		const Box3F & cntBox = ole.object->getBoundingBox();
 		if (ole.xminIndex <  xminIndex &&
-		    ole.xmaxIndex >= xmaxIndex &&
-		    cntBox.fMin.y <  queryBox.fMin.y &&
-		    cntBox.fMax.y >  queryBox.fMax.y &&
-		    cntBox.fMin.z <  queryBox.fMin.z &&
-		    cntBox.fMax.z >  queryBox.fMax.z)
+			 ole.xmaxIndex >= xmaxIndex &&
+			 cntBox.fMin.y <  queryBox.fMin.y &&
+			 cntBox.fMax.y >  queryBox.fMax.y &&
+			 cntBox.fMin.z <  queryBox.fMin.z &&
+			 cntBox.fMax.z >  queryBox.fMax.z)
 			return cnt;
 	}
 
@@ -930,15 +930,15 @@ SimXDB::findContained(const Box3F & box, SimContainerList * containedList)
 	xList.findContained(boxmin.x,boxmax.x,tag,containedList);
 
 	for (SimContainerList::iterator itr = containedList->begin();
-	     itr != containedList->end();
+		  itr != containedList->end();
 		 itr++)
 	{
 		ObjectListEntry & ole = *objectList[(*itr)->getContainerData()];
 		const Box3F & objBox = ole.object->getBoundingBox();
 		if (objBox.fMin.y < boxmin.y ||
-		    objBox.fMax.y > boxmax.y ||
-		    objBox.fMin.z < boxmin.z ||
-		    objBox.fMax.z > boxmax.z)
+			 objBox.fMax.y > boxmax.y ||
+			 objBox.fMin.z < boxmin.z ||
+			 objBox.fMax.z > boxmax.z)
 		{
 			// not contained on other dimensions
 			*itr = containedList->last();
@@ -946,15 +946,15 @@ SimXDB::findContained(const Box3F & box, SimContainerList * containedList)
 			itr--;
 		}
 	}
-	
+
 	return !containedList->empty();
 }
 
-bool 
+bool
 SimXDB::findContained(const SimContainerQuery & query, SimContainerList * containedList)
 {
-   // TODO: specialize for query
-   const Box3F & box = query.box;
+	// TODO: specialize for query
+	const Box3F & box = query.box;
 
 	int tag = getInsertionTag();
 	const Point3F & boxmin = box.fMin;
@@ -963,15 +963,15 @@ SimXDB::findContained(const SimContainerQuery & query, SimContainerList * contai
 	xList.findContained(boxmin.x,boxmax.x,tag,containedList);
 
 	for (SimContainerList::iterator itr = containedList->begin();
-	     itr != containedList->end();
+		  itr != containedList->end();
 		 itr++)
 	{
 		ObjectListEntry & ole = *objectList[(*itr)->getContainerData()];
 		const Box3F & objBox = ole.object->getBoundingBox();
 		if (objBox.fMin.y < boxmin.y ||
-		    objBox.fMax.y > boxmax.y ||
-		    objBox.fMin.z < boxmin.z ||
-		    objBox.fMax.z > boxmax.z)
+			 objBox.fMax.y > boxmax.y ||
+			 objBox.fMin.z < boxmin.z ||
+			 objBox.fMax.z > boxmax.z)
 		{
 			// not contained on other dimensions
 			*itr = containedList->last();
@@ -979,7 +979,7 @@ SimXDB::findContained(const SimContainerQuery & query, SimContainerList * contai
 			itr--;
 		}
 	}
-	
+
 	return !containedList->empty();
 }
 
@@ -1013,38 +1013,38 @@ SimXDB::render(SimContainerRenderContext & rc)
 		if (vis==TS::ClipNoneVis)
 			continue;
 
-      if(camera->getCameraType() != TS::OrthographicCameraType)
-      {
-         // now make sure that some part of object is w/in containerFarDist
-         // -- camera checks z-depth, we're checking distance as the crow flies here
-         Point3F radii = box.fMax-box.fMin; radii *= 0.5f;
-         Point3F center = box.fMin + box.fMax; center *= 0.5f;
-         Point3F offset = center - camera->getTCW().p;
+		if(camera->getCameraType() != TS::OrthographicCameraType)
+		{
+			// now make sure that some part of object is w/in containerFarDist
+			// -- camera checks z-depth, we're checking distance as the crow flies here
+			Point3F radii = box.fMax-box.fMin; radii *= 0.5f;
+			Point3F center = box.fMin + box.fMax; center *= 0.5f;
+			Point3F offset = center - camera->getTCW().p;
 
-         // find closest position on box to camera center
-         Point3F closestPosition = offset;
+			// find closest position on box to camera center
+			Point3F closestPosition = offset;
 
-         // following 3 if/else statements walk to box
-         // corner that is closest to camera position
-         if (offset.x > 0.0f)
-            closestPosition.x -= radii.x;
-         else
-            closestPosition.x += radii.x;
+			// following 3 if/else statements walk to box
+			// corner that is closest to camera position
+			if (offset.x > 0.0f)
+				closestPosition.x -= radii.x;
+			else
+				closestPosition.x += radii.x;
 
-         if (offset.y > 0.0f)
-            closestPosition.y -= radii.y;
-         else
-            closestPosition.y += radii.y;
+			if (offset.y > 0.0f)
+				closestPosition.y -= radii.y;
+			else
+				closestPosition.y += radii.y;
 
-         if (offset.z > 0.0f)
-            closestPosition.z -= radii.z;
-         else
-            closestPosition.z += radii.z;
+			if (offset.z > 0.0f)
+				closestPosition.z -= radii.z;
+			else
+				closestPosition.z += radii.z;
 
-         // is closest position w/in containerFardist
-         if (m_dot(closestPosition,closestPosition) > containerFarDist * containerFarDist)
-            continue; // vis = TS::ClipNoneVis
-      }
+			// is closest position w/in containerFardist
+			if (m_dot(closestPosition,closestPosition) > containerFarDist * containerFarDist)
+				continue; // vis = TS::ClipNoneVis
+		}
 		// push visibility so that sub-containers inherit our vis flags
 		camera->pushVisibility( vis );
 
@@ -1057,9 +1057,9 @@ SimXDB::render(SimContainerRenderContext & rc)
 			rc.render(object);
 
 		camera->popVisibility();
-      
-      AssertFatal(size == objectList.size(),
-         "object changed containers during render cycle");
+
+		AssertFatal(size == objectList.size(),
+			"object changed containers during render cycle");
 	}
 }
 
@@ -1067,24 +1067,24 @@ SimXDB::render(SimContainerRenderContext & rc)
 // SimXYDB
 //
 
-bool 
+bool
 SimXYDB::add(SimContainer * object)
 {
 	ObjectListEntry * entry = addItem(object);
 
 	const Box3F & box = object->getBoundingBox();
 	xList.addEntries(box.fMin.x,box.fMax.x,
-	                 entry->xminIndex,entry->xmaxIndex,
-	                 entry);
+						  entry->xminIndex,entry->xmaxIndex,
+						  entry);
 
 	yList.addEntries(box.fMin.y,box.fMax.y,
-	                 entry->yminIndex,entry->ymaxIndex,
-	                 entry);
+						  entry->yminIndex,entry->ymaxIndex,
+						  entry);
 
 	return true;
 }
 
-bool 
+bool
 SimXYDB::remove(SimContainer*object)
 {
 	int objectIndex = object->getContainerData();
@@ -1128,19 +1128,19 @@ SimXYDB::update(SimContainer * object)
 	if (cnt)
 	{
 		cnt->addObject(object);
-      return;
+		return;
 	}
 
 	// Stays in this container -- now update dimension lists
 	xList.updateEntries(entry->xminIndex,entry->xmaxIndex,
-	                    boxmin.x,boxmax.x,
-	                    xminIndex,xmaxIndex);
+							  boxmin.x,boxmax.x,
+							  xminIndex,xmaxIndex);
 	yList.updateEntries(entry->yminIndex,entry->ymaxIndex,
-	                    boxmin.y,boxmax.y,
-	                    yminIndex,ymaxIndex);
+							  boxmin.y,boxmax.y,
+							  yminIndex,ymaxIndex);
 }
 
-bool 
+bool
 SimXYDB::findIntersections(const SimContainerQuery & query, SimContainerList* iList)
 {
 	int startSize = iList->size();
@@ -1148,7 +1148,7 @@ SimXYDB::findIntersections(const SimContainerQuery & query, SimContainerList* iL
 	return iList->size()!=startSize;
 }
 
-SimContainer* 
+SimContainer*
 SimXYDB::findOpenContainer(const SimContainerQuery& query)
 {
 	int xminIndex=-1,xmaxIndex=-1;
@@ -1163,14 +1163,14 @@ SimXYDB::findOpenContainer(const SimContainerQuery& query)
 
 }
 
-SimContainer* 
+SimContainer*
 SimXYDB::findOpenContainer(const SimContainerQuery& query,int xminIndex, int xmaxIndex,
-                           int yminIndex, int ymaxIndex)
+									int yminIndex, int ymaxIndex)
 {
 	const Box3F & queryBox = query.box;
 
 	for (SimContainerList::iterator itr = containerList.begin();
-	     itr != containerList.end();
+		  itr != containerList.end();
 		 itr++)
 	{
 		SimContainer * cnt = *itr;
@@ -1180,11 +1180,11 @@ SimXYDB::findOpenContainer(const SimContainerQuery& query,int xminIndex, int xma
 		ObjectListEntry & ole = *objectList[(*itr)->getContainerData()];
 		const Box3F & cntBox = ole.object->getBoundingBox();
 		if (ole.xminIndex <  xminIndex &&
-		    ole.xmaxIndex >= xmaxIndex &&
-		    ole.yminIndex <  yminIndex &&
-		    ole.ymaxIndex >= ymaxIndex &&
-		    cntBox.fMin.z <  queryBox.fMin.z &&
-		    cntBox.fMax.z >  queryBox.fMax.z)
+			 ole.xmaxIndex >= xmaxIndex &&
+			 ole.yminIndex <  yminIndex &&
+			 ole.ymaxIndex >= ymaxIndex &&
+			 cntBox.fMin.z <  queryBox.fMin.z &&
+			 cntBox.fMax.z >  queryBox.fMax.z)
 			return cnt;
 	}
 
@@ -1193,7 +1193,7 @@ SimXYDB::findOpenContainer(const SimContainerQuery& query,int xminIndex, int xma
 }
 
 // get list of objects in this container that are contained within box
-bool 
+bool
 SimXYDB::findContained(const Box3F & box, SimContainerList * containedList)
 {
 	int tag = getInsertionTag();
@@ -1204,13 +1204,13 @@ SimXYDB::findContained(const Box3F & box, SimContainerList * containedList)
 	yList.findContained3(boxmin.y,boxmax.y,tag,containedList);
 
 	for (SimContainerList::iterator itr = containedList->begin();
-	     itr != containedList->end();
+		  itr != containedList->end();
 		 itr++)
 	{
 		ObjectListEntry & ole = *objectList[(*itr)->getContainerData()];
 		const Box3F & objBox = ole.object->getBoundingBox();
 		if (objBox.fMin.z < boxmin.z ||
-		    objBox.fMax.z > boxmax.z)
+			 objBox.fMax.z > boxmax.z)
 		{
 			// not contained on z dimension
 			*itr = containedList->last();
@@ -1218,14 +1218,14 @@ SimXYDB::findContained(const Box3F & box, SimContainerList * containedList)
 			itr--;
 		}
 	}
-	
+
 	return !containedList->empty();
 }
 
-bool 
+bool
 SimXYDB::findContained(const SimContainerQuery & query, SimContainerList * containedList)
 {
-  // TODO: specialize for query 
+  // TODO: specialize for query
   const Box3F & box = query.box;
 
 	int tag = getInsertionTag();
@@ -1236,13 +1236,13 @@ SimXYDB::findContained(const SimContainerQuery & query, SimContainerList * conta
 	yList.findContained3(boxmin.y,boxmax.y,tag,containedList);
 
 	for (SimContainerList::iterator itr = containedList->begin();
-	     itr != containedList->end();
+		  itr != containedList->end();
 		 itr++)
 	{
 		ObjectListEntry & ole = *objectList[(*itr)->getContainerData()];
 		const Box3F & objBox = ole.object->getBoundingBox();
 		if (objBox.fMin.z < boxmin.z ||
-		    objBox.fMax.z > boxmax.z)
+			 objBox.fMax.z > boxmax.z)
 		{
 			// not contained on z dimension
 			*itr = containedList->last();
@@ -1250,7 +1250,7 @@ SimXYDB::findContained(const SimContainerQuery & query, SimContainerList * conta
 			itr--;
 		}
 	}
-	
+
 	return !containedList->empty();
 }
 
@@ -1270,9 +1270,9 @@ SimXYDB::render(SimContainerRenderContext & rc)
 	// viewcone bbox is really big -- do our best to find a range of x or y that eliminates something
 	UInt32 * bitList = getBitList();
 	if (vcBox.fMax.x-vcBox.fMin.x < vcBox.fMax.y-vcBox.fMin.y)
-	   xList.findIntersections(vcBox.fMin.x,vcBox.fMax.x,rc.id,rc.mask,bitList,&list);
+		xList.findIntersections(vcBox.fMin.x,vcBox.fMax.x,rc.id,rc.mask,bitList,&list);
 	else
-	   yList.findIntersections(vcBox.fMin.y,vcBox.fMax.y,rc.id,rc.mask,bitList,&list);
+		yList.findIntersections(vcBox.fMin.y,vcBox.fMax.y,rc.id,rc.mask,bitList,&list);
 
 	const int size = objectList.size();
 	for (SimContainerList::iterator itr = list.begin();
@@ -1286,38 +1286,38 @@ SimXYDB::render(SimContainerRenderContext & rc)
 
 		if (vis==TS::ClipNoneVis)
 			continue;
-      if(camera->getCameraType() != TS::OrthographicCameraType)
-      {
-         // now make sure that some part of object is w/in containerFarDist
-         // -- camera checks z-depth, we're checking distance as the crow flies here
-         Point3F radii = box.fMax-box.fMin; radii *= 0.5f;
-         Point3F center = box.fMin + box.fMax; center *= 0.5f;
-         Point3F offset = center - camera->getTCW().p;
+		if(camera->getCameraType() != TS::OrthographicCameraType)
+		{
+			// now make sure that some part of object is w/in containerFarDist
+			// -- camera checks z-depth, we're checking distance as the crow flies here
+			Point3F radii = box.fMax-box.fMin; radii *= 0.5f;
+			Point3F center = box.fMin + box.fMax; center *= 0.5f;
+			Point3F offset = center - camera->getTCW().p;
 
-         // find closest position on box to camera center
-         Point3F closestPosition = offset;
+			// find closest position on box to camera center
+			Point3F closestPosition = offset;
 
-         // following 3 if/else statements walk to box
-         // corner that is closest to camera position
-         if (offset.x > 0.0f)
-            closestPosition.x -= radii.x;
-         else
-            closestPosition.x += radii.x;
+			// following 3 if/else statements walk to box
+			// corner that is closest to camera position
+			if (offset.x > 0.0f)
+				closestPosition.x -= radii.x;
+			else
+				closestPosition.x += radii.x;
 
-         if (offset.y > 0.0f)
-            closestPosition.y -= radii.y;
-         else
-            closestPosition.y += radii.y;
+			if (offset.y > 0.0f)
+				closestPosition.y -= radii.y;
+			else
+				closestPosition.y += radii.y;
 
-         if (offset.z > 0.0f)
-            closestPosition.z -= radii.z;
-         else
-            closestPosition.z += radii.z;
+			if (offset.z > 0.0f)
+				closestPosition.z -= radii.z;
+			else
+				closestPosition.z += radii.z;
 
-         // is closest position w/in containerFardist
-         if (m_dot(closestPosition,closestPosition) > containerFarDist * containerFarDist)
-            continue; // vis = TS::ClipNoneVis
-      }
+			// is closest position w/in containerFardist
+			if (m_dot(closestPosition,closestPosition) > containerFarDist * containerFarDist)
+				continue; // vis = TS::ClipNoneVis
+		}
 
 		camera->pushVisibility(vis);
 
@@ -1331,8 +1331,8 @@ SimXYDB::render(SimContainerRenderContext & rc)
 
 		camera->popVisibility();
 
-      AssertFatal(size == objectList.size(),
-         "object changed containers during render cycle");
+		AssertFatal(size == objectList.size(),
+			"object changed containers during render cycle");
 	}
 }
 

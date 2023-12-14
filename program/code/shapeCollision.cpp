@@ -59,7 +59,7 @@ bool ShapeCollisionImage::collide(SimCollisionImage* image, CollisionSurfaceList
 					collisionLevel==CollideFaces);
 		}
 		case Line: {
-         // Collides line with TS3 shape
+			// Collides line with TS3 shape
 			// Lines always collide with the highest detail level.
 			buildImageTransform(image,list,&mat);
 			SimCollisionLineImage* li = static_cast<SimCollisionLineImage*>(image);
@@ -107,7 +107,7 @@ void ShapeCollisionImage::buildImageTransform(SimCollisionImage* image,
 	TMat3F wta = list->tWorld;
 	wta.inverse();
 	m_mul(image->transform,wta,mat);
-}	
+}
 
 
 //----------------------------------------------------------------------------
@@ -115,7 +115,7 @@ void ShapeCollisionImage::buildImageTransform(SimCollisionImage* image,
 bool ShapeCollisionImage::checkBox(SimCollisionBoxImage * bi,
 		TMat3F * trans, CollisionSurfaceList * list)
 {
-	// Shape-box collision routine wants box centered at 
+	// Shape-box collision routine wants box centered at
 	// origin and wants radii not min/max
 	Point3F radii;
 	Point3F & min = bi->box.fMin, & max = bi->box.fMax;
@@ -146,7 +146,7 @@ bool ShapeCollisionImage::checkTerrain(SimCollisionTerrImage * image,
 	TMat3F tmp = image->transform;
 	tmp.inverse();
 	m_mul(transform,tmp,&mat);
-	
+
 	//
 	Point3F center;
 	m_mul(sphere.center,mat,&center);
@@ -180,7 +180,7 @@ bool ShapeCollisionImage::checkInterior(SimCollisionItrImage * image,
 	TMat3F tmp = image->transform;
 	tmp.inverse();
 	m_mul(transform,tmp,&mat);
-	
+
 	//
 	ITRCollision & itrColl = image->collision;
 	itrColl.geometry = image->instance->getGeometry();

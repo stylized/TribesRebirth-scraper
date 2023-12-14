@@ -22,16 +22,16 @@
 const Point2I fontInfoWindowSize(342,200);
 const Point2I charInfoWindowSize(220,200);
 char BUFFER_FULL_MESSAGE[] = "Edit buffers are full.  Try Saving and then "
-                             "re-opening your font.";
+									  "re-opening your font.";
 
 ////////////////////////////////////////////////////////////////////////
 
 GFXBitmap *duplicateBitmap(GFXBitmap *src)
 {
 	// Anonymous bitmap copy function, used mostly for making duplicates
-	// for pasting purposes (paste from the paste buffer but leave a 
+	// for pasting purposes (paste from the paste buffer but leave a
 	// copy *in* the paste buffer)
-															
+
 	GFXBitmap *dst    = new GFXBitmap;
 	dst->width        = src->width;
 	dst->height       = src->height;
@@ -50,7 +50,7 @@ GFXBitmap *duplicateBitmap(GFXBitmap *src)
 		dst->pMipBits[i] = src->pMipBits[i];
 
 	return(dst);
-}	
+}
 
 ////////////////////////////////////////////////////////////////////////
 
@@ -74,18 +74,18 @@ FontEditMainWindow::FontEditMainWindow(char *cmdLine)
 
 	strcpy(fontFilename, DEFAULT_FILENAME);
 
-    if (!create(NULL, 
+	 if (!create(NULL,
 				"",
 				WS_OVERLAPPEDWINDOW | WS_CLIPCHILDREN,
 				Point2I(CW_USEDEFAULT,0),
 				Point2I(1000, 600),
-				NULL,0)) 
+				NULL,0))
 	{
 		AssertFatal(0,"FontEditMainWindow:: Could not create main window");
 		exit(1);
 	}
 	hMenu = LoadMenu(GWMain::hInstance, "MainMenu");
-    SetMenu(hWnd, hMenu);
+	 SetMenu(hWnd, hMenu);
 
 	CLIENTCREATESTRUCT ccs;
 	ccs.hWindowMenu = GetSubMenu(GetMenu(hWnd), 3);
@@ -93,10 +93,10 @@ FontEditMainWindow::FontEditMainWindow(char *cmdLine)
 
 #if 1
 	mdiClientWindow->createMDIClient(NULL,
-                                     MDIS_ALLCHILDSTYLES | WS_VISIBLE | WS_CHILD | WS_CLIPCHILDREN,
+												 MDIS_ALLCHILDSTYLES | WS_VISIBLE | WS_CHILD | WS_CLIPCHILDREN,
 									 Point2I(0, 0),
 									 getClientSize(),
-									 this, 
+									 this,
 									 0,
 									 &ccs);
 
@@ -104,53 +104,53 @@ FontEditMainWindow::FontEditMainWindow(char *cmdLine)
 
 #else
 
-    hWndClient = CreateWindow("MDICLIENT",
-                              NULL,
-                              MDIS_ALLCHILDSTYLES | WS_VISIBLE | WS_CHILD | WS_CLIPCHILDREN,
-                              0,
-                              0,
-                              getClientSize().x,
-                              getClientSize().y,
-                              hWnd,
-                              0,
-                              hInstance,
-                              &ccs);
+	 hWndClient = CreateWindow("MDICLIENT",
+										NULL,
+										MDIS_ALLCHILDSTYLES | WS_VISIBLE | WS_CHILD | WS_CLIPCHILDREN,
+										0,
+										0,
+										getClientSize().x,
+										getClientSize().y,
+										hWnd,
+										0,
+										hInstance,
+										&ccs);
 #endif
 	if (!hWndClient)
 	{
 		AssertFatal(0,"FontEditMainWindow:: Could not create client window");
 		exit(1);
-	}	
+	}
 
 	Point2I clientSize = getClientSize();
-	Point2I wSizes(clientSize.x/2, 2*clientSize.y/3);	
+	Point2I wSizes(clientSize.x/2, 2*clientSize.y/3);
 	Point2I zSizes(clientSize.x/3, clientSize.y/3);
 
 	if (!viewWindow->create(Point2I(0,0), wSizes))
 	{
 		AssertFatal(0,"FontEditMainWindow:: Could not create View window");
 		exit(1);
-	}		
+	}
 	if (!editWindow->create(Point2I(wSizes.x+1,0), wSizes))
 	{
 		AssertFatal(0,"FontEditMainWindow:: Could not create Edit window");
 		exit(1);
-	}		
-	if (!typingWindow->create(Point2I(0, wSizes.y+1), zSizes)) 
+	}
+	if (!typingWindow->create(Point2I(0, wSizes.y+1), zSizes))
 	{
 		AssertFatal(0,"FontEditMainWindow:: Could not create Typing window");
 		exit(1);
-	}		
-	if (!fontInfoWindow->create(Point2I(wSizes.x+1, wSizes.y+1), zSizes)) 
+	}
+	if (!fontInfoWindow->create(Point2I(wSizes.x+1, wSizes.y+1), zSizes))
 	{
 		AssertFatal(0,"FontEditMainWindow:: Could not create font info window");
 		exit(1);
-	}		
-	if (!charInfoWindow->create(Point2I(2*wSizes.x+1, wSizes.y+1), zSizes)) 
+	}
+	if (!charInfoWindow->create(Point2I(2*wSizes.x+1, wSizes.y+1), zSizes))
 	{
 		AssertFatal(0,"FontEditMainWindow:: Could not create char info window");
 		exit(1);
-	}		
+	}
 
 	char paletteFilename[256];
 	int argCt = sscanf(cmdLine, "%s", paletteFilename);
@@ -184,27 +184,27 @@ void FontEditMainWindow::setSubWindowSizes()
 	Point2I editWindowSize(clientSize.x/2, clientSize.y - bottomSizeY);
 	Point2I typeWindowPos(0, viewWindowPos.y + viewWindowSize.y);
 	Point2I typeWindowSize(clientSize.x - (charInfoWindowSize.x + fontInfoWindowSize.x),
-	                       bottomSizeY);
+								  bottomSizeY);
 	Point2I fontInfoWindowPos(typeWindowPos.x + typeWindowSize.x,
-	                          bottomPosY);
+									  bottomPosY);
 	Point2I charInfoWindowPos(clientSize.x - charInfoWindowSize.x,
-	                          bottomPosY);
+									  bottomPosY);
 
 	if (viewWindow)
 		viewWindow->move(viewWindowPos.x,  viewWindowPos.y,
-		                 viewWindowSize.x, viewWindowSize.y);
+							  viewWindowSize.x, viewWindowSize.y);
 	if (editWindow)
 		editWindow->move(editWindowPos.x,  editWindowPos.y,
-		                 editWindowSize.x, editWindowSize.y);
+							  editWindowSize.x, editWindowSize.y);
 	if (typingWindow)
 		typingWindow->move(typeWindowPos.x, typeWindowPos.y,
-		                   typeWindowSize.x, typeWindowSize.y);
+								 typeWindowSize.x, typeWindowSize.y);
 	if (fontInfoWindow)
 		fontInfoWindow->move(fontInfoWindowPos.x,  fontInfoWindowPos.y,
-		                     fontInfoWindowSize.x, fontInfoWindowSize.y);
+									fontInfoWindowSize.x, fontInfoWindowSize.y);
 	if (charInfoWindow)
 		charInfoWindow->move(charInfoWindowPos.x,  charInfoWindowPos.y,
-		                     charInfoWindowSize.x, charInfoWindowSize.y);
+									charInfoWindowSize.x, charInfoWindowSize.y);
 }
 
 ////////////////////////////////////////////////////////////////////////
@@ -219,7 +219,7 @@ void FontEditMainWindow::resetFont(GFXFontEdit *newFont)
 	fontInfoWindow->setFont(newFont);
 	charInfoWindow->setFont(newFont);
 }
-	
+
 ////////////////////////////////////////////////////////////////////////
 
 void FontEditMainWindow::newFont()
@@ -242,35 +242,35 @@ void FontEditMainWindow::newFont()
 
 ////////////////////////////////////////////////////////////////////////
 
-void CopyBits(GFXBitmap *pDstBM, 
-              char      *pSrcOrgBits, 
-              DWORD      srcStride, 
-              RectI     *r, 
-              char       backColor, 
-              char       foreColor)
+void CopyBits(GFXBitmap *pDstBM,
+				  char      *pSrcOrgBits,
+				  DWORD      srcStride,
+				  RectI     *r,
+				  char       backColor,
+				  char       foreColor)
 {
-   char  *pSrcBits;     // pointer to current source bits
-   char  *pDstBits;     // pointer to destination bits
-   int   dstY=0;        // starting destination row
+	char  *pSrcBits;     // pointer to current source bits
+	char  *pDstBits;     // pointer to destination bits
+	int   dstY=0;        // starting destination row
 
-   for ( int y=r->upperL.y; y<=r->lowerR.y; y++, dstY++ )
-   {
-      pSrcBits = (pSrcOrgBits + y*srcStride + r->upperL.x);
-      pDstBits = (pDstBM->pBits + dstY*pDstBM->getStride());
+	for ( int y=r->upperL.y; y<=r->lowerR.y; y++, dstY++ )
+	{
+		pSrcBits = (pSrcOrgBits + y*srcStride + r->upperL.x);
+		pDstBits = (pDstBM->pBits + dstY*pDstBM->getStride());
 
-      for (int i=0; i<(r->lowerR.x - r->upperL.x + 1); i++ )
-         if ( *pSrcBits != backColor )
+		for (int i=0; i<(r->lowerR.x - r->upperL.x + 1); i++ )
+			if ( *pSrcBits != backColor )
 		 {
-            *pDstBits++ = foreColor;
-            *pSrcBits++;
+				*pDstBits++ = foreColor;
+				*pSrcBits++;
 		}
-         else
-         {
-            *pDstBits++ = backColor;
-            pSrcBits++;
-         }
+			else
+			{
+				*pDstBits++ = backColor;
+				pSrcBits++;
+			}
 
-   }
+	}
 }
 
 ////////////////////////////////////////////////////////////////////////
@@ -302,7 +302,7 @@ void FontEditMainWindow::newWindowsFont()
 	TEXTMETRIC  textMetric;
 	COLORREF backgroundColorRef = RGB(  0,   0,   0);
 	COLORREF foregroundColorRef = RGB(255, 255, 255);
-	
+
 	pSurface->lockDC();
 	SelectObject(pSurface->getDC(), hFont);
 	SetBkColor(pSurface->getDC(), backgroundColorRef);
@@ -333,7 +333,7 @@ void FontEditMainWindow::newWindowsFont()
 		bitmap = GFXBitmap::create(size.cx, size.cy);
 		bitmap->attribute |= BMA_TRANSPARENT;
 		RectI r(0, 0, size.cx - 1, size.cy - 1);
-		CopyBits(bitmap, pSurface->getAddress(center.x, center.y), pSurface->getStride(), &r, 0, 255);		
+		CopyBits(bitmap, pSurface->getAddress(center.x, center.y), pSurface->getStride(), &r, 0, 255);
 		pSurface->unlock();
 		pSurface->unlockDC();
 		pSurface->easyFlip();
@@ -343,9 +343,9 @@ void FontEditMainWindow::newWindowsFont()
 		clip.upperL.y = 0xfffffff;
 		clip.lowerR.x = -1;
 		clip.lowerR.y = -1;
-		
-		int row, col, found = 0, newBaseline;		
-		
+
+		int row, col, found = 0, newBaseline;
+
 		for (row = 0; row < size.cy; row++)
 			for (col = 0; col < size.cx; col++)
 			{
@@ -363,7 +363,7 @@ void FontEditMainWindow::newWindowsFont()
 		{
 			// bitmap is blank, probably a space, leave the width alone
 			// but truncate height to one line
-			clip.upperL.x = 0; 
+			clip.upperL.x = 0;
 			clip.upperL.y = size.cy - textMetric.tmDescent - 1;
 			clip.lowerR.x = size.cx/3;  // since size.cx was for three spaces
 			clip.lowerR.y = clip.upperL.y + 1;
@@ -371,7 +371,7 @@ void FontEditMainWindow::newWindowsFont()
 
 		RectI cutRect(0, 0, clip.lowerR.x - clip.upperL.x, clip.lowerR.y - clip.upperL.y);
 		clippedBitmap = GFXBitmap::create(1 + cutRect.lowerR.x, 1 + cutRect.lowerR.y);
-		CopyBits(clippedBitmap, 
+		CopyBits(clippedBitmap,
 				bitmap->getAddress(clip.upperL.x, clip.upperL.y),
 				bitmap->getStride(), &cutRect, 0, 255);
 		clippedBitmap->attribute = bitmap->attribute;
@@ -379,7 +379,7 @@ void FontEditMainWindow::newWindowsFont()
 		delete bitmap;
 
 		fontEdit->insertBitmap(i, clippedBitmap, newBaseline);
-	}		
+	}
 
 	setSelected('Q');
 	refreshPreviewMenu();
@@ -393,7 +393,7 @@ void FontEditMainWindow::cut()
 	// called when the "Cut" menu item is selected
 	if (selectedASCII == -1)
 		return;
-	
+
 	int nextSelectedASCII = fontEdit->asciiOfNextChar(selectedASCII, 1);
 
 	if (pasteBuffer)
@@ -402,7 +402,7 @@ void FontEditMainWindow::cut()
 	pasteBufferBaseline = fontEdit->getFontCharInfoOnly(selectedASCII)->baseline;
 
 	fontEdit->deleteChar(selectedASCII);
-	setSelected(nextSelectedASCII);	
+	setSelected(nextSelectedASCII);
 	fontInfoWindow->refresh();
 }
 
@@ -466,7 +466,7 @@ void FontEditMainWindow::remove()
 
 	int nextSelectedASCII = fontEdit->asciiOfNextChar(selectedASCII, 1);
 	fontEdit->deleteChar(selectedASCII);
-	setSelected(nextSelectedASCII);	
+	setSelected(nextSelectedASCII);
 	fontInfoWindow->refresh();
 }
 
@@ -503,7 +503,7 @@ void FontEditMainWindow::refreshPreviewMenu()
 {
 	int j = 0;
 
-	if (fontEdit) 
+	if (fontEdit)
 		j = fontEdit->getJustification();
 
 	CheckMenuItem(hMenu, IDM_PREVIEW_TEXT_LEFT,     j & TEXT_LEFT     ? MF_CHECKED : MF_UNCHECKED);
@@ -520,29 +520,29 @@ void FontEditMainWindow::refreshPreviewMenu()
 void FontEditMainWindow::refreshEditMenu()
 {
 	// Set check/uncheck stuff on the Edit menu
-	
+
 	if (selectedASCII >= 0)
 	{
-		EnableMenuItem(hMenu, IDM_EDIT_CUT,     MF_ENABLED);	
-		EnableMenuItem(hMenu, IDM_EDIT_COPY,    MF_ENABLED);	
-		EnableMenuItem(hMenu, IDM_EDIT_DELETE,  MF_ENABLED);	
+		EnableMenuItem(hMenu, IDM_EDIT_CUT,     MF_ENABLED);
+		EnableMenuItem(hMenu, IDM_EDIT_COPY,    MF_ENABLED);
+		EnableMenuItem(hMenu, IDM_EDIT_DELETE,  MF_ENABLED);
 	}
 	else
 	{
-		EnableMenuItem(hMenu, IDM_EDIT_CUT,     MF_GRAYED);	
-		EnableMenuItem(hMenu, IDM_EDIT_COPY,    MF_GRAYED);	
-		EnableMenuItem(hMenu, IDM_EDIT_DELETE,  MF_GRAYED);	
+		EnableMenuItem(hMenu, IDM_EDIT_CUT,     MF_GRAYED);
+		EnableMenuItem(hMenu, IDM_EDIT_COPY,    MF_GRAYED);
+		EnableMenuItem(hMenu, IDM_EDIT_DELETE,  MF_GRAYED);
 	}
 
 	if (pasteBuffer)
 	{
-		EnableMenuItem(hMenu, IDM_EDIT_PASTE,   MF_ENABLED);	
-		EnableMenuItem(hMenu, IDM_EDIT_APPEND,  MF_ENABLED);	
+		EnableMenuItem(hMenu, IDM_EDIT_PASTE,   MF_ENABLED);
+		EnableMenuItem(hMenu, IDM_EDIT_APPEND,  MF_ENABLED);
 	}
 	else
-	{	
-		EnableMenuItem(hMenu, IDM_EDIT_PASTE,   MF_GRAYED);	
-		EnableMenuItem(hMenu, IDM_EDIT_APPEND,  MF_GRAYED);	
+	{
+		EnableMenuItem(hMenu, IDM_EDIT_PASTE,   MF_GRAYED);
+		EnableMenuItem(hMenu, IDM_EDIT_APPEND,  MF_GRAYED);
 	}
 }
 
@@ -611,18 +611,18 @@ void FontEditMainWindow::refresh()
 {
 	fontInfoWindow->refresh();
 	charInfoWindow->refresh();
-	paint();	
+	paint();
 }
 
 ////////////////////////////////////////////////////////////////////////
 
 void FontEditMainWindow::paint()
 {
-   // make sure that all sub windows are
-   // created before sending them paint 
-   // commands
-   if (typingWindow->getHandle() == NULL)
-      return; 
+	// make sure that all sub windows are
+	// created before sending them paint
+	// commands
+	if (typingWindow->getHandle() == NULL)
+		return;
 
 	viewWindow->paint();
 	editWindow->paint();
@@ -638,10 +638,10 @@ void FontEditMainWindow::onSize(UINT, int cx, int cy)
 		return;
 
 	if (hWndClient)
-	{	
+	{
 		Point2I clientSize = getClientSize();
 		SetWindowPos(hWndClient,
-		             HWND_BOTTOM,
+						 HWND_BOTTOM,
 					 0, 0, clientSize.x, clientSize.y,
 					 0);
 	}
@@ -662,7 +662,7 @@ void FontEditMainWindow::onChar(TCHAR ch, int cRepeat, UINT flags)
 			typingWindow->append(ch, cRepeat, flags);
 	}
 	else
-	   Parent::onChar(ch, cRepeat, flags);
+		Parent::onChar(ch, cRepeat, flags);
 }
 
 ////////////////////////////////////////////////////////////////////////
@@ -677,8 +677,8 @@ void FontEditMainWindow::onKey(UINT vk, BOOL fDown, int cRepeat, UINT flags)
 
 	if (!fDown)
 	{
-		switch (vk)                
-		{                          
+		switch (vk)
+		{
 		case VK_PRIOR:
 			adjustSelectedIth(-1);
 			return;
@@ -686,7 +686,7 @@ void FontEditMainWindow::onKey(UINT vk, BOOL fDown, int cRepeat, UINT flags)
 		case VK_NEXT:
 			adjustSelectedIth(1);
 			return;
-		
+
 		case VK_UP:
 		case VK_RIGHT:
 			adjustSelectedIth(1);
@@ -700,7 +700,7 @@ void FontEditMainWindow::onKey(UINT vk, BOOL fDown, int cRepeat, UINT flags)
 		case VK_HOME:
 			setSelected(-1);
 			return;
-						 
+
 		case VK_END:
 			setSelected(LARGE_INT);
 			break;
@@ -709,7 +709,7 @@ void FontEditMainWindow::onKey(UINT vk, BOOL fDown, int cRepeat, UINT flags)
 			remove();
 			break;
 
-		case VK_INSERT:						   
+		case VK_INSERT:
 			paste();
 			break;
 		case 0xBB:
@@ -733,11 +733,11 @@ void FontEditMainWindow::onKey(UINT vk, BOOL fDown, int cRepeat, UINT flags)
 			if (controlKeyDown) append();
 			break;
 		default:
-   			break;
-      }
-   }
-   Parent::onKey(vk, fDown, cRepeat, flags);
-}   
+				break;
+		}
+	}
+	Parent::onKey(vk, fDown, cRepeat, flags);
+}
 
 ////////////////////////////////////////////////////////////////////////
 
@@ -745,7 +745,7 @@ void FontEditMainWindow::loadBitmap(char *filename)
 {
 	// Called from openBitmap(), loads one bitmap from the specified
 	// file and inserts it into the current array.
-			    
+
 	GFXBitmap *newBitmap;
 	newBitmap = GFXBitmap::load(filename, 0);
 	if (newBitmap)
@@ -754,21 +754,21 @@ void FontEditMainWindow::loadBitmap(char *filename)
 		{
 			char buffer[1024];
 			sprintf(buffer, "The bitmap \"%s\" could not be inserted.  Perhaps it is too big to be a character.",
-			        filename);
+					  filename);
 			okMessage(buffer);
 		}
 		delete newBitmap;
 		paint();
 		//paste(newBitmap);
 	}
-	else 
+	else
 	{
 		char buffer[1024];
 		sprintf(buffer, "Error loading the array \"%s\".", filename);
 		okMessage(buffer);
 	}
 	paint();
-}	
+}
 
 ////////////////////////////////////////////////////////////////////////
 
@@ -798,7 +798,7 @@ void FontEditMainWindow::openBitmap()
 		// parse multi-select filename
 		char path[1024];
 		int i, j, pathEndPoint;
-		
+
 		// extract the path
 		i = 0;
 		while (file[i] != '\0')
@@ -839,12 +839,12 @@ void FontEditMainWindow::setPalette(GFXPalette *p)
 		delete currentPalette;
 
 	currentPalette = p;
-	
+
 	viewWindow->setPalette(p);
 	editWindow->setPalette(p);
 	typingWindow->setPalette(p);
 	fontInfoWindow->setPalette(p);
-}			
+}
 
 ////////////////////////////////////////////////////////////////////////
 
@@ -854,12 +854,12 @@ Bool FontEditMainWindow::isOldFontFile(char *filename)
 	// or old font
 
 	HANDLE fileHandle = CreateFile(filename,
-                                   GENERIC_READ,
-                                   FILE_SHARE_READ,
-                                   NULL,
-                                   OPEN_EXISTING,
-                                   FILE_ATTRIBUTE_NORMAL,
-                                   NULL);
+											  GENERIC_READ,
+											  FILE_SHARE_READ,
+											  NULL,
+											  OPEN_EXISTING,
+											  FILE_ATTRIBUTE_NORMAL,
+											  NULL);
 	if (fileHandle == INVALID_HANDLE_VALUE)
 	{
 		char buffer[1024];
@@ -901,19 +901,19 @@ void FontEditMainWindow::loadFont(char *filename)
 		strcpy(fontFilename, filename);
 		if (fontEdit->pPal)
 			setPalette(fontEdit->pPal);
-						
+
 		setTitle();
 		refreshPreviewMenu();
 		setSelected(0);
 	}
-	else 
+	else
 	{
 		char buffer[1024];
 		sprintf(buffer, "Error loading the bitmap array \"%s\".", filename);
 		okMessage(buffer);
 	}
 	paint();
-}	
+}
 
 ////////////////////////////////////////////////////////////////////////
 
@@ -923,7 +923,7 @@ void FontEditMainWindow::writeFont(char *filename)
 	// the bitmap array
 
 	fontEdit->setPalette(fontInfoWindow->savePalette ? currentPalette : NULL);
-	
+
 	if (fontEdit->save(filename))
 	{
 		strcpy(fontFilename, filename);
@@ -978,7 +978,7 @@ void FontEditMainWindow::exportBitmapArray()
 	ofn.lpstrDefExt     = "pba";
 	if (GetSaveFileName(&ofn))
 		if (!fontEdit->bma.write(file, 0))
-		{	
+		{
 			char buffer[1024];
 			sprintf(buffer, "Error writing \"%s\".", file);
 			okMessage(buffer);
@@ -989,7 +989,7 @@ void FontEditMainWindow::exportBitmapArray()
 
 void FontEditMainWindow::exportBitmapSheet()
 {
-   // Called when "Export Bitmap Sheet..." menu item is selected, presents Save
+	// Called when "Export Bitmap Sheet..." menu item is selected, presents Save
 	// file dialog, canns writeBitmapSheet() to perfrom actual writing
 	if (fontEdit->getNumChars() < 1)
 		return;
@@ -1007,15 +1007,15 @@ void FontEditMainWindow::exportBitmapSheet()
 	ofn.nMaxFile        = sizeof(file);
 	ofn.lpstrInitialDir = ".";
 	ofn.lpstrDefExt     = "bmp";
-   if (GetSaveFileName(&ofn))
-   {
-      if (!writeBitmapSheet(file))
-		{	
+	if (GetSaveFileName(&ofn))
+	{
+		if (!writeBitmapSheet(file))
+		{
 			char buffer[1024];
 			sprintf(buffer, "Error writing \"%s\".", file);
 			okMessage(buffer);
 		}
-   }
+	}
 }
 
 ////////////////////////////////////////////////////////////////////////
@@ -1025,11 +1025,11 @@ void FontEditMainWindow::importBitmapSheet()
 	// Called when "Import Bitmap Sheet..." menu item is selected, presents Open File
 	// dialog, calls readBitmapSheet() for actual file read
 
-   if (fontEdit->getNumChars() < 1)
-   {
-   	okMessage("A font must be loaded first.");
-      return;
-   }
+	if (fontEdit->getNumChars() < 1)
+	{
+		okMessage("A font must be loaded first.");
+		return;
+	}
 
 	char         file[1024];
 	OPENFILENAME ofn;
@@ -1045,163 +1045,163 @@ void FontEditMainWindow::importBitmapSheet()
 	ofn.lpstrInitialDir = ".";
 	ofn.lpstrDefExt     = "bmp";
 	if (GetOpenFileName(&ofn))
-      readBitmapSheet(file);
+		readBitmapSheet(file);
 }
 
 ////////////////////////////////////////////////////////////////////////
 
 int FontEditMainWindow::getBitmapSheetHeight()
 {
-   Int32 lineLen, lineHeight, idx, height;
-   GFXBitmapArray &bma = fontEdit->bma;
+	Int32 lineLen, lineHeight, idx, height;
+	GFXBitmapArray &bma = fontEdit->bma;
 
-   height = BMP_SHEET_BORDER;
-   idx = 0;
-   while (idx < bma.numBitmaps)
-   {
-      lineLen = BMP_SHEET_BORDER;
-      lineHeight = 0;
-      while (idx < bma.numBitmaps)
-      {
-         if ( (lineLen + bma[idx]->width + BMP_SHEET_BORDER) < BMP_SHEET_WIDTH )
-         {
-            lineLen += bma[idx]->width + BMP_SHEET_SPACING;
-            if (lineHeight < bma[idx]->height)
-               lineHeight = bma[idx]->height;
-            idx++;
-         }      
-         else
-            break;
-      }
-      height += lineHeight + BMP_SHEET_SPACING;
-   }
-   height += BMP_SHEET_BORDER;
-   
-   return height;      
-}  
- 
+	height = BMP_SHEET_BORDER;
+	idx = 0;
+	while (idx < bma.numBitmaps)
+	{
+		lineLen = BMP_SHEET_BORDER;
+		lineHeight = 0;
+		while (idx < bma.numBitmaps)
+		{
+			if ( (lineLen + bma[idx]->width + BMP_SHEET_BORDER) < BMP_SHEET_WIDTH )
+			{
+				lineLen += bma[idx]->width + BMP_SHEET_SPACING;
+				if (lineHeight < bma[idx]->height)
+					lineHeight = bma[idx]->height;
+				idx++;
+			}
+			else
+				break;
+		}
+		height += lineHeight + BMP_SHEET_SPACING;
+	}
+	height += BMP_SHEET_BORDER;
+
+	return height;
+}
+
 ////////////////////////////////////////////////////////////////////////
 
 Bool FontEditMainWindow::writeBitmapSheet(char *filename)
 {
-   Int32 lineLen, lineHeight, idx, height;
-   GFXBitmapArray &bma = fontEdit->bma;
-   
-   // first get height of the bmpSheet.
-   // width is preset by BMP_SHEET_WIDTH
-   height = getBitmapSheetHeight();
+	Int32 lineLen, lineHeight, idx, height;
+	GFXBitmapArray &bma = fontEdit->bma;
 
-   // create a bitmap big enough to store the entire bma
-   GFXBitmap *bmpSheet = GFXBitmap::create(BMP_SHEET_WIDTH, height);
-   memset(bmpSheet->pBits, fontEdit->fi.backColor, bmpSheet->getHeight() * bmpSheet->getStride() );
+	// first get height of the bmpSheet.
+	// width is preset by BMP_SHEET_WIDTH
+	height = getBitmapSheetHeight();
 
-   // copy the bma into the new bitmap sheet
-   height = BMP_SHEET_BORDER;
-   idx = 0;
-   while (idx < bma.numBitmaps)
-   {
-      lineLen = BMP_SHEET_BORDER;
-      lineHeight = 0;
-      while (idx < bma.numBitmaps)
-      {
-         if ( (lineLen + bma[idx]->width + BMP_SHEET_BORDER) < BMP_SHEET_WIDTH )
-         {
-            // copy the individual bma bitmaps into bmpSheet
-            BYTE *src = bma[idx]->pBits;
-            BYTE *dest = bmpSheet->pBits + (height * bmpSheet->stride + lineLen);
-            for (int j = 0; j < bma[idx]->height; j++)
-            {
-               memcpy(dest, src, bma[idx]->width);
-               src += bma[idx]->stride;
-               dest += bmpSheet->stride;
-            }
+	// create a bitmap big enough to store the entire bma
+	GFXBitmap *bmpSheet = GFXBitmap::create(BMP_SHEET_WIDTH, height);
+	memset(bmpSheet->pBits, fontEdit->fi.backColor, bmpSheet->getHeight() * bmpSheet->getStride() );
 
-            lineLen += bma[idx]->width + BMP_SHEET_SPACING;
-            if (lineHeight < bma[idx]->height)
-               lineHeight = bma[idx]->height;
-            idx++;
-         }      
-         else
-            break;
-      }
-      height += lineHeight + BMP_SHEET_SPACING;
-   }
+	// copy the bma into the new bitmap sheet
+	height = BMP_SHEET_BORDER;
+	idx = 0;
+	while (idx < bma.numBitmaps)
+	{
+		lineLen = BMP_SHEET_BORDER;
+		lineHeight = 0;
+		while (idx < bma.numBitmaps)
+		{
+			if ( (lineLen + bma[idx]->width + BMP_SHEET_BORDER) < BMP_SHEET_WIDTH )
+			{
+				// copy the individual bma bitmaps into bmpSheet
+				BYTE *src = bma[idx]->pBits;
+				BYTE *dest = bmpSheet->pBits + (height * bmpSheet->stride + lineLen);
+				for (int j = 0; j < bma[idx]->height; j++)
+				{
+					memcpy(dest, src, bma[idx]->width);
+					src += bma[idx]->stride;
+					dest += bmpSheet->stride;
+				}
 
-   // set the palette
-   // save the bitmap
-   bmpSheet->pPalette = currentPalette;
-   Bool result = bmpSheet->write(filename);
+				lineLen += bma[idx]->width + BMP_SHEET_SPACING;
+				if (lineHeight < bma[idx]->height)
+					lineHeight = bma[idx]->height;
+				idx++;
+			}
+			else
+				break;
+		}
+		height += lineHeight + BMP_SHEET_SPACING;
+	}
 
-   bmpSheet->pPalette = NULL;
-   delete bmpSheet;
-   return result;
-}   
+	// set the palette
+	// save the bitmap
+	bmpSheet->pPalette = currentPalette;
+	Bool result = bmpSheet->write(filename);
+
+	bmpSheet->pPalette = NULL;
+	delete bmpSheet;
+	return result;
+}
 
 ////////////////////////////////////////////////////////////////////////
 
 Bool FontEditMainWindow::readBitmapSheet(char *filename)
 {
-   Int32 lineLen, lineHeight, idx, height;
-   GFXBitmapArray &bma = fontEdit->bma;
-   
-   // first get height of the bmpSheet.
-   // width is preset by BMP_SHEET_WIDTH
-   height = getBitmapSheetHeight();   
+	Int32 lineLen, lineHeight, idx, height;
+	GFXBitmapArray &bma = fontEdit->bma;
 
-   // load the bitmap sheet and make sure its the right size
-   GFXBitmap *bmpSheet = new GFXBitmap;
-   if ( !bmpSheet->read(filename, BMF_INCLUDE_PALETTE))
-   {
-      okMessage("Could not read the bitmap");
-      return false;  
-   }
-   if ( (bmpSheet->width != BMP_SHEET_WIDTH) || (bmpSheet->height != height) )
-   {
-      char buffer[1024];
+	// first get height of the bmpSheet.
+	// width is preset by BMP_SHEET_WIDTH
+	height = getBitmapSheetHeight();
+
+	// load the bitmap sheet and make sure its the right size
+	GFXBitmap *bmpSheet = new GFXBitmap;
+	if ( !bmpSheet->read(filename, BMF_INCLUDE_PALETTE))
+	{
+		okMessage("Could not read the bitmap");
+		return false;
+	}
+	if ( (bmpSheet->width != BMP_SHEET_WIDTH) || (bmpSheet->height != height) )
+	{
+		char buffer[1024];
 		sprintf(buffer, " \"%s\" is not the right size for the current font.\nPerhaps the bitmap does match the loaded font", filename);
 		okMessage(buffer);
-      return false;
-   }
+		return false;
+	}
 
-   // copy the bitmap sheet into the bma
-   height = BMP_SHEET_BORDER;
-   idx = 0;
-   while (idx < bma.numBitmaps)
-   {
-      lineLen = BMP_SHEET_BORDER;
-      lineHeight = 0;
-      while (idx < bma.numBitmaps)
-      {
-         if ( (lineLen + bma[idx]->width + BMP_SHEET_BORDER) < BMP_SHEET_WIDTH )
-         {
-            // copy the individual bma bitmaps into bmpSheet
-            BYTE *dest = bma[idx]->pBits;
-            BYTE *src = bmpSheet->pBits + (height * bmpSheet->stride + lineLen);
-            for (int j = 0; j < bma[idx]->height; j++)
-            {
-               memcpy(dest, src, bma[idx]->width);
-               dest += bma[idx]->stride;
-               src += bmpSheet->stride;
-            }
+	// copy the bitmap sheet into the bma
+	height = BMP_SHEET_BORDER;
+	idx = 0;
+	while (idx < bma.numBitmaps)
+	{
+		lineLen = BMP_SHEET_BORDER;
+		lineHeight = 0;
+		while (idx < bma.numBitmaps)
+		{
+			if ( (lineLen + bma[idx]->width + BMP_SHEET_BORDER) < BMP_SHEET_WIDTH )
+			{
+				// copy the individual bma bitmaps into bmpSheet
+				BYTE *dest = bma[idx]->pBits;
+				BYTE *src = bmpSheet->pBits + (height * bmpSheet->stride + lineLen);
+				for (int j = 0; j < bma[idx]->height; j++)
+				{
+					memcpy(dest, src, bma[idx]->width);
+					dest += bma[idx]->stride;
+					src += bmpSheet->stride;
+				}
 
-            lineLen += bma[idx]->width + BMP_SHEET_SPACING;
-            if (lineHeight < bma[idx]->height)
-               lineHeight = bma[idx]->height;
-            idx++;
-         }      
-         else
-            break;
-      }
-      height += lineHeight + BMP_SHEET_SPACING;
-   }
+				lineLen += bma[idx]->width + BMP_SHEET_SPACING;
+				if (lineHeight < bma[idx]->height)
+					lineHeight = bma[idx]->height;
+				idx++;
+			}
+			else
+				break;
+		}
+		height += lineHeight + BMP_SHEET_SPACING;
+	}
 
-   // set the palette
-   // save the bitmap
-   setPalette(bmpSheet->pPalette);
-   bmpSheet->pPalette = NULL;
-   delete bmpSheet;
-   return true;
-}  
+	// set the palette
+	// save the bitmap
+	setPalette(bmpSheet->pPalette);
+	bmpSheet->pPalette = NULL;
+	delete bmpSheet;
+	return true;
+}
 
 ////////////////////////////////////////////////////////////////////////
 
@@ -1319,8 +1319,8 @@ void FontEditMainWindow::onCommand(int id, HWND, UINT)
 		case IDM_FILE_OPEN_PAL:   openPalette();     break;
 		case IDM_FILE_INSERT_BMP: openBitmap();      break;
 		case IDM_FILE_EXPORT_PBA: exportBitmapArray();      break;
-      case IDM_FILE_EXPORT_BMP_SHEET: exportBitmapSheet();break;
-      case IDM_FILE_IMPORT_BMP_SHEET: importBitmapSheet();break;
+		case IDM_FILE_EXPORT_BMP_SHEET: exportBitmapSheet();break;
+		case IDM_FILE_IMPORT_BMP_SHEET: importBitmapSheet();break;
 
 		case IDM_EDIT_CUT:      cut();               break;
 		case IDM_EDIT_COPY:     copy();              break;
@@ -1342,42 +1342,42 @@ void FontEditMainWindow::onCommand(int id, HWND, UINT)
 			typingWindow->clearText();
 			break;
 
-		case IDM_PREVIEW_TEXT_LEFT: 
+		case IDM_PREVIEW_TEXT_LEFT:
 			fontEdit->toggleJustificationFlag(TEXT_LEFT);
 			refreshPreviewMenu(); paint();
 			break;
 
-		case IDM_PREVIEW_TEXT_RIGHT: 
+		case IDM_PREVIEW_TEXT_RIGHT:
 			fontEdit->toggleJustificationFlag(TEXT_RIGHT);
 			refreshPreviewMenu(); paint();
 			break;
 
 
-		case IDM_PREVIEW_TEXT_CENTER_H: 
+		case IDM_PREVIEW_TEXT_CENTER_H:
 			fontEdit->toggleJustificationFlag(TEXT_CENTER_H);
 			refreshPreviewMenu(); paint();
 			break;
 
 
-		case IDM_PREVIEW_TEXT_CENTER_V: 
+		case IDM_PREVIEW_TEXT_CENTER_V:
 			fontEdit->toggleJustificationFlag(TEXT_CENTER_V);
 			refreshPreviewMenu(); paint();
 			break;
 
 
-		case IDM_PREVIEW_TEXT_TOP: 
+		case IDM_PREVIEW_TEXT_TOP:
 			fontEdit->toggleJustificationFlag(TEXT_TOP);
 			refreshPreviewMenu(); paint();
 			break;
 
 
-		case IDM_PREVIEW_TEXT_BOTTOM: 
+		case IDM_PREVIEW_TEXT_BOTTOM:
 			fontEdit->toggleJustificationFlag(TEXT_BOTTOM);
 			refreshPreviewMenu(); paint();
 			break;
 
 
-		case IDM_PREVIEW_TEXT_FIT: 
+		case IDM_PREVIEW_TEXT_FIT:
 			fontEdit->toggleJustificationFlag(TEXT_FIT);
 			refreshPreviewMenu(); paint();
 			break;
@@ -1385,8 +1385,8 @@ void FontEditMainWindow::onCommand(int id, HWND, UINT)
 		case IDM_ABOUT:
 			DialogBox(GWMain::hInstance, "AboutBox", hWnd, GenericDlg);
 			break;
-   }
-}   
+	}
+}
 
 ////////////////////////////////////////////////////////////////////////
 

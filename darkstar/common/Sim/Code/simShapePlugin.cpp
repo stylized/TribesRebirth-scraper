@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -15,31 +15,31 @@
 void
 SimShapePlugin::init()
 {
-   console->printf("SimShapePlugin");
+	console->printf("SimShapePlugin");
 #ifdef DEBUG
-   console->addCommand(ToggleBoundingBox, "SimShape::toggleBoundingBox", this);
+	console->addCommand(ToggleBoundingBox, "SimShape::toggleBoundingBox", this);
 #endif
 }
 
 
 const char *
 SimShapePlugin::consoleCallback(CMDConsole* /*console*/,int id,
-                                int /*argc*/, const char * /*argv*/[])
+										  int /*argc*/, const char * /*argv*/[])
 {
-   switch (id) {
-     case ToggleBoundingBox: {
-         bool current = SimShape::getDrawShapeBBox();
-         current = !current;
-         SimShape::setDrawShapeBBox(current);
-      }
-      break;
-   }
+	switch (id) {
+	  case ToggleBoundingBox: {
+			bool current = SimShape::getDrawShapeBBox();
+			current = !current;
+			SimShape::setDrawShapeBBox(current);
+		}
+		break;
+	}
 
-   return 0;
+	return 0;
 }
 
 void
 SimShapePlugin::endFrame()
 {
-   SimShape::sm_frameKey++;
+	SimShape::sm_frameKey++;
 }

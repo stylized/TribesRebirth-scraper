@@ -83,9 +83,9 @@ int RGBEditDlg::DoModal(WORD *io_red, WORD *io_green, WORD *io_blue,
 	m_currentGreen = (UInt8)(*io_green);
 	m_currentBlue  = (UInt8)(*io_blue);
 	m_lightingType   = *io_lightingType;
-	
+
 	int returnVal = CDialog::DoModal();
-	
+
 	// Set return values...
 	//
 	*io_red			 = m_currentRed;
@@ -101,11 +101,11 @@ int RGBEditDlg::DoModal(WORD *io_red, WORD *io_green, WORD *io_blue,
 // set the default and current values for the sliders and the lighting
 // radio buttons...
 //
-BOOL RGBEditDlg::OnInitDialog() 
+BOOL RGBEditDlg::OnInitDialog()
 {
 	CDialog::OnInitDialog();
 
-   InitCommonProps();	
+	InitCommonProps();
 
 	m_redEdit.LimitText(3);
 	m_greenEdit.LimitText(3);
@@ -118,7 +118,7 @@ BOOL RGBEditDlg::OnInitDialog()
 	m_greenSlider.SetRange(0, 255);
 	m_greenSlider.SetPageSize(25);
 	m_greenSlider.SetPos(m_currentGreen);
-	
+
 	m_blueSlider.SetRange(0, 255);
 	m_blueSlider.SetPageSize(25);
 	m_blueSlider.SetPos(m_currentBlue);
@@ -139,15 +139,15 @@ BOOL RGBEditDlg::OnInitDialog()
 	updateColorPreview();
 
 	return TRUE;  // return TRUE unless you set the focus to a control
-	              // EXCEPTION: OCX Property Pages should return FALSE
+					  // EXCEPTION: OCX Property Pages should return FALSE
 }
 
 
 
 
-void RGBEditDlg::OnHScroll(UINT /*nSBCode*/, UINT /*nPos*/, CScrollBar* pScrollBar) 
+void RGBEditDlg::OnHScroll(UINT /*nSBCode*/, UINT /*nPos*/, CScrollBar* pScrollBar)
 {
-     // TODO: Add your message handler code here and/or call default
+	  // TODO: Add your message handler code here and/or call default
 	int scrollID = pScrollBar->GetDlgCtrlID();
 
 	switch(scrollID) {
@@ -155,7 +155,7 @@ void RGBEditDlg::OnHScroll(UINT /*nSBCode*/, UINT /*nPos*/, CScrollBar* pScrollB
 		m_currentRed = (BYTE)((CSliderCtrl*)pScrollBar)->GetPos();
 		resetEditControls();
 		break;
-	
+
 	case ID_RGB_GREENSLIDER:
 		m_currentGreen = (BYTE)((CSliderCtrl*)pScrollBar)->GetPos();
 		resetEditControls();
@@ -165,7 +165,7 @@ void RGBEditDlg::OnHScroll(UINT /*nSBCode*/, UINT /*nPos*/, CScrollBar* pScrollB
 		m_currentBlue = (BYTE)((CSliderCtrl*)pScrollBar)->GetPos();
 		resetEditControls();
 		break;
-	
+
 	default:
 		break;
 	}
@@ -178,7 +178,7 @@ void
 RGBEditDlg::resetEditControls()
 {
 	CString buffer;
-	
+
 	int bufferVal;
 
 	m_redEdit.GetWindowText(buffer);
@@ -218,11 +218,11 @@ RGBEditDlg::resetColorSliders()
 	if (m_greenSlider.GetPos() != m_currentGreen) {
 		m_greenSlider.SetPos(m_currentGreen);
 	}
-	
+
 	if (m_blueSlider.GetPos() != m_currentBlue) {
 		m_blueSlider.SetPos(m_currentBlue);
 	}
-	
+
 	updateColorPreview();
 }
 
@@ -257,14 +257,14 @@ RGBEditDlg::OnChangeByteEdit(CEdit &edit)
 
 
 void
-RGBEditDlg::OnChangeRgbRedvalue() 
+RGBEditDlg::OnChangeRgbRedvalue()
 {
 	m_currentRed = OnChangeByteEdit(m_redEdit);
 	resetColorSliders();
 	//resetEditControls();
 }
 
-void RGBEditDlg::OnChangeRgbGreenvalue() 
+void RGBEditDlg::OnChangeRgbGreenvalue()
 {
 	m_currentGreen = OnChangeByteEdit(m_greenEdit);
 	resetColorSliders();
@@ -272,28 +272,28 @@ void RGBEditDlg::OnChangeRgbGreenvalue()
 }
 
 void
-RGBEditDlg::OnChangeRgbBluevalue() 
+RGBEditDlg::OnChangeRgbBluevalue()
 {
 	m_currentBlue = OnChangeByteEdit(m_blueEdit);
 	resetColorSliders();
 	//resetEditControls();
 }
 
-void RGBEditDlg::OnRgbRadiounlit() 
+void RGBEditDlg::OnRgbRadiounlit()
 {
 	m_lightingSmooth.SetCheck(0);
 	m_lightingFlat.SetCheck(0);
 	m_lightingType = TS::Material::ShadingNone;
 }
 
-void RGBEditDlg::OnRgbRadioflat() 
+void RGBEditDlg::OnRgbRadioflat()
 {
 	m_lightingSmooth.SetCheck(0);
 	m_lightingUnlit.SetCheck(0);
 	m_lightingType = TS::Material::ShadingFlat;
 }
 
-void RGBEditDlg::OnRgbRadiosmooth() 
+void RGBEditDlg::OnRgbRadiosmooth()
 {
 
 	m_lightingFlat.SetCheck(0);
@@ -301,10 +301,10 @@ void RGBEditDlg::OnRgbRadiosmooth()
 	m_lightingType = TS::Material::ShadingSmooth;
 }
 
-void RGBEditDlg::OnRgbTranslucent() 
+void RGBEditDlg::OnRgbTranslucent()
 {
 	// TODO: Add your control notification handler code here
-	
+
 }
 
 

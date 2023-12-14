@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -40,9 +40,9 @@ extern "C" int __cdecl gfx_add_edges(void *surface);
 extern "C" void __cdecl GFXRenderSpan();
 
 struct span_t {
-    int x, y;
-    int count;
-    span_t *next;
+	 int x, y;
+	 int count;
+	 span_t *next;
 };
 
 extern "C" void __cdecl NewRasterizeSpans(DWORD firstSpan, DWORD lastSpan);
@@ -68,13 +68,13 @@ struct GFXPolyStore
 	Int32 textureMapHeight;
 	Int32 color;
 	GFXTextureCacheEntry *tce;
-   
-   // For devices that use the GFX Spans (RRedline for now) to include
-   //  their own renderstate data w/ the poly...
-   //
-   DWORD  deviceRenderFlags;
-   ColorF deviceColorInfo;
-   void*  devTCE;            // for devices that do their own texture caching
+
+	// For devices that use the GFX Spans (RRedline for now) to include
+	//  their own renderstate data w/ the poly...
+	//
+	DWORD  deviceRenderFlags;
+	ColorF deviceColorInfo;
+	void*  devTCE;            // for devices that do their own texture caching
 };
 
 #define FLAG_VISIBLE		   1

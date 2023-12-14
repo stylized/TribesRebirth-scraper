@@ -1,4 +1,4 @@
-;/****************************************************************************\ 
+;/****************************************************************************\
 ;* Copyright 1997 by Rendition, Inc., Mountain View, California
 ;*
 ;*      THIS IS UNPUBLISHED PROPRIETARY SOURCE CODE OF RENDITION, INC.
@@ -39,156 +39,156 @@ typedef int vl_error;
 typedef int vl_routine;
 
 typedef struct _v_surface {
-    v_u32	    width;			/* width in pixels*/
-    v_u32	    height;			/* height in pixels*/
-    v_u32	    pixel_fmt;
-    v_u32	    chroma_color;	/* chromakey, hw format */
-    v_u32	    chroma_mask;	/* chromakey mask, hw format */
-    v_u32	    chromakey;		/* boolean enable flag */
-    v_u32	    color_pad;		/* boolean enable flag */
-    v_u32	    bgr;			/* boolean enable flag */
-    v_u32	    clamp;			/* boolean mask: b0=uclamp, b1=vclamp */
-    v_u32	    *palette;		/* 4-bit texture palette */
-    v_u32	    start_index;	/* first used index in palette */
-    v_u32	    num_entries;	/* number of index entries used */
-    v_u32	    memsize;		/* Total memory allocated by all buffers */
-    v_u32	    num_buffers;	/* Number of buffers */
-    v_u32	    buffer_mask;	/* Flags used to create surface */
-    v_buffer_group  buffer_group;  /* A group of buffers */
+	 v_u32	    width;			/* width in pixels*/
+	 v_u32	    height;			/* height in pixels*/
+	 v_u32	    pixel_fmt;
+	 v_u32	    chroma_color;	/* chromakey, hw format */
+	 v_u32	    chroma_mask;	/* chromakey mask, hw format */
+	 v_u32	    chromakey;		/* boolean enable flag */
+	 v_u32	    color_pad;		/* boolean enable flag */
+	 v_u32	    bgr;			/* boolean enable flag */
+	 v_u32	    clamp;			/* boolean mask: b0=uclamp, b1=vclamp */
+	 v_u32	    *palette;		/* 4-bit texture palette */
+	 v_u32	    start_index;	/* first used index in palette */
+	 v_u32	    num_entries;	/* number of index entries used */
+	 v_u32	    memsize;		/* Total memory allocated by all buffers */
+	 v_u32	    num_buffers;	/* Number of buffers */
+	 v_u32	    buffer_mask;	/* Flags used to create surface */
+	 v_buffer_group  buffer_group;  /* A group of buffers */
 } v_surface;
 
 #define V_SURFACE_UCLAMP 1
 #define V_SURFACE_VCLAMP 2
 
 typedef enum {
-    V_SRCFUNC_NOTEXTURE=0,    /* SrcColor=RGB; SrcA=A */
-    V_SRCFUNC_REPLACE=1,      /* SrcColor=TexRGB; SrcA=TexA */
-    V_SRCFUNC_DECAL=2,        /* SrcColor=(1-TexA)RGB + TexA*TexRGB, SrcA=A */
-    V_SRCFUNC_MODULATE=3      /* SrcColorA=TexRGBA*RGBA */
+	 V_SRCFUNC_NOTEXTURE=0,    /* SrcColor=RGB; SrcA=A */
+	 V_SRCFUNC_REPLACE=1,      /* SrcColor=TexRGB; SrcA=TexA */
+	 V_SRCFUNC_DECAL=2,        /* SrcColor=(1-TexA)RGB + TexA*TexRGB, SrcA=A */
+	 V_SRCFUNC_MODULATE=3      /* SrcColorA=TexRGBA*RGBA */
 } v_SrcFunc;
 
 typedef enum {
-    V_SRCFILTER_POINT=0,
-    V_SRCFILTER_BILINEAR=1
+	 V_SRCFILTER_POINT=0,
+	 V_SRCFILTER_BILINEAR=1
 } v_SrcFilter;
 
 typedef enum {
-    V_SRCCOLORPAD_ENABLE=0,
-    V_SRCCOLORPAD_DISABLE=1
+	 V_SRCCOLORPAD_ENABLE=0,
+	 V_SRCCOLORPAD_DISABLE=1
 } v_SrcColorNoPad;
 
 typedef enum {
-    V_SWAPUV_ENABLE=1,
-    V_SWAPUV_DISABLE=0
+	 V_SWAPUV_ENABLE=1,
+	 V_SWAPUV_DISABLE=0
 } v_SwapUV;
 
 typedef enum {
-    V_CHROMAKEY_ENABLE=1,
-    V_CHROMAKEY_DISABLE=0
+	 V_CHROMAKEY_ENABLE=1,
+	 V_CHROMAKEY_DISABLE=0
 } v_ChromaKey;
 
 typedef enum {
-    V_ZSCISSOR_ENABLE=1,
-    V_ZSCISSOR_DISABLE=0
+	 V_ZSCISSOR_ENABLE=1,
+	 V_ZSCISSOR_DISABLE=0
 } v_ZScissorEn;
 
 typedef enum {
-    V_SRCBGR_ENABLE=1,
-    V_SRCBGR_DISABLE=0
+	 V_SRCBGR_ENABLE=1,
+	 V_SRCBGR_DISABLE=0
 } v_SrcBGR;
 
 typedef enum {
-    V_UCLAMP_ENABLE=1,
-    V_UCLAMP_DISABLE=0
+	 V_UCLAMP_ENABLE=1,
+	 V_UCLAMP_DISABLE=0
 } v_UClamp;
 
 typedef enum {
-    V_VCLAMP_ENABLE=1,
-    V_VCLAMP_DISABLE=0
+	 V_VCLAMP_ENABLE=1,
+	 V_VCLAMP_DISABLE=0
 } v_VClamp;
 
 typedef enum {
-    V_ALUMODE_ZERO            = 0x0,
-    V_ALUMODE_SRC_NOR_DST     = 0x1,
-    V_ALUMODE_NOT_SRC_AND_DST = 0x2,
-    V_ALUMODE_NOT_SRC         = 0x3,
-    V_ALUMODE_SRC_AND_NOT_DST = 0x4,
-    V_ALUMODE_NOT_DST         = 0x5,
-    V_ALUMODE_SRC_XOR_DST     = 0x6,
-    V_ALUMODE_SRC_NAND_DST    = 0x7,
-    V_ALUMODE_SRC_AND_DST     = 0x8,
-    V_ALUMODE_SRC_XNOR_DST    = 0x9,
-    V_ALUMODE_DST             = 0xA,
-    V_ALUMODE_NOT_SRC_OR_DST  = 0xB,
-    V_ALUMODE_SRC             = 0xC,
-    V_ALUMODE_SRC_OR_NOT_DST  = 0xD,
-    V_ALUMODE_SRC_OR_DST      = 0xE,
-    V_ALUMODE_ONE             = 0xF
+	 V_ALUMODE_ZERO            = 0x0,
+	 V_ALUMODE_SRC_NOR_DST     = 0x1,
+	 V_ALUMODE_NOT_SRC_AND_DST = 0x2,
+	 V_ALUMODE_NOT_SRC         = 0x3,
+	 V_ALUMODE_SRC_AND_NOT_DST = 0x4,
+	 V_ALUMODE_NOT_DST         = 0x5,
+	 V_ALUMODE_SRC_XOR_DST     = 0x6,
+	 V_ALUMODE_SRC_NAND_DST    = 0x7,
+	 V_ALUMODE_SRC_AND_DST     = 0x8,
+	 V_ALUMODE_SRC_XNOR_DST    = 0x9,
+	 V_ALUMODE_DST             = 0xA,
+	 V_ALUMODE_NOT_SRC_OR_DST  = 0xB,
+	 V_ALUMODE_SRC             = 0xC,
+	 V_ALUMODE_SRC_OR_NOT_DST  = 0xD,
+	 V_ALUMODE_SRC_OR_DST      = 0xE,
+	 V_ALUMODE_ONE             = 0xF
 } v_ALUMode;
 
 typedef enum {
-    V_BLENDSRCCOLOR=0,
-    V_BLENDSRCCOLORINV=1,
+	 V_BLENDSRCCOLOR=0,
+	 V_BLENDSRCCOLORINV=1,
 #define V_BLENDDSTCOLOR V_BLENDSRCCOLOR
 #define V_BLENDDSTCOLORINV V_BLENDSRCCOLORINV
-    V_BLENDSRCALPHA=2,
-    V_BLENDSRCALPHAINV=3,
-    V_BLENDDSTALPHA=4,
-    V_BLENDDSTALPHAINV=5,
-    V_BLEND0=6,
-    V_BLEND1=7,
-    V_BLENDSRCALPHASAT=8,
-    V_BLENDSRCALPHASATINV=9,
+	 V_BLENDSRCALPHA=2,
+	 V_BLENDSRCALPHAINV=3,
+	 V_BLENDDSTALPHA=4,
+	 V_BLENDDSTALPHAINV=5,
+	 V_BLEND0=6,
+	 V_BLEND1=7,
+	 V_BLENDSRCALPHASAT=8,
+	 V_BLENDSRCALPHASATINV=9,
 } v_BlendFunc;
 
 typedef enum {
-    V_ZBUFMODE_ALWAYS=0,
-    V_ZBUFMODE_LT=1,
-    V_ZBUFMODE_EQ=2,
-    V_ZBUFMODE_LE=3,
-    V_ZBUFMODE_GT=4,
-    V_ZBUFMODE_NE=5,
-    V_ZBUFMODE_GE=6,
+	 V_ZBUFMODE_ALWAYS=0,
+	 V_ZBUFMODE_LT=1,
+	 V_ZBUFMODE_EQ=2,
+	 V_ZBUFMODE_LE=3,
+	 V_ZBUFMODE_GT=4,
+	 V_ZBUFMODE_NE=5,
+	 V_ZBUFMODE_GE=6,
 } v_ZBufMode;
 
 typedef enum {
-    V_ZBUFWRMODE_DISABLE = 0,
-    V_ZBUFWRMODE_ENABLE = 1
+	 V_ZBUFWRMODE_DISABLE = 0,
+	 V_ZBUFWRMODE_ENABLE = 1
 } v_ZBufWrMode;
 
 typedef enum {
-    V_YUV2RGB_ENABLE=1,
-    V_YUV2RGB_DISABLE=0
+	 V_YUV2RGB_ENABLE=1,
+	 V_YUV2RGB_DISABLE=0
 } v_YUV2RGB;
 
 typedef enum {
-    V_BLEND_ENABLE=1,
-    V_BLEND_DISABLE=0
+	 V_BLEND_ENABLE=1,
+	 V_BLEND_DISABLE=0
 } v_BlendEnable;
 
 typedef enum {
-    V_DITHER_ENABLE=1,
-    V_DITHER_DISABLE=0
+	 V_DITHER_ENABLE=1,
+	 V_DITHER_DISABLE=0
 } v_DitherEnable;
 
 typedef enum {
-    V_FOG_ENABLE=1,
-    V_FOG_DISABLE=0
+	 V_FOG_ENABLE=1,
+	 V_FOG_DISABLE=0
 } v_FogEnable;
 
 typedef enum {
-    V_DSTRD_ENABLE=0,
-    V_DSTRD_DISABLE=1       /* this is correct */
+	 V_DSTRD_ENABLE=0,
+	 V_DSTRD_DISABLE=1       /* this is correct */
 } v_DstRdDisable;
 
 typedef enum {
-    V_DSTBGR_ENABLE=1,
-    V_DSTBGR_DISABLE=0
+	 V_DSTBGR_ENABLE=1,
+	 V_DSTBGR_DISABLE=0
 } v_DstBGR;
 
 typedef enum {
-    V_TRANSPREJECT_ENABLE=1,
-    V_TRANSPREJECT_DISABLE=0
+	 V_TRANSPREJECT_ENABLE=1,
+	 V_TRANSPREJECT_DISABLE=0
 } v_TranspReject;
 
 typedef enum {
@@ -207,7 +207,7 @@ typedef enum {
 typedef void (V_CDECL *vl_error_handler)(v_handle vhandle, vl_routine routine, vl_error err, int exterr);
 
 /* Note: arg declarations to helper functions matches FIFO format
-   (with an occassional pointer to variable-length data) */
+	(with an occassional pointer to variable-length data) */
 
 /*
  * Initialization of redline
@@ -219,11 +219,11 @@ extern vl_error V_DLLIMPORT VL_CloseVerite(v_handle vhandle);
  * Memory management function prototypes
  */
 extern vl_error V_DLLIMPORT VL_MemWrite(v_cmdbuffer *cmdbuffer,
-			    v_foreignAddress dest_addr,
-			    v_memory data_memory,
-			    v_u32 *data_addr,
-			    v_u32 pixel_fmt,
-			    v_u32 data_width);
+				 v_foreignAddress dest_addr,
+				 v_memory data_memory,
+				 v_u32 *data_addr,
+				 v_u32 pixel_fmt,
+				 v_u32 data_width);
 
 extern vl_error V_DLLIMPORT VL_MemWriteRect(v_cmdbuffer *cmdbuffer,
 				v_foreignAddress dest_addr,
@@ -236,10 +236,10 @@ extern vl_error V_DLLIMPORT VL_MemWriteRect(v_cmdbuffer *cmdbuffer,
 				v_u32 data_height);
 
 extern vl_error V_DLLIMPORT VL_MemFill(v_cmdbuffer *cmdbuffer,
-			    v_foreignAddress dest_addr,
-			    v_u32 pixel_value,
-			    v_u32 pixel_fmt,
-			    v_u32 width);
+				 v_foreignAddress dest_addr,
+				 v_u32 pixel_value,
+				 v_u32 pixel_fmt,
+				 v_u32 width);
 
 extern vl_error V_DLLIMPORT VL_MemFillRect(v_cmdbuffer *cmdbuffer,
 				v_foreignAddress dest_addr,
@@ -255,8 +255,8 @@ extern vl_error V_DLLIMPORT VL_MemFillRect(v_cmdbuffer *cmdbuffer,
 extern vl_error V_DLLIMPORT VL_SetDisplayBase(v_cmdbuffer *cmdbuffer, v_foreignAddress disp_base);
 
 extern vl_error V_DLLIMPORT VL_SetStereoDisplayBase(v_cmdbuffer *cmdbuffer,
-				   v_foreignAddress disp_even_base,
-				   v_foreignAddress disp_odd_base);
+					v_foreignAddress disp_even_base,
+					v_foreignAddress disp_odd_base);
 
 extern vl_error V_DLLIMPORT VL_SetPalette(v_cmdbuffer *cmdbuffer,
 			 v_u16 start_index, v_u16 num_entries, v_u32 *entries);
@@ -266,22 +266,22 @@ extern vl_error V_DLLIMPORT VL_WaitForDisplaySwitch(v_cmdbuffer *cmdbuffer);
 /*
  * Surface management routine prototypes
  */
-extern vl_error V_DLLIMPORT VL_CreateSurface(v_handle vhandle, 
-                                 v_surface **psurface, 
-                                 v_u32 buffer_mask, 
-                                 v_u32 num_buffers,
-                                 v_u32 pixel_fmt, 
-                                 v_u32 width, 
-                                 v_u32 height);
+extern vl_error V_DLLIMPORT VL_CreateSurface(v_handle vhandle,
+											v_surface **psurface,
+											v_u32 buffer_mask,
+											v_u32 num_buffers,
+											v_u32 pixel_fmt,
+											v_u32 width,
+											v_u32 height);
 
-extern vl_error V_DLLIMPORT VL_PointSurface(v_handle vhandle, 
-                               v_surface **psurface, 
-                               v_u32 buffer_mask, 
-                               v_u32 num_buffers,
-                               v_u32 pixel_fmt, 
-                               v_u32 width, 
-                               v_u32 height,
-                               v_foreignAddress addr);
+extern vl_error V_DLLIMPORT VL_PointSurface(v_handle vhandle,
+										 v_surface **psurface,
+										 v_u32 buffer_mask,
+										 v_u32 num_buffers,
+										 v_u32 pixel_fmt,
+										 v_u32 width,
+										 v_u32 height,
+										 v_foreignAddress addr);
 
 extern vl_error V_DLLIMPORT VL_DestroySurface(v_handle vhandle, v_surface *surface);
 
@@ -300,7 +300,7 @@ extern vl_error V_DLLIMPORT VL_SetSurfaceBGR(v_surface *surface, v_u32 value);
 extern vl_error V_DLLIMPORT VL_SetSurfaceClamp(v_surface *surface, v_u32 uclamp, v_u32 vclamp);
 
 extern vl_error V_DLLIMPORT VL_SetSurfaceTexturePalette(v_surface *surface, int startEntry, int numEntries, v_u32 *palette);
-	
+
 extern vl_error V_DLLIMPORT VL_SwapDisplaySurface(v_cmdbuffer *cmdbuffer, v_surface *surface);
 
 extern vl_error V_DLLIMPORT VL_FillBuffer(v_cmdbuffer *cmdbuffer,
@@ -313,12 +313,12 @@ extern vl_error V_DLLIMPORT VL_FillBuffer(v_cmdbuffer *cmdbuffer,
 			  v_u32 pixel_value);
 
 extern vl_error V_DLLIMPORT VL_LoadBuffer(v_cmdbuffer *cmdbuffer,
-			      v_surface *surface,
-			      v_u32 buffer,
-			      v_u32 data_linebytes,
-			      v_u32 data_width,
-			      v_u32 data_height,
-			      v_memory data_memory, v_u32 *data_addr);
+					v_surface *surface,
+					v_u32 buffer,
+					v_u32 data_linebytes,
+					v_u32 data_width,
+					v_u32 data_height,
+					v_memory data_memory, v_u32 *data_addr);
 
 extern vl_error V_DLLIMPORT VL_InstallDstBuffer(v_cmdbuffer *cmdbuffer, v_surface *surface);
 
@@ -337,21 +337,21 @@ extern vl_error V_DLLIMPORT VL_CopyBuffer(v_cmdbuffer *cmdbuffer,
 			  v_u16 src_ulx, v_u16 src_uly);
 
 extern vl_error V_DLLIMPORT VL_BitfillNoPat(v_cmdbuffer *cmdbuffer,
-			   v_surface *surface,
-			   v_u32 buffer,
-			   v_u32 fgcolorrgb,
-			   v_u16 ulx, v_u16 uly,
-			   v_u16 width, v_u16 height);
+				v_surface *surface,
+				v_u32 buffer,
+				v_u32 fgcolorrgb,
+				v_u16 ulx, v_u16 uly,
+				v_u16 width, v_u16 height);
 
 extern vl_error V_DLLIMPORT VL_BitfillPatTransparent(v_cmdbuffer *cmdbuffer,
-				    v_surface *surface,
-				    v_u32 buffer,
-				    v_u32 fgcolorrgb,
-				    v_u32 pat,
-				    v_u32 pat_len,
-				    v_u32 pat_offset,
-				    v_u16 ulx, v_u16 uly,
-				    v_u16 width, v_u16 height);
+					 v_surface *surface,
+					 v_u32 buffer,
+					 v_u32 fgcolorrgb,
+					 v_u32 pat,
+					 v_u32 pat_len,
+					 v_u32 pat_offset,
+					 v_u16 ulx, v_u16 uly,
+					 v_u16 width, v_u16 height);
 
 extern vl_error V_DLLIMPORT VL_BitfillPatOpaque( v_cmdbuffer *cmdbuffer,
 				v_surface *surface,
@@ -500,7 +500,7 @@ extern vl_error V_DLLIMPORT VL_SetU(v_cmdbuffer *cmdbuffer, v_u32 u);
 
 extern vl_error V_DLLIMPORT VL_SetV(v_cmdbuffer *cmdbuffer, v_u32 v);
 
-extern vl_error V_DLLIMPORT VL_SetTexturePalette(v_cmdbuffer *cmdbuffer, v_u32 startEntry, v_u32 numEntries, 
+extern vl_error V_DLLIMPORT VL_SetTexturePalette(v_cmdbuffer *cmdbuffer, v_u32 startEntry, v_u32 numEntries,
 	v_u32 *palette, v_u32 pixel_fmt);
 
 /*
@@ -545,16 +545,16 @@ extern vl_error V_DLLIMPORT VL_Trifan(v_cmdbuffer *cmdbuffer, v_u32 v_type, v_u3
 extern vl_error V_DLLIMPORT VL_TriangleFill(v_cmdbuffer *cmdbuffer, v_u32 x0, v_u32 y0, v_u32 x1, v_u32 y1, v_u32 x2, v_u32 y2);
 
 extern vl_error V_DLLIMPORT VL_Affine(v_cmdbuffer *cmdbuffer,
-		     v_u32 ulx,
-		     v_u32 uly,
-		     v_u32 ulu,
-		     v_u32 ulv,
-		     v_u32 width,
-		     v_u32 height,
-		     v_u32 dudx,
-		     v_u32 dvdx,
-		     v_u32 dudy,
-		     v_u32 dvdy);
+			  v_u32 ulx,
+			  v_u32 uly,
+			  v_u32 ulu,
+			  v_u32 ulv,
+			  v_u32 width,
+			  v_u32 height,
+			  v_u32 dudx,
+			  v_u32 dvdx,
+			  v_u32 dudy,
+			  v_u32 dvdy);
 
 extern vl_error V_DLLIMPORT VL_Warp(v_cmdbuffer *cmdbuffer,
 			v_u16 ulx, v_u16 uly,
@@ -563,9 +563,9 @@ extern vl_error V_DLLIMPORT VL_Warp(v_cmdbuffer *cmdbuffer,
 			v_memory tex_coords);
 
 extern vl_error V_DLLIMPORT VL_Bitblt(v_cmdbuffer *cmdbuffer,
-		     v_u16 dst_ulx, v_u16 dst_uly,
-		     v_u16 width, v_u16 height,
-		     v_u16 src_ulx, v_u16 src_uly);
+			  v_u16 dst_ulx, v_u16 dst_uly,
+			  v_u16 width, v_u16 height,
+			  v_u16 src_ulx, v_u16 src_uly);
 
 extern vl_error V_DLLIMPORT VL_CompositeRect(v_cmdbuffer *cmdbuffer,
 				 v_u16 pixel_fmt,
@@ -585,17 +585,17 @@ extern vl_error V_DLLIMPORT VL_BitbltMem(v_cmdbuffer *cmdbuffer,
 				v_u32 *pix_addr);
 
 extern vl_error V_DLLIMPORT VL_Lookup(v_cmdbuffer *cmdbuffer,
-			    v_u16 ulx, v_u16 uly,
-			    v_u16 width, v_u16 height,
-			    v_memory pix_memory,
-			    v_u32 *pix_addr);
+				 v_u16 ulx, v_u16 uly,
+				 v_u16 width, v_u16 height,
+				 v_memory pix_memory,
+				 v_u32 *pix_addr);
 
 extern vl_error V_DLLIMPORT VL_MemWriteSprite(v_cmdbuffer *cmdbuffer,
-				   v_u32 dest_addr, v_u32 pixel_fmt,
-				   v_u32 compressed_data_bytes, v_memory compressed_data);
+					v_u32 dest_addr, v_u32 pixel_fmt,
+					v_u32 compressed_data_bytes, v_memory compressed_data);
 
 extern vl_error V_DLLIMPORT VL_Particles(v_cmdbuffer *cmdbuffer,
-			       v_u32 num_particles, v_memory particle_data);
+					 v_u32 num_particles, v_memory particle_data);
 
 /*
  * End of frame marker (for debugging)

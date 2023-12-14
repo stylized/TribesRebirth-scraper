@@ -3,8 +3,8 @@
 //	$Workfile:   memstrm.cpp  $
 //	$Revision:   1.2  $
 //	$Version:$
-//	$Date:   15 Sep 1995 14:58:58  $  
-//	
+//	$Date:   15 Sep 1995 14:58:58  $
+//
 //----------------------------------------------------------------------------
 //
 // Notes:
@@ -16,8 +16,8 @@
 //  given, it will write as much as possible, unless it is a single item.
 //
 //    Read() may read from anywhere within the used part of the block.  If it
-//  tries to read more than the used part of the block, it will read as much 
-//  as possible, unless it is a single item. 
+//  tries to read more than the used part of the block, it will read as much
+//  as possible, unless it is a single item.
 //
 //  **NOTE: When a status error occurs, no I/O is permitted until the status
 //  error is cleared.  Write() and read() will return FALSE when there is an
@@ -51,18 +51,18 @@ MemRWStream::MemRWStream(UInt32 totalSize, void* frontPtr )
 
 void MemRWStream::open(UInt32 totalSize, void* frontPtr )
 {
-   mFrontPtr 	= (char*) frontPtr;
-   mEndPtr  	= (char*) frontPtr + totalSize;
-   mPosnPtr 	= (char*) frontPtr;
+	mFrontPtr 	= (char*) frontPtr;
+	mEndPtr  	= (char*) frontPtr + totalSize;
+	mPosnPtr 	= (char*) frontPtr;
 	strm_status	= STRM_OK;
-   lockable    = true;
+	lockable    = true;
 }
 
 void MemRWStream::close()
 {
-   mFrontPtr 	= mEndPtr = mPosnPtr = NULL;
+	mFrontPtr 	= mEndPtr = mPosnPtr = NULL;
 	strm_status	= STRM_CLOSED;
-   lockable    = false;
+	lockable    = false;
 }
 
 
@@ -70,21 +70,21 @@ void MemRWStream::close()
 // The flag argument indicates the current operation
 //		1 = write.
 //		0 = read.
-// flag was needed becuase one does not get an EOS when writing 
+// flag was needed becuase one does not get an EOS when writing
 // to a file; at worst a DISK_FULL error, but not EOS.
 // Always returns false
 
 Bool MemRWStream::setStatus(Int8 flag)
 {
-   if (mPosnPtr == mEndPtr)
-      if (flag)
-         strm_status = STRM_IO_ERROR;
-      else
-         strm_status = STRM_EOS;
-   else
-      strm_status = STRM_IO_ERROR;
+	if (mPosnPtr == mEndPtr)
+		if (flag)
+			strm_status = STRM_IO_ERROR;
+		else
+			strm_status = STRM_EOS;
+	else
+		strm_status = STRM_IO_ERROR;
 
-   return 0;
+	return 0;
 }
 
 
@@ -102,8 +102,8 @@ Int32 MemRWStream::getCapabilities(StreamCap cap) const
 		case STRM_CAP_REPOSITION:
 			return 1;
 
-      case STRM_CAP_LOCKABLE:
-         return (lockable);
+		case STRM_CAP_LOCKABLE:
+			return (lockable);
 	}
 	return 0;
 }
@@ -114,7 +114,7 @@ Int32 MemRWStream::getCapabilities(StreamCap cap) const
 
 Int32 MemRWStream::getPosition() const
 {
-   return (mPosnPtr - mFrontPtr);
+	return (mPosnPtr - mFrontPtr);
 }
 
 
@@ -122,18 +122,18 @@ Int32 MemRWStream::getPosition() const
 
 Bool MemRWStream::setPosition(Int32 pos)
 {
-   if (strm_status == STRM_EOS)
-      strm_status = STRM_OK;
+	if (strm_status == STRM_EOS)
+		strm_status = STRM_OK;
 
-   if (strm_status != STRM_OK)
-      return 0;
+	if (strm_status != STRM_OK)
+		return 0;
 
-   if (pos < 0 || pos > mEndPtr - mFrontPtr) 
-      return setStatus(0);
+	if (pos < 0 || pos > mEndPtr - mFrontPtr)
+		return setStatus(0);
 
 	mPosnPtr = (mFrontPtr + pos);
 
-   return 1;
+	return 1;
 }
 
 
@@ -141,7 +141,7 @@ Bool MemRWStream::setPosition(Int32 pos)
 
 Bool MemRWStream::flush()
 {
-   return 1;
+	return 1;
 }
 
 
@@ -149,24 +149,24 @@ Bool MemRWStream::flush()
 
 Bool MemRWStream::write(int size,const void* d)
 {
-   if (strm_status != STRM_OK)
-      return 0;
+	if (strm_status != STRM_OK)
+		return 0;
 
 	// Find out how room we have to write to.
 
-   int freSize = mEndPtr - mPosnPtr;
+	int freSize = mEndPtr - mPosnPtr;
 
-   if (size > freSize)
+	if (size > freSize)
 	{
-	   memcpy(mPosnPtr, d, freSize);
+		memcpy(mPosnPtr, d, freSize);
 		mPosnPtr += freSize;
-      return setStatus(1);
+		return setStatus(1);
 	}
 
-   memcpy(mPosnPtr, d, size);
+	memcpy(mPosnPtr, d, size);
 	mPosnPtr += size;
 
-   return 1;
+	return 1;
 }
 
 
@@ -174,30 +174,30 @@ Bool MemRWStream::write(int size,const void* d)
 
 Bool MemRWStream::read(int size,void* d)
 {
-   if (strm_status != STRM_OK)
-      return false;
+	if (strm_status != STRM_OK)
+		return false;
 	if (!size)
 		return true;
 
-   int rdSize = mEndPtr - mPosnPtr;
+	int rdSize = mEndPtr - mPosnPtr;
 
-   if (size > rdSize)
+	if (size > rdSize)
 	{
-	   memcpy(d, mPosnPtr, rdSize);
-	   mPosnPtr += rdSize;
-      return setStatus(0);
+		memcpy(d, mPosnPtr, rdSize);
+		mPosnPtr += rdSize;
+		return setStatus(0);
 	}
 
 	AssertFatal(d,"MemRWStream::read: Null pointer");
-   memcpy(d, mPosnPtr, size);
-   mPosnPtr += size;
-   
-   return true;
+	memcpy(d, mPosnPtr, size);
+	mPosnPtr += size;
+
+	return true;
 }
 
 
 //------------------------------------------------------------------------------
 void* MemRWStream::lock()
 {
-   return ((lockable && strm_status == STRM_OK) ? mPosnPtr : NULL);
-}   
+	return ((lockable && strm_status == STRM_OK) ? mPosnPtr : NULL);
+}

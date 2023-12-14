@@ -17,21 +17,21 @@ static CDetailEditView * gpDetailEditView = 0;
 
 void __cdecl StatusPrintf( char *format, ... )
 {
-   if( gpDetailEditView )
-      {
-      char s[200];
-      va_list argptr;
-      va_start( argptr, format );
-      vsprintf( s, format, argptr);
-      va_end( argptr );
-      gpDetailEditView->AddStatusText( s );
-      }
+	if( gpDetailEditView )
+		{
+		char s[200];
+		va_list argptr;
+		va_start( argptr, format );
+		vsprintf( s, format, argptr);
+		va_end( argptr );
+		gpDetailEditView->AddStatusText( s );
+		}
 }
 
 void StatusClear()
 {
-   if( gpDetailEditView )
-      gpDetailEditView->ClearStatus();
+	if( gpDetailEditView )
+		gpDetailEditView->ClearStatus();
 }
 
 /////////////////////////////////////////////////////////////////////////////
@@ -44,12 +44,12 @@ CDetailEditView::CDetailEditView()
 {
 	//{{AFX_DATA_INIT(CDetailEditView)
 	//}}AFX_DATA_INIT
-   gpDetailEditView = this;
+	gpDetailEditView = this;
 }
 
 CDetailEditView::~CDetailEditView()
 {
-   gpDetailEditView = 0;
+	gpDetailEditView = 0;
 }
 
 void CDetailEditView::DoDataExchange(CDataExchange* pDX)
@@ -118,49 +118,49 @@ CMcuDoc* CDetailEditView::GetDocument() // non-debug version is inline
 /////////////////////////////////////////////////////////////////////////////
 // CDetailEditView message handlers
 
-void CDetailEditView::OnBuild() 
+void CDetailEditView::OnBuild()
 {
- 	if( !GetDocument()->IsModified() || 
+ 	if( !GetDocument()->IsModified() ||
  	    GetDocument()->DoFileSave() )
-   	pDL->BuildShape();
+		pDL->BuildShape();
 	if( ((CMcuApp*)AfxGetApp())->fBatch == 2 )
 		((CMcuApp*)AfxGetApp())->fBatch++;
 }
 
-void CDetailEditView::OnDelete() 
+void CDetailEditView::OnDelete()
 {
 	int delIndex = m_list.GetCurSel();
 	if( delIndex != LB_ERR && delIndex < pDL->GetCount() )
 		{
 		pDL->DeleteDetail( delIndex );
-      m_list.DeleteString( delIndex );
+		m_list.DeleteString( delIndex );
 		if( delIndex == pDL->GetCount() )
 			delIndex--;
-      if( delIndex < 0 )
-         delIndex = 0;
+		if( delIndex < 0 )
+			delIndex = 0;
 		m_list.SetCurSel( delIndex );
 		UpdateEditControls( delIndex );
 		}
 }
 
-void CDetailEditView::OnInsert() 
+void CDetailEditView::OnInsert()
 {
-	CFileDialog fd( TRUE, ".3ds", NULL, 0, 
-		TEXT("3D Studio Files|*.3ds|3Space Files|*.dts|All Files|*.*||"), 
-		this );	
+	CFileDialog fd( TRUE, ".3ds", NULL, 0,
+		TEXT("3D Studio Files|*.3ds|3Space Files|*.dts|All Files|*.*||"),
+		this );
 	if( fd.DoModal() == IDOK )
 		{
 		Detail d;
 		strcpy( d.fName, fd.GetPathName() );
 		int addIndex = m_list.GetCurSel();
 		pDL->InsertDetail( addIndex, d );
-      m_list.InsertString( addIndex, d.fName );
+		m_list.InsertString( addIndex, d.fName );
 		UpdateListItem( addIndex );
 		UpdateEditControls( addIndex );
 		}
 }
 
-void CDetailEditView::OnSort() 
+void CDetailEditView::OnSort()
 {
 	if( pDL->SortDetails() )
 		OnUpdateView( 0 );
@@ -168,8 +168,8 @@ void CDetailEditView::OnSort()
 
 void CDetailEditView::AddStatusText(char *s)
 {
-   CString line(s);
-   line += "\r\n";
+	CString line(s);
+	line += "\r\n";
 	int start,end;
 	m_status.SetSel(0,-1);
 	m_status.GetSel(start,end);
@@ -194,7 +194,7 @@ char * CDetailEditView::FormatDetail( int selIndex, char *s )
 		(*pDL)[selIndex].fScale,
 		(*pDL)[selIndex].fShrink,
 		(*pDL)[selIndex].fDetailSize,
-      (*pDL)[selIndex].fSort ? "+sort" : "-sort"
+		(*pDL)[selIndex].fSort ? "+sort" : "-sort"
 		 );
 	return s;
 }
@@ -240,7 +240,7 @@ void CDetailEditView::UpdateEditControls( int selIndex )
 		m_scale.SetWindowText( s );
 		sprintf( s, "%4.2f", (*pDL)[selIndex].fDetailSize );
 		m_size.SetWindowText(s);
-      m_bsp.SetCheck( (*pDL)[selIndex].fSort );
+		m_bsp.SetCheck( (*pDL)[selIndex].fSort );
 		}
 	else
 		{
@@ -252,45 +252,45 @@ void CDetailEditView::UpdateEditControls( int selIndex )
 		m_shrink.SetWindowText("");
 		m_scale.SetWindowText("");
 		m_size.SetWindowText("");
-      m_bsp.SetCheck( 0 );
+		m_bsp.SetCheck( 0 );
 		}
 }
 
 void CDetailEditView::OnUpdateView( int selIndex )
 {
-   if( pDL )
-      {
-	   UpdateList( selIndex );
-	   UpdateEditControls( selIndex );
-      char s[100];
-      sprintf( s, "%d", pDL->fAlphaNumColors );
-      m_alphaColors.SetWindowText( s );
-      sprintf( s, "%d", pDL->fAlphaNumLevels );
-      m_alphaLevels.SetWindowText( s );
-      sprintf( s, "%4.2f", pDL->fMergePointTolerance );
-      m_MergePoint.SetWindowText( s );
-      sprintf( s, "%4.2f", pDL->fMergeNormalTolerance );
-      m_MergeNormal.SetWindowText( s );
-      }
+	if( pDL )
+		{
+		UpdateList( selIndex );
+		UpdateEditControls( selIndex );
+		char s[100];
+		sprintf( s, "%d", pDL->fAlphaNumColors );
+		m_alphaColors.SetWindowText( s );
+		sprintf( s, "%d", pDL->fAlphaNumLevels );
+		m_alphaLevels.SetWindowText( s );
+		sprintf( s, "%4.2f", pDL->fMergePointTolerance );
+		m_MergePoint.SetWindowText( s );
+		sprintf( s, "%4.2f", pDL->fMergeNormalTolerance );
+		m_MergeNormal.SetWindowText( s );
+		}
 }
 
-void CDetailEditView::OnUpdate(CView* pSender, LPARAM lHint, CObject* pHint) 
+void CDetailEditView::OnUpdate(CView* pSender, LPARAM lHint, CObject* pHint)
 {
-   pDL = GetDocument()->pDL;
-   OnUpdateView( 0 );
+	pDL = GetDocument()->pDL;
+	OnUpdateView( 0 );
 }
 
 
 
-void CDetailEditView::OnInitialUpdate() 
+void CDetailEditView::OnInitialUpdate()
 {
-   CFormView::OnInitialUpdate();
-   GetParentFrame()->RecalcLayout();
-   ResizeParentToFit(FALSE/*FALSE*/); // default argument is TRUE
-   ResizeParentToFit(TRUE/*FALSE*/); // default argument is TRUE
+	CFormView::OnInitialUpdate();
+	GetParentFrame()->RecalcLayout();
+	ResizeParentToFit(FALSE/*FALSE*/); // default argument is TRUE
+	ResizeParentToFit(TRUE/*FALSE*/); // default argument is TRUE
 }
 
-void CDetailEditView::OnChangeScale() 
+void CDetailEditView::OnChangeScale()
 {
 	int selIndex = m_list.GetCurSel();
 	AssertFatal( selIndex >= 0, "Bad!" );
@@ -299,16 +299,16 @@ void CDetailEditView::OnChangeScale()
 	m_scale.GetWindowText(s,sizeof(s));
 	if( 1 == sscanf(s,"%f",&(scale)) && scale <= 1000.0 && scale >= 0.001 )
 		{
-      if( scale != (*pDL)[selIndex].fScale )
-         {
-   	   GetDocument()->SetModifiedFlag();
-		   (*pDL)[selIndex].fScale = scale;
-		   UpdateListItem( selIndex );
-         }
+		if( scale != (*pDL)[selIndex].fScale )
+			{
+			GetDocument()->SetModifiedFlag();
+			(*pDL)[selIndex].fScale = scale;
+			UpdateListItem( selIndex );
+			}
 		}
 }
 
-void CDetailEditView::OnChangeShrink() 
+void CDetailEditView::OnChangeShrink()
 {
 	int selIndex = m_list.GetCurSel();
 	AssertFatal( selIndex >= 0, "Bad!" );
@@ -317,16 +317,16 @@ void CDetailEditView::OnChangeShrink()
 	m_shrink.GetWindowText(s,sizeof(s));
 	if( 1 == sscanf(s,"%f",&(shrink)) && shrink <= 1.0 && shrink >= 0.50 )
 		{
-      if( shrink != (*pDL)[selIndex].fShrink )
-         {
-   	   GetDocument()->SetModifiedFlag();
-		   (*pDL)[selIndex].fShrink = shrink;
-		   UpdateListItem( selIndex );
-         }
+		if( shrink != (*pDL)[selIndex].fShrink )
+			{
+			GetDocument()->SetModifiedFlag();
+			(*pDL)[selIndex].fShrink = shrink;
+			UpdateListItem( selIndex );
+			}
 		}
 }
 
-void CDetailEditView::OnChangeDetSize() 
+void CDetailEditView::OnChangeDetSize()
 {
 	int selIndex = m_list.GetCurSel();
 	AssertFatal( selIndex >= 0, "Bad!" );
@@ -335,89 +335,89 @@ void CDetailEditView::OnChangeDetSize()
 	m_size.GetWindowText(s,sizeof(s));
 	if( 1 == sscanf(s,"%f",&(size)) && size <= 1000.0 && size >= 1.0 )
 		{
-      if( size != (*pDL)[selIndex].fDetailSize )
-         {
-   	   GetDocument()->SetModifiedFlag();
-		   (*pDL)[selIndex].fDetailSize = size;
-		   UpdateListItem( selIndex );
-         }
+		if( size != (*pDL)[selIndex].fDetailSize )
+			{
+			GetDocument()->SetModifiedFlag();
+			(*pDL)[selIndex].fDetailSize = size;
+			UpdateListItem( selIndex );
+			}
 		}
 }
 
-void CDetailEditView::OnSelchangeList() 
+void CDetailEditView::OnSelchangeList()
 {
 	int selIndex = m_list.GetCurSel();
 	AssertFatal( selIndex >= 0, "Bad!" );
 	UpdateEditControls( selIndex );
 }
 
-void CDetailEditView::OnChangeAlphaColors() 
+void CDetailEditView::OnChangeAlphaColors()
 {
 	char s[100];
 	int ncolors;
 	m_alphaColors.GetWindowText(s,sizeof(s));
 	if( 1 == sscanf(s,"%d",&(ncolors)) && ncolors <= 128 && ncolors >= 1 )
-   	{
-      if( ncolors != pDL->fAlphaNumColors )
-         {
-   	   GetDocument()->SetModifiedFlag();
-		   pDL->fAlphaNumColors = ncolors;
-         }
-      }
+		{
+		if( ncolors != pDL->fAlphaNumColors )
+			{
+			GetDocument()->SetModifiedFlag();
+			pDL->fAlphaNumColors = ncolors;
+			}
+		}
 }
 
-void CDetailEditView::OnChangeAlphaLevels() 
+void CDetailEditView::OnChangeAlphaLevels()
 {
 	char s[100];
 	int nlevels;
 	m_alphaLevels.GetWindowText(s,sizeof(s));
 	if( 1 == sscanf(s,"%d",&(nlevels)) && nlevels <= 32 && nlevels >= 1 )
-   	{
-      if( nlevels != pDL->fAlphaNumLevels )
-         {
-   	   GetDocument()->SetModifiedFlag();
-		   pDL->fAlphaNumLevels = nlevels;
-         }
-      }
+		{
+		if( nlevels != pDL->fAlphaNumLevels )
+			{
+			GetDocument()->SetModifiedFlag();
+			pDL->fAlphaNumLevels = nlevels;
+			}
+		}
 }
 
-void CDetailEditView::OnBsp() 
+void CDetailEditView::OnBsp()
 {
-   int selIndex = m_list.GetCurSel();
-   if( m_bsp.GetCheck() != (*pDL)[selIndex].fSort )
-      {
-      GetDocument()->SetModifiedFlag();
-      (*pDL)[selIndex].fSort = m_bsp.GetCheck();
-      UpdateListItem( selIndex );
-      }
+	int selIndex = m_list.GetCurSel();
+	if( m_bsp.GetCheck() != (*pDL)[selIndex].fSort )
+		{
+		GetDocument()->SetModifiedFlag();
+		(*pDL)[selIndex].fSort = m_bsp.GetCheck();
+		UpdateListItem( selIndex );
+		}
 }
 
-void CDetailEditView::OnChangeMergePoint() 
+void CDetailEditView::OnChangeMergePoint()
 {
 	char s[100];
 	RealF tolerance;
 	m_MergePoint.GetWindowText(s,sizeof(s));
 	if( 1 == sscanf(s,"%f",&(tolerance)) )
-   	{
-      if( tolerance != pDL->fMergePointTolerance )
-         {
-   	   GetDocument()->SetModifiedFlag();
-		   pDL->fMergePointTolerance = tolerance;
-         }
-      }
+		{
+		if( tolerance != pDL->fMergePointTolerance )
+			{
+			GetDocument()->SetModifiedFlag();
+			pDL->fMergePointTolerance = tolerance;
+			}
+		}
 }
 
-void CDetailEditView::OnChangeMergeNormal() 
+void CDetailEditView::OnChangeMergeNormal()
 {
 	char s[100];
 	RealF tolerance;
 	m_MergeNormal.GetWindowText(s,sizeof(s));
 	if( 1 == sscanf(s,"%f",&(tolerance)) )
-   	{
-      if( tolerance != pDL->fMergeNormalTolerance )
-         {
-   	   GetDocument()->SetModifiedFlag();
-		   pDL->fMergeNormalTolerance = tolerance;
-         }
-      }
+		{
+		if( tolerance != pDL->fMergeNormalTolerance )
+			{
+			GetDocument()->SetModifiedFlag();
+			pDL->fMergeNormalTolerance = tolerance;
+			}
+		}
 }

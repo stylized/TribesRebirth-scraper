@@ -1,6 +1,6 @@
 //--------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -29,14 +29,14 @@ public:
 	static int exitCode;
 	static MSG currentMsg;
 	static DWORD processId;
-   static HACCEL hAccel;
-   static bool foreground;
+	static HACCEL hAccel;
+	static bool foreground;
 
 	// If true (the default) the app sleeps when it
 	// does not have the focus.
 	bool checkFocus;
 	int  nonfocusTimeout;      // how often (ms) the the process will wake up
-                              // and do onIdle when it does NOT have focus
+										// and do onIdle when it does NOT have focus
 
 	// Methods
 	GWMain();

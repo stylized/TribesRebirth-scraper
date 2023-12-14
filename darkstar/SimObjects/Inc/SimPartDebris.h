@@ -1,4 +1,4 @@
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 #ifndef _SIMPARTDEBRIS_H_
 #define _SIMPARTDEBRIS_H_
@@ -17,13 +17,13 @@
 // A value of 0 means it doesn't, 1 means it does fully.
 struct SimDebrisPartInfo
 {
-    public:
-    int id;
-    float mass;
-    float radius;
-    float p;
-    float detailScaleMin;
-    float * shapeDetailScale;
+	 public:
+	 int id;
+	 float mass;
+	 float radius;
+	 float p;
+	 float detailScaleMin;
+	 float * shapeDetailScale;
 };
 
 //---------------------------------------------------------------------------
@@ -33,51 +33,51 @@ class SimPartDebrisCloud;
 
 class SimPartDebris : public SimDebris
 {
-    friend SimPartDebrisCloud;
+	 friend SimPartDebrisCloud;
 
-    SimDebrisPartInfo * chooser;
+	 SimDebrisPartInfo * chooser;
 
-    bool onSimMessageEvent(const SimMessageEvent *);
+	 bool onSimMessageEvent(const SimMessageEvent *);
 
 public:
-    SimPartDebris(TSPartInstance *, int _id, float timeOut);
-    SimPartDebris(TSPartInstance *, SimDebrisPartInfo *, float timeOut);
-    void initShape();
+	 SimPartDebris(TSPartInstance *, int _id, float timeOut);
+	 SimPartDebris(TSPartInstance *, SimDebrisPartInfo *, float timeOut);
+	 void initShape();
 };
 
 class SimPartDebrisCloud : public SimDebrisCloud
 {
-    typedef SimDebrisCloud Parent;
+	 typedef SimDebrisCloud Parent;
 
-    TMat3F transform;
-    TSShapeInstance * cannabalize;
+	 TMat3F transform;
+	 TSShapeInstance * cannabalize;
 
-    int debrisId;
-    SimDebrisPartInfo * chooser;
+	 int debrisId;
+	 SimDebrisPartInfo * chooser;
 
-    SimPartDebris ** list;
-    int listSize;
+	 SimPartDebris ** list;
+	 int listSize;
 
-    bool useBreakP;
-    float breakP;
+	 bool useBreakP;
+	 float breakP;
 
-    void addDebris(SimPartDebris ** list, int count);
-    void generateDebris();
+	 void addDebris(SimPartDebris ** list, int count);
+	 void generateDebris();
 
 public:
-    SimPartDebrisCloud(TSShapeInstance *, const TMat3F &, const Point3F & pos, int id,
-                       const Point3F & v, float outJ, const Point3F & inJ,
-                       float spawnTO);
+	 SimPartDebrisCloud(TSShapeInstance *, const TMat3F &, const Point3F & pos, int id,
+							  const Point3F & v, float outJ, const Point3F & inJ,
+							  float spawnTO);
 
-    SimPartDebrisCloud(TSShapeInstance *, const TMat3F &, const Point3F & pos, SimDebrisPartInfo *,
-                       const Point3F & v, float outJ, const Point3F & inJ,
-                       float spawnTO);
+	 SimPartDebrisCloud(TSShapeInstance *, const TMat3F &, const Point3F & pos, SimDebrisPartInfo *,
+							  const Point3F & v, float outJ, const Point3F & inJ,
+							  float spawnTO);
 
-    SimPartDebrisCloud(SimPartDebris ** list, int listSize);
+	 SimPartDebrisCloud(SimPartDebris ** list, int listSize);
 
-    void setBreakProbability(float p);
+	 void setBreakProbability(float p);
 
-    bool onAdd();
+	 bool onAdd();
 };
 
 

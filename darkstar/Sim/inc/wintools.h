@@ -1,15 +1,15 @@
-//±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
-//±±   
-//±±  $Workfile:   WinTools.h  $
-//±±  $Version$
-//±±  $Revision:   1.00  $
-//±±    
-//±±  DESCRIPTION:
-//±±     Functions to aid in Windows Tools development
-//±±        
-//±±  (c) Copyright 1996, Dynamix Inc.   All rights reserved.
-//±± 
-//±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+//ï¿½ï¿½
+//ï¿½ï¿½  $Workfile:   WinTools.h  $
+//ï¿½ï¿½  $Version$
+//ï¿½ï¿½  $Revision:   1.00  $
+//ï¿½ï¿½
+//ï¿½ï¿½  DESCRIPTION:
+//ï¿½ï¿½     Functions to aid in Windows Tools development
+//ï¿½ï¿½
+//ï¿½ï¿½  (c) Copyright 1996, Dynamix Inc.   All rights reserved.
+//ï¿½ï¿½
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
 #ifndef  _WINTOOLS_H_
 #define  _WINTOOLS_H_
@@ -20,15 +20,15 @@
 #include <stdarg.h>
 #include <commdlg.h>
 
-//±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 // A function for handling generic dialog boxes
 
 BOOL CALLBACK GenericDlg(HWND, UINT, WPARAM, LPARAM);
 
-//±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 // a class for handling common dialog box file IO
 //
-// example:  
+// example:
 //   FileInfo fi;
 //   fi.init( HWND_DESKTOP, "bmp", FileInfo::TYPE_DIB, FileInfo::TYPE_PAL, NULL );
 //
@@ -51,61 +51,61 @@ BOOL CALLBACK GenericDlg(HWND, UINT, WPARAM, LPARAM);
 class FileInfo
 {
 public:
-   enum FI_NAME_MODE
-   {
-      SAVE_MODE,              // to create a "Save..." dialog
-      SAVE_AS_MODE,           // to create a "Save as..." dialog
-      OPEN_MODE,              // to create an "Open..." dialog
-      OPEN_MULTIPLE_MODE,     // to create an "Open..." dialog that allows multi-selection
-   };
-   
-   enum FI_FILE_TYPE
-   {
-      TYPE_DIB = 1,
-      TYPE_PAL,
-      TYPE_INI,
-      TYPE_FLC,
-      TYPE_PBA,
-      TYPE_PFT,
-      TYPE_GUI,
-      TYPE_TAG,
-      TYPE_VOL,
-      TYPE_DTS,
-      TYPE_DML,
-      TYPE_PLS,
-      TYPE_MIS,
-      TYPE_MAC,
-      TYPE_BAY,
-      TYPE_PLR
-   };
+	enum FI_NAME_MODE
+	{
+		SAVE_MODE,              // to create a "Save..." dialog
+		SAVE_AS_MODE,           // to create a "Save as..." dialog
+		OPEN_MODE,              // to create an "Open..." dialog
+		OPEN_MULTIPLE_MODE,     // to create an "Open..." dialog that allows multi-selection
+	};
 
-   OPENFILENAME ofn;
-   char  filename[256];
+	enum FI_FILE_TYPE
+	{
+		TYPE_DIB = 1,
+		TYPE_PAL,
+		TYPE_INI,
+		TYPE_FLC,
+		TYPE_PBA,
+		TYPE_PFT,
+		TYPE_GUI,
+		TYPE_TAG,
+		TYPE_VOL,
+		TYPE_DTS,
+		TYPE_DML,
+		TYPE_PLS,
+		TYPE_MIS,
+		TYPE_MAC,
+		TYPE_BAY,
+		TYPE_PLR
+	};
+
+	OPENFILENAME ofn;
+	char  filename[256];
 
 private:
-   void  setFilter( va_list va );
-   int   filterSize;
-   char  *fnPtr;
+	void  setFilter( va_list va );
+	int   filterSize;
+	char  *fnPtr;
 
 public:
-   FileInfo();
-   ~FileInfo();
+	FileInfo();
+	~FileInfo();
 
-   void  __cdecl init( HWND _hWnd, char *_defExt, ... );
-   void  free();
+	void  __cdecl init( HWND _hWnd, char *_defExt, ... );
+	void  free();
 
-   void  setInitDir( const char *initDir );
-   bool  getName( FI_NAME_MODE _mode, char *_title );
-   char* fileName() { return (filename); }
-   bool  multipleFileName();
-   void  addFilter( const char *description, const char *extention );
+	void  setInitDir( const char *initDir );
+	bool  getName( FI_NAME_MODE _mode, char *_title );
+	char* fileName() { return (filename); }
+	bool  multipleFileName();
+	void  addFilter( const char *description, const char *extention );
 };
 
 //------------------------------------------------------------------------------
 
 inline void FileInfo::setInitDir( const char *initDir )
 {
-   strcpy( (char*)ofn.lpstrInitialDir, initDir );
-}   
+	strcpy( (char*)ofn.lpstrInitialDir, initDir );
+}
 
 #endif   _WINTOOLS_H_

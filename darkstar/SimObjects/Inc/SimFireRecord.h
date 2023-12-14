@@ -1,6 +1,6 @@
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 // SimFireRecord.h
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 #ifndef _SIMFIRERECORD_H_
 #define _SIMFIRERECORD_H_
@@ -22,9 +22,9 @@ struct SimFireRecord
 	float smokeXoffset;
 	float smokeYoffset;
 	float smokeZoffset;
-   
-   float lightRange;               // dynamic light range (0 means no light)
-   float r,g,b;                    // light color
+
+	float lightRange;               // dynamic light range (0 means no light)
+	float r,g,b;                    // light color
 
 	int faceCam;                    // should the shape face the camera? (0=no,1=yes,2=follow)
 };

@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -17,10 +17,10 @@
 
 
 // device constants (from DirectInput)    (n <= 31) !!!
-#define SI_DEVICE    DIDEVTYPE_DEVICE    
-#define SI_MOUSE     DIDEVTYPE_MOUSE     
-#define SI_KEYBOARD  DIDEVTYPE_KEYBOARD  
-#define SI_JOYSTICK  DIDEVTYPE_JOYSTICK  
+#define SI_DEVICE    DIDEVTYPE_DEVICE
+#define SI_MOUSE     DIDEVTYPE_MOUSE
+#define SI_KEYBOARD  DIDEVTYPE_KEYBOARD
+#define SI_JOYSTICK  DIDEVTYPE_JOYSTICK
 #define SI_POINTER   (16)
 
 // Device Event Action Types
@@ -44,20 +44,20 @@
 #define SI_ZAXIS     0x0D
 #define SI_RXAXIS    0x0E
 #define SI_RYAXIS    0x0F
-#define SI_RZAXIS    0x10  
-#define SI_SLIDER    0x11  
+#define SI_RZAXIS    0x10
+#define SI_SLIDER    0x11
 
 // Event SubTypes
 #define SI_ANY       0xff
 
 // Modifier Keys
-#define SI_LSHIFT    (1<<0)   
+#define SI_LSHIFT    (1<<0)
 #define SI_RSHIFT    (1<<1)
 #define SI_SHIFT     (SI_LSHIFT|SI_RSHIFT)
-#define SI_LCTRL     (1<<2)   
+#define SI_LCTRL     (1<<2)
 #define SI_RCTRL     (1<<3)
 #define SI_CTRL      (SI_LCTRL|SI_RCTRL)
-#define SI_LALT      (1<<4)   
+#define SI_LALT      (1<<4)
 #define SI_RALT      (1<<5)
 #define SI_ALT       (SI_LALT|SI_RALT)
 
@@ -66,138 +66,138 @@
 class SimInputDevice: public SimObject
 {
 public:
-   static bool isDX5;
-   struct ObjInfo
-   {
-      BYTE objType;   
-      BYTE objInst;   
-      int min, max;
-   };
+	static bool isDX5;
+	struct ObjInfo
+	{
+		BYTE objType;
+		BYTE objInst;
+		int min, max;
+	};
 
 protected:
-   enum constants {
-      QUEUED_BUFFER_SIZE = 128,     
-   };
+	enum constants {
+		QUEUED_BUFFER_SIZE = 128,
+	};
 
-   IDirectInputDevice *did;
-   IDirectInputDevice2 *did2;
-   DIDEVICEINSTANCE diInstance;
-   DIDEVCAPS diCaps;
-   BYTE   deviceType;
-   BYTE   deviceInst;
-   char   deviceName[30];
+	IDirectInputDevice *did;
+	IDirectInputDevice2 *did2;
+	DIDEVICEINSTANCE diInstance;
+	DIDEVCAPS diCaps;
+	BYTE   deviceType;
+	BYTE   deviceInst;
+	char   deviceName[30];
 
-   static BYTE deviceInstCounter;
-   static BYTE mouseInstCounter;
-   static BYTE keyboardInstCounter;
-   static BYTE joystickInstCounter;
-   static HWND hWnd;
+	static BYTE deviceInstCounter;
+	static BYTE mouseInstCounter;
+	static BYTE keyboardInstCounter;
+	static BYTE joystickInstCounter;
+	static HWND hWnd;
 
-   bool     active;                 // available to be used
-   bool     captured;               // in use
-   SimMessageEvent *captureEvent;   // key used when recapturing a device
+	bool     active;                 // available to be used
+	bool     captured;               // in use
+	SimMessageEvent *captureEvent;   // key used when recapturing a device
 
-   //--------------------------------------
-   DIDEVICEOBJECTINSTANCE *objInstance;
-   DIOBJECTDATAFORMAT     *objFormat;
-   ObjInfo                *objInfo;
-   char                   *objBuffer1;    // polled device input buffers
-   char                   *objBuffer2;
-   char                   *prevObjBuffer; // points to buffer 1 or 2
+	//--------------------------------------
+	DIDEVICEOBJECTINSTANCE *objInstance;
+	DIOBJECTDATAFORMAT     *objFormat;
+	ObjInfo                *objInfo;
+	char                   *objBuffer1;    // polled device input buffers
+	char                   *objBuffer2;
+	char                   *prevObjBuffer; // points to buffer 1 or 2
 
-   DWORD objBufferSize;                   // size of objBuffer*
-   DWORD objCount;                        // number of objects on this device
-   DWORD objEnumCount;                    // used during enumeration ONLY   
-   int   objBufferOfs;                    // used during enumeration ONLY
+	DWORD objBufferSize;                   // size of objBuffer*
+	DWORD objCount;                        // number of objects on this device
+	DWORD objEnumCount;                    // used during enumeration ONLY
+	int   objBufferOfs;                    // used during enumeration ONLY
 
-   enum Constants
-   {
-      SIZEOF_BUTTON = 1,                  // size of an objects data in bytes
-      SIZEOF_KEY    = 1,
-      SIZEOF_AXIS   = 4,
-      SIZEOF_POV    = 4,
-   };
-   static BOOL CALLBACK EnumDeviceObjectsProc( const DIDEVICEOBJECTINSTANCE *doi, LPVOID pvRef);
-   bool enumerate();
-   void processAsync();
-   void processPolled();
-   bool setFormat();
+	enum Constants
+	{
+		SIZEOF_BUTTON = 1,                  // size of an objects data in bytes
+		SIZEOF_KEY    = 1,
+		SIZEOF_AXIS   = 4,
+		SIZEOF_POV    = 4,
+	};
+	static BOOL CALLBACK EnumDeviceObjectsProc( const DIDEVICEOBJECTINSTANCE *doi, LPVOID pvRef);
+	bool enumerate();
+	void processAsync();
+	void processPolled();
+	bool setFormat();
 
-   DWORD findObjInstance(DWORD offset);
-   bool  buildEvent(DWORD offset, int data, int old);
-   IDirectInput* getDInput();
-   HWND getWindowHandle();
+	DWORD findObjInstance(DWORD offset);
+	bool  buildEvent(DWORD offset, int data, int old);
+	IDirectInput* getDInput();
+	HWND getWindowHandle();
 
 public:
-   static void init();
+	static void init();
 
-   SimInputDevice(const DIDEVICEINSTANCE *dii);
-   ~SimInputDevice();
+	SimInputDevice(const DIDEVICEINSTANCE *dii);
+	~SimInputDevice();
 
-   BYTE  getDeviceInst();
-   BYTE  getDeviceType();
-   void  setDeviceInst(BYTE id);
+	BYTE  getDeviceInst();
+	BYTE  getDeviceType();
+	void  setDeviceInst(BYTE id);
 
-   bool open();
-   void close();
+	bool open();
+	void close();
 
-   bool capture();
-   void release();
+	bool capture();
+	void release();
 
-   void activate();
-   void deactivate();
+	void activate();
+	void deactivate();
 
-   bool isActive();
-   bool isCaptured();
-   bool isPolled();
-   const char* getName();
-   const char* getDeviceName();
-   const char* getProductName();
-   void setMaxDelta(float delta);
-   const ObjInfo* getObject(DWORD n);
+	bool isActive();
+	bool isCaptured();
+	bool isPolled();
+	const char* getName();
+	const char* getDeviceName();
+	const char* getProductName();
+	void setMaxDelta(float delta);
+	const ObjInfo* getObject(DWORD n);
 
-   void process();
+	void process();
 
-   //--------------------------------------
-   bool processEvent(const SimEvent *event);
-   bool processQuery(SimQuery *query)  { return (false); };
+	//--------------------------------------
+	bool processEvent(const SimEvent *event);
+	bool processQuery(SimQuery *query)  { return (false); };
 };
 
 
 //------------------------------------------------------------------------------
 inline void SimInputDevice::activate()
 {
-   active = true;
-}   
+	active = true;
+}
 
 inline void SimInputDevice::deactivate()
 {
-   active = false;
-   release();
-}   
+	active = false;
+	release();
+}
 
 
 inline BYTE SimInputDevice::getDeviceInst()
 {
-   return (deviceInst);   
-}   
+	return (deviceInst);
+}
 
 
 inline void SimInputDevice::setDeviceInst(BYTE id)
 {
-   deviceInst = id;   
-}   
+	deviceInst = id;
+}
 
 inline BYTE SimInputDevice::getDeviceType()
 {
-   return (deviceType);   
-}   
+	return (deviceType);
+}
 
 
 inline bool SimInputDevice::isPolled()
 {
-   return (diCaps.dwFlags & DIDC_POLLEDDEVICE);
-}   
+	return (diCaps.dwFlags & DIDC_POLLEDDEVICE);
+}
 
 
 #endif //_SIMINPUTDEVICE_H_

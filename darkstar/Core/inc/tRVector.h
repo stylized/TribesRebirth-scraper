@@ -1,6 +1,6 @@
 //-----------------------------------------------------------------------------
 //    tRVector.h
-//    
+//
 //    Derived from tVector, tRVector is a "re-useable" vector.  These vectors
 //    are re-useable in the sense that memory doesn't have to be allocated
 //    every time one of these is created.  Instead, it borrows the memory from
@@ -30,21 +30,21 @@ extern RVectorAlloc rvAlloc;
 
 template<class T> class RVector
 {
-   RVectorAlloc::Node * node;
+	RVectorAlloc::Node * node;
 
-   // 
-   int element_count;
-   int array_size;
-   T* array;
+	//
+	int element_count;
+	int array_size;
+	T* array;
 
-   bool resize(int);
-   void setArray(RVectorAlloc::Node *);
-   
+	bool resize(int);
+	void setArray(RVectorAlloc::Node *);
+
 public:
 
-   RVector();
-   RVector(const RVector&);
-   ~RVector();
+	RVector();
+	RVector(const RVector&);
+	~RVector();
 
 	// STL interface
 	typedef T value_type;
@@ -60,7 +60,7 @@ public:
 	const_iterator begin() const;
 	iterator end();
 	const_iterator end() const;
-   int  size() const;
+	int  size() const;
 	int  max_size() const;
 	bool empty() const;
 
@@ -77,22 +77,22 @@ public:
 	void push_back(const T&);
 	void pop_front();
 	void pop_back();
-   T& operator[](int);
-   const T& operator[](int) const;
+	T& operator[](int);
+	const T& operator[](int) const;
 
-   void reserve(int);
-   int capacity() const;
+	void reserve(int);
+	int capacity() const;
 
 	// Extended interface
 	int  memSize() const;
-   T*   address() const;
+	T*   address() const;
 	int  setSize(int);
-   void increment();
-   void decrement();
-   void insert(int);
-   void erase(int);
+	void increment();
+	void decrement();
+	void insert(int);
+	void erase(int);
 	void clear();
-   void compact() {} // don't do this
+	void compact() {} // don't do this
 
 	T& first();
 	T& last();
@@ -109,52 +109,52 @@ public:
 
 template<class T> RVector<T>::RVector()
 {
-   node = rvAlloc.getArray();
-   setArray(node);
-   element_count = 0;
+	node = rvAlloc.getArray();
+	setArray(node);
+	element_count = 0;
 }
 
 template<class T> RVector<T>::RVector(const RVector& p)
 {
-   node = rvAlloc.getArray();
-   setArray(node);
-   element_count = 0;
-   resize(p.element_count);
-   if (p.element_count)
+	node = rvAlloc.getArray();
+	setArray(node);
+	element_count = 0;
+	resize(p.element_count);
+	if (p.element_count)
 		memcpy(array,p.array,element_count * sizeof(T));
 }
 
 template<class T> RVector<T>::~RVector()
 {
-   rvAlloc.release(node);
-   array = NULL;
+	rvAlloc.release(node);
+	array = NULL;
 }
 
 template<class T> bool RVector<T>::resize(int ecount)
 {
-   element_count = ecount;
+	element_count = ecount;
 
-   if (ecount <= array_size)
-      return true;
-   
-   node = rvAlloc.resize(node,ecount*sizeof(T));
-   setArray(node);
+	if (ecount <= array_size)
+		return true;
 
-   return array!=NULL;
+	node = rvAlloc.resize(node,ecount*sizeof(T));
+	setArray(node);
+
+	return array!=NULL;
 }
 
 template<class T> void RVector<T>::setArray(RVectorAlloc::Node * node)
 {
-   if (!node)
-   {
-      // problems...
-      array = NULL;
-      element_count = 0;
-      return;
-   }
-   
-   array = (T*)&node->arrayStart;
-   array_size = (node->size - RVectorAlloc::ArrayOffset) / sizeof(T);
+	if (!node)
+	{
+		// problems...
+		array = NULL;
+		element_count = 0;
+		return;
+	}
+
+	array = (T*)&node->arrayStart;
+	array_size = (node->size - RVectorAlloc::ArrayOffset) / sizeof(T);
 }
 
 //-----------------------------------------------------------------------------
@@ -166,17 +166,17 @@ template<class T> void inline RVector<T>::operator=(const RVector& p)
 	resize(p.element_count);
 	if (p.element_count)
 		memcpy(array,p.array,element_count * sizeof(value_type));
-}	
+}
 
 template<class T> inline void RVector<T>::increment()
 {
-    if (++element_count > array_size)
+	 if (++element_count > array_size)
 		resize(element_count);
 }
 
 template<class T> inline void RVector<T>::decrement()
 {
-    if (element_count > 0)
+	 if (element_count > 0)
 		element_count--;
 }
 
@@ -307,7 +307,7 @@ template<class T> inline const T& RVector<T>::operator[](int index) const
 
 template<class T> inline int RVector<T>::memSize() const
 {
-    return capacity() * sizeof(T);
+	 return capacity() * sizeof(T);
 }
 
 template<class T> inline T* RVector<T>::address() const
@@ -326,22 +326,22 @@ template<class T> inline int RVector<T>::setSize(int size)
 
 template<class T> inline int RVector<T>::size() const
 {
-    return element_count;
+	 return element_count;
 }
 
 template<class T> inline int RVector<T>::max_size() const
 {
-    return M_MAX_INT >> 2;
+	 return M_MAX_INT >> 2;
 }
 
 template<class T> inline bool RVector<T>::empty() const
 {
-    return element_count == 0;
+	 return element_count == 0;
 }
 
 template<class T> inline int RVector<T>::capacity() const
 {
-    return array_size;
+	 return array_size;
 }
 
 
@@ -373,7 +373,7 @@ inline void RVector<T>::merge(const RVector& p)
 // RVectorPtr: for vectors of pointers.
 //-----------------------------------------------------------------------------
 
-template <class T> 
+template <class T>
 class RVectorPtr : public RVector<void*>
 {
 public:
@@ -402,8 +402,8 @@ public:
 	void push_front(const T&);
 	void push_back(const T&);
 
-   T& operator[](int);
-   const T& operator[](int) const;
+	T& operator[](int);
+	const T& operator[](int) const;
 
 	// Extended interface
 	typedef RVector<void*> Parent;
@@ -461,12 +461,12 @@ template<class T> inline typename RVectorPtr<T>::const_iterator RVectorPtr<T>::e
 
 template<class T> inline void RVectorPtr<T>::insert(iterator i,const T& x)
 {
-   Parent::insert( (Parent::iterator)i, (Parent::reference)x );   
+	Parent::insert( (Parent::iterator)i, (Parent::reference)x );
 }
 
 template<class T> inline void RVectorPtr<T>::erase(iterator i)
 {
-   Parent::erase( (Parent::iterator)i );   
+	Parent::erase( (Parent::iterator)i );
 }
 
 template<class T> inline T& RVectorPtr<T>::front()

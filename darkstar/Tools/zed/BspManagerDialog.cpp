@@ -64,24 +64,24 @@ void CBspManagerDialog::DoDialog(CConstructiveBsp* Bsp)
 }
 
 
-void CBspManagerDialog::OnRebuildoptimal() 
+void CBspManagerDialog::OnRebuildoptimal()
 {
 	UpdateData(TRUE);
 	m_Progress.ShowWindow(SW_SHOW);
-	mCurrentBsp->RebuildOptimal(&m_Progress, m_BuildWater, FALSE);	
+	mCurrentBsp->RebuildOptimal(&m_Progress, m_BuildWater, FALSE);
 
-    // TEST ONLY
+	 // TEST ONLY
 	//mCurrentBsp->RebuildOptimal(&m_Progress, m_BuildWater, TRUE);
-    // TEST ONLY
+	 // TEST ONLY
 
 	EndDialog(IDOK);
 }
 
-void CBspManagerDialog::OnRebuildQuick() 
+void CBspManagerDialog::OnRebuildQuick()
 {
 	UpdateData(TRUE);
 	m_Progress.ShowWindow(SW_SHOW);
-	mCurrentBsp->RebuildQuick(&m_Progress, m_BuildWater, TRUE);	
+	mCurrentBsp->RebuildQuick(&m_Progress, m_BuildWater, TRUE);
 	EndDialog(IDOK);
 }
 

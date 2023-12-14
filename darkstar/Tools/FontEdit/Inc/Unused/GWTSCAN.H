@@ -25,14 +25,14 @@ protected:
 
 private:
 	static void init();
-   int fracBits;
+	int fracBits;
 
 public:
 	GWTSCanvas();
 	~GWTSCanvas();
 	TSRenderInterface* getInterface();
 
-   void setFracBits( int i );
+	void setFracBits( int i );
 	virtual void lock();
 	virtual void unlock();
 	virtual void render();
@@ -40,8 +40,8 @@ public:
 
 inline void GWTSCanvas::setFracBits( int i )
 {
-   fracBits = i;
-   if (pInterface) pInterface->setFracBits( fracBits );
+	fracBits = i;
+	if (pInterface) pInterface->setFracBits( fracBits );
 }
 
 

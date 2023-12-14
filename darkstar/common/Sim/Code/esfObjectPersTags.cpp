@@ -36,8 +36,8 @@ ForceLink(SimTSShapeLINK);
 #pragma option -Jg
 
 template SimShapeList::iterator find(SimShapeList::iterator,
-                                     SimShapeList::iterator,
-                                     SimShapeList::const_reference);
+												 SimShapeList::iterator,
+												 SimShapeList::const_reference);
 
 #endif
 

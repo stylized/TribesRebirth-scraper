@@ -55,7 +55,7 @@
  * #define PNG_NO_STDIO
  */
 
-#ifndef PNG_NO_STDIO 
+#ifndef PNG_NO_STDIO
 #include <stdio.h>
 #endif
 
@@ -88,7 +88,7 @@
  */
 #ifndef MACOS
 #if (defined(__MWERKS__) && defined(macintosh)) || defined(applec) || \
-    defined(THINK_C) || defined(__SC__) || defined(TARGET_OS_MAC)
+	 defined(THINK_C) || defined(__SC__) || defined(TARGET_OS_MAC)
 #define MACOS
 #endif
 #endif
@@ -237,12 +237,12 @@ __dont__ include it again
 /* Any transformations you will not be using can be undef'ed here */
 
 /* GR-P, 0.96a: Set "*TRANSFORMS_SUPPORTED as default but allow user
-   to turn it off with "*TRANSFORMS_NOT_SUPPORTED" on the compile line,
-   then pick and choose which ones to define without having to edit
-   this file. It is safe to use the *TRANSFORMS_NOT_SUPPORTED if you
-   only want to have a png-compliant reader/writer but don't need
-   any of the extra transformations.  This saves about 80 kbytes in a
-   typical installation of the library.
+	to turn it off with "*TRANSFORMS_NOT_SUPPORTED" on the compile line,
+	then pick and choose which ones to define without having to edit
+	this file. It is safe to use the *TRANSFORMS_NOT_SUPPORTED if you
+	only want to have a png-compliant reader/writer but don't need
+	any of the extra transformations.  This saves about 80 kbytes in a
+	typical installation of the library.
  */
 
 
@@ -279,7 +279,7 @@ __dont__ include it again
 #ifndef PNG_PROGRESSIVE_READ_NOT_SUPPORTED   /* if you don't do progressive   */
 #define PNG_PROGRESSIVE_READ_SUPPORTED       /* reading.  This is not talking */
 #endif                               /* about interlacing capability!  You'll */
-              /* still have interlacing unless you change the following line: */
+				  /* still have interlacing unless you change the following line: */
 #define PNG_READ_INTERLACING_SUPPORTED /* required for PNG-compliant decoders */
 #define PNG_READ_COMPOSITE_NODIV_SUPPORTED    /* well tested on Intel and SGI */
 
@@ -299,8 +299,8 @@ __dont__ include it again
 #endif /* PNG_WRITE_TRANSFORMS_SUPPORTED */
 
 #define PNG_WRITE_INTERLACING_SUPPORTED  /* not required for PNG-compliant
-                                            encoders, but can cause trouble
-                                            if left undefined */
+														  encoders, but can cause trouble
+														  if left undefined */
 
 #if !defined(PNG_NO_STDIO)
 #define PNG_TIME_RFC1123_SUPPORTED
@@ -373,7 +373,7 @@ __dont__ include it again
 #define PNG_READ_tRNS_SUPPORTED
 #define PNG_READ_zTXt_SUPPORTED
 #define PNG_READ_OPT_PLTE_SUPPORTED /* only affects support of the optional */
-                                    /* PLTE chunk in RGB and RGBA images */
+												/* PLTE chunk in RGB and RGBA images */
 #endif /* PNG_READ_ANCILLARY_CHUNKS_SUPPORTED */
 
 #ifdef PNG_WRITE_ANCILLARY_CHUNKS_SUPPORTED
@@ -413,7 +413,7 @@ typedef short png_int_16;
 typedef unsigned char png_byte;
 
 /* This is usually size_t.  It is typedef'ed just in case you need it to
-   change (I'm not sure if you will or not, so I thought I'd be safe) */
+	change (I'm not sure if you will or not, so I thought I'd be safe) */
 typedef size_t png_size_t;
 
 /* The following is needed for medium model support.  It cannot be in the
@@ -426,7 +426,7 @@ typedef size_t png_size_t;
  */
 
 /* Separate compiler dependencies (problem here is that zlib.h always
-   defines FAR. (SJT) */
+	defines FAR. (SJT) */
 #ifdef __BORLANDC__
 #if defined(__LARGE__) || defined(__HUGE__) || defined(__COMPACT__)
 #define LDATA 1
@@ -507,7 +507,7 @@ typedef char            FAR * FAR * FAR * png_charppp;
  */
 typedef charf *         png_zcharp;
 typedef charf * FAR *   png_zcharpp;
-typedef z_stream FAR *  png_zstreamp; 
+typedef z_stream FAR *  png_zstreamp;
 
 /* allow for compilation as dll under MS Windows */
 #ifdef __WIN32DLL__
@@ -554,7 +554,7 @@ typedef z_stream FAR *  png_zstreamp;
 /* End of memory model independent support */
 
 /* Just a double check that someone hasn't tried to define something
- * contradictory. 
+ * contradictory.
  */
 #if (PNG_ZBUF_SIZE > 65536) && defined(PNG_MAX_MALLOC_64K)
 #undef PNG_ZBUF_SIZE

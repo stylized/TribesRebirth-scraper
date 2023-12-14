@@ -13,8 +13,8 @@ class CVolDescriptionDlg : public CDialog
 public:
 	CVolDescriptionDlg(CWnd* pParent = NULL);   // standard constructor
 
-    CString m_description[TOTAL_STATES];
-    int     m_currentvol;
+	 CString m_description[TOTAL_STATES];
+	 int     m_currentvol;
 
 // Dialog Data
 	//{{AFX_DATA(CVolDescriptionDlg)
@@ -33,8 +33,8 @@ public:
 // Implementation
 protected:
 
-    void FillDescriptions();
-    void ClearDescriptions();
+	 void FillDescriptions();
+	 void ClearDescriptions();
 
 	// Generated message map functions
 	//{{AFX_MSG(CVolDescriptionDlg)

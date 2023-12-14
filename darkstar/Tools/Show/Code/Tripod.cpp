@@ -1,7 +1,7 @@
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 #include <ts.h>
 #include <base.h>
@@ -16,7 +16,7 @@
 
 #include "simPersman.h"
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 void tripod::init()
 {
@@ -38,35 +38,35 @@ tripod::~tripod()
 
 void tripod::setEventMap()
 {
-   // eventMap = SimResource::loadByName(manager, "showMap.sae", true);
-   // if(bool(eventMap))
-   //    SimActionHandler::find (manager)->push (this, eventMap);
+	// eventMap = SimResource::loadByName(manager, "showMap.sae", true);
+	// if(bool(eventMap))
+	//    SimActionHandler::find (manager)->push (this, eventMap);
 
 /*
-   AnalogEvent joy;
-   SimActionEvent action;
+	AnalogEvent joy;
+	SimActionEvent action;
 
-   eventMap.clear();
+	eventMap.clear();
 
-   int flags = SimActionFlagValue|SimActionFlagCenter|
-   		SimActionFlagDeadZone|SimActionFlagSquare;
-   joy.attributes = EVENT_LOCAL;
-   joy.deviceNo= 0;
-   action.fValue = 0.10f;
+	int flags = SimActionFlagValue|SimActionFlagCenter|
+			SimActionFlagDeadZone|SimActionFlagSquare;
+	joy.attributes = EVENT_LOCAL;
+	joy.deviceNo= 0;
+	action.fValue = 0.10f;
 
-   joy.message   = AnalogEvent::MoveX;
-   action.action = MoveRoll;
-   eventMap.mapEvent( &joy, &action, flags, false );
+	joy.message   = AnalogEvent::MoveX;
+	action.action = MoveRoll;
+	eventMap.mapEvent( &joy, &action, flags, false );
 
-   joy.message   = AnalogEvent::MoveY;
-   action.action = MovePitch;
-   eventMap.mapEvent( &joy, &action, flags, false );
+	joy.message   = AnalogEvent::MoveY;
+	action.action = MovePitch;
+	eventMap.mapEvent( &joy, &action, flags, false );
 
-   joy.message   = AnalogEvent::MoveR;
-   action.action = MoveYaw;
-   eventMap.mapEvent( &joy, &action, flags, false );
+	joy.message   = AnalogEvent::MoveR;
+	action.action = MoveYaw;
+	eventMap.mapEvent( &joy, &action, flags, false );
 
-   SimActionHandler::find( manager )->push( this, &eventMap );
+	SimActionHandler::find( manager )->push( this, &eventMap );
 */
 }
 
@@ -84,48 +84,48 @@ bool tripod::onAdd()
 		return false;
 
 	// Post by sending an event
-   addToSet(SimTimerSetId);
-   SimSet *grp;
+	addToSet(SimTimerSetId);
+	SimSet *grp;
 
-   grp = (SimSet*)manager->findObject( SimCameraSetId );
-  
-   if ( grp )
-      grp->addObject( this );
+	grp = (SimSet*)manager->findObject( SimCameraSetId );
 
-   setEventMap();      
-      
-    return true;
+	if ( grp )
+		grp->addObject( this );
+
+	setEventMap();
+
+	 return true;
 }
 
 bool tripod::processEvent(const SimEvent* event)
 {
-	switch (event->type) 
-   {
+	switch (event->type)
+	{
 		case SimTimerEventType:
 			// Update every 1/30 sec. from timer group
 			update(static_cast<const SimTimerEvent *>(event)->timerInterval);
 			break;
 		case SimActionEventType:
-      {
-			const SimActionEvent* ep = 
+		{
+			const SimActionEvent* ep =
 				static_cast<const SimActionEvent*>(event);
 
 			if (actor) mover.setMode(moveOrbital);
 			else mover.setMode(moveSemiRelative);
 
 			switch(ep->action)
-         {
+			{
 				case ViewRoll:
 				case ViewPitch:
 				case ViewYaw:
-            case MoveUp:
-            case MoveDown:
-            case MoveForward:
-            case MoveBackward:
-            case MoveRight:
-            case MoveLeft:
+				case MoveUp:
+				case MoveDown:
+				case MoveForward:
+				case MoveBackward:
+				case MoveRight:
+				case MoveLeft:
 					mover.processAction(ep->action,ep->fValue);
-               break;
+					break;
 			}
 			break;
 		}
@@ -139,7 +139,7 @@ bool tripod::processQuery( SimQuery *q )
 {
 	switch (q->type){
 		case SimCameraQueryType:
-      {
+		{
 			// We want this object to be attachable
 			SimCameraQuery * qp = static_cast<SimCameraQuery *>(q);
 			qp->cameraInfo.fov = 0.6f;
@@ -163,7 +163,7 @@ bool tripod::processQuery( SimQuery *q )
 				// get point to orbit around (use center of object usually)
 				Point3F focusPoint;
 				m_mul(offset,TMat3F(rot,pos),&focusPoint);
-							
+
 				transMat.set(absoluteCamAngle,focusPoint);
 				if (mover.getOrbitDist()<objectRadius)
 				  mover.setOrbitDist(objectRadius);
@@ -176,8 +176,8 @@ bool tripod::processQuery( SimQuery *q )
 				mover.setPos(newPos);
 				mover.setRot(absoluteCamAngle);
 			}
-         qp->cameraInfo.tmat.set( mover.getRot(), mover.getPos() );
-         break;
+			qp->cameraInfo.tmat.set( mover.getRot(), mover.getPos() );
+			break;
 		}
 		default:
 			return false;

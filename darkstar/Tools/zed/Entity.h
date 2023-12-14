@@ -14,10 +14,10 @@
 #define CLASSNAME "classname"
 
 enum EntityStyles { ENTITY_S_ORIGIN, ENTITY_S_BRUSH };
-			
+
 #define ENTITY_SELECTED		BIT_0
 #define ENTITY_ACTIVE		BIT_1
-	
+
 class CEntity
 {
 // Construction
@@ -33,7 +33,7 @@ public:
 	void RenderEntity(CRenderCamera* Camera, COLORREF Colour, TSRenderContext* rc, int ViewType);
 	CString ValueByKey(const char *Key);
 	void UpdateOrigin();
-    CEntity &operator=(CEntity &Entity );  // Right side is the argument.
+	 CEntity &operator=(CEntity &Entity );  // Right side is the argument.
 	CString GetName();
 	CEntity();
 	int IsActive();
@@ -44,7 +44,7 @@ public:
 
 	// some flags such as active or selected
 	int mFlags;
-    int mNumStates;
+	 int mNumStates;
 
 	// which group this entity belongs to.
 	int mGroup;
@@ -54,8 +54,8 @@ public:
 	ThredPoint mOrigin;
 	ThredPoint mRenderOrigin;
 
-    CEntity*    NextSelectedEntity;
-    CEntity*    PrevSelectedEntity;
+	 CEntity*    NextSelectedEntity;
+	 CEntity*    PrevSelectedEntity;
 
 	// Put a group name for brushes if it is a brush type
 	// the way this will work is that when you associate
@@ -77,8 +77,8 @@ public:
 	//int mActive;
 
 protected:
-    TS::VertexIndexPair         pairs[32];
-    Point2F                     texture_indices[32];
+	 TS::VertexIndexPair         pairs[32];
+	 Point2F                     texture_indices[32];
 
 };
 

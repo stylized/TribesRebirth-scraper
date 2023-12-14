@@ -25,9 +25,9 @@ public:
 	bool createParam(int id,GWWindow *parent, LPARAM lParam, bool modal=false );
 	bool createParam(int id, HWND parent, LPARAM lParam, bool modal=false );
 
-   LRESULT windowProc(UINT message, WPARAM wParam, LPARAM lParam);
+	LRESULT windowProc(UINT message, WPARAM wParam, LPARAM lParam);
 
-   DECLARE_MESSAGE_MAP()
+	DECLARE_MESSAGE_MAP()
 };
 
 

@@ -29,7 +29,7 @@ const int VectorDefaultBlockSize = 5;
 // of the array can be avoided by pre-allocating space using the
 // reserve() method.
 
-// ***WARNING*** 
+// ***WARNING***
 // This template does not initialize, construct or destruct any of
 // it's elements.  This means don't use this template for elements
 // (classes) that need these operations.  This template is intended
@@ -39,23 +39,23 @@ const int VectorDefaultBlockSize = 5;
 template<class T>
 class Vector
 {
-   enum Flags
-      {
-      Flags_OwnArray = 0x1,
-      Flags_ReadOnly = 0x2,
-      };
+	enum Flags
+		{
+		Flags_OwnArray = 0x1,
+		Flags_ReadOnly = 0x2,
+		};
 
-    int element_count;
-    int array_size;
-    short block_size;
-    short flags;
-    T* array;
+	 int element_count;
+	 int array_size;
+	 short block_size;
+	 short flags;
+	 T* array;
 
-    bool	resize(int);
+	 bool	resize(int);
  public:
-    Vector(short bsize = VectorDefaultBlockSize);
-    Vector(const Vector&);
-    ~Vector();
+	 Vector(short bsize = VectorDefaultBlockSize);
+	 Vector(const Vector&);
+	 ~Vector();
 
 	// STL interface
 	typedef T value_type;
@@ -74,7 +74,7 @@ class Vector
 	const_iterator begin() const;
 	iterator end();
 	const_iterator end() const;
-   int  size() const;
+	int  size() const;
 	int  max_size() const;
 	bool empty() const;
 
@@ -89,21 +89,21 @@ class Vector
 	void push_back(const T&);
 	void pop_front();
 	void pop_back();
-   T& operator[](int);
-   const T& operator[](int) const;
+	T& operator[](int);
+	const T& operator[](int) const;
 
-   void reserve(int);
-   int capacity() const;
+	void reserve(int);
+	int capacity() const;
 
 
 	// Extended interface
 	int  memSize() const;
-   T*   address() const;
+	T*   address() const;
 	int  setSize(int);
-   void increment();
-   void decrement();
-   void insert(int);
-   void erase(int);
+	void increment();
+	void decrement();
+	void insert(int);
+	void erase(int);
 	void clear();
 	void compact();
 
@@ -112,9 +112,9 @@ class Vector
 	const T& first() const;
 	const T& last() const;
 
-   void setReadOnly();
-   Bool isReadOnly() const;
-   void referenceArray(T const * base, int size );
+	void setReadOnly();
+	Bool isReadOnly() const;
+	void referenceArray(T const * base, int size );
 
 	// BJW 8/20/97
 	// merge another vector into this one
@@ -132,7 +132,7 @@ template<class T> Vector<T>::~Vector()
 
 template<class T> Vector<T>::Vector(short bsize)
 {
-   flags = 0;
+	flags = 0;
 	array = 0;
 	element_count = 0;
 	array_size = 0;
@@ -141,7 +141,7 @@ template<class T> Vector<T>::Vector(short bsize)
 
 template<class T> Vector<T>::Vector(const Vector& p)
 {
-   flags = 0;
+	flags = 0;
 	array = 0;
 	block_size = p.block_size;
 	resize(p.element_count);
@@ -156,17 +156,17 @@ template<class T> void Vector<T>::referenceArray(T const * base, int size )
 {
 	if( array && (flags & Flags_OwnArray) )
 		free(array);
-   array = (T*)base;
+	array = (T*)base;
 	element_count = size;
-   // by default, assume we don't own the array and shouldn't change it:
-   flags = Flags_ReadOnly;
-}	
+	// by default, assume we don't own the array and shouldn't change it:
+	flags = Flags_ReadOnly;
+}
 
 //-----------------------------------------------------------------------------
 
 template<class T> inline int Vector<T>::memSize() const
 {
-    return capacity() * sizeof(T);
+	 return capacity() * sizeof(T);
 }
 
 template<class T> inline T* Vector<T>::address() const
@@ -176,8 +176,8 @@ template<class T> inline T* Vector<T>::address() const
 
 template<class T> inline int Vector<T>::setSize(int size)
 {
-   AssertFatal( !(flags & Flags_ReadOnly), 
-      "Vector::setSize: vector is read only" );
+	AssertFatal( !(flags & Flags_ReadOnly),
+		"Vector::setSize: vector is read only" );
 	if (size > array_size)
 		resize(size);
 	else
@@ -187,24 +187,24 @@ template<class T> inline int Vector<T>::setSize(int size)
 
 template<class T> inline void Vector<T>::increment()
 {
-   AssertFatal( !(flags & Flags_ReadOnly), 
-      "Vector::increment: vector is read only" );
-    if (++element_count > array_size)
+	AssertFatal( !(flags & Flags_ReadOnly),
+		"Vector::increment: vector is read only" );
+	 if (++element_count > array_size)
 		resize(element_count);
 }
 
 template<class T> inline void Vector<T>::decrement()
 {
-   AssertFatal( !(flags & Flags_ReadOnly), 
-      "Vector::decrement: vector is read only" );
-    if (element_count > 0)
+	AssertFatal( !(flags & Flags_ReadOnly),
+		"Vector::decrement: vector is read only" );
+	 if (element_count > 0)
 		element_count--;
 }
 
 template<class T> inline void Vector<T>::insert(int index)
 {
-   AssertFatal( !(flags & Flags_ReadOnly), 
-      "Vector::insert: vector is read only" );
+	AssertFatal( !(flags & Flags_ReadOnly),
+		"Vector::insert: vector is read only" );
 	// Assert: index >= 0 && index < element_count
 	increment();
 	memmove(&array[index + 1],&array[index],
@@ -213,8 +213,8 @@ template<class T> inline void Vector<T>::insert(int index)
 
 template<class T> inline void Vector<T>::erase(int index)
 {
-   AssertFatal( !(flags & Flags_ReadOnly), 
-      "Vector::erase: vector is read only" );
+	AssertFatal( !(flags & Flags_ReadOnly),
+		"Vector::erase: vector is read only" );
 	// Assert: index >= 0 && index < element_count
 	memmove(&array[index],&array[index + 1],
 		(element_count - index - 1) * sizeof(value_type));
@@ -223,8 +223,8 @@ template<class T> inline void Vector<T>::erase(int index)
 
 template<class T> inline T& Vector<T>::first()
 {
-   AssertFatal( !(flags & Flags_ReadOnly), 
-      "Vector::first: vector is read only" );
+	AssertFatal( !(flags & Flags_ReadOnly),
+		"Vector::first: vector is read only" );
 	return array[0];
 }
 
@@ -235,8 +235,8 @@ template<class T> inline const T& Vector<T>::first() const
 
 template<class T> inline T& Vector<T>::last()
 {
-   AssertFatal( !(flags & Flags_ReadOnly), 
-      "Vector::last: vector is read only" );
+	AssertFatal( !(flags & Flags_ReadOnly),
+		"Vector::last: vector is read only" );
 	return array[element_count - 1];
 }
 
@@ -247,15 +247,15 @@ template<class T> inline const T& Vector<T>::last() const
 
 template<class T> inline void Vector<T>::clear()
 {
-   AssertFatal( !(flags & Flags_ReadOnly), 
-      "Vector::clear: vector is read only" );
+	AssertFatal( !(flags & Flags_ReadOnly),
+		"Vector::clear: vector is read only" );
 	element_count = 0;
 }
 
 template<class T> inline void Vector<T>::compact()
 {
-   AssertFatal( !(flags & Flags_ReadOnly), 
-      "Vector::compact: vector is read only" );
+	AssertFatal( !(flags & Flags_ReadOnly),
+		"Vector::compact: vector is read only" );
 	resize(element_count);
 }
 
@@ -264,18 +264,18 @@ template<class T> inline void Vector<T>::compact()
 
 template<class T> void inline Vector<T>::operator=(const Vector& p)
 {
-   AssertFatal( !(flags & Flags_ReadOnly), 
-      "Vector::operator=: vector is read only" );
+	AssertFatal( !(flags & Flags_ReadOnly),
+		"Vector::operator=: vector is read only" );
 	resize(p.element_count);
 	block_size = p.block_size;
 	if (p.element_count)
 		memcpy(array,p.array,element_count * sizeof(value_type));
-}	
+}
 
 template<class T> inline typename Vector<T>::iterator Vector<T>::begin()
 {
-   AssertFatal( !(flags & Flags_ReadOnly), 
-      "Vector::begin: vector is read only" );
+	AssertFatal( !(flags & Flags_ReadOnly),
+		"Vector::begin: vector is read only" );
 	return &array[0];
 }
 
@@ -286,8 +286,8 @@ template<class T> inline typename Vector<T>::const_iterator Vector<T>::begin() c
 
 template<class T> inline typename Vector<T>::iterator Vector<T>::end()
 {
-   AssertFatal( !(flags & Flags_ReadOnly), 
-      "Vector::end: vector is read only" );
+	AssertFatal( !(flags & Flags_ReadOnly),
+		"Vector::end: vector is read only" );
 	return &array[element_count];
 }
 
@@ -298,23 +298,23 @@ template<class T> inline typename Vector<T>::const_iterator Vector<T>::end() con
 
 template<class T> inline int Vector<T>::size() const
 {
-    return element_count;
+	 return element_count;
 }
 
 template<class T> inline int Vector<T>::max_size() const
 {
-    return M_MAX_INT >> 2;
+	 return M_MAX_INT >> 2;
 }
 
 template<class T> inline bool Vector<T>::empty() const
 {
-    return element_count == 0;
+	 return element_count == 0;
 }
 
 template<class T> inline void Vector<T>::insert(iterator p,const T& x)
 {
-   AssertFatal( !(flags & Flags_ReadOnly), 
-      "Vector::insert: vector is read only" );
+	AssertFatal( !(flags & Flags_ReadOnly),
+		"Vector::insert: vector is read only" );
 	int index = p - array;
 	insert(index);
 	array[index] = x;
@@ -322,15 +322,15 @@ template<class T> inline void Vector<T>::insert(iterator p,const T& x)
 
 template<class T> inline void Vector<T>::erase(iterator q)
 {
-   AssertFatal( !(flags & Flags_ReadOnly), 
-      "Vector::erase: vector is read only" );
+	AssertFatal( !(flags & Flags_ReadOnly),
+		"Vector::erase: vector is read only" );
 	erase(q - array);
 }
 
 template<class T> inline T& Vector<T>::front()
 {
-   AssertFatal( !(flags & Flags_ReadOnly), 
-      "Vector::front: vector is read only" );
+	AssertFatal( !(flags & Flags_ReadOnly),
+		"Vector::front: vector is read only" );
 	return *begin();
 }
 
@@ -341,8 +341,8 @@ template<class T> inline const T& Vector<T>::front() const
 
 template<class T> inline T& Vector<T>::back()
 {
-   AssertFatal( !(flags & Flags_ReadOnly), 
-      "Vector::back: vector is read only" );
+	AssertFatal( !(flags & Flags_ReadOnly),
+		"Vector::back: vector is read only" );
 	return *end();
 }
 
@@ -353,38 +353,38 @@ template<class T> inline const T& Vector<T>::back() const
 
 template<class T> inline void Vector<T>::push_front(const T& x)
 {
-   AssertFatal( !(flags & Flags_ReadOnly), 
-      "Vector::push_front: vector is read only" );
+	AssertFatal( !(flags & Flags_ReadOnly),
+		"Vector::push_front: vector is read only" );
 	insert(0);
 	array[0] = x;
 }
 
 template<class T> inline void Vector<T>::push_back(const T& x)
 {
-   AssertFatal( !(flags & Flags_ReadOnly), 
-      "Vector::push_back: vector is read only" );
+	AssertFatal( !(flags & Flags_ReadOnly),
+		"Vector::push_back: vector is read only" );
 	increment();
 	array[element_count - 1] = x;
 }
 
 template<class T> inline void Vector<T>::pop_front()
 {
-   AssertFatal( !(flags & Flags_ReadOnly), 
-      "Vector::pop_front: vector is read only" );
+	AssertFatal( !(flags & Flags_ReadOnly),
+		"Vector::pop_front: vector is read only" );
 	erase(0);
 }
 
 template<class T> inline void Vector<T>::pop_back()
 {
-   AssertFatal( !(flags & Flags_ReadOnly), 
-      "Vector::pop_back: vector is read only" );
+	AssertFatal( !(flags & Flags_ReadOnly),
+		"Vector::pop_back: vector is read only" );
 	decrement();
 }
 
 template<class T> inline T& Vector<T>::operator[](int index)
 {
-   AssertFatal( !(flags & Flags_ReadOnly), 
-      "Vector::operator[]: vector is read only" );
+	AssertFatal( !(flags & Flags_ReadOnly),
+		"Vector::operator[]: vector is read only" );
 	return array[index];
 }
 
@@ -395,7 +395,7 @@ template<class T> inline const T& Vector<T>::operator[](int index) const
 
 template<class T> inline int Vector<T>::capacity() const
 {
-    return array_size;
+	 return array_size;
 }
 
 
@@ -403,8 +403,8 @@ template<class T> inline int Vector<T>::capacity() const
 
 template<class T> void Vector<T>::reserve(int size)
 {
-   AssertFatal( !(flags & Flags_ReadOnly), 
-      "Vector::reserve: vector is read only" );
+	AssertFatal( !(flags & Flags_ReadOnly),
+		"Vector::reserve: vector is read only" );
 	if (size > array_size) {
 		int ec = element_count;
 		if (resize(size))
@@ -414,27 +414,27 @@ template<class T> void Vector<T>::reserve(int size)
 
 template<class T> bool Vector<T>::resize(int ecount)
 {
-   AssertFatal( !(flags & Flags_ReadOnly), 
-      "Vector::resize: vector is read only" );
-   AssertFatal( !array || (flags & Flags_OwnArray),
-      "Vector::resize: don't own array; can't realloc" );
-    if (ecount > 0) {
+	AssertFatal( !(flags & Flags_ReadOnly),
+		"Vector::resize: vector is read only" );
+	AssertFatal( !array || (flags & Flags_OwnArray),
+		"Vector::resize: don't own array; can't realloc" );
+	 if (ecount > 0) {
 		int blocks = ecount / block_size;
 		if (ecount % block_size)
-		    blocks++;
+			 blocks++;
 		int mem_size = blocks * block_size * sizeof(T);
 		array = array? (T*) realloc((char *) array,mem_size):
 			(T*) malloc(mem_size);
 		if (!array) {
-		    element_count = 0;
-		    array_size = 0;
-		    return false;
+			 element_count = 0;
+			 array_size = 0;
+			 return false;
 		}
-	    element_count = ecount;
-	    array_size = blocks * block_size;
-       flags = Flags_OwnArray;
-	    return true;
-    }
+		 element_count = ecount;
+		 array_size = blocks * block_size;
+		 flags = Flags_OwnArray;
+		 return true;
+	 }
 	if (array) {
 		free(array);
 		array = 0;
@@ -449,15 +449,15 @@ template<class T> bool Vector<T>::resize(int ecount)
 
 template<class T>
 inline void Vector<T>::setReadOnly()
-   {
-   flags |= Flags_ReadOnly;
-   }
+	{
+	flags |= Flags_ReadOnly;
+	}
 
 template<class T>
 inline Bool Vector<T>::isReadOnly() const
-   {
-   return flags & Flags_ReadOnly;
-   }
+	{
+	return flags & Flags_ReadOnly;
+	}
 
 
 
@@ -477,7 +477,7 @@ inline void Vector<T>::merge(const Vector& p)
 // Template for vectors of pointers.
 //-----------------------------------------------------------------------------
 
-template <class T> 
+template <class T>
 class VectorPtr : public Vector<void*>
 {
 public:
@@ -506,8 +506,8 @@ public:
 	void push_front(const T&);
 	void push_back(const T&);
 
-   T& operator[](int);
-   const T& operator[](int) const;
+	T& operator[](int);
+	const T& operator[](int) const;
 
 	// Extended interface
 	typedef Vector<void*> Parent;
@@ -588,12 +588,12 @@ template<class T> inline Vector<T>::const_iterator VectorPtr<T>::end() const
 
 template<class T> inline void VectorPtr<T>::insert(iterator i,const T& x)
 {
-   Parent::insert( (Parent::iterator)i, (Parent::reference)x );   
+	Parent::insert( (Parent::iterator)i, (Parent::reference)x );
 }
 
 template<class T> inline void VectorPtr<T>::erase(iterator i)
 {
-   Parent::erase( (Parent::iterator)i );   
+	Parent::erase( (Parent::iterator)i );
 }
 
 template<class T> inline T& VectorPtr<T>::front()

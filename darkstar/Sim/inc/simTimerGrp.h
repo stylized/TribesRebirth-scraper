@@ -1,7 +1,7 @@
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 #ifndef _SIMTIMERGRP_H_
 #define _SIMTIMERGRP_H_
@@ -10,17 +10,17 @@
 #include <simev.h>
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 class SimTimerSet: public SimSet
 {
 	typedef SimSet Parent;
 
   protected:
-   SimTime timerInterval;
+	SimTime timerInterval;
 
   public:
-   bool onAdd();
+	bool onAdd();
 	SimTimerSet(SimTime interval, SimObjectId id);
 	bool processEvent(const SimEvent*);
 };

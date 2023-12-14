@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -19,10 +19,10 @@ class SimTreePlugin : public SimConsolePlugin
 	enum CallbackID
 	{
 		SimTreeCreate,          // creates a TreeView list box showing simObjects
-      SimTreeAddSet,        // specifies a group to display in the treeview
-      SimTreeRegBitmaps,      // specify list of bitmaps to use for treeview
-      SimTreeRegClass,        // associate class type with a bitmap index
-      SimTreeRegScript,       // Add a script or script command to the menu
+		SimTreeAddSet,        // specifies a group to display in the treeview
+		SimTreeRegBitmaps,      // specify list of bitmaps to use for treeview
+		SimTreeRegClass,        // associate class type with a bitmap index
+		SimTreeRegScript,       // Add a script or script command to the menu
 	};
 
 public:

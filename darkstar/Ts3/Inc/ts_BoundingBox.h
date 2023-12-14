@@ -5,7 +5,7 @@
 // $Version$
 //	$Date:   15 Sep 1995 10:27:12  $
 //	$Log:   R:\darkstar\develop\ts\vcs\ts_mesh.h_v  $
-//	
+//
 
 //---------------------------------------------------------------------------
 
@@ -20,7 +20,7 @@
 
 namespace TS
 {
-   //---------------------------------------------------------------------------
+	//---------------------------------------------------------------------------
 
 #ifdef __BORLANDC__
 #pragma option -a4
@@ -29,50 +29,50 @@ namespace TS
 #pragma pack(push,4)
 #endif
 
-   class BoundingBox
-   {
-      //----------------------------------------------------
-      // instance data:
-   protected:
-   	SphereF			         fSphere;
-      Box3F                   fBox;
-      //
-      //----------------------------------------------------
+	class BoundingBox
+	{
+		//----------------------------------------------------
+		// instance data:
+	protected:
+		SphereF			         fSphere;
+		Box3F                   fBox;
+		//
+		//----------------------------------------------------
 
-      //----------------------------------------------------
-      // instance methods:
-   public:
-      SphereF const & getSphere() const;
-      Box3F const &   getBox() const;
+		//----------------------------------------------------
+		// instance methods:
+	public:
+		SphereF const & getSphere() const;
+		Box3F const &   getBox() const;
 
-      void            setSphere( SphereF const & sphere );
+		void            setSphere( SphereF const & sphere );
 		void            setSphere( const Point3F & center, float radius );
 		void            setSphere();
-      void            setBox( Box3F const &box );
+		void            setBox( Box3F const &box );
 		void            setBox( const Point3F & min, const Point3F & max);
 		void            setBox();
 
-   	void 	render( RenderContext &rc, int color ) const;
+		void 	render( RenderContext &rc, int color ) const;
 
-   	// collision methods:
-   	virtual Bool    collide( TMat3F const & tmat, 
-   	   SphereF const & sphere ) const;
-   	virtual Bool    collide( TMat3F const & tmat, 
-   	   Box3F const & box ) const;
-   	virtual Bool    collide( TMat3F const & tmat, 
-   	   LineSeg3F const & lseg ) const;
-   	virtual Bool    collide( TMat3F const & tmat, 
-   	   BoundingBox const * bb ) const;
+		// collision methods:
+		virtual Bool    collide( TMat3F const & tmat,
+			SphereF const & sphere ) const;
+		virtual Bool    collide( TMat3F const & tmat,
+			Box3F const & box ) const;
+		virtual Bool    collide( TMat3F const & tmat,
+			LineSeg3F const & lseg ) const;
+		virtual Bool    collide( TMat3F const & tmat,
+			BoundingBox const * bb ) const;
 
-      int             pushVisibility( RenderContext & rc ) const;
-      void            popVisibility( RenderContext & rc ) const;
+		int             pushVisibility( RenderContext & rc ) const;
+		void            popVisibility( RenderContext & rc ) const;
 
-      void            prepareLights( RenderContext &rc ) const;
+		void            prepareLights( RenderContext &rc ) const;
 
-      inline       BoundingBox();
-      //
-      //----------------------------------------------------
-   };
+		inline       BoundingBox();
+		//
+		//----------------------------------------------------
+	};
 
 #ifdef __BORLANDC__
 #pragma option -a.
@@ -81,21 +81,21 @@ namespace TS
 #pragma pack(pop)
 #endif
 
-   //---------------------------------------------------------------------------
-   // BoundingBox inline methods
-   //---------------------------------------------------------------------------
+	//---------------------------------------------------------------------------
+	// BoundingBox inline methods
+	//---------------------------------------------------------------------------
 
-   inline BoundingBox::BoundingBox() : 
-      fSphere( Point3F( 0.0f, 0.0f, 0.0f), 0.0f )
-      {
-      }
+	inline BoundingBox::BoundingBox() :
+		fSphere( Point3F( 0.0f, 0.0f, 0.0f), 0.0f )
+		{
+		}
 
-   //---------------------------------------------------------------------------
+	//---------------------------------------------------------------------------
 
-   inline void BoundingBox::setSphere( SphereF const & sphere )
-      {
-      fSphere = sphere;
-      }
+	inline void BoundingBox::setSphere( SphereF const & sphere )
+		{
+		fSphere = sphere;
+		}
 
 	inline void BoundingBox::setSphere( const Point3F & center, float radius )
 	{
@@ -111,10 +111,10 @@ namespace TS
 		fSphere.radius = 0.5f * m_distf(fBox.fMin,fBox.fMax);
 	}
 
-   inline void BoundingBox::setBox( Box3F const & box )
-      {
-      fBox = box;
-      }
+	inline void BoundingBox::setBox( Box3F const & box )
+		{
+		fBox = box;
+		}
 
 	inline void BoundingBox::setBox( const Point3F & min, const Point3F & max)
 	{
@@ -133,42 +133,42 @@ namespace TS
 		fBox.fMax.z += fSphere.radius;
 	}
 
-   //---------------------------------------------------------------------------
+	//---------------------------------------------------------------------------
 
-   inline SphereF const & BoundingBox::getSphere() const
-      {
-      return fSphere;
-      }
+	inline SphereF const & BoundingBox::getSphere() const
+		{
+		return fSphere;
+		}
 
-   inline Box3F const & BoundingBox::getBox() const
-      {
-      return fBox;
-      }
+	inline Box3F const & BoundingBox::getBox() const
+		{
+		return fBox;
+		}
 
-   //---------------------------------------------------------------------------
+	//---------------------------------------------------------------------------
 
-   inline int BoundingBox::pushVisibility( RenderContext & rc ) const
-      {
-      int result = rc.getCamera()->testVisibility( fBox );
-      rc.getCamera()->pushVisibility( result );
-      return result;
-      }
-   
-   //---------------------------------------------------------------------------
+	inline int BoundingBox::pushVisibility( RenderContext & rc ) const
+		{
+		int result = rc.getCamera()->testVisibility( fBox );
+		rc.getCamera()->pushVisibility( result );
+		return result;
+		}
 
-   inline void BoundingBox::popVisibility( RenderContext &rc ) const
-      {
-      rc.getCamera()->popVisibility();
-      }
+	//---------------------------------------------------------------------------
 
-   //---------------------------------------------------------------------------
+	inline void BoundingBox::popVisibility( RenderContext &rc ) const
+		{
+		rc.getCamera()->popVisibility();
+		}
 
-   inline void BoundingBox::prepareLights( RenderContext &rc ) const
-      {
-      rc.getLights()->prepare( fSphere, rc.getCamera()->getTOW() );
-      }
+	//---------------------------------------------------------------------------
 
-   //---------------------------------------------------------------------------
+	inline void BoundingBox::prepareLights( RenderContext &rc ) const
+		{
+		rc.getLights()->prepare( fSphere, rc.getCamera()->getTOW() );
+		}
+
+	//---------------------------------------------------------------------------
 }; // namespace TS
 
 #endif

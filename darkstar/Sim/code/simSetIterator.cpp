@@ -35,7 +35,7 @@ SimObject* SimSetIterator::operator++()
 	SimSet* set;
 	if ((set = dynamic_cast<SimSet*>(*stack.last().itr)) != 0) {
 		if (!set->empty()) {
-		   stack.push_back(set);
+			stack.push_back(set);
 			return *stack.last().itr;
 		}
 	}
@@ -46,5 +46,5 @@ SimObject* SimSetIterator::operator++()
 			return 0;
 	}
 	return *stack.last().itr;
-}	
+}
 

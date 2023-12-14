@@ -25,7 +25,7 @@ MaterialView::MaterialView(CWnd* pParent /*=NULL*/)
 	material_count = 0;
 	m_pFrame1 = NULL;
 	m_pFrame2 = NULL;
-    stretchit = 0;
+	 stretchit = 0;
 }
 
 
@@ -53,10 +53,10 @@ END_MESSAGE_MAP()
 /////////////////////////////////////////////////////////////////////////////
 // MaterialView message handlers
 
-void MaterialView::OnPaint() 
+void MaterialView::OnPaint()
 {
 	//CPaintDC dc(this); // device context for painting
-	
+
 	// Set the palette for the frames
 	if ((!m_pFrame1) || (!m_pFrame2))
 		return;
@@ -78,7 +78,7 @@ void MaterialView::OnPaint()
 	CPaintDC dc( this );
 }
 
-BOOL MaterialView::OnInitDialog() 
+BOOL MaterialView::OnInitDialog()
 {
 	char s_val[8];
 
@@ -95,8 +95,8 @@ BOOL MaterialView::OnInitDialog()
 	m_pFrame2 = new CMatCanvas;
 	m_pFrame2->Create(temp,rect, IDC_FRAME2);
 
-    m_pFrame1->stretchit = stretchit;
-    m_pFrame2->stretchit = stretchit;
+	 m_pFrame1->stretchit = stretchit;
+	 m_pFrame2->stretchit = stretchit;
 
 	if (material_list)
 	{
@@ -118,43 +118,43 @@ BOOL MaterialView::OnInitDialog()
 	sprintf(s_val, "%d", material_index2);
 //	((CEdit*)GetDlgItem(IDC_EDITINDEX2))->ReplaceSel((LPCTSTR)s_val, FALSE);
 
-    if (m_pFrame1)
-    {
-      char  buf[32];
-      if ((m_pFrame1->m_pMaterial->fParams.fFlags & TSMaterial::MatFlags) == TSMaterial::MatTexture)
-      {
-        const GFXBitmap*  bmp = m_pFrame1->m_pMaterial->getTextureMap();
-        sprintf(buf, "(%d x %d)", bmp->width, bmp->height);
-	    ((CEdit*)GetDlgItem(IDC_VIEWTSIZEREADOUT1))->SetSel(0, -1, FALSE);
-        ((CEdit*)GetDlgItem(IDC_VIEWTSIZEREADOUT1))->ReplaceSel(buf);
-      } else {
-        sprintf(buf, "Null Texture");
-	    ((CEdit*)GetDlgItem(IDC_VIEWTSIZEREADOUT1))->SetSel(0, -1, FALSE);
-        ((CEdit*)GetDlgItem(IDC_VIEWTSIZEREADOUT1))->ReplaceSel(buf);
-      }
-    }
+	 if (m_pFrame1)
+	 {
+		char  buf[32];
+		if ((m_pFrame1->m_pMaterial->fParams.fFlags & TSMaterial::MatFlags) == TSMaterial::MatTexture)
+		{
+		  const GFXBitmap*  bmp = m_pFrame1->m_pMaterial->getTextureMap();
+		  sprintf(buf, "(%d x %d)", bmp->width, bmp->height);
+		 ((CEdit*)GetDlgItem(IDC_VIEWTSIZEREADOUT1))->SetSel(0, -1, FALSE);
+		  ((CEdit*)GetDlgItem(IDC_VIEWTSIZEREADOUT1))->ReplaceSel(buf);
+		} else {
+		  sprintf(buf, "Null Texture");
+		 ((CEdit*)GetDlgItem(IDC_VIEWTSIZEREADOUT1))->SetSel(0, -1, FALSE);
+		  ((CEdit*)GetDlgItem(IDC_VIEWTSIZEREADOUT1))->ReplaceSel(buf);
+		}
+	 }
 
-    if (m_pFrame2)
-    {
-      char  buf[32];
-      if ((m_pFrame2->m_pMaterial->fParams.fFlags & TSMaterial::MatFlags) == TSMaterial::MatTexture)
-      {
-        const GFXBitmap*  bmp = m_pFrame2->m_pMaterial->getTextureMap();
-        sprintf(buf, "(%d x %d)", bmp->width, bmp->height);
-	    ((CEdit*)GetDlgItem(IDC_VIEWTSIZEREADOUT2))->SetSel(0, -1, FALSE);
-        ((CEdit*)GetDlgItem(IDC_VIEWTSIZEREADOUT2))->ReplaceSel(buf);
-      } else {
-        sprintf(buf, "Null Texture");
-	    ((CEdit*)GetDlgItem(IDC_VIEWTSIZEREADOUT2))->SetSel(0, -1, FALSE);
-        ((CEdit*)GetDlgItem(IDC_VIEWTSIZEREADOUT2))->ReplaceSel(buf);
-      }
-    }
+	 if (m_pFrame2)
+	 {
+		char  buf[32];
+		if ((m_pFrame2->m_pMaterial->fParams.fFlags & TSMaterial::MatFlags) == TSMaterial::MatTexture)
+		{
+		  const GFXBitmap*  bmp = m_pFrame2->m_pMaterial->getTextureMap();
+		  sprintf(buf, "(%d x %d)", bmp->width, bmp->height);
+		 ((CEdit*)GetDlgItem(IDC_VIEWTSIZEREADOUT2))->SetSel(0, -1, FALSE);
+		  ((CEdit*)GetDlgItem(IDC_VIEWTSIZEREADOUT2))->ReplaceSel(buf);
+		} else {
+		  sprintf(buf, "Null Texture");
+		 ((CEdit*)GetDlgItem(IDC_VIEWTSIZEREADOUT2))->SetSel(0, -1, FALSE);
+		  ((CEdit*)GetDlgItem(IDC_VIEWTSIZEREADOUT2))->ReplaceSel(buf);
+		}
+	 }
 
 	return TRUE;  // return TRUE unless you set the focus to a control
-	              // EXCEPTION: OCX Property Pages should return FALSE
+					  // EXCEPTION: OCX Property Pages should return FALSE
 }
 
-void MaterialView::OnCancel() 
+void MaterialView::OnCancel()
 {
 	// TODO: Add extra cleanup here
 	delete m_pFrame1;
@@ -163,7 +163,7 @@ void MaterialView::OnCancel()
 	CDialog::OnCancel();
 }
 
-void MaterialView::OnChangeEditindex1() 
+void MaterialView::OnChangeEditindex1()
 {
 	char	str_val[10];
 	int		tmp;
@@ -178,26 +178,26 @@ void MaterialView::OnChangeEditindex1()
 
 		OnPaint();
 
-        if (m_pFrame1)
-        {
-          char  buf[32];
+		  if (m_pFrame1)
+		  {
+			 char  buf[32];
 
-          if ((m_pFrame1->m_pMaterial->fParams.fFlags & TSMaterial::MatFlags) == TSMaterial::MatTexture)
-          {
-            const GFXBitmap*  bmp = m_pFrame1->m_pMaterial->getTextureMap();
-            sprintf(buf, "(%d x %d)", bmp->width, bmp->height);
-	        ((CEdit*)GetDlgItem(IDC_VIEWTSIZEREADOUT1))->SetSel(0, -1, FALSE);
-            ((CEdit*)GetDlgItem(IDC_VIEWTSIZEREADOUT1))->ReplaceSel(buf);
-          } else {
-            sprintf(buf, "Null Texture");
-	        ((CEdit*)GetDlgItem(IDC_VIEWTSIZEREADOUT1))->SetSel(0, -1, FALSE);
-            ((CEdit*)GetDlgItem(IDC_VIEWTSIZEREADOUT1))->ReplaceSel(buf);
-          }
-        }
+			 if ((m_pFrame1->m_pMaterial->fParams.fFlags & TSMaterial::MatFlags) == TSMaterial::MatTexture)
+			 {
+				const GFXBitmap*  bmp = m_pFrame1->m_pMaterial->getTextureMap();
+				sprintf(buf, "(%d x %d)", bmp->width, bmp->height);
+			  ((CEdit*)GetDlgItem(IDC_VIEWTSIZEREADOUT1))->SetSel(0, -1, FALSE);
+				((CEdit*)GetDlgItem(IDC_VIEWTSIZEREADOUT1))->ReplaceSel(buf);
+			 } else {
+				sprintf(buf, "Null Texture");
+			  ((CEdit*)GetDlgItem(IDC_VIEWTSIZEREADOUT1))->SetSel(0, -1, FALSE);
+				((CEdit*)GetDlgItem(IDC_VIEWTSIZEREADOUT1))->ReplaceSel(buf);
+			 }
+		  }
 	}
 }
 
-void MaterialView::OnChangeEditindex2() 
+void MaterialView::OnChangeEditindex2()
 {
 	char	str_val[10];
 	int		tmp;
@@ -212,27 +212,27 @@ void MaterialView::OnChangeEditindex2()
 
 		OnPaint();
 
-        if (m_pFrame2)
-        {
-          char  buf[32];
+		  if (m_pFrame2)
+		  {
+			 char  buf[32];
 
-          if ((m_pFrame2->m_pMaterial->fParams.fFlags & TSMaterial::MatFlags) == TSMaterial::MatTexture)
-          {
-            const GFXBitmap*  bmp = m_pFrame2->m_pMaterial->getTextureMap();
-            sprintf(buf, "(%d x %d)", bmp->width, bmp->height);
-	        ((CEdit*)GetDlgItem(IDC_VIEWTSIZEREADOUT2))->SetSel(0, -1, FALSE);
-            ((CEdit*)GetDlgItem(IDC_VIEWTSIZEREADOUT2))->ReplaceSel(buf);
-          } else {
-            sprintf(buf, "Null Texture");
-	        ((CEdit*)GetDlgItem(IDC_VIEWTSIZEREADOUT2))->SetSel(0, -1, FALSE);
-            ((CEdit*)GetDlgItem(IDC_VIEWTSIZEREADOUT2))->ReplaceSel(buf);
-          }
-        }
+			 if ((m_pFrame2->m_pMaterial->fParams.fFlags & TSMaterial::MatFlags) == TSMaterial::MatTexture)
+			 {
+				const GFXBitmap*  bmp = m_pFrame2->m_pMaterial->getTextureMap();
+				sprintf(buf, "(%d x %d)", bmp->width, bmp->height);
+			  ((CEdit*)GetDlgItem(IDC_VIEWTSIZEREADOUT2))->SetSel(0, -1, FALSE);
+				((CEdit*)GetDlgItem(IDC_VIEWTSIZEREADOUT2))->ReplaceSel(buf);
+			 } else {
+				sprintf(buf, "Null Texture");
+			  ((CEdit*)GetDlgItem(IDC_VIEWTSIZEREADOUT2))->SetSel(0, -1, FALSE);
+				((CEdit*)GetDlgItem(IDC_VIEWTSIZEREADOUT2))->ReplaceSel(buf);
+			 }
+		  }
 	}
-	
+
 }
 
-void MaterialView::OnDeltaposSpinmat1(NMHDR* pNMHDR, LRESULT* pResult) 
+void MaterialView::OnDeltaposSpinmat1(NMHDR* pNMHDR, LRESULT* pResult)
 {
 	NM_UPDOWN* pNMUpDown = (NM_UPDOWN*)pNMHDR;
 
@@ -254,7 +254,7 @@ void MaterialView::OnDeltaposSpinmat1(NMHDR* pNMHDR, LRESULT* pResult)
 	*pResult = 0;
 }
 
-void MaterialView::OnDeltaposSpinmat2(NMHDR* pNMHDR, LRESULT* pResult) 
+void MaterialView::OnDeltaposSpinmat2(NMHDR* pNMHDR, LRESULT* pResult)
 {
 	NM_UPDOWN* pNMUpDown = (NM_UPDOWN*)pNMHDR;
 
@@ -272,20 +272,20 @@ void MaterialView::OnDeltaposSpinmat2(NMHDR* pNMHDR, LRESULT* pResult)
 
 		OnPaint();
 	}
-	
+
 	*pResult = 0;
 }
 
-BOOL MaterialView::PreCreateWindow(CREATESTRUCT& cs) 
+BOOL MaterialView::PreCreateWindow(CREATESTRUCT& cs)
 {
 	// TODO: Add your specialized code here and/or call the base class
 	cs.lpszClass = AfxRegisterWndClass(CS_OWNDC | CS_HREDRAW | CS_VREDRAW | CS_BYTEALIGNCLIENT,
 										::LoadCursor(NULL,IDC_ARROW));
-	
+
 	return CDialog::PreCreateWindow(cs);
 }
 
-void MaterialView::OnStretchcheck1() 
+void MaterialView::OnStretchcheck1()
 {
   stretchit ^= 1;
 

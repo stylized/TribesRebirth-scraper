@@ -90,7 +90,7 @@ void parseArgs (int argc, char **argv)
 			printf (" -oY	Set output file to Y (\"%s\" is default).\n", outFileName);
 			printf (" -iX	Set interval to X minutes (%d minutes by default, 60 minutes or less).", interval);
 			exit (EXIT_FAILURE);
-	   }
+		}
 
 	for (int count = 2; count < argc; count++)
 		{
@@ -113,11 +113,11 @@ void parseArgs (int argc, char **argv)
 								break;
 						}
 				}
-	      else
-		      {
-		      	printf("Error: Invalid argument %s.\n",opt);
-			      exit(EXIT_FAILURE);
-		      }
+			else
+				{
+					printf("Error: Invalid argument %s.\n",opt);
+					exit(EXIT_FAILURE);
+				}
 		}
 
 	inFile = fopen (argv[1], "r");
@@ -304,7 +304,7 @@ void main(int argc, char **argv)
 			minute = atoi (&buff[3]);
 			buff[8] = '\0';
 			second = atoi (&buff[6]);
-			
+
 			if (lastHour == -1 && lastMinute == -1)
 				{
 					lastHour = hour;
@@ -322,7 +322,7 @@ void main(int argc, char **argv)
 							lastMinute -= abs(hour - lastHour) * 60;
 							lastHour = hour;
 						}
-							
+
 					while (minute - lastMinute >= interval)
 						{
 							newInterval ();
@@ -352,7 +352,7 @@ void main(int argc, char **argv)
 								fscanf (inFile, "%s", buff);
 								parsePrintf ("%s ", buff);
 								fscanf (inFile, "%s", buff);
-								
+
 								if (!stricmp ("running", buff))
 									skipInput (buff, 3);
 								else
@@ -378,7 +378,7 @@ void main(int argc, char **argv)
 											{
 												int duration;
 												fscanf (inFile, "%s", buff);
-												
+
 												parsePrintf ("%s ", buff);
 												fscanf (inFile, "%s", buff);
 												parsePrintf ("%s ", buff);

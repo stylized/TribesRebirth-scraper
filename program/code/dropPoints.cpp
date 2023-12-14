@@ -1,7 +1,7 @@
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 #ifdef _BORLANDC_
 #pragma warn -inl
@@ -104,9 +104,9 @@ bool DropPointGroup::processQuery(SimQuery* query)
 {
 	switch (query->type){
 		onQuery (DropPointQuery);
-     
-     default:
-      return Parent::processQuery(query);
+
+	  default:
+		return Parent::processQuery(query);
 	}
 }
 

@@ -21,7 +21,7 @@ ITRCollision::ITRCollision(const ITRGeometry* buf,TMat3F* tmat,TSMaterialList* m
 	geometry = buf;
 	materialList = mat;
 	transform = tmat;
-   foundSurfaces = NULL;    // spheres and boxes will use 
+	foundSurfaces = NULL;    // spheres and boxes will use
 }
 
 ITRCollision::~ITRCollision()
@@ -111,14 +111,14 @@ void ITRCollision::collideTube(int nodeIndex, int planeIndex,
 	if (nodeIndex >= 0) {
 		const ITRGeometry::BSPNode& node = geometry->nodeList[nodeIndex];
 		const TPlaneF& plane = geometry->planeList[node.planeIndex];
-		
+
 		float distA = plane.distance(tubeStart);
 		float distB = m_dot(plane,tubeVector);
 		float distC = distA + distB;
 
-		TPlaneF::Side startSide = (distA >= radius)? TPlaneF::Inside: 
+		TPlaneF::Side startSide = (distA >= radius)? TPlaneF::Inside:
 			(distA <= -radius)? TPlaneF::Outside: TPlaneF::OnPlane;
-		TPlaneF::Side endSide = (distC >= radius)? TPlaneF::Inside: 
+		TPlaneF::Side endSide = (distC >= radius)? TPlaneF::Inside:
 			(distC <= -radius)? TPlaneF::Outside: TPlaneF::OnPlane;
 
 		switch(startSide * 3 + endSide) {
@@ -170,8 +170,8 @@ void ITRCollision::collideTube(int nodeIndex, int planeIndex,
 		}
 	}
 	else {
-      ITRGeometry::BSPLeafWrap leafWrap(const_cast<ITRGeometry*>(geometry),
-                                        -(nodeIndex+1));
+		ITRGeometry::BSPLeafWrap leafWrap(const_cast<ITRGeometry*>(geometry),
+													 -(nodeIndex+1));
 		if (leafWrap.isSolid()) {
 			// Save best start time.
 			if (start < tubeTime) {
@@ -248,8 +248,8 @@ bool ITRCollision::collideLine(int nodeIndex,int planeIndex,
 		}
 	}
 
-   ITRGeometry::BSPLeafWrap leafWrap(const_cast<ITRGeometry*>(geometry),
-                                     -(nodeIndex+1));
+	ITRGeometry::BSPLeafWrap leafWrap(const_cast<ITRGeometry*>(geometry),
+												 -(nodeIndex+1));
 	if (leafWrap.isSolid()) {
 		collisionList->increment();
 		CollisionSurface& info = collisionList->last();
@@ -276,17 +276,17 @@ bool ITRCollision::collideLine(int nodeIndex,int planeIndex,
 			}
 		}
 		info.position = start;
-      info.distance = 0.0f;
+		info.distance = 0.0f;
 		info.surface = planeIndex;
 		info.part = -(nodeIndex+1); // leaf index
 		return true;
 	}
 	return false;
-}	
+}
 
 //----------------------------------------------------------------------------
 // Collide a sphere with the geometry.
-// Appends all the surface that intersect the sphere to 
+// Appends all the surface that intersect the sphere to
 // ITRCollision::collisionList.
 //
 bool ITRCollision::collide(const Point3F& aCenter,float aRadius)
@@ -298,17 +298,17 @@ bool ITRCollision::collide(const Point3F& aCenter,float aRadius)
 		center = aCenter;
 	radius = aRadius;
 	collisionList->clear();
-   int   num_surfaces = geometry->surfaceList.size();
-   foundSurfaces = new BitVector ( num_surfaces );
-   foundSurfaces->zero();
+	int   num_surfaces = geometry->surfaceList.size();
+	foundSurfaces = new BitVector ( num_surfaces );
+	foundSurfaces->zero();
 	collideSphere(0);
-   
-   delete foundSurfaces;
-   foundSurfaces = NULL;
-   
-	if (collisionList->size() && transform) 
+
+	delete foundSurfaces;
+	foundSurfaces = NULL;
+
+	if (collisionList->size() && transform)
 		return true;
-	
+
 	return collisionList->size() != 0;
 }
 
@@ -409,7 +409,7 @@ bool ITRCollision::collide(const Box3F& box)
 		collideBox(0,poly);
 	}
 
-	if (collisionList->size() && transform) 
+	if (collisionList->size() && transform)
 		return true;
 	return collisionList->size() != 0;
 }
@@ -469,8 +469,8 @@ void ITRCollision::collideBox(int nodeIndex,Poly& poly)
 //
 void ITRCollision::collideBoxLeaf(int nodeIndex)
 {
-   ITRGeometry::BSPLeafWrap leafWrap(const_cast<ITRGeometry*>(geometry),
-                                     -(nodeIndex+1));
+	ITRGeometry::BSPLeafWrap leafWrap(const_cast<ITRGeometry*>(geometry),
+												 -(nodeIndex+1));
 	if (leafWrap.isSolid() && planeStack.size()) {
 		UInt8* pbegin = const_cast<UInt8*>(&geometry->bitList[leafWrap.getSurfaceIndex()]);
 		// Early out test
@@ -538,7 +538,7 @@ bool ITRCollision::split(const TPlaneF& plane, const Poly& poly, Poly* front, Po
 	Point3F **fcp = front->vertex;
 	Point3F **bcp = back->vertex;
 	Point3F *const*pcp = poly.vertex;
-	
+
 	bcount = fcount = 0;
 
 	for (ci = poly.vertexCount; ci > 0; --ci)
@@ -634,7 +634,7 @@ bool ITRCollision::intersect(const TPlaneF& plane,const Point3F& start, const Po
 	else
 		if (t > 0 || t < den)
 			return 0;
-	
+
 	ip->x = start.x + m_muldiv(dt.x,t,den);
 	ip->y = start.y + m_muldiv(dt.y,t,den);
 	ip->z = start.z + m_muldiv(dt.z,t,den);
@@ -679,7 +679,7 @@ bool ITRCollision::collide(const Box3F& box)
 	radius = m_distf(box.fMin,box.fMax) * 0.5f;
 	collisionList->clear();
 	collideBox(0);
-	if (collisionList->size() && transform) 
+	if (collisionList->size() && transform)
 		return true;
 
 	return collisionList->size() != 0;
@@ -785,8 +785,8 @@ bool ITRCollision::collide(const Box3F& box)
 ITRCollision::ITRPolyBSPClip::Node* ITRCollision::collideBox(int nodeIndex)
 {
 	if (nodeIndex < 0) {
-	   ITRGeometry::BSPLeafWrap leafWrap
-	   	(const_cast<ITRGeometry*>(geometry),-(nodeIndex+1));
+		ITRGeometry::BSPLeafWrap leafWrap
+			(const_cast<ITRGeometry*>(geometry),-(nodeIndex+1));
 		if (leafWrap.isSolid()) {
 			AssertFatal(polyBSP.nodeList.size() < 400,
 				"ITRCollision::collideBox: Out of nodes");
@@ -910,8 +910,8 @@ int ITRCollision::pickSurface(int nodeIndex,int planeIndex)
 //
 void ITRCollision::collideLeaf(int nodeIndex)
 {
-   ITRGeometry::BSPLeafWrap leafWrap(const_cast<ITRGeometry*>(geometry),
-                                     -(nodeIndex+1));
+	ITRGeometry::BSPLeafWrap leafWrap(const_cast<ITRGeometry*>(geometry),
+												 -(nodeIndex+1));
 	if (leafWrap.isSolid()) {
 		UInt8* pbegin = const_cast<UInt8*>(&geometry->bitList[leafWrap.getSurfaceIndex()]);
 		// Early out test
@@ -924,24 +924,24 @@ void ITRCollision::collideLeaf(int nodeIndex)
 			int planeIndex = planeStack[i].planeIndex;
 
 			// Test against all the surfaces in the leaf
-			for (ITRCompressedBitVector::iterator itr(pbegin, pend); ++itr; ) 
-         {
-            int   sInd = *itr;
-            
-            // Test our flag array to see if we've already added this surface.  
-            if ( foundSurfaces != NULL && foundSurfaces->test(sInd) )
-               continue;
-            
+			for (ITRCompressedBitVector::iterator itr(pbegin, pend); ++itr; )
+			{
+				int   sInd = *itr;
+
+				// Test our flag array to see if we've already added this surface.
+				if ( foundSurfaces != NULL && foundSurfaces->test(sInd) )
+					continue;
+
 				const ITRGeometry::Surface& surface = geometry->surfaceList[sInd];
 				if (surface.planeIndex == planeIndex)
 					if (collide(surface,sInd))
-               {
-                  if ( foundSurfaces != NULL )
-                     foundSurfaces->set(sInd);
+					{
+						if ( foundSurfaces != NULL )
+							foundSurfaces->set(sInd);
 						// Only return a single surface per plane.
 						// Should probably only hit one anyway.
-						      //  actually we want'em all  break;
-               }
+								//  actually we want'em all  break;
+					}
 			}
 		}
 	}
@@ -1002,20 +1002,20 @@ bool ITRCollision::collide(const ITRGeometry::Surface& surface,
 	// See if the sphere intersects the surface poly.  The sphere center
 	// is on the plane of the poly.
 
-   // Assumes polys have at most 32 vertices
+	// Assumes polys have at most 32 vertices
 
-   // Method of check:  sphere intersects (convex) poly iff
-   //   1.  sphere center is inside poly
-   //   2.  sphere center is inside a rectangle formed by an edge
-   //       of the poly and a perpendicular width of length radius
-   //   3.  sphere center is within radius of a poly vertex
+	// Method of check:  sphere intersects (convex) poly iff
+	//   1.  sphere center is inside poly
+	//   2.  sphere center is inside a rectangle formed by an edge
+	//       of the poly and a perpendicular width of length radius
+	//   3.  sphere center is within radius of a poly vertex
 
-   // Here we first check to see if sphere center is outside of poly
-   // extended by radius on each edge.  This is expected to reject
-   // most cases as not colliding quickly.  More detailed loop then follows.
-   // If collisions were the norm, then integrating the loops may be faster.
+	// Here we first check to see if sphere center is outside of poly
+	// extended by radius on each edge.  This is expected to reject
+	// most cases as not colliding quickly.  More detailed loop then follows.
+	// If collisions were the norm, then integrating the loops may be faster.
 
-   Point3F lvec;
+	Point3F lvec;
 	const ITRGeometry::Vertex* vb = &geometry->vertexList[surface.vertexIndex];
 	const ITRGeometry::Vertex* vp = &vb[surface.vertexCount - 1];
 	const Point3F* ep;
@@ -1023,82 +1023,82 @@ bool ITRCollision::collide(const ITRGeometry::Surface& surface,
 
 	sp = &geometry->point3List[vp->pointIndex];
 	vp = &vb[0];
-   int i;
-   UInt32 bitIndex = 0x0001;
-   UInt32 dotBits = 0x0000;
+	int i;
+	UInt32 bitIndex = 0x0001;
+	UInt32 dotBits = 0x0000;
 	for (i = 0; i < surface.vertexCount; i++)
 	{
 		ep = &geometry->point3List[(vp++)->pointIndex];
 
 		Point3F lnormal;
-      lvec = *ep - *sp;
+		lvec = *ep - *sp;
 		m_cross(lvec,normal,&lnormal);
 
 		Point3F pvec = sphere.center - *sp;
 		float dot = m_dot(pvec,lnormal);
 		float len2 = m_dot(lnormal,lnormal);
 
-      // Preserve sign value and do test using squares --
-      // Done this way to avoid sqrts.
-      if (dot<0.0f)
-      {
-         if (dot*dot > sphere.radius * len2)
-            // sphere center outside poly by more than radius of sphere
-            return false;
-         else
-            dotBits |= bitIndex; // dot product is negative; remember this...
-                                 // it means sphere center is outside poly edge
-      }
+		// Preserve sign value and do test using squares --
+		// Done this way to avoid sqrts.
+		if (dot<0.0f)
+		{
+			if (dot*dot > sphere.radius * len2)
+				// sphere center outside poly by more than radius of sphere
+				return false;
+			else
+				dotBits |= bitIndex; // dot product is negative; remember this...
+											// it means sphere center is outside poly edge
+		}
 		sp = ep;
-      bitIndex <<= 1; // shift bit index
-   }
+		bitIndex <<= 1; // shift bit index
+	}
 
-   // sphere center inside poly if dotBits = 0
-   if (!dotBits)
-      return true;
+	// sphere center inside poly if dotBits = 0
+	if (!dotBits)
+		return true;
 
 	sp = &geometry->point3List[vb[surface.vertexCount-1].pointIndex];
-   bool spChecked = false, epChecked;
+	bool spChecked = false, epChecked;
 
 	vp = &vb[0];
-   bitIndex = 0x0001;
+	bitIndex = 0x0001;
 	for (i = 0; i < surface.vertexCount; i++)
 	{
 		ep = &geometry->point3List[(vp++)->pointIndex];
-      epChecked = false;
+		epChecked = false;
 
-      if (dotBits & bitIndex) // sphere center outside this edge,
-      {                       // so within radius of edge
-         lvec = *ep - *sp;
-         float vecDot = m_dot(sphere.center,lvec);
+		if (dotBits & bitIndex) // sphere center outside this edge,
+		{                       // so within radius of edge
+			lvec = *ep - *sp;
+			float vecDot = m_dot(sphere.center,lvec);
 
-         Point3F vertVec;
-         if (vecDot < m_dot(*sp,lvec))
-         {
-            if (!spChecked)
-            {
-               // is sphere within range of sp
-               vertVec = sphere.center - *sp;
-               if (m_dot(vertVec,vertVec) < sphere.radius)
-                  return true;
-            }
-         }
-         else if (vecDot > m_dot(*ep,lvec))
-         {
-            // is sphere within range of ep
-            vertVec = sphere.center - *ep;
-            if (m_dot(vertVec,vertVec) < sphere.radius)
-               return true;
-            epChecked=true;
-         }
-         else
-            // inside rect on edge of poly
-            return true;
-      }
+			Point3F vertVec;
+			if (vecDot < m_dot(*sp,lvec))
+			{
+				if (!spChecked)
+				{
+					// is sphere within range of sp
+					vertVec = sphere.center - *sp;
+					if (m_dot(vertVec,vertVec) < sphere.radius)
+						return true;
+				}
+			}
+			else if (vecDot > m_dot(*ep,lvec))
+			{
+				// is sphere within range of ep
+				vertVec = sphere.center - *ep;
+				if (m_dot(vertVec,vertVec) < sphere.radius)
+					return true;
+				epChecked=true;
+			}
+			else
+				// inside rect on edge of poly
+				return true;
+		}
 
 		sp = ep;
-      spChecked = epChecked;
-      bitIndex <<= 1; // shift bit index
+		spChecked = epChecked;
+		bitIndex <<= 1; // shift bit index
   	}
 	return false;
 }
@@ -1108,8 +1108,8 @@ bool ITRCollision::collide(const ITRGeometry::Surface& surface,
 
 void
 ITRCollision::findSurface(const ITRGeometry::BSPLeafWrap& leafWrap,
-                          const Point3F&                  pos,
-                          CollisionSurface*               info)
+								  const Point3F&                  pos,
+								  CollisionSurface*               info)
 {
 	SphereF ps;
 	ps.center = pos;

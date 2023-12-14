@@ -13,7 +13,7 @@
 #include <simpathmanager.h>
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 class SimPath: public SimGroup
 {
@@ -28,12 +28,12 @@ private:
 	typedef Vector<Waypoint> WaypointList;
 
 	//
-   bool            fEditing;
-   Int32           iPathID;
+	bool            fEditing;
+	Int32           iPathID;
 	WaypointList    waypoint;
-   SimPathManager *spm;
-   bool           isLooping;
-   bool           isCompressed;
+	SimPathManager *spm;
+	bool           isLooping;
+	bool           isCompressed;
 
 	//
 protected:
@@ -48,15 +48,15 @@ public:
 
 	bool onAdd();
 	void onRemove();
-   bool onSimEditEvent(const SimEditEvent *);
-   bool onSimMessageEvent(const SimMessageEvent *);
-   bool processEvent(const SimEvent*);
+	bool onSimEditEvent(const SimEditEvent *);
+	bool onSimMessageEvent(const SimMessageEvent *);
+	bool processEvent(const SimEvent*);
 	bool processQuery(SimQuery*);
-   bool processArguments(int argc, const char **argv);
+	bool processArguments(int argc, const char **argv);
 
-   inline Int32 getPathID(){ return iPathID; }
+	inline Int32 getPathID(){ return iPathID; }
 
-   DECLARE_PERSISTENT(SimPath);
+	DECLARE_PERSISTENT(SimPath);
 	static void initPersistFields();
 	Persistent::Base::Error write(StreamIO &sio, int, int);
 	Persistent::Base::Error read(StreamIO &sio, int, int);

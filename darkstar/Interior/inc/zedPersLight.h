@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -27,81 +27,81 @@ namespace ZedLight {
 
 class PersLight : public Persistent::Base
 {
-   friend class PersLightList;
+	friend class PersLightList;
 
   public:
-   ~PersLight();
+	~PersLight();
 
-   class PersState;
-   
-   // Instance Data...
-   Vector<PersState*> state;
+	class PersState;
 
-   int    id;
-   String name;
-   float  animationDuration;
-   DWORD  flags;
+	// Instance Data...
+	Vector<PersState*> state;
 
-   class PersState : public Persistent::Base
-   {
-     public:
-      enum LightType {
-         PointLight = 0,
-         SpotLight  = 1,
-         
-         __forceDWORD1 = 0x7fffffff
-      };
-      enum Falloff {
-         Distance = 0,
-         Linear   = 1,
+	int    id;
+	String name;
+	float  animationDuration;
+	DWORD  flags;
 
-         __forceDWORD2 = 0x7fffffff
-      };
+	class PersState : public Persistent::Base
+	{
+	  public:
+		enum LightType {
+			PointLight = 0,
+			SpotLight  = 1,
 
-      // State data...
-      float  stateDuration;   // how long does this light state last
-      ColorF color;
+			__forceDWORD1 = 0x7fffffff
+		};
+		enum Falloff {
+			Distance = 0,
+			Linear   = 1,
 
-      struct Emitter {
-         LightType lightType;    // spot/point
+			__forceDWORD2 = 0x7fffffff
+		};
 
-         Point3F   pos;
-         Point3F   spotVector;
-         float     spotTheta;      // inner angle for spotlights
-         float     spotPhi;        // outer angle for spotlights
+		// State data...
+		float  stateDuration;   // how long does this light state last
+		ColorF color;
 
-         Falloff   falloff;
-         float     d1, d2, d3;       // Distance coefficients
-      };
+		struct Emitter {
+			LightType lightType;    // spot/point
 
-      Vector<Emitter> m_emitterList;
+			Point3F   pos;
+			Point3F   spotVector;
+			float     spotTheta;      // inner angle for spotlights
+			float     spotPhi;        // outer angle for spotlights
 
-     public:
-      // Persistent IO
-      DECLARE_PERSISTENT(PersState);
-      Error read(StreamIO &,  int version, int );
-      Error write(StreamIO &, int version, int );
-   };
-   
-   // Persistent IO
-   DECLARE_PERSISTENT(PersLight);
-   Error read(StreamIO &,  int version, int );
-   Error write(StreamIO &, int version, int );
+			Falloff   falloff;
+			float     d1, d2, d3;       // Distance coefficients
+		};
+
+		Vector<Emitter> m_emitterList;
+
+	  public:
+		// Persistent IO
+		DECLARE_PERSISTENT(PersState);
+		Error read(StreamIO &,  int version, int );
+		Error write(StreamIO &, int version, int );
+	};
+
+	// Persistent IO
+	DECLARE_PERSISTENT(PersLight);
+	Error read(StreamIO &,  int version, int );
+	Error write(StreamIO &, int version, int );
 };
 
 class PersLightList : public Persistent::Base, public Vector<PersLight*>
 {
-   typedef Vector<PersLight*> Parent;
-   
+	typedef Vector<PersLight*> Parent;
+
   public:
-   ~PersLightList();
-  
-   void clear();
-  
-   // Persistent IO
-   DECLARE_PERSISTENT(PersLightList);
-   Error read(StreamIO &,  int version, int );
-   Error write(StreamIO &, int version, int );
+	~PersLightList();
+
+	void clear();
+
+	// Persistent IO
+	DECLARE_PERSISTENT(PersLightList);
+	Error read(StreamIO &,  int version, int );
+	Error write(StreamIO &, int version, int );
 };
 
 

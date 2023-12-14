@@ -9,7 +9,7 @@ class SimInteriorShape;
 class ShadowRenderImage : public BaseShadowRenderImage
 {
 protected:
-   void getUnknownPolys(SimContainer *);
+	void getUnknownPolys(SimContainer *);
 	void getItrPolys(SimInterior *);
 	void getItrPolys(SimInteriorShape *);
 };

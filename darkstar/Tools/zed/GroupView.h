@@ -28,9 +28,9 @@ public:
 protected:
 	//{{AFX_MSG(CGroupViewTree)
 	afx_msg void OnPaint();
-    afx_msg void OnItemexpanding(NMHDR* pNMHDR, LRESULT* pResult);
-    afx_msg void OnSelchanging(NMHDR* pNMHDR, LRESULT* pResult);
-    afx_msg void OnEndlabeledit(NMHDR* pNMHDR, LRESULT* pResult);
+	 afx_msg void OnItemexpanding(NMHDR* pNMHDR, LRESULT* pResult);
+	 afx_msg void OnSelchanging(NMHDR* pNMHDR, LRESULT* pResult);
+	 afx_msg void OnEndlabeledit(NMHDR* pNMHDR, LRESULT* pResult);
 	afx_msg void OnBegindrag( NMHDR* pNMHDR, LRESULT* pResult );
 	afx_msg void OnLButtonUp( UINT nFlags, CPoint point );
 	afx_msg void OnRButtonDown( UINT nFlags, CPoint point );
@@ -52,14 +52,14 @@ class CGroupView : public CControlBar
 {
 public:
 	void OnUpdateCmdUI( CFrameWnd * pFrame, BOOL fDisable );
-   	CSize CalcDynamicLayout( int nLength, DWORD dwMode );
+		CSize CalcDynamicLayout( int nLength, DWORD dwMode );
 	CSize CurrentSize;
 	int	CaptionSize;
 	CGroupViewTree m_TreeWnd;
 	CImageList m_ImageList;
 
 protected:
-	
+
 // Construction
 public:
 	CGroupView();

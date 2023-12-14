@@ -13,8 +13,8 @@
  *---------------------------------------------------------------------
  *
  * AUREAL SEMICONDUCTOR, INC. PROPRIETARY AND CONFIDENTIAL
- * Copyright (c) 1996 Aureal Semiconductor, Inc. - All rights 
- * reserved. 
+ * Copyright (c) 1996 Aureal Semiconductor, Inc. - All rights
+ * reserved.
  *
  *---------------------------------------------------------------------
  */
@@ -29,7 +29,7 @@ extern "C" {
 
 
 // A3d Class ID! {D8F1EEE0-F634-11cf-8700-00A0245D918B}
-DEFINE_GUID(CLSID_A3d, 
+DEFINE_GUID(CLSID_A3d,
 0xd8f1eee0, 0xf634, 0x11cf, 0x87, 0x0, 0x0, 0xa0, 0x24, 0x5d, 0x91, 0x8b);
 
 // A3d Interface ID! {D8F1EEE1-F634-11cf-8700-00A0245D918B}
@@ -60,7 +60,7 @@ DEFINE_GUID(IID_IA3d2,
 #define A3D_RESOURCE_MODE_LAST				0x00000003
 
 
-// Version Definitions for A3DCAPS 
+// Version Definitions for A3DCAPS
 
 #define A3D_CURRENT_VERSION     IA3DVERSION_RELEASE12
 
@@ -72,19 +72,19 @@ DEFINE_GUID(IID_IA3d2,
 
 typedef  struct __A3DCAPS_SOFTWARE
 {
-   DWORD	dwSize;		// Use for internal version control
-   DWORD	dwVersion;		// For Backwards capablities purposes
-   DWORD	dwFlags;
-   DWORD	dwReserved;
-   DWORD	dwReserved2;
+	DWORD	dwSize;		// Use for internal version control
+	DWORD	dwVersion;		// For Backwards capablities purposes
+	DWORD	dwFlags;
+	DWORD	dwReserved;
+	DWORD	dwReserved2;
 }  A3DCAPS_SOFTWARE, *LPA3DCAPS_SOFTWARE;
 
 typedef  struct __A3DCAPS_HARDWARE
 {
-   DWORD	dwSize;		// Use for internal version control
-   DWORD	dwFlags;
-   DWORD	dwReserved;
-   DWORD	dwReserved2;
+	DWORD	dwSize;		// Use for internal version control
+	DWORD	dwFlags;
+	DWORD	dwReserved;
+	DWORD	dwReserved2;
 }  A3DCAPS_HARDWARE, *LPA3DCAPS_HARDWARE;
 
 
@@ -97,20 +97,20 @@ typedef struct IA3d *LPIA3D;
 
 DECLARE_INTERFACE_(IA3d, IUnknown)
 {
-    // IUnknown 
-    STDMETHOD(QueryInterface) (THIS_ REFIID riid, LPVOID * ppvObj) PURE;
-    STDMETHOD_(ULONG,AddRef)  (THIS) PURE;
-    STDMETHOD_(ULONG,Release) (THIS) PURE;
+	 // IUnknown
+	 STDMETHOD(QueryInterface) (THIS_ REFIID riid, LPVOID * ppvObj) PURE;
+	 STDMETHOD_(ULONG,AddRef)  (THIS) PURE;
+	 STDMETHOD_(ULONG,Release) (THIS) PURE;
 
-    // IA3d
-    STDMETHOD(SetOutputMode)(THIS_ DWORD    dwFrontXtalkMode, DWORD    dwBackXtalkMode, DWORD    dwQuadMode) PURE;
-    STDMETHOD(GetOutputMode)(THIS_ DWORD *lpdwFrontXtalkMode, DWORD *lpdwBackXtalkMode, DWORD *lpdwQuadMode) PURE;
+	 // IA3d
+	 STDMETHOD(SetOutputMode)(THIS_ DWORD    dwFrontXtalkMode, DWORD    dwBackXtalkMode, DWORD    dwQuadMode) PURE;
+	 STDMETHOD(GetOutputMode)(THIS_ DWORD *lpdwFrontXtalkMode, DWORD *lpdwBackXtalkMode, DWORD *lpdwQuadMode) PURE;
 
 	STDMETHOD(SetResourceManagerMode) (THIS_ DWORD  ) PURE;
 	STDMETHOD(GetResourceManagerMode) (THIS_ DWORD *) PURE;
 
 	STDMETHOD(SetHFAbsorbFactor)(THIS_ FLOAT  ) PURE;
-    STDMETHOD(GetHFAbsorbFactor)(THIS_ FLOAT *) PURE;
+	 STDMETHOD(GetHFAbsorbFactor)(THIS_ FLOAT *) PURE;
 
 };
 
@@ -124,25 +124,25 @@ typedef struct IA3d2 *LPIA3D2;
 
 DECLARE_INTERFACE_(IA3d2, IUnknown)
 {
-    // IUnknown 
-    STDMETHOD(QueryInterface) (THIS_ REFIID riid, LPVOID * ppvObj) PURE;
-    STDMETHOD_(ULONG,AddRef)  (THIS) PURE;
-    STDMETHOD_(ULONG,Release) (THIS) PURE;
+	 // IUnknown
+	 STDMETHOD(QueryInterface) (THIS_ REFIID riid, LPVOID * ppvObj) PURE;
+	 STDMETHOD_(ULONG,AddRef)  (THIS) PURE;
+	 STDMETHOD_(ULONG,Release) (THIS) PURE;
 
-    // IA3d
-    STDMETHOD(SetOutputMode)(THIS_ DWORD    dwFrontXtalkMode, DWORD    dwBackXtalkMode, DWORD    dwQuadMode) PURE;
-    STDMETHOD(GetOutputMode)(THIS_ DWORD *lpdwFrontXtalkMode, DWORD *lpdwBackXtalkMode, DWORD *lpdwQuadMode) PURE;
+	 // IA3d
+	 STDMETHOD(SetOutputMode)(THIS_ DWORD    dwFrontXtalkMode, DWORD    dwBackXtalkMode, DWORD    dwQuadMode) PURE;
+	 STDMETHOD(GetOutputMode)(THIS_ DWORD *lpdwFrontXtalkMode, DWORD *lpdwBackXtalkMode, DWORD *lpdwQuadMode) PURE;
 
 	STDMETHOD(SetResourceManagerMode) (THIS_ DWORD  ) PURE;
 	STDMETHOD(GetResourceManagerMode) (THIS_ DWORD *) PURE;
 
 	STDMETHOD(SetHFAbsorbFactor)(THIS_ FLOAT  ) PURE;
-    STDMETHOD(GetHFAbsorbFactor)(THIS_ FLOAT *) PURE;
+	 STDMETHOD(GetHFAbsorbFactor)(THIS_ FLOAT *) PURE;
 
-    // New Methods inaddition to old ones
-    STDMETHOD(RegisterVersion) (THIS_ DWORD dwVersionNr) PURE;	 
-    STDMETHOD(GetSoftwareCaps) (THIS_ LPA3DCAPS_SOFTWARE lpCaps) PURE;
-    STDMETHOD(GetHardwareCaps) (THIS_ LPA3DCAPS_HARDWARE lpCaps) PURE;
+	 // New Methods inaddition to old ones
+	 STDMETHOD(RegisterVersion) (THIS_ DWORD dwVersionNr) PURE;
+	 STDMETHOD(GetSoftwareCaps) (THIS_ LPA3DCAPS_SOFTWARE lpCaps) PURE;
+	 STDMETHOD(GetHardwareCaps) (THIS_ LPA3DCAPS_HARDWARE lpCaps) PURE;
 };
 
 
@@ -178,8 +178,8 @@ DECLARE_INTERFACE_(IA3d2, IUnknown)
 #define IA3d2_RegisterVersion(p,a)			(p)->lpVtbl->RegisterVersion(p,a)
 #define IA3d2_GetSoftwareCaps(p,a)			(p)->lpVtbl->GetSoftwareCaps(p,a)
 #define IA3d2_GetHardwareCaps(p,a)			(p)->lpVtbl->GetHardwareCaps(p,a)
-    
-#else										
+
+#else
 #define IA3d_QueryInterface(p,a,b)			(p)->QueryInterface(a,b)
 #define IA3d_AddRef(p)						(p)->AddRef()
 #define IA3d_Release(p)						(p)->Release()
@@ -225,8 +225,8 @@ DECLARE_INTERFACE_(IA3d2, IUnknown)
  {															\
   if (A3D_UNKNOWN_QI(__pU__,IID_IA3d2,(void **)&__pIA3d2__))\
   {															\
-   IA3d2_RegisterVersion(__pIA3d2__,A3D_CURRENT_VERSION);	\
-   IA3d2_Release(__pIA3d2__);								\
+	IA3d2_RegisterVersion(__pIA3d2__,A3D_CURRENT_VERSION);	\
+	IA3d2_Release(__pIA3d2__);								\
   }															\
  }															\
 															\
@@ -239,8 +239,8 @@ extern HRESULT WINAPI A3dInitialize(void);
 extern void    WINAPI A3dUninitialize(void);
 
 extern HRESULT WINAPI A3dCreate(GUID * lpGUID,				/* in,  Prefered Driver Guid, NULL ok */
-				                 void **ppDS,				/* out, Direct Sound pointer */
-				                 IUnknown FAR *pUnkOuter);	/* in,  Outer COM object, for Aggregate only NULL oK */
+									  void **ppDS,				/* out, Direct Sound pointer */
+									  IUnknown FAR *pUnkOuter);	/* in,  Outer COM object, for Aggregate only NULL oK */
 
 #ifdef __cplusplus
 };

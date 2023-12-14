@@ -47,10 +47,10 @@ void CVolDescriptionDlg::FillDescriptions()
 {
   for (int i = 0; i < TOTAL_STATES; i++)
   {
-    CString tmp;
+	 CString tmp;
 
-    tmp.Format("%2d - %s", i, (LPCTSTR)m_description[i]);
-    ((CListBox*)GetDlgItem(IDC_VOLUMELIST1))->AddString((LPCTSTR)tmp);
+	 tmp.Format("%2d - %s", i, (LPCTSTR)m_description[i]);
+	 ((CListBox*)GetDlgItem(IDC_VOLUMELIST1))->AddString((LPCTSTR)tmp);
   }
 }
 
@@ -59,10 +59,10 @@ void CVolDescriptionDlg::ClearDescriptions()
   ((CListBox*)GetDlgItem(IDC_VOLUMELIST1))->ResetContent();
 }
 
-BOOL CVolDescriptionDlg::OnInitDialog() 
+BOOL CVolDescriptionDlg::OnInitDialog()
 {
   CDialog::OnInitDialog();
-  
+
   m_currentvol = 0;
 
   FillDescriptions();
@@ -75,10 +75,10 @@ BOOL CVolDescriptionDlg::OnInitDialog()
   return FALSE;
 
   //return TRUE;  // return TRUE unless you set the focus to a control
-	            // EXCEPTION: OCX Property Pages should return FALSE
+					// EXCEPTION: OCX Property Pages should return FALSE
 }
 
-void CVolDescriptionDlg::OnChangeVoldescedit() 
+void CVolDescriptionDlg::OnChangeVoldescedit()
 {
   GetDlgItem(IDC_VOLDESCEDIT)->GetWindowText(m_description[m_currentvol]);
 
@@ -87,7 +87,7 @@ void CVolDescriptionDlg::OnChangeVoldescedit()
   tmp.Format("%2d - %s", m_currentvol, (LPCTSTR)m_description[m_currentvol]);
 }
 
-void CVolDescriptionDlg::OnSelchangeVolumelist1() 
+void CVolDescriptionDlg::OnSelchangeVolumelist1()
 {
   m_currentvol = ((CListBox*)GetDlgItem(IDC_VOLUMELIST1))->GetCurSel();
 

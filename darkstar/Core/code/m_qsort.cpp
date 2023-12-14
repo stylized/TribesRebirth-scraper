@@ -15,18 +15,18 @@ CRITICAL_SECTION criticalSection;
 
 }; // namespace {}
 
-void __cdecl m_qsort(void *base, size_t nelem, size_t width, 
-   int (_USERENTRY *fcmp)(const void *, const void *))
+void __cdecl m_qsort(void *base, size_t nelem, size_t width,
+	int (_USERENTRY *fcmp)(const void *, const void *))
 {
 	AssertFatal( base || nelem == 0,"m_qsort: Sorting null vector");
-   if (!initialized) {
-      InitializeCriticalSection(&criticalSection);
-      initialized = true;      
-   }
+	if (!initialized) {
+		InitializeCriticalSection(&criticalSection);
+		initialized = true;
+	}
 	if (nelem) {
-	   EnterCriticalSection(&criticalSection);
-	   qsort(base, nelem, width, fcmp);      
-	   LeaveCriticalSection(&criticalSection);
+		EnterCriticalSection(&criticalSection);
+		qsort(base, nelem, width, fcmp);
+		LeaveCriticalSection(&criticalSection);
 	}
 }
 

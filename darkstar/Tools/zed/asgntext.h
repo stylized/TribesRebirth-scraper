@@ -21,8 +21,8 @@ class AssignTexture : public CDialog
 public:
 	AssignTexture(CWnd* pParent = NULL);   // standard constructor
 	~AssignTexture();
-    void SetIndex(int index);
-    int GetIndex();
+	 void SetIndex(int index);
+	 int GetIndex();
 
 // Dialog Data
 	//{{AFX_DATA(AssignTexture)
@@ -40,29 +40,29 @@ public:
 	//}}AFX_VIRTUAL
 
 public:
-   static int        m_lastX;
-   static int        m_lastY;
+	static int        m_lastX;
+	static int        m_lastY;
 	int               material_count;
 	GFXPalette*       palette;
 	TSMaterialList*   material_list;
-    double            rotation;
-    int               temp_index;
+	 double            rotation;
+	 int               temp_index;
 
-   bool              doneBsp;
-    CWnd*             parentview;
-    CBspNode*         node;
-    CBspNode*         topnode;
-    CConstructiveBsp* bsptree;
-    CTHREDDoc*        pDoc;
+	bool              doneBsp;
+	 CWnd*             parentview;
+	 CBspNode*         node;
+	 CBspNode*         topnode;
+	 CConstructiveBsp* bsptree;
+	 CTHREDDoc*        pDoc;
 
-    double            uval;
-    double            vval;
-    double            rotate_amount;
+	 double            uval;
+	 double            vval;
+	 double            rotate_amount;
 
-    int               stretchit;
-    void TextureTheNodes(CBspNode* curr_node, CThredBrush* brush, int which_poly, int which_material);
-    void ShiftNodesU(CBspNode* curr_node, CThredBrush* brush, int which_poly, double val);
-    void ShiftNodesV(CBspNode* curr_node, CThredBrush* brush, int which_poly, double val);
+	 int               stretchit;
+	 void TextureTheNodes(CBspNode* curr_node, CThredBrush* brush, int which_poly, int which_material);
+	 void ShiftNodesU(CBspNode* curr_node, CThredBrush* brush, int which_poly, double val);
+	 void ShiftNodesV(CBspNode* curr_node, CThredBrush* brush, int which_poly, double val);
 
 
 // Implementation
@@ -95,22 +95,22 @@ protected:
 	// DPW - needed to display textures
 	CMatCanvas*	m_pFrame1;
 	int         material_index1;
-    
-    double      deltau;
-    double      deltav;
-    double      lastu;
-    double      lastv;
-    double      u_val;
-    double      v_val;
-    float       r_delta;
-    float       last_rotation;
-    int         lastrot;
-    UInt8      last_scaleshift;
 
-    void RotateNodes(CBspNode* curr_node, CThredBrush* brush, int which_poly, Point2F center, double val);
-    void FlipNodesH(CBspNode* curr_node, CThredBrush* brush, int which_poly, Point2F center);
-    void FlipNodesV(CBspNode* curr_node, CThredBrush* brush, int which_poly, Point2F center);
-    void FindTextureCenter(CBspNode* curr_node, CThredBrush* brush, int which_poly);
-    void ClearHandles(CBspNode* curr_node, CThredBrush* brush, int which_poly);
+	 double      deltau;
+	 double      deltav;
+	 double      lastu;
+	 double      lastv;
+	 double      u_val;
+	 double      v_val;
+	 float       r_delta;
+	 float       last_rotation;
+	 int         lastrot;
+	 UInt8      last_scaleshift;
+
+	 void RotateNodes(CBspNode* curr_node, CThredBrush* brush, int which_poly, Point2F center, double val);
+	 void FlipNodesH(CBspNode* curr_node, CThredBrush* brush, int which_poly, Point2F center);
+	 void FlipNodesV(CBspNode* curr_node, CThredBrush* brush, int which_poly, Point2F center);
+	 void FindTextureCenter(CBspNode* curr_node, CThredBrush* brush, int which_poly);
+	 void ClearHandles(CBspNode* curr_node, CThredBrush* brush, int which_poly);
 
 };

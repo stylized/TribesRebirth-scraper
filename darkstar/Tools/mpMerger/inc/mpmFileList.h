@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -25,33 +25,33 @@
 class GFXPalette;
 
 struct MPMFileEntry {
-   char*  pFileName;
-   UInt32 fileWeight;
+	char*  pFileName;
+	UInt32 fileWeight;
 
-   GFXPalette* pRawPalette;
-   UInt32 __bogus;
+	GFXPalette* pRawPalette;
+	UInt32 __bogus;
 };
 
 class MPMFileList {
   private:
-   Vector<MPMFileEntry> m_fileEntries;
+	Vector<MPMFileEntry> m_fileEntries;
 
   public:
-   MPMFileList();
-   ~MPMFileList();
-   
-   void processFileString(const char* in_pFileLine);
-   
-   int getNumFiles() const { return m_fileEntries.size(); }
-   MPMFileEntry& getFile(const int in_index);
+	MPMFileList();
+	~MPMFileList();
+
+	void processFileString(const char* in_pFileLine);
+
+	int getNumFiles() const { return m_fileEntries.size(); }
+	MPMFileEntry& getFile(const int in_index);
 };
 
 inline MPMFileEntry&
 MPMFileList::getFile(const int in_index)
 {
-   AssertFatal(in_index >= 0 && in_index < m_fileEntries.size(), "Out of bounds index");
-   
-   return m_fileEntries[in_index];
+	AssertFatal(in_index >= 0 && in_index < m_fileEntries.size(), "Out of bounds index");
+
+	return m_fileEntries[in_index];
 }
 
 #ifdef __BORLANDC__

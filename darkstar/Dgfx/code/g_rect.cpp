@@ -1,11 +1,11 @@
 //================================================================
-//   
+//
 // $Workfile:   g_rect.cpp  $
 // $Version$
 // $Revision:   1.4  $
-//   
+//
 // DESCRIPTION:
-//   
+//
 // (c) Copyright 1995, Dynamix Inc.   All rights reserved.
 //================================================================
 
@@ -29,143 +29,143 @@ static Point3X*  rectangle3_texvert[4]= { &pt3f[0], &pt3f[1], &pt3f[2], &pt3f[3]
 //================================================================
 // NAME
 //   rect_rect_to_point2
-//   
+//
 // DESCRIPTION
-// ARGUMENTS 
-// RETURNS 
-// NOTES 
-//   
+// ARGUMENTS
+// RETURNS
+// NOTES
+//
 //================================================================
 void rect_rect_to_point2( const RectI *in_rect, Point2I **&out_point )
 {
-   Point2I *pt;
-   out_point= rectangle_vertex;
-   pt       = *rectangle_vertex;
+	Point2I *pt;
+	out_point= rectangle_vertex;
+	pt       = *rectangle_vertex;
 
-   *pt++ = in_rect->upperL;
+	*pt++ = in_rect->upperL;
 
-   pt->x = in_rect->lowerR.x;
-   pt->y = in_rect->upperL.y;
-   pt++;
+	pt->x = in_rect->lowerR.x;
+	pt->y = in_rect->upperL.y;
+	pt++;
 
-   *pt++ = in_rect->lowerR;
+	*pt++ = in_rect->lowerR;
 
-   pt->x = in_rect->upperL.x;
-   pt->y = in_rect->lowerR.y;
+	pt->x = in_rect->upperL.x;
+	pt->y = in_rect->lowerR.y;
 }
 
 //================================================================
 // NAME
 //   rect_rect_to_point3
-//   
+//
 // DESCRIPTION
-// ARGUMENTS 
-// RETURNS 
-// NOTES 
-//   
+// ARGUMENTS
+// RETURNS
+// NOTES
+//
 //================================================================
 void rect_rect_to_point3( const RectI *in_rect, Int32 in_z, Point3I **&out_point )
 {
-   Point3I *pt;
-   out_point= rectangle3_vertex;
-   pt       = *rectangle3_vertex;
+	Point3I *pt;
+	out_point= rectangle3_vertex;
+	pt       = *rectangle3_vertex;
 
-   pt->x = in_rect->upperL.x;
-   pt->y = in_rect->upperL.y;
-   pt->z = in_z;
-   pt++;
+	pt->x = in_rect->upperL.x;
+	pt->y = in_rect->upperL.y;
+	pt->z = in_z;
+	pt++;
 
-   pt->x = in_rect->lowerR.x;
-   pt->y = in_rect->upperL.y;
-   pt->z = in_z;
-   pt++;
+	pt->x = in_rect->lowerR.x;
+	pt->y = in_rect->upperL.y;
+	pt->z = in_z;
+	pt++;
 
-   pt->x = in_rect->lowerR.x;
-   pt->y = in_rect->lowerR.y;
-   pt->z = in_z;
-   pt++;
+	pt->x = in_rect->lowerR.x;
+	pt->y = in_rect->lowerR.y;
+	pt->z = in_z;
+	pt++;
 
-   pt->x = in_rect->upperL.x;
-   pt->y = in_rect->lowerR.y;
-   pt->z = in_z;
+	pt->x = in_rect->upperL.x;
+	pt->y = in_rect->lowerR.y;
+	pt->z = in_z;
 }
 
 //================================================================
 // NAME
 //   rect_rect_to_point2f
-//   
+//
 // DESCRIPTION
-// ARGUMENTS 
-// RETURNS 
-// NOTES 
-//   
+// ARGUMENTS
+// RETURNS
+// NOTES
+//
 //================================================================
 void rect_rect_to_point2f( const RectI *in_rect, Point2X **&out_point )
 {
-   Point2I *pt;
-   out_point= rectangle_texvert;
-   pt       = (Point2I*)(*rectangle_texvert);
+	Point2I *pt;
+	out_point= rectangle_texvert;
+	pt       = (Point2I*)(*rectangle_texvert);
 
-   *pt++   = in_rect->upperL;
+	*pt++   = in_rect->upperL;
 
-   pt->x = in_rect->lowerR.x;
-   pt->y = in_rect->upperL.y;
-   pt++;
+	pt->x = in_rect->lowerR.x;
+	pt->y = in_rect->upperL.y;
+	pt++;
 
-   *pt++ = in_rect->lowerR;
+	*pt++ = in_rect->lowerR;
 
-   pt->x = in_rect->upperL.x;
-   pt->y = in_rect->lowerR.y;
+	pt->x = in_rect->upperL.x;
+	pt->y = in_rect->lowerR.y;
 }
 
 
 //================================================================
 // NAME
 //   rect_rect_to_point2f
-//   
+//
 // DESCRIPTION
-// ARGUMENTS 
-// RETURNS 
-// NOTES 
-//   
+// ARGUMENTS
+// RETURNS
+// NOTES
+//
 //================================================================
 void rect_rect_to_point3f( const RectI *in_rect, Point3X **&out_point )
 {
-   Point3X *pt;
-   out_point= rectangle3_texvert;
-   pt       = *rectangle3_texvert;
+	Point3X *pt;
+	out_point= rectangle3_texvert;
+	pt       = *rectangle3_texvert;
 
-   pt->x = in_rect->upperL.x;
-   pt->y = in_rect->upperL.y;
-   pt++;
+	pt->x = in_rect->upperL.x;
+	pt->y = in_rect->upperL.y;
+	pt++;
 
-   pt->x = in_rect->lowerR.x;
-   pt->y = in_rect->upperL.y;
-   pt++;
+	pt->x = in_rect->lowerR.x;
+	pt->y = in_rect->upperL.y;
+	pt++;
 
-   pt->x = in_rect->lowerR.x;
-   pt->y = in_rect->lowerR.y;
-   pt++;
+	pt->x = in_rect->lowerR.x;
+	pt->y = in_rect->lowerR.y;
+	pt++;
 
-   pt->x = in_rect->upperL.x;
-   pt->y = in_rect->lowerR.y;
+	pt->x = in_rect->upperL.x;
+	pt->y = in_rect->lowerR.y;
 }
 
 //================================================================
 // NAME
 //   rect_shade_to_fix16
-//   
+//
 // DESCRIPTION
-// ARGUMENTS 
-// RETURNS 
-// NOTES 
-//   
+// ARGUMENTS
+// RETURNS
+// NOTES
+//
 //================================================================
 void rect_rect_to_fix16( const RectI *in_shade, Fix16 *&out_point )
 {
-   out_point = rectangle_shade;
-   out_point[0] = in_shade->upperL.x;
-   out_point[1] = in_shade->upperL.y;
-   out_point[2] = in_shade->lowerR.x;
-   out_point[3] = in_shade->lowerR.y;
+	out_point = rectangle_shade;
+	out_point[0] = in_shade->upperL.x;
+	out_point[1] = in_shade->upperL.y;
+	out_point[2] = in_shade->lowerR.x;
+	out_point[3] = in_shade->lowerR.y;
 }

@@ -18,7 +18,7 @@ class FontEditMainWindow : public GWWindow
 	typedef GWWindow Parent;
 
   private:
-    Bool              controlKeyDown, stripPalette, autoTile;
+	 Bool              controlKeyDown, stripPalette, autoTile;
 	char              fontFilename[1024];
 	int			      selectedASCII;
 	HMENU             hMenu;
@@ -34,15 +34,15 @@ class FontEditMainWindow : public GWWindow
 	CharInfoWindow   *charInfoWindow;
 	FontInfoWindow   *fontInfoWindow;
 
-   enum Constants {
-      BMP_SHEET_WIDTH = 640,
-      BMP_SHEET_SPACING = 10,
-      BMP_SHEET_BORDER = 20,
-   };
-		
+	enum Constants {
+		BMP_SHEET_WIDTH = 640,
+		BMP_SHEET_SPACING = 10,
+		BMP_SHEET_BORDER = 20,
+	};
+
   public:
-    FontEditMainWindow(char *cmdLine);
-    ~FontEditMainWindow();
+	 FontEditMainWindow(char *cmdLine);
+	 ~FontEditMainWindow();
 
 	void adjustSelected(int delta);
 	void setSelected(int newIndex);
@@ -64,8 +64,8 @@ class FontEditMainWindow : public GWWindow
 	void paint();        // asks only graphic windows to repaint
 
 	void onDestroy();
-   void onKey(UINT vk, BOOL fDown, int cRepeat, UINT flags);
-   void onChar(TCHAR ch, int cRepeat, UINT flags);
+	void onKey(UINT vk, BOOL fDown, int cRepeat, UINT flags);
+	void onChar(TCHAR ch, int cRepeat, UINT flags);
 	void onCommand(int id, HWND hwndCtl, UINT codeNotify);
 	void onSize(UINT, int, int);
 
@@ -81,10 +81,10 @@ class FontEditMainWindow : public GWWindow
 	void loadPalette(char *filename);
 	void exportBitmapArray();
 	void exportBitmapSheet();
-   void importBitmapSheet();
-   int  getBitmapSheetHeight();
-   Bool writeBitmapSheet(char *filename);
-   Bool readBitmapSheet(char *filename);
+	void importBitmapSheet();
+	int  getBitmapSheetHeight();
+	Bool writeBitmapSheet(char *filename);
+	Bool readBitmapSheet(char *filename);
 	void setTitle();
 
 	void cut();

@@ -10,10 +10,10 @@ const WORD VERIFY_SERVER_KEY = 0x0003; // should be last key in list, all greate
 
 enum
 {
-   GameSpyPing = 0x60,
-   GameSpyPingResponse,
-   GameSpyQuery1,
-   GameSpyQuery1Response,
+	GameSpyPing = 0x60,
+	GameSpyPingResponse,
+	GameSpyQuery1,
+	GameSpyQuery1Response,
 };
 
 class ServerList
@@ -22,12 +22,12 @@ class ServerList
 
 	struct node
 	{
-   	WORD		 key;      // either ids type of server, or used to verify server
+		WORD		 key;      // either ids type of server, or used to verify server
 		u_long    beat;    // time of last heartbeat
-      serv_addr server;  // full network address (in network order)
-      u_long    online;   // time server came online
-      char      name[MAX_NAME_SIZE+1];  // server name
-   	node     *next;
+		serv_addr server;  // full network address (in network order)
+		u_long    online;   // time server came online
+		char      name[MAX_NAME_SIZE+1];  // server name
+		node     *next;
 	};
 
 	typedef node * nodeptr;
@@ -36,8 +36,8 @@ class ServerList
 
 	int server_count, index, max_servers;
 
-   void DeleteNode( nodeptr p );
-   nodeptr FindServer( serv_addr *server );
+	void DeleteNode( nodeptr p );
+	nodeptr FindServer( serv_addr *server );
 
  public:
 
@@ -47,17 +47,17 @@ class ServerList
 	{
 		start = NULL;
 		server_count = 0;
-      index = 0;
-      max_servers = DEFAULT_MAXSERVERS;
+		index = 0;
+		max_servers = DEFAULT_MAXSERVERS;
 	}
 
 // Destructor
 
 	~ServerList()
 	{
-   	DeleteList();
+		DeleteList();
  	}
-	
+
 	int ServerCount (void) {return server_count;}
 
 // Reset fillBuffer index
@@ -95,10 +95,10 @@ class ServerList
 // Fill buffer with data until full, return TRUE if more data left
 	bool FillBuffer( int *num_servers, int *fill_size, int buffer_size, char *buffer );
 
-   void SetMaxServers( int max ) { max_servers = max; };
+	void SetMaxServers( int max ) { max_servers = max; };
 
 // checks to see if we have reached the 'max_server' value for this IP address
-   bool MaxServersReached( serv_addr *server );
+	bool MaxServersReached( serv_addr *server );
 };
 
 

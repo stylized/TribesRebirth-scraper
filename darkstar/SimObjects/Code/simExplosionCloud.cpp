@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -29,11 +29,11 @@ float SimExplosionCloud::detailScale = 1.0f;
 
 // this constructor is for circle, sphere, screen, and dome (sphere with topOnly)
 SimExplosionCloud::SimExplosionCloud(float _megatons, Int32 _typeMask,
-                                                int _form, bool _topOnly,
-	                                             const Point3F & _center, float _radius,
-	                                             const TMat3F * _transform)
+																int _form, bool _topOnly,
+																const Point3F & _center, float _radius,
+																const TMat3F * _transform)
 {
-   type |= SimExplosion::defaultFxObjectType;
+	type |= SimExplosion::defaultFxObjectType;
 
 	megatons=_megatons * detailScale;
 	typeMask=_typeMask;
@@ -63,10 +63,10 @@ SimExplosionCloud::SimExplosionCloud(float _megatons, Int32 _typeMask,
 
 // this constructor is for box only -- _form is ignored
 SimExplosionCloud::SimExplosionCloud(float _megatons, Int32 _typeMask,
-                                                int _form, bool _topOnly,
-	                                             const Box3F & _box, const TMat3F * _transform)
+																int _form, bool _topOnly,
+																const Box3F & _box, const TMat3F * _transform)
 {
-   type |= SimExplosion::defaultFxObjectType;
+	type |= SimExplosion::defaultFxObjectType;
 
 	megatons=_megatons * detailScale;
 	typeMask=_typeMask;
@@ -75,7 +75,7 @@ SimExplosionCloud::SimExplosionCloud(float _megatons, Int32 _typeMask,
 	_form;
 	topOnly=_topOnly;
 	box=_box;
-	
+
 	hasTransform=_transform;
 	if (_transform)
 		transform=*_transform;
@@ -90,7 +90,7 @@ SimExplosionCloud::SimExplosionCloud(float _megatons, Int32 _typeMask,
 // this constructor copies just enough to send over the net
 SimExplosionCloud::SimExplosionCloud(SimExplosionCloud & cloud)
 {
-   type |= SimExplosion::defaultFxObjectType;
+	type |= SimExplosion::defaultFxObjectType;
 
 	megatons = cloud.megatons;
 	typeMask = cloud.typeMask;
@@ -119,9 +119,9 @@ void SimExplosionCloud::setSound(int _soundId)
 
 void SimExplosionCloud::makeSound()
 {
-   if (soundId != EXP_nosound)
-   {
-      Point3F p;
+	if (soundId != EXP_nosound)
+	{
+		Point3F p;
 		if (form==Box)
 		{
 			center  = box.fMin;
@@ -133,8 +133,8 @@ void SimExplosionCloud::makeSound()
 		else
 			p = center;
 
-      Sfx::Manager::PlayAt( manager, soundId, TMat3F(EulerF(0, 0, 0), p), Point3F(0, 0, 0));
-   }
+		Sfx::Manager::PlayAt( manager, soundId, TMat3F(EulerF(0, 0, 0), p), Point3F(0, 0, 0));
+	}
 }
 
 bool SimExplosionCloud::onAdd()
@@ -157,8 +157,8 @@ void SimExplosionCloud::finishAddToManager()
 
 	// add ourself to the root and set our bounding box
 	SimContainer *root = NULL;
-   
-   root = findObject(manager, SimRootContainerId,root);
+
+	root = findObject(manager, SimRootContainerId,root);
 	containerMask = 0; // so nothing gets in...
 	root->addObject(this);
 	if (form==Box)
@@ -186,27 +186,27 @@ bool SimExplosionCloud::processEvent(const SimEvent * event)
 	switch (event->type)
 	{
 		onEvent(SimTimerEvent);
-      onEvent(SimMessageEvent);
+		onEvent(SimMessageEvent);
 	}
 	return false;
 }
 
 bool SimExplosionCloud::onSimMessageEvent(const SimMessageEvent *)
 {
-   deleteObject();
-   return true;
+	deleteObject();
+	return true;
 }
 
 bool SimExplosionCloud::onSimRenderQueryImage(SimRenderQueryImage * q)
 {
-   if (removeFromRenderSet)
-      return true;
+	if (removeFromRenderSet)
+		return true;
 
 	TSRenderContext & rc = *q->renderContext;
 	// get camera pos
 	Point3F camPos;
 	TMat3F wCamMat = rc.getCamera()->getTCW();
-   camPos = wCamMat.p;
+	camPos = wCamMat.p;
 
 	SimExplosionTable::ShortList sl;
 	SimExplosionTable::getShortList(megatons,typeMask,sl,manager);
@@ -235,8 +235,8 @@ bool SimExplosionCloud::onSimRenderQueryImage(SimRenderQueryImage * q)
 	// no longer need to be in render set
 	removeFromRenderSet = true;
 
-   if (database.explosionList.empty())
-      SimMessageEvent::post(this,-1);
+	if (database.explosionList.empty())
+		SimMessageEvent::post(this,-1);
 
 	return true;
 }
@@ -258,7 +258,7 @@ void SimExplosionCloud::lightFuse(SimExplosion * explosion, Point3F & cameraPos,
 		explosion->setDetonationTime(g_expRand.getFloat(0,detonationMax));
 
 	Point3F pos;
-   Point3F vec(0, 0, 0);
+	Point3F vec(0, 0, 0);
 	Point3F worldPos,worldVec;
 
 	switch (form)
@@ -290,25 +290,25 @@ void SimExplosionCloud::lightFuse(SimExplosion * explosion, Point3F & cameraPos,
 		{
 			if (radius>0.1f) // if radius==0, skip some work
 			{
-				vec=cameraPos; 
-				vec -= center; 
-				vec.normalize(); 
+				vec=cameraPos;
+				vec -= center;
+				vec.normalize();
 				Point3F dirX,dirZ;
 				if (fabs(vec.z) < 0.95)
 				{
-				   // vec is not near vector (0,0,1), so we can
-   				// use it as the pivot vector
-   				m_cross(vec, Point3F(0,0,1), &dirX);
+					// vec is not near vector (0,0,1), so we can
+					// use it as the pivot vector
+					m_cross(vec, Point3F(0,0,1), &dirX);
 					dirX.normalize();
-   				m_cross(dirX, vec, &dirZ);
+					m_cross(dirX, vec, &dirZ);
 				}
 				else
 				{
-				   // dirY is near vector (0,0,1), so use
-   				// pivot Point3F(1,0,0) instead
-   				m_cross(Point3F(1,0,0), vec, &dirZ);
-   				dirZ.normalize();
-   				m_cross(vec, dirZ, &dirX);
+					// dirY is near vector (0,0,1), so use
+					// pivot Point3F(1,0,0) instead
+					m_cross(Point3F(1,0,0), vec, &dirZ);
+					dirZ.normalize();
+					m_cross(vec, dirZ, &dirX);
 				}
 				dirX *= g_expRand.getFloat(-radius,radius);
 				dirZ *= g_expRand.getFloat(-radius,radius);
@@ -401,34 +401,34 @@ void SimExplosionCloud::lightFuse(SimExplosion * explosion, Point3F & cameraPos,
 
 void SimExplosionCloud::createOnClients(SimExplosionCloud * cloud, SimManager * mgr)
 {
-   SimSet * packetStreams = static_cast<SimSet*>(mgr->findObject(PacketStreamSetId));
-   if (packetStreams)
-   {
-      for (SimSet::iterator itr = packetStreams->begin(); itr != packetStreams->end(); itr++)
-      {
-         Net::PacketStream * pStream = dynamic_cast<Net::PacketStream *>(*itr);
-         if (pStream && pStream->getGhostManager()->getCurrentMode() ==
-                        Net::GhostManager::GhostNormalMode)
-         {
-            Net::RemoteCreateEvent * addEvent = new Net::RemoteCreateEvent;
-            SimExplosionCloud *cloudCopy = new SimExplosionCloud(*cloud);
-            addEvent->newRemoteObject = cloudCopy;
-            pStream->getEventManager()->postRemoteEvent(addEvent);
-         }
-      }
-   }
-   if (!cloud->manager)
-      // this was a temporary object
-      delete cloud;
+	SimSet * packetStreams = static_cast<SimSet*>(mgr->findObject(PacketStreamSetId));
+	if (packetStreams)
+	{
+		for (SimSet::iterator itr = packetStreams->begin(); itr != packetStreams->end(); itr++)
+		{
+			Net::PacketStream * pStream = dynamic_cast<Net::PacketStream *>(*itr);
+			if (pStream && pStream->getGhostManager()->getCurrentMode() ==
+								Net::GhostManager::GhostNormalMode)
+			{
+				Net::RemoteCreateEvent * addEvent = new Net::RemoteCreateEvent;
+				SimExplosionCloud *cloudCopy = new SimExplosionCloud(*cloud);
+				addEvent->newRemoteObject = cloudCopy;
+				pStream->getEventManager()->postRemoteEvent(addEvent);
+			}
+		}
+	}
+	if (!cloud->manager)
+		// this was a temporary object
+		delete cloud;
 }
 
 
-//--------------------------------------------------------------------------- 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
+//---------------------------------------------------------------------------
 // Standard Persistent IO stuff
 //
-//--------------------------------------------------------------------------- 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
+//---------------------------------------------------------------------------
 
 IMPLEMENT_PERSISTENT_TAG( SimExplosionCloud, SimExplosionCloudPersTag );
 
@@ -453,7 +453,7 @@ void SimExplosionCloud::unpackUpdate(Net::GhostManager *, BitStream *stream)
 
 	if (stream->readFlag())
 		stream->readBits(32,(void*)&soundId); // note:  for now just read 32 bits
-		                                      //        eventually reduce to 8
+														  //        eventually reduce to 8
 	else
 		soundId = -1;
 
@@ -497,7 +497,7 @@ DWORD SimExplosionCloud::packUpdate(Net::GhostManager *, DWORD, BitStream *strea
 	{
 		stream->writeFlag(true);
 		stream->writeBits(32,(void*)&soundId); // note:  for now just read 32 bits
-		                                       //        eventually reduce to 8
+															//        eventually reduce to 8
 	}
 	else
 		stream->writeFlag(false);
@@ -516,7 +516,7 @@ DWORD SimExplosionCloud::packUpdate(Net::GhostManager *, DWORD, BitStream *strea
 
 	if (hasTransform)
 		stream->write( sizeof(transform), (void *) &transform );
-   return 0;
+	return 0;
 }
 
 
@@ -555,7 +555,7 @@ bool SimExplosionCloud::Database::remove(SimContainer * object)
 
 	// last one? delete ourself
 	if (explosionList.empty())
-      SimMessageEvent::post(object->getContainer(),-1);
+		SimMessageEvent::post(object->getContainer(),-1);
 	return true;
 }
 
@@ -583,11 +583,11 @@ bool SimExplosionCloud::Database::removeAll(SimContainer *)
 void SimExplosionCloud::Database::render(SimContainerRenderContext& rc)
 {
 	// Render explosions
-   const int size = explosionList.size();
+	const int size = explosionList.size();
 	Vector<SimExplosion*>::iterator itr;
 	for (itr = explosionList.begin(); itr != explosionList.end(); itr++ )
 		rc.render(*itr);
-      
+
 	AssertFatal(size == explosionList.size(),
 	  "object changed containers during render cycle");
 }

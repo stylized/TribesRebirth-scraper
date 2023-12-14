@@ -1,40 +1,40 @@
 //================================================================
-//   
+//
 // $Workfile:   m_plane.h  $
 // $Revision:   1.9  $
 // $Version$
 //	$Date:   25 Oct 1995 22:43:46  $
 // $Log:   R:\darkstar\develop\core\ml\vcs\m_plane.h_v  $
-//	
+//
 //	   Rev 1.9   25 Oct 1995 22:43:46   CAEDMONI
 //	moved backwards compatibility typedefs here from m_back.h
-//	
+//
 //	   Rev 1.8   24 Oct 1995 17:40:44   CAEDMONI
 //	oops! PlaneR should have been PlaneD
-//	
+//
 //	   Rev 1.7   24 Oct 1995 17:36:02   CAEDMONI
 //	to fix vulcan specialization problem: if any specialization is required
 //	for a method, only specialized  versions of the method are provided.
-//	
+//
 //	   Rev 1.6   24 Oct 1995 11:33:06   CAEDMONI
 //	another hack for vulcan
-//	
+//
 //	   Rev 1.5   24 Oct 1995 11:23:46   CAEDMONI
 //	changed specialization to work around vulcan bug
-//	
+//
 //	   Rev 1.4   24 Oct 1995 10:55:12   CAEDMONI
 //	made some args const
 //	made set() inline to work around vulcan template bug
-//	
+//
 //	   Rev 1.3   23 Oct 1995 18:11:08   CAEDMONI
 //	changed set() to use normalizef() instead of normalize() to avoid overflow.
-//	
+//
 //	   Rev 1.2   23 Oct 1995 13:23:00   CAEDMONI
 //	new templatized version
-//	
+//
 // DESCRIPTION:
 //    Plane classes.
-//	
+//
 // (c) Copyright Dynamix Inc.   All rights reserved.
 //================================================================
 
@@ -70,10 +70,10 @@ public:
 		Undefined = 3,
 	};
 
-   typedef Poly3F             Poly;
-   typedef LineSeg3F          LineSeg;
-   typedef float              Value;
-   typedef double       		Double;
+	typedef Poly3F             Poly;
+	typedef LineSeg3F          LineSeg;
+	typedef float              Value;
+	typedef double       		Double;
 
 	static float DistancePrecision;
 	static float NormalPrecision;
@@ -117,7 +117,7 @@ public:
 //---------------------------------------------------------------------------
 
 inline TPlaneF::
-   TPlaneF( Value _x, Value _y, Value _z, Value _d )
+	TPlaneF( Value _x, Value _y, Value _z, Value _d )
 {
 	x = _x; y = _y; z = _z; d = _d;
 }
@@ -136,7 +136,7 @@ inline void TPlaneF::neg()
 {
 	Point3F::neg();
 	d = -d;
-}	
+}
 
 inline void TPlaneF::setXY( Value zz )
 {
@@ -175,7 +175,7 @@ inline Bool TPlaneF::isHorizontal() const
 
 inline Bool TPlaneF::isVertical() const
 {
-    return ((x != 0 || y != 0) && z == 0) ? TRUE : FALSE;
+	 return ((x != 0 || y != 0) && z == 0) ? TRUE : FALSE;
 }
 
 inline TPlaneF::Value TPlaneF::distance( const Point3F& cp ) const
@@ -194,7 +194,7 @@ inline TPlaneF::Side TPlaneF::whichSide( const Point3F& cp ) const
 inline bool	TPlaneF::isFacing( const TPlaneF& plane) const
 {
 	return m_dot(*this,plane) < -TPlaneF::NormalPrecision;
-}	
+}
 
 
 inline bool TPlaneF::operator==(const TPlaneF& b) const
@@ -223,13 +223,13 @@ inline void TPlaneF::normalize()
 //---------------------------------------------------------------------------
 
 //---------------------------------------------------------------------------
-//	Calculate the coefficients of the plane passing through 
+//	Calculate the coefficients of the plane passing through
 // a point with the given normal.
 
 inline void TPlaneF::set( const Point3F& p, const Point3F& n )
 {
-   x = n.x; y = n.y; z = n.z;
-   normalize();
+	x = n.x; y = n.y; z = n.z;
+	normalize();
 
 	// Calculate the last plane coefficient.
 

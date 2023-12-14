@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -19,29 +19,29 @@ namespace SimGui
 class TestCheck : public SimpleText
 {
 private:
-   typedef SimpleText Parent;
+	typedef SimpleText Parent;
 
-   bool set;
+	bool set;
 
-public:   
-   TestCheck();
+public:
+	TestCheck();
 
-   void  onAction();
-   void  onRender(GFXSurface *sfc, Point2I offset, const Box2I &updateRect);
+	void  onAction();
+	void  onRender(GFXSurface *sfc, Point2I offset, const Box2I &updateRect);
 
-   const char *getScriptValue();
-   void setScriptValue(const char *value);
-   virtual void variableChanged(const char *newValue);
+	const char *getScriptValue();
+	void setScriptValue(const char *value);
+	virtual void variableChanged(const char *newValue);
 
-   DECLARE_PERSISTENT(TestCheck);
-   Persistent::Base::Error write( StreamIO &sio, int version, int user);
-   Persistent::Base::Error read( StreamIO &sio, int version, int user);
+	DECLARE_PERSISTENT(TestCheck);
+	Persistent::Base::Error write( StreamIO &sio, int version, int user);
+	Persistent::Base::Error read( StreamIO &sio, int version, int user);
 };
 
 inline TestCheck::TestCheck()
 {
-   active = true;
-   set = false;
+	active = true;
+	set = false;
 }
 
 };

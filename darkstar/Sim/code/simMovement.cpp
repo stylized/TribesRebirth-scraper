@@ -1,7 +1,7 @@
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 #ifdef __BORLANDC__
 #pragma warn -inl
@@ -18,16 +18,16 @@
 #include "simMovement.h"
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 const float SurfaceShift = 0.0001f;
 
 
 
-//--------------------------------------------------------------------------- 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
+//---------------------------------------------------------------------------
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 SimMovement::SimMovement()
  : excludedId(0)
@@ -77,7 +77,7 @@ SimMovement::~SimMovement()
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 void SimMovement::setMass(float m)
 {
@@ -90,32 +90,32 @@ void SimMovement::setMass(float m)
 	}
 	coefficient.mass = m;
 	coefficient.invMass = (m == 0.0f)? 0.0f : 1.0f / m;
-}	
+}
 
 
 //----------------------------------------------------------------------------
 
 bool SimMovement::addForce(int ftype, const Point3F& fvec,bool ignoreMass)
 {
-   ForceList::iterator itr = forceList.find(ftype);
-   if (itr != forceList.end()) {
-   	(*itr).ignoreMass = ignoreMass;
-   	(*itr).vector = fvec;
-   	if (!ignoreMass)
-   		(*itr).vector *= coefficient.invMass;
-   }
-   else {
-   	forceList.increment();
-   	Force& f = forceList.last();
-   	f.type = ftype;
-   	f.ignoreMass = ignoreMass;
-   	f.vector = fvec;
-   	if (!ignoreMass)
-   		f.vector *= coefficient.invMass;
-   }
-   //
-   setForceSpeed();
-   return true;
+	ForceList::iterator itr = forceList.find(ftype);
+	if (itr != forceList.end()) {
+		(*itr).ignoreMass = ignoreMass;
+		(*itr).vector = fvec;
+		if (!ignoreMass)
+			(*itr).vector *= coefficient.invMass;
+	}
+	else {
+		forceList.increment();
+		Force& f = forceList.last();
+		f.type = ftype;
+		f.ignoreMass = ignoreMass;
+		f.vector = fvec;
+		if (!ignoreMass)
+			f.vector *= coefficient.invMass;
+	}
+	//
+	setForceSpeed();
+	return true;
 }
 
 bool SimMovement::removeForce(int f)
@@ -137,7 +137,7 @@ bool SimMovement::getForce(int ftype,Point3F* vec)
 		return true;
 	}
 	return false;
-}	
+}
 
 bool
 SimMovement::isForceActive(int ftype) const
@@ -175,19 +175,19 @@ float SimMovement::getVolume()
 
 void SimMovement::setContainerCurrent(const Point3F& vel,float drag)
 {
-   // lenf() actually returns a very small NON-ZERO value for {0,0,0}...  
-   if( ! vel.isZero() )
-   {
-      currentDrag = drag;
-      currentSpeed = vel.lenf();
-      currentDirection = vel;
-      currentDirection *= 1.0f / currentSpeed;
-   }
-   else
-   {
-      currentDrag = currentSpeed = 0;
-      currentDirection.set(0.0, 0.0, 0.0 );
-   }
+	// lenf() actually returns a very small NON-ZERO value for {0,0,0}...
+	if( ! vel.isZero() )
+	{
+		currentDrag = drag;
+		currentSpeed = vel.lenf();
+		currentDirection = vel;
+		currentDirection *= 1.0f / currentSpeed;
+	}
+	else
+	{
+		currentDrag = currentSpeed = 0;
+		currentDirection.set(0.0, 0.0, 0.0 );
+	}
 }
 
 
@@ -215,7 +215,7 @@ void SimMovement::applyImpulse(const Point3F& pos, const Vector3F& force)
 	AssertFatal(coefficient.mass != 0.0f,
 		"SimMovement::applyImpulse: Cannot apply impulse to mass-free object.");
 
-        float posSq = m_dot(pos,pos);
+		  float posSq = m_dot(pos,pos);
 	if (!flags.test(UseAngulerVelocity) || posSq < 0.1f)
 		applyImpulse(force);
 	else
@@ -297,7 +297,7 @@ void SimMovement::setAngulerVelocity(const Vector3F& vel)
 	aVelocity = vel;
 	flags.clear(AtRest);
 	redoRM = true;
-}	
+}
 
 void SimMovement::setLinearVelocity(const Vector3F& vel)
 {
@@ -324,7 +324,7 @@ void SimMovement::setDisplacementVelocity(Vector3F vel)
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 // Pos in world space relative to the center of the object.
 //
 void SimMovement::getVelocity(const Point3F& pos,Vector3F* vel)
@@ -335,7 +335,7 @@ void SimMovement::getVelocity(const Point3F& pos,Vector3F* vel)
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 void SimMovement::setTimeSlice(SimTime adt)
 {
@@ -345,18 +345,18 @@ void SimMovement::setTimeSlice(SimTime adt)
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 void SimMovement::updateLinearVelocity()
 {
 	// New linear velocity from forces
 	for (int f = 0; f < forceList.size(); ++f) {
-      if (forceList[f].type & forceMask) {
-		   Force& force = forceList[f];
-		   lVelocity.x += force.vector.x * timeSlice;
-		   lVelocity.y += force.vector.y * timeSlice;
-		   lVelocity.z += force.vector.z * timeSlice;
-      }
+		if (forceList[f].type & forceMask) {
+			Force& force = forceList[f];
+			lVelocity.x += force.vector.x * timeSlice;
+			lVelocity.y += force.vector.y * timeSlice;
+			lVelocity.z += force.vector.z * timeSlice;
+		}
 	}
 	lVelocity.x += lAcceleration.x * timeSlice;
 	lVelocity.y += lAcceleration.y * timeSlice;
@@ -408,8 +408,8 @@ void SimMovement::updateRotation(TMat3F* mat)
 	else
 		*(RMat3F*)mat = (RMat3F&)transform;
 	mat->flags |= TMat3F::Matrix_HasRotation|TMat3F::Matrix_HasTranslation; // doh! RMat mult.
-	                                                                        // clears TMat flags
-}	
+																									// clears TMat flags
+}
 
 void SimMovement::updateMovement(TMat3F* mat)
 {
@@ -421,7 +421,7 @@ void SimMovement::updateMovement(TMat3F* mat)
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 void SimMovement::setTransform(const TMat3F& mat)
 {
@@ -429,7 +429,7 @@ void SimMovement::setTransform(const TMat3F& mat)
 	transform = invTransform = mat;
 	invTransform.inverse();
 	lPosition = mat.p;
-   aPositionChanged = true;
+	aPositionChanged = true;
 
 	// Update data needed by container
 	Box3F box;
@@ -438,10 +438,10 @@ void SimMovement::setTransform(const TMat3F& mat)
 }
 
 
-//--------------------------------------------------------------------------- 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
+//---------------------------------------------------------------------------
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 bool SimMovement::setRotation(const RMat3F& mat,bool /*force*/)
 {
@@ -453,7 +453,7 @@ bool SimMovement::setRotation(const RMat3F& mat,bool /*force*/)
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 bool SimMovement::testPosition(TMat3F mat,MovementInfo* info)
 {
@@ -474,7 +474,7 @@ bool SimMovement::testPosition(TMat3F mat,MovementInfo* info)
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 bool SimMovement::setPosition(TMat3F mat,bool force)
 {
@@ -600,7 +600,7 @@ bool SimMovement::stepPosition(TMat3F target,float minDist,float maxDist)
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 bool SimMovement::moveSphere(TMat3F mat,float radius)
 {
@@ -647,7 +647,7 @@ bool SimMovement::moveSphere(TMat3F mat,float radius)
 			// Didn't collide with anything, force the position
 			mat.p = transform.p;
 			mat.flags |= TMat3F::Matrix_HasTranslation;
-         setTransform(mat);
+			setTransform(mat);
 			notifyCollision(info);
 			testRestCondition();
 			return true;
@@ -664,7 +664,7 @@ bool SimMovement::moveSphere(TMat3F mat,float radius)
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 bool SimMovement::movePoint(TMat3F mat)
 {
@@ -688,7 +688,7 @@ bool SimMovement::movePoint(TMat3F mat)
 	info.collision = &transform;
 	info.image = &line;
 	info.target = &mat;
-   
+
 	for (int i = 0; i < collisionRetryCount; i++) {
 		info.collisionList.clear();
 		line.end = mat.p;
@@ -710,7 +710,7 @@ bool SimMovement::movePoint(TMat3F mat)
 			// Didn't collide with anything, force the position
 			mat.p = transform.p;
 			mat.flags |= TMat3F::Matrix_HasTranslation;
-         setTransform(mat);
+			setTransform(mat);
 			notifyCollision(info);
 			testRestCondition();
 			return true;
@@ -740,12 +740,12 @@ void SimMovement::testRestCondition()
 	if (contact && !flags.test(AtRest)) {
 		float vtol = forceSpeed * timeSlice * SimMovementForceRestTolerance;
 		float atol = SimMovementRotationalRestTolerance;
-		if (lVelocity.x > -vtol && lVelocity.x < vtol && 
-				lVelocity.y > -vtol && lVelocity.y < vtol && 
-				lVelocity.z > -vtol && lVelocity.z < vtol && 
-				aVelocity.x > -atol && aVelocity.x < atol && 
-				aVelocity.y > -atol && aVelocity.y < atol && 
-				aVelocity.z > -atol && aVelocity.z < atol && 
+		if (lVelocity.x > -vtol && lVelocity.x < vtol &&
+				lVelocity.y > -vtol && lVelocity.y < vtol &&
+				lVelocity.z > -vtol && lVelocity.z < vtol &&
+				aVelocity.x > -atol && aVelocity.x < atol &&
+				aVelocity.y > -atol && aVelocity.y < atol &&
+				aVelocity.z > -atol && aVelocity.z < atol &&
 				lAcceleration.x + lAcceleration.y + lAcceleration.z == 0.0f &&
 				aAcceleration.x + aAcceleration.y + aAcceleration.z == 0.0f) {
 			//lVelocity.set(0,0,0);
@@ -773,7 +773,7 @@ bool SimMovement::displaceObjects(const TMat3F& mat)
 			stype[i] = contactList[i].object->type;
 			contactList[i].object->type = 0;
 		}
-		
+
 		bool ok = displaceCollisions(stateList,dVec);
 
 		for (int j = 0; j < contactList.size(); j++)
@@ -843,7 +843,7 @@ bool SimMovement::displaceContacts(StateList& stateList,const Vector3F& dVec)
 			// we need to check to see if it's actually blocking us.
 			info.surfaces.clear();
 			SimCollisionImage* objImage = getImage(obj);
-			if (objImage && 
+			if (objImage &&
 					SimCollisionImage::test(image,objImage,&info.surfaces) ||
 					!obj->displaceObjects(obj->transform)) {
 				type = originalType;
@@ -926,7 +926,7 @@ bool SimMovement::displaceCollisions(StateList& stateList,const Vector3F& dVec)
 	collisionMask = originalMask;
 	type = originalType;
 	return true;
-}	
+}
 
 
 //----------------------------------------------------------------------------
@@ -979,13 +979,13 @@ bool SimMovement::processBlocker(SimObject*)
 {
 	// We don't do anything to blockers by default
 	return true;
-}	
+}
 
 void SimMovement::onDisplacedObject(SimMovement* object,const Point3F& delta)
 {
 	// Object that was displaced and the amount.
 	object, delta;
-}	
+}
 
 void SimMovement::onDisplacement(SimMovement* displacer,const Point3F& delta)
 {
@@ -1078,8 +1078,8 @@ bool SimMovement::getImageList(const SimContainerQuery& cquery,ImageList* list)
 	// Query for all the objects that intersect query
 	SimContainerList iList;
 	SimContainer* root = NULL;
-   
-   root = findObject(manager,SimRootContainerId,root);
+
+	root = findObject(manager,SimRootContainerId,root);
 	root->findIntersections(cquery,&iList);
 
 	// Query objects for their images
@@ -1102,19 +1102,19 @@ void SimMovement::buildContainerBox(const TMat3F& mat,Box3F* box)
 {
 	// Transform our local bounding box into a bounding box
 	// axis aligned in world space.
-   if (flags.test(RotateBoundingBox))
-      m_mul(boundingBox, mat, box);
-   else {
-      // if an object's bound box is defined by a radius then it doesn't
-      // change under rotation, hence we simply translate it
-      *box = boundingBox;
-      box->fMin += mat.p;
-      box->fMax += mat.p;
-   }
+	if (flags.test(RotateBoundingBox))
+		m_mul(boundingBox, mat, box);
+	else {
+		// if an object's bound box is defined by a radius then it doesn't
+		// change under rotation, hence we simply translate it
+		*box = boundingBox;
+		box->fMin += mat.p;
+		box->fMax += mat.p;
+	}
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 // Build a bounding box that will be used to query the container
 // database for object to collide against.  This box must encompass
 // the motion of the object during the current time slice.
@@ -1132,7 +1132,7 @@ void SimMovement::buildCollisionBox(const TMat3F& mat,Box3F* box)
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 bool SimMovement::testImage(SimCollisionImage* image,MovementInfo* minfo)
 {
@@ -1140,7 +1140,7 @@ bool SimMovement::testImage(SimCollisionImage* image,MovementInfo* minfo)
 	minfo->collisionList.increment();
 	ImageList& iList = minfo->imageList;
 	for (ImageList::iterator itr = iList.begin(); itr != iList.end(); itr++) {
-	   SimCollisionInfo &info = minfo->collisionList.last();
+		SimCollisionInfo &info = minfo->collisionList.last();
 		info.surfaces.clear();
 		if (SimCollisionImage::test(image,(*itr).image,&info.surfaces)) {
 			if ((*itr).image->trigger) {
@@ -1155,16 +1155,16 @@ bool SimMovement::testImage(SimCollisionImage* image,MovementInfo* minfo)
 				info.time = 1.0f;
 				info.object = (*itr).object;
 				info.image = (*itr).image;
-            minfo->collisionList.increment();
+				minfo->collisionList.increment();
 			}
 		}
 	}
-   minfo->collisionList.decrement();
+	minfo->collisionList.decrement();
 	return minfo->collisionList.empty();
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 bool SimMovement::testImage(SimCollisionTubeImage* tube,MovementInfo* minfo)
 {
@@ -1187,11 +1187,11 @@ bool SimMovement::testImage(SimCollisionTubeImage* tube,MovementInfo* minfo)
 	query.box.fMax.z += tube->radius;
 
 	SimContainer* root = NULL;
-   
-   root = findObject(manager,SimRootContainerId,root);
+
+	root = findObject(manager,SimRootContainerId,root);
 	SimContainerList iList;
-   
-   minfo->collisionList.increment();
+
+	minfo->collisionList.increment();
 	if (root->findIntersections(query,&iList)) {
 		// Query & test each object's collision image
 		for (SimContainerList::iterator itr = iList.begin();
@@ -1199,7 +1199,7 @@ bool SimMovement::testImage(SimCollisionTubeImage* tube,MovementInfo* minfo)
 			SimCollisionImage* image2 = getImage(*itr);
 			if (image2) {
 				// Move alarms into a seperate list?
-            SimCollisionInfo &info = minfo->collisionList.last();
+				SimCollisionInfo &info = minfo->collisionList.last();
 				info.surfaces.clear();
 				if (SimCollisionImage::test(tube,image2,&info.surfaces)) {
 					if (image2->trigger)
@@ -1209,17 +1209,17 @@ bool SimMovement::testImage(SimCollisionTubeImage* tube,MovementInfo* minfo)
 						info.object = *itr;
 						info.image = image2;
 						// minfo->collisionList.push_back(info);
-                  minfo->collisionList.increment();
+						minfo->collisionList.increment();
 					}
 				}
 			}
 		}
 	}
-   minfo->collisionList.decrement();
+	minfo->collisionList.decrement();
 	return minfo->collisionList.empty();
 }
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 bool SimMovement::testImage(SimCollisionLineImage* line,MovementInfo* minfo)
 {
@@ -1235,10 +1235,10 @@ bool SimMovement::testImage(SimCollisionLineImage* line,MovementInfo* minfo)
 	query.box.fMax.setMax(line->start);
 
 	SimContainer* root = NULL;
-   
-   root = findObject(manager,SimRootContainerId,root);
+
+	root = findObject(manager,SimRootContainerId,root);
 	SimContainerList iList;
-   minfo->collisionList.increment();
+	minfo->collisionList.increment();
 	if (root->findIntersections(query,&iList)) {
 		// Query & test each object's collision image
 		for (SimContainerList::iterator itr = iList.begin();
@@ -1246,7 +1246,7 @@ bool SimMovement::testImage(SimCollisionLineImage* line,MovementInfo* minfo)
 			SimCollisionImage* image2 = getImage(*itr);
 			if (image2) {
 				// Move alarms into a seperate list?
-		      SimCollisionInfo & info = minfo->collisionList.last();
+				SimCollisionInfo & info = minfo->collisionList.last();
 				info.surfaces.clear();
 				if (SimCollisionImage::test(line,image2,&info.surfaces)) {
 					if (image2->trigger)
@@ -1255,19 +1255,19 @@ bool SimMovement::testImage(SimCollisionLineImage* line,MovementInfo* minfo)
 						info.time = 1.0f;
 						info.object = *itr;
 						info.image = image2;
-                  minfo->collisionList.increment();
+						minfo->collisionList.increment();
 						// minfo->collisionList.push_back(info);
 					}
 				}
 			}
 		}
 	}
-   minfo->collisionList.decrement();
+	minfo->collisionList.decrement();
 	return minfo->collisionList.empty();
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 void SimMovement::findFirstPoint(SimCollisionInfoList& cList,Point3F* cpoint)
 {
@@ -1293,7 +1293,7 @@ void SimMovement::findFirstPoint(SimCollisionInfoList& cList,Point3F* cpoint)
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 bool SimMovement::processCollision(MovementInfo* info)
 {
@@ -1379,7 +1379,7 @@ bool SimMovement::processSurface(Vector3F normal,const CollisionSurface& surface
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 void SimMovement::notifyTrigger(SimObject* object)
 {
@@ -1389,7 +1389,7 @@ void SimMovement::notifyTrigger(SimObject* object)
 	event->objectId = this->getId();
 	event->object = this;
 	manager->postCurrentEvent(object,event);
-}	
+}
 
 void SimMovement::notifyCollision(const MovementInfo& info)
 {
@@ -1423,12 +1423,12 @@ void SimMovement::buildScopeAndCameraInfo(Net::GhostManager *cr, CameraInfo *cam
 {
 	SimContainer* root = NULL;
 
-   root = findObject(manager,SimRootContainerId,root);
+	root = findObject(manager,SimRootContainerId,root);
 	if (root) {
 		camInfo->camera = this;
 		camInfo->pos = getLinearPosition();
 
-		// Orientation is set to the object's Y axis 
+		// Orientation is set to the object's Y axis
 		// vector in world space.
 		getInvTransform().getRow(1,&camInfo->orientation);
 
@@ -1446,7 +1446,7 @@ void SimMovement::buildScopeAndCameraInfo(Net::GhostManager *cr, CameraInfo *cam
 		root->scope(scopeContext);
 		scopeContext.unlock();
 	}
-}	
+}
 
 
 //----------------------------------------------------------------------------
@@ -1460,7 +1460,7 @@ SimMovement::ForceList::iterator SimMovement::ForceList::find(int type)
 		if ((*itr).type == type)
 			return itr;
 	return end();
-}	
+}
 
 SimMovement::ForceList::const_iterator SimMovement::ForceList::find(int type) const
 {
@@ -1468,13 +1468,13 @@ SimMovement::ForceList::const_iterator SimMovement::ForceList::find(int type) co
 		if ((*itr).type == type)
 			return itr;
 	return end();
-}	
+}
 
 // What forces, with one (possible) exception, are at work on the object?
-// Ai jetting uses this to figure out what jet force to apply. 
+// Ai jetting uses this to figure out what jet force to apply.
 Point3F SimMovement::ForceList::forceSumExcept(int exceptFor) const
 {
-   Point3F  sum(0,0,0);
+	Point3F  sum(0,0,0);
 	for( const_iterator itr = begin(); itr != end(); itr++ )
 		if( itr->type != exceptFor )
 			sum += itr->vector;

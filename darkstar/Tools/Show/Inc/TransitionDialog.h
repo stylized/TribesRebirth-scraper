@@ -19,7 +19,7 @@ class myGuy;
 
 class TransitionDialog : public GWDialog, public SimObject
 {
-   typedef SimObject ObjParent;
+	typedef SimObject ObjParent;
 	showPlugin *showTool;
 	ShapeDialog *shapeDBox;
 	myGuy *obj;
@@ -42,7 +42,7 @@ class TransitionDialog : public GWDialog, public SimObject
 
 public:
 	typedef GWDialog Parent;
-    TransitionDialog(ShapeDialog *);
+	 TransitionDialog(ShapeDialog *);
 	LRESULT COREAPI windowProc(UINT message, WPARAM wParam, LPARAM lParam);
 
 	void acceptTransition();
@@ -63,7 +63,7 @@ public:
 	// sim object procedures
 	bool COREAPI processEvent(const SimEvent*);
 	bool COREAPI processQuery(SimQuery*);
-    bool onAdd();
+	 bool onAdd();
 };
 
-#endif 
+#endif

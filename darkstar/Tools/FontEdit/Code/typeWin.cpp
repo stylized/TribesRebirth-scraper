@@ -1,4 +1,4 @@
-//			   
+//
 //  typeWin.cpp
 //
 
@@ -35,11 +35,11 @@ FontTypingWindow::~FontTypingWindow()
 bool FontTypingWindow::create(Point2I pos, Point2I size)
 {
 	return(createMDIChild(NULL, "Preview",
-                          WS_VISIBLE | WS_CAPTION | WS_THICKFRAME,
-                          pos,
-                          size,
-                          parent,
-                          0));
+								  WS_VISIBLE | WS_CAPTION | WS_THICKFRAME,
+								  pos,
+								  size,
+								  parent,
+								  0));
 }
 
 ////////////////////////////////////////////////////////////////////////
@@ -58,7 +58,7 @@ void FontTypingWindow::render()
 
 	typeBuffer[endPos]     = '_';
 	typeBuffer[endPos + 1] = '\0';
-	
+
 	front = typeBuffer;
 
 	while (*front)

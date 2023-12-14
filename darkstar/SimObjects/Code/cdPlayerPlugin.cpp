@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -24,21 +24,21 @@ void CDPlayerPlugin::endFrame()
 
 const char *CDPlayerPlugin::consoleCallback(CMDConsole*,int id,int argc,const char *argv[])
 {
-   argv;
+	argv;
 
 	switch(id)
 	{
-      case CDPlayer:
-      {
+		case CDPlayer:
+		{
 			if (argc == 1)
 			{
-		      CDPlayerDlg *cdpDlg = new CDPlayerDlg();
-            manager->addObject(cdpDlg);
-         }
-         else
+				CDPlayerDlg *cdpDlg = new CDPlayerDlg();
+				manager->addObject(cdpDlg);
+			}
+			else
 				console->printf("CDPlayer <obj id>" );
-         break;
-      }
+			break;
+		}
 	}
 	return 0;
 }

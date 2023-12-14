@@ -21,7 +21,7 @@ CGlobalEnvironment Globals;
 // CGlobalEnvironment
 CGlobalEnvironment::CGlobalEnvironment()
 {
-   mLockTexturePositions = FALSE;
+	mLockTexturePositions = FALSE;
 	mWadPath = "MYWAD.WAD";
 	mPalettePath = "PALETTE.LMP";
 }

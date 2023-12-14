@@ -1,6 +1,6 @@
 /* adler32.c -- compute the Adler-32 checksum of a data stream
  * Copyright (C) 1995-1996 Mark Adler
- * For conditions of distribution and use, see copyright notice in zlib.h 
+ * For conditions of distribution and use, see copyright notice in zlib.h
  */
 
 /* $Id: adler32.c,v 1.10 1996/05/22 11:52:18 me Exp $ */
@@ -19,30 +19,30 @@
 
 /* ========================================================================= */
 uLong adler32(adler, buf, len)
-    uLong adler;
-    const Bytef *buf;
-    uInt len;
+	 uLong adler;
+	 const Bytef *buf;
+	 uInt len;
 {
-    unsigned long s1 = adler & 0xffff;
-    unsigned long s2 = (adler >> 16) & 0xffff;
-    int k;
+	 unsigned long s1 = adler & 0xffff;
+	 unsigned long s2 = (adler >> 16) & 0xffff;
+	 int k;
 
-    if (buf == Z_NULL) return 1L;
+	 if (buf == Z_NULL) return 1L;
 
-    while (len > 0) {
-        k = len < NMAX ? len : NMAX;
-        len -= k;
-        while (k >= 16) {
-            DO16(buf);
-	    buf += 16;
-            k -= 16;
-        }
-        if (k != 0) do {
-            s1 += *buf++;
-	    s2 += s1;
-        } while (--k);
-        s1 %= BASE;
-        s2 %= BASE;
-    }
-    return (s2 << 16) | s1;
+	 while (len > 0) {
+		  k = len < NMAX ? len : NMAX;
+		  len -= k;
+		  while (k >= 16) {
+				DO16(buf);
+		 buf += 16;
+				k -= 16;
+		  }
+		  if (k != 0) do {
+				s1 += *buf++;
+		 s2 += s1;
+		  } while (--k);
+		  s1 %= BASE;
+		  s2 %= BASE;
+	 }
+	 return (s2 << 16) | s1;
 }

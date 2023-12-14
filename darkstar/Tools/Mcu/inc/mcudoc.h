@@ -13,7 +13,7 @@ protected: // create from serialization only
 
 // Attributes
 public:
-   DetailList *   pDL;
+	DetailList *   pDL;
 
 // Operations
 public:

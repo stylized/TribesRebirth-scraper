@@ -19,13 +19,13 @@ void TerrainPlugin::init()
 	console->addCommand(NewTerrain,"newTerrain",this);
 	console->addCommand(NewTerrainParam,"newTerrainParam",this);
 	console->addCommand(LoadTerrain,"loadTerrain",this);
-   console->addCommand(SaveTerrain,"saveTerrain",this);
+	console->addCommand(SaveTerrain,"saveTerrain",this);
 	console->addCommand(SetTerrainVisibility,"setTerrainVisibility",this);
 	console->addCommand(SetTerrainDetail,"setTerrainDetail",this);
 	console->addCommand(SetTerrainContainer,"setTerrainContainer",this);
 	console->addCommand(LightTerrain,"lightTerrain",this);
 #ifdef DEBUG
-   console->addCommand(ShowTerrain, "showTerrain", this);
+	console->addCommand(ShowTerrain, "showTerrain", this);
 #endif
 }
 
@@ -35,36 +35,36 @@ const char *TerrainPlugin::consoleCallback(CMDConsole*,int id,int argc,const cha
 {
 	switch(id)
 	{
-      case ShowTerrain:
-      {
-         bool on = false;
-         if (argc > 1 && (argv[1][0] == '1' || argv[1][0] == 't' || argv[1][0] == 't'))
-            on = true;
-         for ( SimSetIterator obj(manager); *obj; ++obj) 
-         {
-            SimTerrain *terrain = dynamic_cast<SimTerrain *>(*obj);
-            if (terrain) {
-               terrain->setSuspendRender(!on);
-               break;
-            }
-         }            
-         break;
-      }   
-      case SaveTerrain:
-         if(argc == 3)
-         {
-            SimObject *obj = manager->findObject(argv[1]);
-            SimTerrain *terr = NULL;
-            if(obj)
-               terr = dynamic_cast<SimTerrain *>(obj);
-            if(terr)
-            {
-               if(terr->save(argv[2]))
-                  break;
-            }
-         }
+		case ShowTerrain:
+		{
+			bool on = false;
+			if (argc > 1 && (argv[1][0] == '1' || argv[1][0] == 't' || argv[1][0] == 't'))
+				on = true;
+			for ( SimSetIterator obj(manager); *obj; ++obj)
+			{
+				SimTerrain *terrain = dynamic_cast<SimTerrain *>(*obj);
+				if (terrain) {
+					terrain->setSuspendRender(!on);
+					break;
+				}
+			}
+			break;
+		}
+		case SaveTerrain:
+			if(argc == 3)
+			{
+				SimObject *obj = manager->findObject(argv[1]);
+				SimTerrain *terr = NULL;
+				if(obj)
+					terr = dynamic_cast<SimTerrain *>(obj);
+				if(terr)
+				{
+					if(terr->save(argv[2]))
+						break;
+				}
+			}
 			console->printf("saveTerrain: objectName volumeName");
-         break;
+			break;
 		case SetTerrainVisibility:
 			if (argc == 4) {
 				SimObject* obj = manager->findObject(argv[1]);
@@ -108,7 +108,7 @@ const char *TerrainPlugin::consoleCallback(CMDConsole*,int id,int argc,const cha
 				if (terrain) {
 					Point3F gravity;
 					SimTerrain::ContainerProperties tcont;
-				   sscanf(argv[2], "%f %f %f", &gravity.x, &gravity.y, &gravity.z);
+					sscanf(argv[2], "%f %f %f", &gravity.x, &gravity.y, &gravity.z);
 					tcont.gravity = gravity;
 					tcont.drag = atof(argv[3]);
 					tcont.height = atof(argv[4]);
@@ -135,9 +135,9 @@ const char *TerrainPlugin::consoleCallback(CMDConsole*,int id,int argc,const cha
 					area.fMax.y = atof(argv[5]);
 					terrain->buildLightMap(area);
 				}
-            else if ( terrain && argc == 2 )
-               terrain->buildLightMap();
-				else 
+				else if ( terrain && argc == 2 )
+					terrain->buildLightMap();
+				else
 					console->printf("lightTerrain: "
 						"object not found or not a SimTerrain object");
 			}
@@ -154,22 +154,22 @@ const char *TerrainPlugin::consoleCallback(CMDConsole*,int id,int argc,const cha
 
 void TerrainPlugin::endFrame()
 {
-   if(CMDConsole::updateMetrics)
-   {
-	   // Update console variables.
-	   console->setIntVariable("GridMetrics::VisibleBlocks",
-		   GridMetrics.render.blocks);
-	   console->setIntVariable("GridMetrics::TransformedVertices",
-		   GridMetrics.render.vertices);
-	   console->setIntVariable("GridMetrics::VisibleSquares",
-		   GridMetrics.render.squares);
-	   console->setIntVariable("GridMetrics::RenderedPolys",
-		   GridMetrics.render.polys);
-	   console->setIntVariable("GridMetrics::BuiltTextures",
-		   GridMetrics.render.textureBuild);
-	   console->setIntVariable("GridMetrics::RegisteredTextures",
-		   GridMetrics.render.textureRegister);
-	   console->setIntVariable("GridMetrics::BuiltLightMaps",
-		   GridMetrics.render.lightMapBuild);
-   }
+	if(CMDConsole::updateMetrics)
+	{
+		// Update console variables.
+		console->setIntVariable("GridMetrics::VisibleBlocks",
+			GridMetrics.render.blocks);
+		console->setIntVariable("GridMetrics::TransformedVertices",
+			GridMetrics.render.vertices);
+		console->setIntVariable("GridMetrics::VisibleSquares",
+			GridMetrics.render.squares);
+		console->setIntVariable("GridMetrics::RenderedPolys",
+			GridMetrics.render.polys);
+		console->setIntVariable("GridMetrics::BuiltTextures",
+			GridMetrics.render.textureBuild);
+		console->setIntVariable("GridMetrics::RegisteredTextures",
+			GridMetrics.render.textureRegister);
+		console->setIntVariable("GridMetrics::BuiltLightMaps",
+			GridMetrics.render.lightMapBuild);
+	}
 }

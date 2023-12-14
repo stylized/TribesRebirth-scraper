@@ -32,15 +32,15 @@
 class CRenderCamera
 {
 public:
-    void DrawRect(TSRenderContext* rc, CRect* srect, int color);
-    void PositionCamera(double X, double Y, double Z);
-    void SetViewType (int ViewType);
-    bool Splitme (Point3F* point1, Point3F* point2, TSRenderContext* rc);
+	 void DrawRect(TSRenderContext* rc, CRect* srect, int color);
+	 void PositionCamera(double X, double Y, double Z);
+	 void SetViewType (int ViewType);
+	 bool Splitme (Point3F* point1, Point3F* point2, TSRenderContext* rc);
 	void DrawOrthoGrid(int gridtype, int line_grid_color, int dot_grid_color, int origin_color, TSRenderContext* rc);
 	void TranslateToWorld(CPoint Point, ThredPoint& TranPoint);
 	CDC* GetDC() { _ASSERTE(m_pDC ); return m_pDC; }
 	void DrawPoint(CPoint& Point, COLORREF Colour, TSRenderContext* rc);
-   void DrawCircle( Point2I & center, int radius, COLORREF Colour, int numSegs, TSRenderContext* rc );
+	void DrawCircle( Point2I & center, int radius, COLORREF Colour, int numSegs, TSRenderContext* rc );
 	void TranslateToScreen(CPoint& Point, ThredPoint TranPoint, TSRenderContext* rc);
 	void DrawWireframePolygon(ThredPolygon* Polygon, COLORREF LineColour, COLORREF PointColour, TSRenderContext* rc, bool show_cornerpoints, bool show_midpoints);
 	void SetViewSpecifics(CDC* pDC, int ViewType, double ZoomFactor, double GridSize);
@@ -69,11 +69,11 @@ public:
 	// DPW - Needed for TS compatibility
 	void DrawLine (Point2I* start, Point2I* end, int width, COLORREF Colour, TSRenderContext* rc);
 
-   // for entities lights and such
-   void DrawDiamond( ThredPoint & origin, float offset, COLORREF Colour, TSRenderContext* rc );
-   void DrawTri( ThredPoint & origin, float offset, COLORREF Colour, TSRenderContext* rc );
-   void DrawCone( ThredPoint & origin, ThredPoint & direction, float length, double angle, COLORREF Colour, TSRenderContext* rc );
-   
+	// for entities lights and such
+	void DrawDiamond( ThredPoint & origin, float offset, COLORREF Colour, TSRenderContext* rc );
+	void DrawTri( ThredPoint & origin, float offset, COLORREF Colour, TSRenderContext* rc );
+	void DrawCone( ThredPoint & origin, ThredPoint & direction, float length, double angle, COLORREF Colour, TSRenderContext* rc );
+
 public:
 // Construction
 	void SetupCamera(CRect& ClippingRect);//, RGBQUAD PaletteQuad[256]);

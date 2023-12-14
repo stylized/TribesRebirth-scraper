@@ -15,13 +15,13 @@ class FontEditMainWindow;
 class FontEditWindow : public GWCanvas
 {
   private:
-	enum 
-	{ 
-		Grab_None, 
-	    Grab_Font_Base, 
-	    Grab_Char_Base, 
-	    Grab_Hot_X, 
-	    Grab_Hot_Y 
+	enum
+	{
+		Grab_None,
+		 Grab_Font_Base,
+		 Grab_Char_Base,
+		 Grab_Hot_X,
+		 Grab_Hot_Y
 	};
 
 	int                 grabbed;
@@ -32,11 +32,11 @@ class FontEditWindow : public GWCanvas
 	RectI               fontBaselineRect, charBaselineRect;
 	GFXCharInfo    *currentCharInfo;
 	GFXFontEdit        *fontEdit;
-    FontEditMainWindow *parent;
-		
+	 FontEditMainWindow *parent;
+
   public:
-    FontEditWindow(FontEditMainWindow *p);
-    ~FontEditWindow();
+	 FontEditWindow(FontEditMainWindow *p);
+	 ~FontEditWindow();
 	bool create(Point2I pos, Point2I size);
 
 	void setSelectedASCII(int newSelectedASCII);

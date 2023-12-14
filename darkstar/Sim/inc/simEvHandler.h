@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -30,11 +30,11 @@ public:
 	~SimEventHandler();
 	bool processEvent(const SimEvent*);
 	bool processQuery(SimQuery*);
-	
+
 	EventHandler* get();
 	static EventHandler* get(SimManager *manager);
 	static SimEventHandler* find(SimManager *manager);
-};	
+};
 
 
 //--------------------------------------INLINEs
@@ -42,41 +42,41 @@ public:
 inline SimEventHandler::SimEventHandler()
 {
 	id = SimEventHandlerId;
-   evh = new EventHandler;
+	evh = new EventHandler;
 }
 
 inline SimEventHandler::~SimEventHandler()
 {
-   delete evh;
+	delete evh;
 }
 
 inline bool SimEventHandler::processEvent(const SimEvent *e)
 {
-   return ( false );
+	return ( false );
 }
 
 inline bool SimEventHandler::processQuery(SimQuery *q)
 {
-   return ( false );
+	return ( false );
 }
 
 inline EventHandler* SimEventHandler::get()
 {
-	return ( evh );	
+	return ( evh );
 }
 
 inline EventHandler* SimEventHandler::get(SimManager *manager)
 {
-   SimEventHandler *obj = ( static_cast<SimEventHandler*>
-   	(manager->findObject(SimEventHandlerId)) );
+	SimEventHandler *obj = ( static_cast<SimEventHandler*>
+		(manager->findObject(SimEventHandlerId)) );
 	if ( obj ) return ( obj->evh );
-	else return ( NULL ); 
+	else return ( NULL );
 }
 
 inline SimEventHandler* SimEventHandler::find(SimManager *manager)
 {
-   return ( static_cast<SimEventHandler*>
-   	(manager->findObject(SimEventHandlerId)) );
+	return ( static_cast<SimEventHandler*>
+		(manager->findObject(SimEventHandlerId)) );
 }
 
 

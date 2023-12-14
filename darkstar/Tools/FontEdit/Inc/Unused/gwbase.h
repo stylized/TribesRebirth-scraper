@@ -23,7 +23,7 @@
 
 
 extern HINSTANCE hInstance;
-		    
+
 //----------------------------------------------------------------------------
 
 class GWWindow;
@@ -58,7 +58,7 @@ class GWWindowClass
 public:
 	GWWindowClass();
 	GWWindowClass(int style);
-    void registerClass(UINT style,HICON = 0,HCURSOR = 0,HBRUSH = 0);
+	 void registerClass(UINT style,HICON = 0,HCURSOR = 0,HBRUSH = 0);
 	const char* getName();
 
 	//
@@ -105,8 +105,8 @@ public:
 	HWND getAppHandle();
 	GWWindow* getParent();
 
-   static HINSTANCE getHInstance();   
-   static void setHInstance(HINSTANCE hInstance);   
+	static HINSTANCE getHInstance();
+	static void setHInstance(HINSTANCE hInstance);
 
 	BOOL show(int nCmdShow);
 	bool create(GWWindowClass* wclass,LPCSTR wname, DWORD style,
@@ -116,8 +116,8 @@ public:
 		const Point2I pos,const Point2I size, GWWindow* parent,int id);
 
 	bool GWWindow::createMDIClient(LPCSTR wname, DWORD style,
-	    const Point2I pos,const Point2I size, GWWindow* parent,int id,
-   	    CLIENTCREATESTRUCT *ccs);
+		 const Point2I pos,const Point2I size, GWWindow* parent,int id,
+			 CLIENTCREATESTRUCT *ccs);
 
 	bool isActive() { return active; }
 

@@ -13,27 +13,27 @@ namespace SimGui
 class BitmapBox : public Control
 {
 private:
-   typedef Control Parent;
-   Int32 bmaTag;
+	typedef Control Parent;
+	Int32 bmaTag;
 
-   Resource<GFXBitmapArray> bma;
-   GFXBitmap *upperLeft, *upperCenter, *upperRight;
-   GFXBitmap *centerLeft, *center, *centerRight;
-   GFXBitmap *lowerLeft, *lowerCenter, *lowerRight;
+	Resource<GFXBitmapArray> bma;
+	GFXBitmap *upperLeft, *upperCenter, *upperRight;
+	GFXBitmap *centerLeft, *center, *centerRight;
+	GFXBitmap *lowerLeft, *lowerCenter, *lowerRight;
 public:
-   DECLARE_PERSISTENT(BitmapBox);
-   
-   BitmapBox();
+	DECLARE_PERSISTENT(BitmapBox);
 
-   void onRender(GFXSurface *sfc, Point2I offset, const Box2I &updateRect);
+	BitmapBox();
 
-   bool onAdd();
-   void inspectRead(Inspect *);
-   void inspectWrite(Inspect *);
-   
-   void setBitmapArray(Int32 tag);
-   Persistent::Base::Error read( StreamIO &sio, int version, int user);
-   Persistent::Base::Error write( StreamIO &sio, int version, int user );
+	void onRender(GFXSurface *sfc, Point2I offset, const Box2I &updateRect);
+
+	bool onAdd();
+	void inspectRead(Inspect *);
+	void inspectWrite(Inspect *);
+
+	void setBitmapArray(Int32 tag);
+	Persistent::Base::Error read( StreamIO &sio, int version, int user);
+	Persistent::Base::Error write( StreamIO &sio, int version, int user );
 };
 
 };

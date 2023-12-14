@@ -40,43 +40,43 @@ END_MESSAGE_MAP()
 /////////////////////////////////////////////////////////////////////////////
 // CLightPropertySheet message handlers
 
-BOOL CLightPropertySheet::OnInitDialog() 
+BOOL CLightPropertySheet::OnInitDialog()
 {
-	BOOL bResult = CPropertySheet::OnInitDialog();	
-   
-   CRect rectWnd;
-	GetWindowRect(rectWnd);	
-   
-   SetWindowPos( NULL, 0, 0, rectWnd.Width(),
+	BOOL bResult = CPropertySheet::OnInitDialog();
+
+	CRect rectWnd;
+	GetWindowRect(rectWnd);
+
+	SetWindowPos( NULL, 0, 0, rectWnd.Width(),
 		rectWnd.Height() + 30, SWP_NOMOVE | SWP_NOZORDER | SWP_NOACTIVATE );
-      
-   // create the button
+
+	// create the button
 	m_apply.CreateEx( WS_EX_CLIENTEDGE, _T("BUTTON"), _T("Apply"),
-      WS_CHILD | WS_VISIBLE | WS_TABSTOP, 
-      rectWnd.Width() - 100, rectWnd.Height() - 24, 80, 26, m_hWnd, ( HMENU )APPLY_ID, 0 );	
-	CenterWindow();	
-   
-   return bResult;
+		WS_CHILD | WS_VISIBLE | WS_TABSTOP,
+		rectWnd.Width() - 100, rectWnd.Height() - 24, 80, 26, m_hWnd, ( HMENU )APPLY_ID, 0 );
+	CenterWindow();
+
+	return bResult;
 }
 
-BOOL CLightPropertySheet::OnCommand(WPARAM wParam, LPARAM lParam) 
+BOOL CLightPropertySheet::OnCommand(WPARAM wParam, LPARAM lParam)
 {
 	if( wParam == APPLY_ID )
-   {
-      if( CItemBase::currentInspectObj )
-      {
-         // do the data exchange and then tell the object to 
-         // grab it's info...
-         CPropertyPage * page = CItemBase::currentInspectObj->getPropPage();
-         page->UpdateData();
-         if( !CItemBase::currentInspectObj->onInspect( false ) )
-            MessageBox( "Could not write object data.  Make sure all fields are correct.", "Error", MB_OK );
-         
-         // now put the data back in...
-         CItemBase::currentInspectObj->onInspect( true );
-         page->UpdateData( false );
-      }
-   }
-   
+	{
+		if( CItemBase::currentInspectObj )
+		{
+			// do the data exchange and then tell the object to
+			// grab it's info...
+			CPropertyPage * page = CItemBase::currentInspectObj->getPropPage();
+			page->UpdateData();
+			if( !CItemBase::currentInspectObj->onInspect( false ) )
+				MessageBox( "Could not write object data.  Make sure all fields are correct.", "Error", MB_OK );
+
+			// now put the data back in...
+			CItemBase::currentInspectObj->onInspect( true );
+			page->UpdateData( false );
+		}
+	}
+
 	return CPropertySheet::OnCommand(wParam, lParam);
 }

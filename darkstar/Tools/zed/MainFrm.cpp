@@ -38,7 +38,7 @@ BEGIN_MESSAGE_MAP(CMainFrame, CMDIFrameWnd)
 	ON_COMMAND(ID_VIEW_GROUPVIEWER, OnViewGroupview)
 	ON_UPDATE_COMMAND_UI(ID_VIEW_GROUPVIEWER, OnUpdateViewGroupview)
 	ON_COMMAND(ID_VIEW_TEXTUREVIEWER, OnViewTextureview)
-   ON_COMMAND( ID_VIEW_MATERIALPROPERTIES, OnViewMaterialProperties)
+	ON_COMMAND( ID_VIEW_MATERIALPROPERTIES, OnViewMaterialProperties)
 	ON_UPDATE_COMMAND_UI(ID_VIEW_TEXTUREVIEWER, OnUpdateViewTextureview)
 	//}}AFX_MSG_MAP
 	// Global help commands
@@ -55,8 +55,8 @@ static UINT indicators[] =
 	//ID_INDICATOR_CAPS,
 	//ID_INDICATOR_NUM,
 	//ID_INDICATOR_SCRL,
-    ID_INDICATOR_POS,
-    ID_INDICATOR_BRUSHINFO,
+	 ID_INDICATOR_POS,
+	 ID_INDICATOR_BRUSHINFO,
 	ID_GRIDINFORMATION
 //	0
 };
@@ -75,15 +75,15 @@ CMainFrame::~CMainFrame()
 
 int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 {
-    WINDOWPLACEMENT   lpwndpl;
+	 WINDOWPLACEMENT   lpwndpl;
 
-    GetWindowPlacement(&lpwndpl);
-    lpwndpl.showCmd = SW_SHOWMAXIMIZED;
-    SetWindowPlacement(&lpwndpl);
+	 GetWindowPlacement(&lpwndpl);
+	 lpwndpl.showCmd = SW_SHOWMAXIMIZED;
+	 SetWindowPlacement(&lpwndpl);
 
 	if (CMDIFrameWnd::OnCreate(lpCreateStruct) == -1)
 		return -1;
-	
+
 	if (!m_wndToolBar.Create(this) ||
 		!m_wndToolBar.LoadToolBar(IDR_MAINFRAME))
 	{
@@ -120,30 +120,30 @@ int CMainFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 	DockControlBar(&m_wndBrushToolBar);
 	EnableDocking(CBRS_ALIGN_ANY);
 
-   if( !CreateObjectView() )
-   {
+	if( !CreateObjectView() )
+	{
 		TRACE0("Failed to create shape view\n");
 		return -1;      // fail to create
-   }
-   
-   if( !CreateGroupView() )
-   {
+	}
+
+	if( !CreateGroupView() )
+	{
 		TRACE0("Failed to create group view\n");
 		return -1;      // fail to create
-   }
-   
-   if( !CreateTextureView() )
-   {
+	}
+
+	if( !CreateTextureView() )
+	{
 		TRACE0("Failed to create texture view\n");
 		return -1;      // fail to create
-   }
-   
-   if( !CreateLightView() )
-   {
+	}
+
+	if( !CreateLightView() )
+	{
 		TRACE0("Failed to create light view\n");
 		return -1;      // fail to create
-   }
-   
+	}
+
 	return 0;
 }
 
@@ -175,24 +175,24 @@ void CMainFrame::Dump(CDumpContext& dc) const
 // CMainFrame message handlers
 
 
-void CMainFrame::OnView4views() 
+void CMainFrame::OnView4views()
 {
-   // get the child frame that is currently active
+	// get the child frame that is currently active
 	CChildFrame * pActiveChild = ( CChildFrame * )MDIGetActive();
 	if(!pActiveChild )
 		return;
-      
+
 	CTHREDView  * pThredView;
-   
-   // get and set each pane on the splitter
-   pThredView = ( CTHREDView *)pActiveChild->m_wndSplitter.GetPane( 0, 0 );
-   pThredView->mViewType = ID_VIEW_SIDEVIEW;
-   pThredView = ( CTHREDView *)pActiveChild->m_wndSplitter.GetPane( 0, 1 );
-   pThredView->mViewType = ID_VIEW_TOPVIEW;
-   pThredView = ( CTHREDView *)pActiveChild->m_wndSplitter.GetPane( 1, 0 );
-   pThredView->mViewType = ID_VIEW_FRONTVIEW;
-   pThredView = ( CTHREDView *)pActiveChild->m_wndSplitter.GetPane( 1, 1 );
-   pThredView->mViewType = ID_VIEW_SOLIDRENDER;
+
+	// get and set each pane on the splitter
+	pThredView = ( CTHREDView *)pActiveChild->m_wndSplitter.GetPane( 0, 0 );
+	pThredView->mViewType = ID_VIEW_SIDEVIEW;
+	pThredView = ( CTHREDView *)pActiveChild->m_wndSplitter.GetPane( 0, 1 );
+	pThredView->mViewType = ID_VIEW_TOPVIEW;
+	pThredView = ( CTHREDView *)pActiveChild->m_wndSplitter.GetPane( 1, 0 );
+	pThredView->mViewType = ID_VIEW_FRONTVIEW;
+	pThredView = ( CTHREDView *)pActiveChild->m_wndSplitter.GetPane( 1, 1 );
+	pThredView->mViewType = ID_VIEW_SOLIDRENDER;
 
 	CDocument* pDoc = pActiveChild->GetActiveDocument();
 	ASSERT_VALID(pDoc );
@@ -200,7 +200,7 @@ void CMainFrame::OnView4views()
 	pDoc->UpdateAllViews(NULL);
 }
 
-void CMainFrame::OnUpdateView4views(CCmdUI* pCmdUI) 
+void CMainFrame::OnUpdateView4views(CCmdUI* pCmdUI)
 {
 	CMDIChildWnd* pActiveChild = MDIGetActive();
 	if(!pActiveChild ) {
@@ -219,7 +219,7 @@ void CMainFrame::OnUpdateView4views(CCmdUI* pCmdUI)
 BOOL CMainFrame::CreateStyleBar()
 {
 	const int nDropHeight = 200;
-							  
+
 	if (!m_wndBrushToolBar.Create(this, WS_CHILD|WS_VISIBLE|CBRS_TOP|
 			CBRS_TOOLTIPS|CBRS_FLYBY) ||
 		!m_wndBrushToolBar.LoadToolBar(IDR_BRUSHTOOLS) )
@@ -300,7 +300,7 @@ void CMainFrame::LoadComboBox()
 	// get the list of group names and add them
 	// to the box
 	for(int Group = 0; Group < (*pDoc->pBrushGroupArray).GetSize(); Group++ )
-    {
+	 {
 		int Id = m_wndBrushToolBar.m_comboBox.AddString((*pDoc->pBrushGroupArray)[Group].GetName());
 		m_wndBrushToolBar.m_comboBox.SetItemData(Id, Group);
 		if(Group == pDoc->mCurrentGroup )
@@ -394,9 +394,9 @@ void CMainFrame::MakeNewView(CRuntimeClass* pViewRuntimeClass)
 	pTemplate->InitialUpdateFrame(pFrame, pDocument);
 }
 
-	
 
-void CMainFrame::OnViewTexturebrowser() 
+
+void CMainFrame::OnViewTexturebrowser()
 {
 	MaterialView	material_dialog;
 	CTHREDDoc*		pDoc;
@@ -418,8 +418,8 @@ void CMainFrame::OnViewTexturebrowser()
 
 void CMainFrame::OnViewMaterialProperties()
 {
-   CMaterialProperties materialDialog;
-   CTHREDDoc* pDoc;
+	CMaterialProperties materialDialog;
+	CTHREDDoc* pDoc;
 
 	pDoc = (CTHREDDoc*)MDIGetActive()->GetActiveDocument();
 
@@ -433,7 +433,7 @@ void CMainFrame::OnViewMaterialProperties()
 	}
 }
 
-void CMainFrame::OnUpdateViewTexturebrowser(CCmdUI* pCmdUI) 
+void CMainFrame::OnUpdateViewTexturebrowser(CCmdUI* pCmdUI)
 {
 	CFrameWnd* pFrame= GetActiveFrame();
 
@@ -456,7 +456,7 @@ void CMainFrame::UpdateBrushInfoPOS(ThredPoint position)
 {
 	CString Text;
 
-    Text.Format("Pos: (%5.1f,%5.1f,%5.1f)", position.X, position.Y, position.Z);
+	 Text.Format("Pos: (%5.1f,%5.1f,%5.1f)", position.X, position.Y, position.Z);
 	m_wndStatusBar.SetPaneText(1, Text);
 }
 
@@ -465,7 +465,7 @@ void CMainFrame::UpdateBrushInfoSIZE(ThredPoint size)
 {
 	CString Text;
 
-    Text.Format("Size: (%5.1f,%5.1f,%5.1f)", size.X, size.Y, size.Z);
+	 Text.Format("Size: (%5.1f,%5.1f,%5.1f)", size.X, size.Y, size.Z);
 	m_wndStatusBar.SetPaneText(2, Text);
 }
 
@@ -474,7 +474,7 @@ void CMainFrame::UpdateBrushInfoROTATION(double rotation)
 {
 	CString Text;
 
-    Text.Format("Rotation: %5.1f", rotation);
+	 Text.Format("Rotation: %5.1f", rotation);
 	m_wndStatusBar.SetPaneText(2, Text);
 }
 
@@ -484,9 +484,9 @@ void CMainFrame::UpdateRenderInfo()
 {
 	CString Text;
 
-    Text.Format("Polys Emitted: %d  Rendered: %d  Spans: %d  Edges: %d", GFXMetrics.emittedPolys, GFXMetrics.renderedPolys, GFXMetrics.numSpansUsed, GFXMetrics.numEdgesUsed);
+	 Text.Format("Polys Emitted: %d  Rendered: %d  Spans: %d  Edges: %d", GFXMetrics.emittedPolys, GFXMetrics.renderedPolys, GFXMetrics.numSpansUsed, GFXMetrics.numEdgesUsed);
 	m_wndStatusBar.SetPaneText(0, Text);
-    m_wndStatusBar.SendMessage(WM_PAINT, NULL, 0); 
+	 m_wndStatusBar.SendMessage(WM_PAINT, NULL, 0);
 }
 
 
@@ -494,9 +494,9 @@ void CMainFrame::UpdateGeneralStatus(char* text)
 {
 	CString Text;
 
-    Text.Format("%s", text);
-    m_wndStatusBar.SetPaneText(0, Text);
-    m_wndStatusBar.SendMessage(WM_PAINT, NULL, 0); 
+	 Text.Format("%s", text);
+	 m_wndStatusBar.SetPaneText(0, Text);
+	 m_wndStatusBar.SendMessage(WM_PAINT, NULL, 0);
 }
 
 void CMainFrame::Show4Views()
@@ -505,270 +505,270 @@ void CMainFrame::Show4Views()
 }
 
 
-void CMainFrame::OnSize(UINT nType, int cx, int cy) 
+void CMainFrame::OnSize(UINT nType, int cx, int cy)
 {
 	CMDIFrameWnd::OnSize(nType, cx, cy);
-	
+
 	// TODO: Add your message handler code here
-//	::SendMessage(m_hWndMDIClient, WM_MDITILE, MDITILE_HORIZONTAL, 0);	
+//	::SendMessage(m_hWndMDIClient, WM_MDITILE, MDITILE_HORIZONTAL, 0);
 }
 
 BOOL CMainFrame::CreateObjectView( void )
 {
-   CRect rect;
-   rect.right = 160;
-   rect.left = 0;
-   rect.bottom = 600;
-   rect.top = 0;
-      
-   m_wndObjectView.CreateEx( WS_EX_CLIENTEDGE, AfxRegisterWndClass( CS_DBLCLKS, 
-      LoadCursor( NULL, IDC_ARROW ) ), "Shape Viewer", WS_CHILD | 
-      WS_VISIBLE | WS_CLIPSIBLINGS | CBRS_ALIGN_LEFT, rect, this, 0x1234 );
+	CRect rect;
+	rect.right = 160;
+	rect.left = 0;
+	rect.bottom = 600;
+	rect.top = 0;
 
-   m_wndObjectView.GetClientRect( &rect );
-   m_wndObjectView.CurrentSize.cx = rect.right;
-   m_wndObjectView.CurrentSize.cy = rect.bottom;
+	m_wndObjectView.CreateEx( WS_EX_CLIENTEDGE, AfxRegisterWndClass( CS_DBLCLKS,
+		LoadCursor( NULL, IDC_ARROW ) ), "Shape Viewer", WS_CHILD |
+		WS_VISIBLE | WS_CLIPSIBLINGS | CBRS_ALIGN_LEFT, rect, this, 0x1234 );
 
-   m_wndObjectView.SetBarStyle( CBRS_ALIGN_LEFT );
-   EnableDocking( CBRS_ALIGN_LEFT );
-   m_wndObjectView.EnableDocking( CBRS_ALIGN_LEFT );
-   DockControlBar( &m_wndObjectView );   
+	m_wndObjectView.GetClientRect( &rect );
+	m_wndObjectView.CurrentSize.cx = rect.right;
+	m_wndObjectView.CurrentSize.cy = rect.bottom;
 
-   m_wndObjectView.GetClientRect( &rect );
-   
-   CWindowDC   wndDC( &m_wndObjectView );
-   CSize TextSize;
-   CString Title;
-   
-   m_wndObjectView.GetWindowText( Title );
-   TextSize = wndDC.GetTextExtent( Title );
-   
-   rect.top += TextSize.cy + 6;
-   
-   // save this value
-   m_wndObjectView.CaptionSize = rect.top;
-   
-   m_wndObjectView.m_TreeWnd.Create( WS_VISIBLE | TVS_HASLINES | 
-      TVS_SHOWSELALWAYS | TVS_HASBUTTONS | TVS_LINESATROOT | TVS_EDITLABELS, 
-      rect, &m_wndObjectView, 0x1245 );
-      
-   // add an item
+	m_wndObjectView.SetBarStyle( CBRS_ALIGN_LEFT );
+	EnableDocking( CBRS_ALIGN_LEFT );
+	m_wndObjectView.EnableDocking( CBRS_ALIGN_LEFT );
+	DockControlBar( &m_wndObjectView );
+
+	m_wndObjectView.GetClientRect( &rect );
+
+	CWindowDC   wndDC( &m_wndObjectView );
+	CSize TextSize;
+	CString Title;
+
+	m_wndObjectView.GetWindowText( Title );
+	TextSize = wndDC.GetTextExtent( Title );
+
+	rect.top += TextSize.cy + 6;
+
+	// save this value
+	m_wndObjectView.CaptionSize = rect.top;
+
+	m_wndObjectView.m_TreeWnd.Create( WS_VISIBLE | TVS_HASLINES |
+		TVS_SHOWSELALWAYS | TVS_HASBUTTONS | TVS_LINESATROOT | TVS_EDITLABELS,
+		rect, &m_wndObjectView, 0x1245 );
+
+	// add an item
 	m_wndObjectView.m_ImageList.Create( 20, 20, ILC_COLOR16 | ILC_MASK, 4, 0 );
 
 	// load the bitmaps and add them to the image lists
-   CBitmap Bitmap;
-   Bitmap.LoadBitmap( IDB_STATE );
+	CBitmap Bitmap;
+	Bitmap.LoadBitmap( IDB_STATE );
 	m_wndObjectView.m_ImageList.Add( &Bitmap, 0x00ffffff );
-   Bitmap.DeleteObject();
-   
-   Bitmap.LoadBitmap( IDB_DETAIL );
-	m_wndObjectView.m_ImageList.Add( &Bitmap, 0x00ffffff );
-   Bitmap.DeleteObject();
+	Bitmap.DeleteObject();
 
-   Bitmap.LoadBitmap( IDB_DETAIL2 );
+	Bitmap.LoadBitmap( IDB_DETAIL );
 	m_wndObjectView.m_ImageList.Add( &Bitmap, 0x00ffffff );
-   Bitmap.DeleteObject();
-   
-   Bitmap.LoadBitmap( IDB_LIGHT );
+	Bitmap.DeleteObject();
+
+	Bitmap.LoadBitmap( IDB_DETAIL2 );
 	m_wndObjectView.m_ImageList.Add( &Bitmap, 0x00ffffff );
-   Bitmap.DeleteObject();
-   
-   Bitmap.LoadBitmap( IDB_LIGHT2 );
+	Bitmap.DeleteObject();
+
+	Bitmap.LoadBitmap( IDB_LIGHT );
 	m_wndObjectView.m_ImageList.Add( &Bitmap, 0x00ffffff );
-   Bitmap.DeleteObject();
-   
-	m_wndObjectView.m_TreeWnd.SetImageList( &m_wndObjectView.m_ImageList, 
-      TVSIL_NORMAL );
-   
-   // show the bar as default
+	Bitmap.DeleteObject();
+
+	Bitmap.LoadBitmap( IDB_LIGHT2 );
+	m_wndObjectView.m_ImageList.Add( &Bitmap, 0x00ffffff );
+	Bitmap.DeleteObject();
+
+	m_wndObjectView.m_TreeWnd.SetImageList( &m_wndObjectView.m_ImageList,
+		TVSIL_NORMAL );
+
+	// show the bar as default
 	ShowControlBar( &m_wndObjectView, TRUE, TRUE );
-   
-   return( TRUE );
+
+	return( TRUE );
 }
 
 BOOL CMainFrame::CreateGroupView( void )
 {
-   CRect rect;
-   rect.right = 200;
-   rect.left = 0;
-   rect.bottom = 300;
-   rect.top = 0;
-      
-   m_wndGroupView.CreateEx( WS_EX_CLIENTEDGE, AfxRegisterWndClass( CS_DBLCLKS, 
-      LoadCursor( NULL, IDC_ARROW ) ), "Group Viewer", WS_CHILD | 
-      WS_VISIBLE | WS_CLIPSIBLINGS | CBRS_ALIGN_LEFT, rect, this, 0x1234 );
+	CRect rect;
+	rect.right = 200;
+	rect.left = 0;
+	rect.bottom = 300;
+	rect.top = 0;
 
-   m_wndGroupView.GetClientRect( &rect );
-   m_wndGroupView.CurrentSize.cx = rect.right;
-   m_wndGroupView.CurrentSize.cy = rect.bottom;
+	m_wndGroupView.CreateEx( WS_EX_CLIENTEDGE, AfxRegisterWndClass( CS_DBLCLKS,
+		LoadCursor( NULL, IDC_ARROW ) ), "Group Viewer", WS_CHILD |
+		WS_VISIBLE | WS_CLIPSIBLINGS | CBRS_ALIGN_LEFT, rect, this, 0x1234 );
 
-   m_wndGroupView.SetBarStyle( CBRS_ALIGN_LEFT  );
-   EnableDocking( CBRS_ALIGN_LEFT );
-   m_wndGroupView.EnableDocking( CBRS_ALIGN_LEFT );
-   DockControlBar( &m_wndGroupView );   
+	m_wndGroupView.GetClientRect( &rect );
+	m_wndGroupView.CurrentSize.cx = rect.right;
+	m_wndGroupView.CurrentSize.cy = rect.bottom;
 
-   m_wndGroupView.GetClientRect( &rect );
-   
-   CWindowDC   wndDC( &m_wndGroupView );
-   CSize TextSize;
-   CString Title;
-   
-   m_wndGroupView.GetWindowText( Title );
-   TextSize = wndDC.GetTextExtent( Title );
-   
-   rect.top += TextSize.cy + 6;
-   
-   // save this value
-   m_wndGroupView.CaptionSize = rect.top;
-   
-   m_wndGroupView.m_TreeWnd.Create( WS_VISIBLE | TVS_HASLINES | 
-      TVS_SHOWSELALWAYS | TVS_HASBUTTONS | TVS_LINESATROOT | TVS_EDITLABELS, 
-      rect, &m_wndGroupView, 0x1245 );
-      
-   // add an item
+	m_wndGroupView.SetBarStyle( CBRS_ALIGN_LEFT  );
+	EnableDocking( CBRS_ALIGN_LEFT );
+	m_wndGroupView.EnableDocking( CBRS_ALIGN_LEFT );
+	DockControlBar( &m_wndGroupView );
+
+	m_wndGroupView.GetClientRect( &rect );
+
+	CWindowDC   wndDC( &m_wndGroupView );
+	CSize TextSize;
+	CString Title;
+
+	m_wndGroupView.GetWindowText( Title );
+	TextSize = wndDC.GetTextExtent( Title );
+
+	rect.top += TextSize.cy + 6;
+
+	// save this value
+	m_wndGroupView.CaptionSize = rect.top;
+
+	m_wndGroupView.m_TreeWnd.Create( WS_VISIBLE | TVS_HASLINES |
+		TVS_SHOWSELALWAYS | TVS_HASBUTTONS | TVS_LINESATROOT | TVS_EDITLABELS,
+		rect, &m_wndGroupView, 0x1245 );
+
+	// add an item
 	m_wndGroupView.m_ImageList.Create( 20, 20, ILC_COLOR16 | ILC_MASK, 3, 0 );
 
 	// load the bitmaps and add them to the image lists
-   CBitmap Bitmap;
-   Bitmap.LoadBitmap( IDB_STATE );
+	CBitmap Bitmap;
+	Bitmap.LoadBitmap( IDB_STATE );
 	m_wndGroupView.m_ImageList.Add( &Bitmap, 0x00ffffff );
-   Bitmap.DeleteObject();
-   
-   Bitmap.LoadBitmap( IDB_DETAIL );
-	m_wndGroupView.m_ImageList.Add( &Bitmap, 0x00ffffff );
-   Bitmap.DeleteObject();
-   
-   Bitmap.LoadBitmap( IDB_LIGHT );
-	m_wndGroupView.m_ImageList.Add( &Bitmap, 0x00ffffff );
-   Bitmap.DeleteObject();
-   
-	m_wndGroupView.m_TreeWnd.SetImageList( &m_wndGroupView.m_ImageList, 
-      TVSIL_NORMAL );
-   
+	Bitmap.DeleteObject();
 
-   HTREEITEM hItem;   
-   hItem = m_wndGroupView.m_TreeWnd.InsertItem( "Group", 0, 0 );
-   m_wndGroupView.m_TreeWnd.InsertItem( "Entity", 1, 1, hItem );
-   m_wndGroupView.m_TreeWnd.InsertItem( "Light", 2, 2, hItem );
-   
-   // dont show the group bar as default
+	Bitmap.LoadBitmap( IDB_DETAIL );
+	m_wndGroupView.m_ImageList.Add( &Bitmap, 0x00ffffff );
+	Bitmap.DeleteObject();
+
+	Bitmap.LoadBitmap( IDB_LIGHT );
+	m_wndGroupView.m_ImageList.Add( &Bitmap, 0x00ffffff );
+	Bitmap.DeleteObject();
+
+	m_wndGroupView.m_TreeWnd.SetImageList( &m_wndGroupView.m_ImageList,
+		TVSIL_NORMAL );
+
+
+	HTREEITEM hItem;
+	hItem = m_wndGroupView.m_TreeWnd.InsertItem( "Group", 0, 0 );
+	m_wndGroupView.m_TreeWnd.InsertItem( "Entity", 1, 1, hItem );
+	m_wndGroupView.m_TreeWnd.InsertItem( "Light", 2, 2, hItem );
+
+	// dont show the group bar as default
 	ShowControlBar( &m_wndGroupView, FALSE, FALSE);
-   
-   return( TRUE );
+
+	return( TRUE );
 }
 
 BOOL CMainFrame::CreateLightView( void )
 {
-   CRect rect;
-   rect.right = 200;
-   rect.left = 0;
-   rect.bottom = 600;
-   rect.top = 0;
-      
-   m_wndLightView.CreateEx( WS_EX_CLIENTEDGE, AfxRegisterWndClass( CS_DBLCLKS, 
-      LoadCursor( NULL, IDC_ARROW ) ), "Light Viewer", WS_CHILD | 
-      WS_VISIBLE | WS_CLIPSIBLINGS | CBRS_ALIGN_LEFT, rect, this, 0x1234 );
+	CRect rect;
+	rect.right = 200;
+	rect.left = 0;
+	rect.bottom = 600;
+	rect.top = 0;
 
-   m_wndLightView.GetClientRect( &rect );
-   m_wndLightView.CurrentSize.cx = rect.right;
-   m_wndLightView.CurrentSize.cy = rect.bottom;
+	m_wndLightView.CreateEx( WS_EX_CLIENTEDGE, AfxRegisterWndClass( CS_DBLCLKS,
+		LoadCursor( NULL, IDC_ARROW ) ), "Light Viewer", WS_CHILD |
+		WS_VISIBLE | WS_CLIPSIBLINGS | CBRS_ALIGN_LEFT, rect, this, 0x1234 );
 
-   m_wndLightView.SetBarStyle( CBRS_ALIGN_LEFT  );
-   EnableDocking( CBRS_ALIGN_LEFT );
-   m_wndLightView.EnableDocking( CBRS_ALIGN_LEFT );
-   DockControlBar( &m_wndLightView );   
+	m_wndLightView.GetClientRect( &rect );
+	m_wndLightView.CurrentSize.cx = rect.right;
+	m_wndLightView.CurrentSize.cy = rect.bottom;
 
-   m_wndLightView.GetClientRect( &rect );
-   
-   CWindowDC   wndDC( &m_wndLightView );
-   CSize TextSize;
-   CString Title;
-   
-   m_wndLightView.GetWindowText( Title );
-   TextSize = wndDC.GetTextExtent( Title );
-   
-   rect.top += TextSize.cy + 6;
-   
-   // save this value
-   m_wndLightView.CaptionSize = rect.top;
-   
-   m_wndLightView.m_TreeWnd.Create( WS_VISIBLE | TVS_HASLINES | 
-      TVS_SHOWSELALWAYS | TVS_HASBUTTONS | TVS_LINESATROOT | TVS_EDITLABELS, 
-      rect, &m_wndLightView, 0x1245 );
-      
-   // add an item
+	m_wndLightView.SetBarStyle( CBRS_ALIGN_LEFT  );
+	EnableDocking( CBRS_ALIGN_LEFT );
+	m_wndLightView.EnableDocking( CBRS_ALIGN_LEFT );
+	DockControlBar( &m_wndLightView );
+
+	m_wndLightView.GetClientRect( &rect );
+
+	CWindowDC   wndDC( &m_wndLightView );
+	CSize TextSize;
+	CString Title;
+
+	m_wndLightView.GetWindowText( Title );
+	TextSize = wndDC.GetTextExtent( Title );
+
+	rect.top += TextSize.cy + 6;
+
+	// save this value
+	m_wndLightView.CaptionSize = rect.top;
+
+	m_wndLightView.m_TreeWnd.Create( WS_VISIBLE | TVS_HASLINES |
+		TVS_SHOWSELALWAYS | TVS_HASBUTTONS | TVS_LINESATROOT | TVS_EDITLABELS,
+		rect, &m_wndLightView, 0x1245 );
+
+	// add an item
 	m_wndLightView.m_ImageList.Create( 20, 20, ILC_COLOR16 | ILC_MASK, 2, 0 );
 
 	// load the bitmaps and add them to the image lists
-   CBitmap Bitmap;
-   Bitmap.LoadBitmap( IDB_LIGHT );
+	CBitmap Bitmap;
+	Bitmap.LoadBitmap( IDB_LIGHT );
 	m_wndLightView.m_ImageList.Add( &Bitmap, 0x00ffffff );
-   Bitmap.DeleteObject();
-   
-   Bitmap.LoadBitmap( IDB_STATE );
-	m_wndLightView.m_ImageList.Add( &Bitmap, 0x00ffffff );
-   Bitmap.DeleteObject();
+	Bitmap.DeleteObject();
 
-   Bitmap.LoadBitmap( IDB_DETAIL );
+	Bitmap.LoadBitmap( IDB_STATE );
 	m_wndLightView.m_ImageList.Add( &Bitmap, 0x00ffffff );
-   Bitmap.DeleteObject();
-   
-	m_wndLightView.m_TreeWnd.SetImageList( &m_wndLightView.m_ImageList, 
-      TVSIL_NORMAL );
-   
-   // dont show the group bar as default
+	Bitmap.DeleteObject();
+
+	Bitmap.LoadBitmap( IDB_DETAIL );
+	m_wndLightView.m_ImageList.Add( &Bitmap, 0x00ffffff );
+	Bitmap.DeleteObject();
+
+	m_wndLightView.m_TreeWnd.SetImageList( &m_wndLightView.m_ImageList,
+		TVSIL_NORMAL );
+
+	// dont show the group bar as default
 	ShowControlBar( &m_wndLightView, false, false );
-   
-   return( TRUE );
+
+	return( TRUE );
 }
 
 
 BOOL CMainFrame::CreateTextureView()
 {
-   CRect rect;
-   rect.right = 160;
-   rect.left = 0;
-   rect.bottom = 600;
-   rect.top = 0;
-      
-   m_wndTextureView.CreateEx( WS_EX_CLIENTEDGE, AfxRegisterWndClass( CS_DBLCLKS, 
-      LoadCursor( NULL, IDC_ARROW ) ), "Texture Viewer", WS_CHILD | 
-      WS_VISIBLE | WS_CLIPSIBLINGS | CBRS_ALIGN_LEFT, rect, this, 0x2345 );
+	CRect rect;
+	rect.right = 160;
+	rect.left = 0;
+	rect.bottom = 600;
+	rect.top = 0;
 
-   m_wndTextureView.GetClientRect( &rect );
-   m_wndTextureView.CurrentSize.cx = rect.right;
-   m_wndTextureView.CurrentSize.cy = rect.bottom;
+	m_wndTextureView.CreateEx( WS_EX_CLIENTEDGE, AfxRegisterWndClass( CS_DBLCLKS,
+		LoadCursor( NULL, IDC_ARROW ) ), "Texture Viewer", WS_CHILD |
+		WS_VISIBLE | WS_CLIPSIBLINGS | CBRS_ALIGN_LEFT, rect, this, 0x2345 );
 
-   m_wndTextureView.SetBarStyle( CBRS_ALIGN_LEFT );
-   EnableDocking( CBRS_ALIGN_LEFT );
-   m_wndTextureView.EnableDocking( CBRS_ALIGN_LEFT );
-   DockControlBar( &m_wndTextureView );   
+	m_wndTextureView.GetClientRect( &rect );
+	m_wndTextureView.CurrentSize.cx = rect.right;
+	m_wndTextureView.CurrentSize.cy = rect.bottom;
 
-   m_wndTextureView.GetClientRect( &rect );
-   
-   CWindowDC   wndDC( &m_wndTextureView );
-   CSize TextSize;
-   CString Title;
-   
-   m_wndTextureView.GetWindowText( Title );
-   TextSize = wndDC.GetTextExtent( Title );
-   
-   rect.top += TextSize.cy + 6;
-   
-   // save this value
-   m_wndTextureView.CaptionSize = rect.top;
+	m_wndTextureView.SetBarStyle( CBRS_ALIGN_LEFT );
+	EnableDocking( CBRS_ALIGN_LEFT );
+	m_wndTextureView.EnableDocking( CBRS_ALIGN_LEFT );
+	DockControlBar( &m_wndTextureView );
 
-   m_wndTextureView.m_ListWnd.Create( WS_CHILD | WS_VSCROLL | WS_VISIBLE |
-      LBS_NOINTEGRALHEIGHT | LBS_OWNERDRAWVARIABLE | LBS_DISABLENOSCROLL | 
-      LBS_NOTIFY, rect, &m_wndTextureView, 0x1230 );
-   
+	m_wndTextureView.GetClientRect( &rect );
+
+	CWindowDC   wndDC( &m_wndTextureView );
+	CSize TextSize;
+	CString Title;
+
+	m_wndTextureView.GetWindowText( Title );
+	TextSize = wndDC.GetTextExtent( Title );
+
+	rect.top += TextSize.cy + 6;
+
+	// save this value
+	m_wndTextureView.CaptionSize = rect.top;
+
+	m_wndTextureView.m_ListWnd.Create( WS_CHILD | WS_VSCROLL | WS_VISIBLE |
+		LBS_NOINTEGRALHEIGHT | LBS_OWNERDRAWVARIABLE | LBS_DISABLENOSCROLL |
+		LBS_NOTIFY, rect, &m_wndTextureView, 0x1230 );
+
 	ShowControlBar( &m_wndTextureView, FALSE, FALSE );
 
-   return( TRUE );
+	return( TRUE );
 }
 
 
-void CMainFrame::OnViewObjectview() 
+void CMainFrame::OnViewObjectview()
 {
 	BOOL bVisible = ((m_wndObjectView.GetStyle() & WS_VISIBLE) != 0);
 
@@ -776,13 +776,13 @@ void CMainFrame::OnViewObjectview()
 	RecalcLayout();
 }
 
-void CMainFrame::OnUpdateViewObjectview(CCmdUI* pCmdUI) 
+void CMainFrame::OnUpdateViewObjectview(CCmdUI* pCmdUI)
 {
 	BOOL bVisible = ((m_wndObjectView.GetStyle() & WS_VISIBLE) != 0);
-	pCmdUI->SetCheck(bVisible);   
+	pCmdUI->SetCheck(bVisible);
 }
 
-void CMainFrame::OnViewGroupview() 
+void CMainFrame::OnViewGroupview()
 {
 	BOOL bVisible = ((m_wndGroupView.GetStyle() & WS_VISIBLE) != 0);
 
@@ -790,13 +790,13 @@ void CMainFrame::OnViewGroupview()
 	RecalcLayout();
 }
 
-void CMainFrame::OnUpdateViewGroupview(CCmdUI* pCmdUI) 
+void CMainFrame::OnUpdateViewGroupview(CCmdUI* pCmdUI)
 {
 	BOOL bVisible = ((m_wndGroupView.GetStyle() & WS_VISIBLE) != 0);
-	pCmdUI->SetCheck(bVisible);   
+	pCmdUI->SetCheck(bVisible);
 }
 
-void CMainFrame::OnViewTextureview() 
+void CMainFrame::OnViewTextureview()
 {
 	BOOL bVisible = ((m_wndTextureView.GetStyle() & WS_VISIBLE) != 0);
 
@@ -804,8 +804,8 @@ void CMainFrame::OnViewTextureview()
 	RecalcLayout();
 }
 
-void CMainFrame::OnUpdateViewTextureview(CCmdUI* pCmdUI) 
+void CMainFrame::OnUpdateViewTextureview(CCmdUI* pCmdUI)
 {
 	BOOL bVisible = ((m_wndTextureView.GetStyle() & WS_VISIBLE) != 0);
-	pCmdUI->SetCheck(bVisible);   
+	pCmdUI->SetCheck(bVisible);
 }

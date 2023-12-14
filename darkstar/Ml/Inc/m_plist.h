@@ -1,12 +1,12 @@
 //================================================================
-//   
+//
 // $Workfile:   m_plist.h  $
 // $Revision:   1.2  $
 // $Version$
-//	
+//
 // DESCRIPTION:
 //    Point List and Poly functions.
-//	
+//
 // (c) Copyright Dynamix Inc.   All rights reserved.
 //================================================================
 
@@ -25,15 +25,15 @@
 class Poly3F
 {
 public:
-   Int32 numPoints;
-   Point3F *points;
+	Int32 numPoints;
+	Point3F *points;
 };
 
 class Poly3I
 {
 public:
-   Int32 numPoints;
-   Point3I *points;
+	Int32 numPoints;
+	Point3I *points;
 };
 
 //---------------------------------------------------------------------------

@@ -13,7 +13,7 @@ class CharInfoWindow : public GWWindow
 	bool                savePalette;
 	int                 selectedASCII;
 	GFXFontEdit        *fontEdit;
-    FontEditMainWindow *parent;
+	 FontEditMainWindow *parent;
 
 	HWND hWndASCII;
 	HWND hWndASCIISet;
@@ -24,10 +24,10 @@ class CharInfoWindow : public GWWindow
 	HWND hWndHeight;
 
 	HWND createGet(int id, int x, int y, int w, int h);
-		
+
   public:
-    CharInfoWindow(FontEditMainWindow *p);
-    ~CharInfoWindow();
+	 CharInfoWindow(FontEditMainWindow *p);
+	 ~CharInfoWindow();
 
 	HWND createCheckBox(int id, int x, int y, char *text);
 	void refresh();

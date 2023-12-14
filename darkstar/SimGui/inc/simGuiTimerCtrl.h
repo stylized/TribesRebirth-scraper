@@ -10,25 +10,25 @@ namespace SimGui
 class TimerCtrl : public Control
 {
 private:
-   typedef Control Parent;
+	typedef Control Parent;
 
-   Int32 message;
-   float initialAlarm;
-   float repeatAlarm;
-   enum { TimeOut = 1000 };
-public:   
-   TimerCtrl();
-   
-   bool processEvent(const SimEvent *event);
+	Int32 message;
+	float initialAlarm;
+	float repeatAlarm;
+	enum { TimeOut = 1000 };
+public:
+	TimerCtrl();
 
-   void inspectRead(Inspect *);
-   void inspectWrite(Inspect *);
-   
-   void onWake();
+	bool processEvent(const SimEvent *event);
 
-   DECLARE_PERSISTENT(TimerCtrl);
-   Persistent::Base::Error write( StreamIO &sio, int, int );
-   Persistent::Base::Error read( StreamIO &sio, int, int );
+	void inspectRead(Inspect *);
+	void inspectWrite(Inspect *);
+
+	void onWake();
+
+	DECLARE_PERSISTENT(TimerCtrl);
+	Persistent::Base::Error write( StreamIO &sio, int, int );
+	Persistent::Base::Error read( StreamIO &sio, int, int );
 };
 
 };

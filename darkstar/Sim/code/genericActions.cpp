@@ -1,7 +1,7 @@
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 #pragma warn -inl
 #pragma warn -aus
@@ -12,17 +12,17 @@
 
 #include "genericActions.h"
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
-char *actionTable[] = 
+char *actionTable[] =
 {
-    "None",         "Pause",          "Fire",      "StartFire",     "EndFire", 
-    "SelectWeapon", "MoveYaw",        "MovePitch", "MoveRoll",      "MoveForward",
-    "MoveBackward", "MoveLect",       "MoveRight", "MoveUp",        "MoveDown",
-    "ViewYaw",      "ViewPitch",      "ViewRoll",  "IncreaseSpeed", "DecreaseSpeed",
-    "SetSpeed",     "SetDetailLevel", NULL
+	 "None",         "Pause",          "Fire",      "StartFire",     "EndFire",
+	 "SelectWeapon", "MoveYaw",        "MovePitch", "MoveRoll",      "MoveForward",
+	 "MoveBackward", "MoveLect",       "MoveRight", "MoveUp",        "MoveDown",
+	 "ViewYaw",      "ViewPitch",      "ViewRoll",  "IncreaseSpeed", "DecreaseSpeed",
+	 "SetSpeed",     "SetDetailLevel", NULL
 };
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 

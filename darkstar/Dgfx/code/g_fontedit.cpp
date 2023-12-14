@@ -113,12 +113,12 @@ void GFXFontEdit::packBitmaps()
 	int attribute = bma.numBitmaps > 0 ? bma.array[0]->attribute : 0;
 	int i, j, thisHeight, prevHeight;
 
-	// The first phase is to sort the chars on height so that the 
+	// The first phase is to sort the chars on height so that the
 	// space allocation on the bitmaps is somewhat efficient
 	int *sortedTable = new int[fi.numChars];
 
 	// Simple insertion sort, slow, but tables shouldn't be longer
-	// than about 256 elts	
+	// than about 256 elts
 	sortedTable[0] = 0;
 	for (i = 1; i < fi.numChars; i++)
 	{
@@ -146,11 +146,11 @@ void GFXFontEdit::packBitmaps()
 	int         linePos[LARGEST_PACKING_SHEET_SIZE];
 	GFXBitmap **newArray = new GFXBitmap*[fi.numChars];
 	GFXBitmap  *sheet, *charBitmap;
-		
+
 	// create an initial bitmap sheet
 	currentSheet     = 0;
 	sheet            = newClearedBitmap(LARGEST_PACKING_SHEET_SIZE,
-	                                    LARGEST_PACKING_SHEET_SIZE);
+													LARGEST_PACKING_SHEET_SIZE);
 	firstOnThisSheet = 0;
 	zap(linePos, LARGEST_PACKING_SHEET_SIZE);
 
@@ -161,7 +161,7 @@ void GFXFontEdit::packBitmaps()
 	{
 		charIndex = sortedTable[i];
 
-		// grab the bitmap for this ascii into a temp sub-bitmap 
+		// grab the bitmap for this ascii into a temp sub-bitmap
 		charBitmap = getBitmapAbsolute(charIndex);
 
 		// see if the bitmap can be placed on the sheet
@@ -173,7 +173,7 @@ void GFXFontEdit::packBitmaps()
 			// new bitmap array, create a new sheet, retry
 			newArray[currentSheet] = sheet;
 			sheet                  = newClearedBitmap(LARGEST_PACKING_SHEET_SIZE,
-			                                          LARGEST_PACKING_SHEET_SIZE);
+																	LARGEST_PACKING_SHEET_SIZE);
 			firstOnThisSheet       = i;
 			zap(linePos, 256);
 			currentSheet++;
@@ -193,7 +193,7 @@ void GFXFontEdit::packBitmaps()
 			// go on to the next char
 			i++;
 		}
-	
+
 		// get rid of the temporary sub-bitmap
 		delete charBitmap;
 	}
@@ -203,7 +203,7 @@ void GFXFontEdit::packBitmaps()
 
 	// get rid of the old bitmap array and attach the new one
 	bma.free();
-	
+
 	// attatch the new bitmap array
 	bma.numBitmaps = currentSheet + 1;
 	bma.array      = newArray;
@@ -211,20 +211,20 @@ void GFXFontEdit::packBitmaps()
 	// fine, the last of the chars were packed onto a 256x256
 	// sheet, lets see if we can pack the same chars onto a smaller
 	// sheet (keep gettting smaller until we no longer can pack)
-	
+
 	Bool everythingFit;
 	int  pass = 0;
 	int  sWidth  = LARGEST_PACKING_SHEET_SIZE;
 	int  sHeight = LARGEST_PACKING_SHEET_SIZE;
 	GFXCharInfo *cache = new GFXCharInfo[fi.numChars - firstOnThisSheet];
-		
+
 	while (1)
 	{
 		// make a copy of the fontChar info from the chars on the last
 		// sheet, so we can revert if we need to
 		for (i = firstOnThisSheet; i < fi.numChars; i++)
 			cache[i - firstOnThisSheet] = charTable[sortedTable[i]];
-		
+
 		// reduce the size of this bitmap from the last
 		if ((pass++) % 2 == 0) sHeight /= 2;
 		else                   sWidth  /= 2;
@@ -239,7 +239,7 @@ void GFXFontEdit::packBitmaps()
 		{
 			charIndex = sortedTable[i];
 
-			// grab the bitmap for this ascii into a temp sub-bitmap 
+			// grab the bitmap for this ascii into a temp sub-bitmap
 			charBitmap = getBitmapAbsolute(charIndex);
 
 			// see if the bitmap can be placed on the sheet
@@ -287,7 +287,7 @@ void GFXFontEdit::packBitmaps()
 	}
 	delete [] cache;
 	delete [] sortedTable;
-	
+
 	for (i = 0; i < bma.numBitmaps; i++)
 		bma.array[i]->attribute = attribute;
 }
@@ -304,7 +304,7 @@ int GFXFontEdit::getCharTableIndex(int ascii)
 }
 
 ////////////////////////////////////////////////////////////////////////
-	
+
 void GFXFontEdit::deleteChar(int ascii)
 {
 	// Delete the char by setting its lookup table value to zero and
@@ -318,7 +318,7 @@ void GFXFontEdit::deleteChar(int ascii)
 
 	return;
 }
-												  
+
 ////////////////////////////////////////////////////////////////////////
 
 void GFXFontEdit::pack()
@@ -327,12 +327,12 @@ void GFXFontEdit::pack()
 	 *
 	 *   1. Truncate the charLookupTable as much as possible and
 	 *      recompute charLookupTableOffset
-	 *						 
+	 *
 	 *	 2. Truncate the charTable, removing dead wood (such as chars
 	 *      deleted during editing)
 	 *
 	 *   3. Repack what chars remain onto new sheets
-	 */ 
+	 */
 
 	if (staticSized)	// already packed
 		return;
@@ -350,7 +350,7 @@ void GFXFontEdit::pack()
 	delete [] charTableLookup;
 	charTableLookup = newCharTableLookup;
 
-	// Truncate the char table from MAX_CHARS to the minimum 
+	// Truncate the char table from MAX_CHARS to the minimum
 	// needed for fi.numChars chars
 	GFXCharInfo *newCharTable = new GFXCharInfo[fi.numChars];
 	int nextAvailable = 0;
@@ -361,7 +361,7 @@ void GFXFontEdit::pack()
 			newCharTable[nextAvailable] = charTable[charTableLookup[i]];
 			charTableLookup[i]          = nextAvailable;
 			nextAvailable++;
-		}	
+		}
 	}
 	delete [] charTable;
 	charTable = newCharTable;
@@ -394,11 +394,11 @@ void GFXFontEdit::unpack(GFXFont *font)
 
 	// if "font" is non-null then we are unpacking a font that was
 	// just read from a file.
-	
+
 	// defaultInit() will attempt to delete these arrays before it creates
 	// the new ones, we want to keep our copies of them, and they'll be
 	// deleted at the bottom
-	bma.array       = NULL;  
+	bma.array       = NULL;
 	charTable       = NULL;
 	charTableLookup = NULL;
 
@@ -438,7 +438,7 @@ void GFXFontEdit::unpack(GFXFont *font)
 	}
 	fi.scale.x = 1<<16;
 	fi.scale.y = 1<<16;
-	
+
 	delete font;
 }
 
@@ -471,7 +471,7 @@ GFXBitmap *GFXFontEdit::getBitmap(int ascii)
 		// The requested index is not in the character set
 		return(NULL);
 	}
-	
+
 	return(getBitmapAbsolute(charTableIndex));
 }
 
@@ -486,9 +486,9 @@ GFXBitmap *GFXFontEdit::getBitmapAbsolute(int charTableIndex)
 
 	cInfo = &(charTable[charTableIndex]);
 
-	RectI bound(cInfo->x, 
-            cInfo->y, 
-            cInfo->x + cInfo->width  - 1,
+	RectI bound(cInfo->x,
+				cInfo->y,
+				cInfo->x + cInfo->width  - 1,
 			cInfo->y + cInfo->height - 1);
 
 	// get a pointer to the sheet containing the char we're grabbing
@@ -498,12 +498,12 @@ GFXBitmap *GFXFontEdit::getBitmapAbsolute(int charTableIndex)
 	bitmap0 = bitmapSheet->createSubBitmap(&bound);
 
 	// from the sub bitmap create a new stand-alone bitmap
-    bitmap1 = GFXBitmap::create(cInfo->width, cInfo->height);
+	 bitmap1 = GFXBitmap::create(cInfo->width, cInfo->height);
 	bitmap1->attribute = bitmapSheet->attribute;
 	copyBits(bitmap1, bitmap0);
 
 	// delete the temporary sub bitmap (won't delete pBits data since
-	// it shares with original sheet	
+	// it shares with original sheet
 	delete bitmap0;
 	return(bitmap1);
 }
@@ -529,7 +529,7 @@ GFXCharInfo *GFXFontEdit::getFontCharInfoOnly(int ascii)
 void GFXFontEdit::defaultInit()
 {
 	// called when a new font is asked for, create space for new chars
-	// to be added 
+	// to be added
 	staticSized      = false;
 	bma.free();
 	bma.array        = new GFXBitmap*[MAX_BITMAPS];
@@ -639,7 +639,7 @@ Bool GFXFontEdit::insertBitmap(int asciiValue, GFXBitmap *bitmap, int baseline)
 		return(false);
 
 	if (bitmap->width  > LARGEST_PACKING_SHEET_SIZE ||
-	    bitmap->height > LARGEST_PACKING_SHEET_SIZE)
+		 bitmap->height > LARGEST_PACKING_SHEET_SIZE)
 		// character bitmaps must be small enough to fit on the largest
 		// of the packed sheets
 		return(false);
@@ -654,10 +654,10 @@ Bool GFXFontEdit::insertBitmap(int asciiValue, GFXBitmap *bitmap, int baseline)
 	if (charTableLookup[asciiValue] != -1)
 		// this ascii value is already being used, so delete the old char
 		deleteChar(asciiValue);
-	
+
 	charTableLookup[asciiValue]   = thisIndex;
 	charTable[thisIndex].baseline = baseline;
-	
+
 	if (!place(bitmap, &charTable[thisIndex]))
 	{
 		// there were no more bitmap buffers available for pasting,
@@ -763,20 +763,20 @@ void GFXFontEdit::computeUsefulInformation()
 				firstASCII = i + charTableLookupOffset;
 		}
 	}
-	nextAvailableCharTableIndex = maxCharTableIndex + 1;	
+	nextAvailableCharTableIndex = maxCharTableIndex + 1;
 
 	if (!(fi.flags & FONT_PROPORTIONAL))
 		if (!(fi.flags & FONT_FIXED))
 			// font is set to neither fixed nor proportional, so set it to one
 			setFlag(FONT_PROPORTIONAL, true);
 }
-		
+
 ////////////////////////////////////////////////////////////////////////
 
 GFXFontEdit::GFXFontEdit(GFXOldFont *oldFont) : GFXFont()
 {
 	// Create a font from an old font
-	defaultInit();			 
+	defaultInit();
 
 	memcpy(&fi, &oldFont->fi, sizeof(oldFont->fi));
 	fi.numChars = 0;
@@ -815,11 +815,11 @@ Bool GFXFontEdit::save(const char *in_name)
 	int justification = fi.justification;
 	fi.justification = 0;
 	pack();
-   // although we are inherting from GFXFont, we
-   // must cast <*this> to <GFXFont *> so that
-   // we will get get the persistance of GFXFont
-   // rather then GFXFontEdit
-   GFXFont *gfxFont = new GFXFont(*this);
+	// although we are inherting from GFXFont, we
+	// must cast <*this> to <GFXFont *> so that
+	// we will get get the persistance of GFXFont
+	// rather then GFXFontEdit
+	GFXFont *gfxFont = new GFXFont(*this);
 	Bool result = gfxFont->write(in_name);
 	unpack(NULL);
 	fi.justification = justification;
@@ -849,7 +849,7 @@ GFXFontEdit *GFXFontEdit::load(const char *in_name)
 
 	if (!font)
 		return(NULL);
-				
+
 	GFXFontEdit *fontEdit = new GFXFontEdit(font);
 	return(fontEdit);
 }
@@ -926,7 +926,7 @@ Bool GFXFontEdit::setBaseline(int ascii, int newBaseline)
 	// true on success.
 
 	int index = getCharTableIndex(ascii);
-	
+
 	if (index != -1)
 	{
 		charTable[index].baseline = newBaseline;
@@ -945,8 +945,8 @@ bool GFXFontEdit::changeASCII(int oldASCII, int newASCII)
 	int oldLookupIndex = oldASCII - charTableLookupOffset;
 	int newLookupIndex = newASCII - charTableLookupOffset;
 
-	if ((oldLookupIndex >= 0)                   && 
-	    (oldLookupIndex < charTableLookupSize)  &&
+	if ((oldLookupIndex >= 0)                   &&
+		 (oldLookupIndex < charTableLookupSize)  &&
 		(newLookupIndex >= 0)                   &&
 		(newLookupIndex < charTableLookupSize)  &&
 		(charTableLookup[newLookupIndex] == -1))
@@ -972,7 +972,7 @@ void GFXFontEdit::setBackground(int colorIndex)
 	BYTE  newBackground = colorIndex;
 	BYTE *data;
 	int  i, p, imageSize;;
-	
+
 	for (i = 0; i < bma.numBitmaps; i++)
 	{
 		imageSize = bma.array[i]->imageSize;
@@ -994,7 +994,7 @@ void GFXFontEdit::setForeground(int colorIndex)
 	BYTE  newForeground = colorIndex;
 	BYTE *data;
 	int  i, p, imageSize;;
-	
+
 	for (i = 0; i < bma.numBitmaps; i++)
 	{
 		imageSize = bma.array[i]->imageSize;
@@ -1013,7 +1013,7 @@ void GFXFontEdit::setPalette(GFXPalette *newPalette)
 	// The main window takes care of deleting palettes
 	pPal = newPalette;
 }
-	
+
 ////////////////////////////////////////////////////////////////////////
 
 int GFXFontEdit::findNextAvailableASCII(int ascii, int direction)
@@ -1035,7 +1035,7 @@ int GFXFontEdit::findNextAvailableASCII(int ascii, int direction)
 			currentPos = charTableLookupSize - 1;
 		else if (currentPos > charTableLookupSize)
 			currentPos = 0;
-					
+
 		positionsProbed++;
 	}
 	// search exhausted, no empty spaces found
@@ -1073,8 +1073,8 @@ void GFXFontEdit::addASCII32(int width)
 		newBitmap->attribute = bma.array[0]->attribute;
 
 	insertBitmap(32, newBitmap, 0);
-	delete newBitmap;	
-}	
+	delete newBitmap;
+}
 
 ////////////////////////////////////////////////////////////////////////
 

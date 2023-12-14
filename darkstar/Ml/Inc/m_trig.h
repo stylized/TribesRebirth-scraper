@@ -1,12 +1,12 @@
 //================================================================
-//   
+//
 //	$Workfile:   m_trig.h  $
 //	$Revision:   1.8  $
 // $Version: 1.6.2 $
-//	
+//
 // DESCRIPTION:
 //    Trigonometry related types and functions.
-//   
+//
 // (c) Copyright Dynamix Inc.   All rights reserved.
 //================================================================
 
@@ -40,34 +40,34 @@ extern AngleF DLLAPI m_reduce( const AngleF a );
 
 inline RealF	m_sin( const AngleF a )
 {
-   return (RealF) sin( a );
+	return (RealF) sin( a );
 }
 
 inline RealF	m_cos( const AngleF a )
 {
-   return (RealF) cos( a );
+	return (RealF) cos( a );
 }
 
 inline void m_sincos( const AngleF a, RealF *psin, RealF *pcos )
 {
-   m_AngleF_sincos( a, psin, pcos );
+	m_AngleF_sincos( a, psin, pcos );
 }
 
 inline AngleF	m_asin( const RealF val )
 {
-   AssertFatal(val >= -1.0f && val <= 1.0f, "asin domain error");
+	AssertFatal(val >= -1.0f && val <= 1.0f, "asin domain error");
 	return (AngleF) asin( val );
 }
 
 inline AngleF	m_acos( const RealF val )
 {
-   AssertFatal(val >= -1.0f && val <= 1.0f, "acos domain error");
+	AssertFatal(val >= -1.0f && val <= 1.0f, "acos domain error");
 	return  (AngleF) acos( val );
 }
 
 inline AngleF	m_atan( const RealF x, const RealF y )
 {
-   AssertFatal( (y != 0.0f) || (x != 0.0f), "X and Y are both zero in atan");
+	AssertFatal( (y != 0.0f) || (x != 0.0f), "X and Y are both zero in atan");
 	return (AngleF) atan2( y, x );
 }
 
@@ -102,17 +102,17 @@ extern AngleD DLLAPI m_reduce( const AngleD a );
 
 inline RealD	m_sin( const AngleD a )
 {
-   return (RealD) sin( a );
+	return (RealD) sin( a );
 }
 
 inline RealD	m_cos( const AngleD a )
 {
-   return (RealD) cos( a );
+	return (RealD) cos( a );
 }
 
 inline void m_sincos( const AngleD a, RealD *psin, RealD *pcos )
 {
-   m_AngleD_sincos( a, psin, pcos );
+	m_AngleD_sincos( a, psin, pcos );
 }
 
 inline AngleD	m_asin( const RealD val )

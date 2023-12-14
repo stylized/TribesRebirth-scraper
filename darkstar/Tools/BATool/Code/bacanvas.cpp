@@ -59,7 +59,7 @@ void BitmapArrayCanvas::render()
 	size.y   = bitmaps->height*scale;
 	baseline = clientSize.y/2 - size.y/2 + size.y;
 
-	if (viewOneBitmap)	
+	if (viewOneBitmap)
 	{
 		// draw one bitmap in the center of the window
 		bitmaps->SetCurrent(offset);
@@ -102,7 +102,7 @@ void BitmapArrayCanvas::render()
 					getSurface()->drawRect2d(&RectI(ul.x-5, ul.y-5, ul.x + size.x+4, ul.y + size.y+4), 0);
 				}
 			}
-			bitmaps->Skip(); 
+			bitmaps->Skip();
 			nextXpos += (size.x + BITMAP_MARGIN);
 		}
 	}
@@ -132,7 +132,7 @@ void BitmapArrayCanvas::drawIndices()
 	baseline = clientSize.y/2 - size.y/2 + size.y;
 	textline = min(baseline + 14, clientSize.y - 30);
 
-	if (viewOneBitmap)	
+	if (viewOneBitmap)
 	{
 		// draw one index for the bitmap in the center of the window
 		sprintf(buffer, "%d", offset);
@@ -152,7 +152,7 @@ void BitmapArrayCanvas::drawIndices()
 			}
 			nextXpos += (size.x + BITMAP_MARGIN);
 		}
-	}	
+	}
 }
 
 ////////////////////////////////////////////////////////////////////////
@@ -163,7 +163,7 @@ void BitmapArrayCanvas::unlock()
 	getSurface()->lockDC();
 	drawIndices();
 	getSurface()->unlockDC();
-}	
+}
 
 ////////////////////////////////////////////////////////////////////////
 
@@ -186,13 +186,13 @@ int BitmapArrayCanvas::findItem(int x, int y)
 	size.y   = bitmaps->height*scale;
 	baseline = clientSize.y/2 - size.y/2 + size.y;
 	y0       = baseline - size.y;
-	
-	if (viewOneBitmap)	
+
+	if (viewOneBitmap)
 	{
 		// search the one bitmap on the screen
 		if (inBoundingBox(x, y,
-		                 clientSize.x/2 - size.x/2, y0,
-		                 clientSize.x/2 + size.x/2, baseline))
+							  clientSize.x/2 - size.x/2, y0,
+							  clientSize.x/2 + size.x/2, baseline))
 			return(offset);
 	}
 	else
@@ -202,12 +202,12 @@ int BitmapArrayCanvas::findItem(int x, int y)
 		for (int i = 0; i < bitmaps->count; i++)
 		{
 			if (inBoundingBox(x, y,
-			                  nextXpos, y0,
+									nextXpos, y0,
 							  nextXpos + size.x, baseline))
 				return(i);
 			nextXpos += (size.x + BITMAP_MARGIN);
 		}
-	}	
+	}
 	return(-1);
 }
 

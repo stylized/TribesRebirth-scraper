@@ -16,7 +16,7 @@
 GWTSCanvas::GWTSCanvas()
 {
 	pInterface = 0;
-   fracBits = 3;
+	fracBits = 3;
 }
 
 GWTSCanvas::~GWTSCanvas()
@@ -30,7 +30,7 @@ TSRenderInterface* GWTSCanvas::getInterface()
 	if (!pInterface || pInterface->getBuffer() != pSurface) {
 		delete pInterface;
 		pInterface = new TSRenderInterface(pSurface);
-      pInterface->setFracBits( fracBits );
+		pInterface->setFracBits( fracBits );
 	}
 	return pInterface;
 }

@@ -10,8 +10,8 @@ class BitmapArrayWindow : public GWWindow
 	typedef GWWindow Parent;
 
   private:
-   Bool                 viewOneBitmap, controlKeyDown, stripPalette;
-   bool                 transparent;
+	Bool                 viewOneBitmap, controlKeyDown, stripPalette;
+	bool                 transparent;
 	char                 bitmapArrayFilename[1024];
 	int			         scrollbarPosition, maxScrollbarPosition;
 	int                  viewSize;
@@ -21,10 +21,10 @@ class BitmapArrayWindow : public GWWindow
 	GFXBitmap            *pasteBuffer;
 	BitmapList           *bitmaps;
 	BitmapArrayCanvas    *canvas;
-		
+
   public:
-    BitmapArrayWindow(char *cmdLine);
-    ~BitmapArrayWindow();
+	 BitmapArrayWindow(char *cmdLine);
+	 ~BitmapArrayWindow();
 
 	void newBitmapArray();
 	void okMessage(char *s);
@@ -39,7 +39,7 @@ class BitmapArrayWindow : public GWWindow
 	void paint();
 
 	void onDestroy();
-    void onKey(UINT vk, BOOL fDown, int cRepeat, UINT flags);
+	 void onKey(UINT vk, BOOL fDown, int cRepeat, UINT flags);
 	void onCommand(int id, HWND hwndCtl, UINT codeNotify);
 	void onSize(UINT, int, int);
 	void onHScroll(HWND hwndCtl, UINT code, int pos);

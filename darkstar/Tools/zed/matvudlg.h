@@ -37,7 +37,7 @@ public:
 	int	material_count;
 	GFXPalette* palette;
 	TSMaterialList* material_list;
-    int   stretchit;
+	 int   stretchit;
 
 // Implementation
 protected:

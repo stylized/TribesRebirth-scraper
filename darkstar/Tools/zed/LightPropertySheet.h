@@ -21,9 +21,9 @@ public:
 
 // Attributes
 public:
-   CButton m_apply;
-   enum { APPLY_ID = 0x4000 };
-   
+	CButton m_apply;
+	enum { APPLY_ID = 0x4000 };
+
 // Operations
 public:
 

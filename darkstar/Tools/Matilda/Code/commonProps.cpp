@@ -1,5 +1,5 @@
 /*
-	See commonProps.h for documentation.  
+	See commonProps.h for documentation.
 */
 
 
@@ -35,15 +35,15 @@ void CommonDmlProperties::SetPropsToParams ( const TS::Material::Params & p )
 	m_currentFriction = p.fFriction;
 	m_currentElasticity = p.fElasticity;
 	m_currentId = p.fType;
-   m_useDefaultProps = (p.fUseDefaultProps != 0) ? 1 : 0;
+	m_useDefaultProps = (p.fUseDefaultProps != 0) ? 1 : 0;
 }
 
 
 /* Define our copy.  The other members should get init'd OK with their
-			own constructors.  
+			own constructors.
 */
 
-CommonDmlProperties & CommonDmlProperties::operator= ( 
+CommonDmlProperties & CommonDmlProperties::operator= (
 							const CommonDmlProperties & in_c )
 {
 	m_currentFriction = in_c.m_currentFriction;
@@ -81,7 +81,7 @@ int CommonDmlProperties::OnChangeIntEdit(CEdit &edit)
 	edit.GetWindowText(buffer);
 	if (buffer.GetLength() == 0)
 		return 0;
-	else 
+	else
 		sscanf(buffer, "%u", &returnVal);
 
 	return (BYTE)returnVal;
@@ -96,7 +96,7 @@ float CommonDmlProperties::OnChangeFloatEdit(CEdit &edit)
 	edit.GetWindowText(buffer);
 	if (buffer.GetLength() == 0)
 		return 0;
-	else 
+	else
 		sscanf(buffer, "%f", &returnVal);
 
 	return returnVal;
@@ -123,8 +123,8 @@ void CommonDmlProperties::changeId (  CComboBox &cBox )
 void
 CommonDmlProperties::useDefaultProps(bool in_use)
 {
-   m_useDefaultProps = in_use ? 1 : 0;
-   different = true;
+	m_useDefaultProps = in_use ? 1 : 0;
+	different = true;
 }
 
 

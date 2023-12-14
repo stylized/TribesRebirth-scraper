@@ -1,4 +1,4 @@
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 // World axis aligned bounding box hierarchy.
 
@@ -12,7 +12,7 @@
 //		Containers may render the objects they own and control
 //		the traversal of other other containers.
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 #ifndef _SIMCONTAINER_H_
 #define _SIMCONTAINER_H_
@@ -25,17 +25,17 @@
 #include <ts_types.h>
 #include <tRVector.h>
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 class SimContainer;
 
 typedef RVector<SimContainer*> SimContainerList;
 
 
-//--------------------------------------------------------------------------- 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
+//---------------------------------------------------------------------------
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 // Structure for container queries.
 
 struct SimContainerQuery
@@ -55,7 +55,7 @@ struct SimContainerQuery
 };
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 // Context used to control rendering through the container data base.
 
 class SimContainerRenderContext: public SimContainerQuery {
@@ -75,8 +75,8 @@ private:
 
 	int tag;
 	StateList state;
-   SimRenderImageList backgroundList;
-   VectorPtr<SimRenderImage *> foregroundList;
+	SimRenderImageList backgroundList;
+	VectorPtr<SimRenderImage *> foregroundList;
 	SimRenderImageList translucentList;
 	SimRenderImageList overlayList;
 	SimObject* viewportObject;
@@ -86,11 +86,11 @@ public:
 	SimContainerRenderContext();
 	~SimContainerRenderContext();
 
-   bool notRenderingContainers;  // The simGuiTSCtrl uses a SCRContext to render
-                                 //  objects in the simRenderSet.  If this
-                                 //  flags is true, this is what is happening,
-                                 //  and render() sets a flag in the renderImage
-                                 //  query
+	bool notRenderingContainers;  // The simGuiTSCtrl uses a SCRContext to render
+											//  objects in the simRenderSet.  If this
+											//  flags is true, this is what is happening,
+											//  and render() sets a flag in the renderImage
+											//  query
 
 	int  getTag();
 	void lock(SimObject*,TSRenderContext*);
@@ -121,13 +121,13 @@ inline void SimContainerRenderContext::pop()
 inline SimContainerRenderContext::State& SimContainerRenderContext::currentState()
 {
 	return state.last();
-}	
+}
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 // Context used to control object scopeing
 
-struct SimContainerScopeContext: public SimContainerQuery 
+struct SimContainerScopeContext: public SimContainerQuery
 {
 public:
 	struct State {
@@ -160,7 +160,7 @@ public:
 
 inline SimNetObject::CameraInfo* SimContainerScopeContext::getInfo()
 {
-   return state.last().cameraInfo;
+	return state.last().cameraInfo;
 }
 
 inline int SimContainerScopeContext::getTag()
@@ -184,9 +184,9 @@ inline SimContainerScopeContext::State& SimContainerScopeContext::currentState()
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 // ContainerDataBase
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 // Abstract class used for container databases.
 class SimContainerDatabase {
@@ -195,7 +195,7 @@ public:
 	virtual bool add(SimContainer*) = 0;
 	virtual bool remove(SimContainer*) = 0;
 	virtual void update(SimContainer*) = 0;
-   virtual bool removeAll(SimContainer*) = 0;
+	virtual bool removeAll(SimContainer*) = 0;
 	virtual bool findContained(const SimContainerQuery&,SimContainerList* list) = 0;
 	virtual SimContainer* findOpenContainer(const SimContainerQuery&) = 0;
 	virtual bool findIntersections(const SimContainerQuery&,SimContainerList* list) = 0;
@@ -205,11 +205,11 @@ public:
 
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 // Containers
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 class DLLAPI SimContainer: public SimNetObject
 {
@@ -231,8 +231,8 @@ protected:
 	Int32 containerMask;				// Used mainly by containers.
 
 	bool installDatabase(SimContainerDatabase*);
-   void uninstallDatabase();
-   SimContainerDatabase* getDatabase();
+	void uninstallDatabase();
+	SimContainerDatabase* getDatabase();
 	virtual void enterContainer(SimContainer*);
 	virtual void leaveContainer(SimContainer*);
 
@@ -275,7 +275,7 @@ public:
 	virtual bool findIntersections(const SimContainerQuery&,SimContainerList* list);
 	virtual bool findLOS(const SimContainerQuery&,SimCollisionInfo* info,
 		SimCollisionImageQuery::Detail d = SimCollisionImageQuery::Normal);
-   virtual bool findLOS(const SimContainerQuery&,SimCollisionInfoList* infoList,
+	virtual bool findLOS(const SimContainerQuery&,SimCollisionInfoList* infoList,
 		SimCollisionImageQuery::Detail d = SimCollisionImageQuery::Normal);
 
 	// Scoping & Rendering using the data base
@@ -284,10 +284,10 @@ public:
 
 	// Utility functions used by objects when rendering themselves
 	virtual float getHazeValue(TSRenderContext &, const Point3F & objectPos);
-   virtual float getHazeValue(const Point3F &, const Point3F &);
-   virtual void getAlphaBlend(TMat3F &objectPos, ColorF *alphaColor, float *alphaBlend);
+	virtual float getHazeValue(const Point3F &, const Point3F &);
+	virtual void getAlphaBlend(TMat3F &objectPos, ColorF *alphaColor, float *alphaBlend);
 
-   virtual float getScopeVisibleDist() const;
+	virtual float getScopeVisibleDist() const;
 
 	// Misc
 	int getTag();
@@ -295,7 +295,7 @@ public:
 };
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 inline bool SimContainer::isOpen()
 {
@@ -359,13 +359,13 @@ inline int SimContainer::getNextTag()
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 // Default database container
 // Provides a simple object list data base.  All queries are
 // performed in linear time.
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 class SimDefaultContainerDatabase: public SimContainerDatabase
 {
@@ -375,7 +375,7 @@ protected:
 	bool add(SimContainer*);
 	bool remove(SimContainer*);
 	void update(SimContainer*);
-   bool removeAll(SimContainer*);
+	bool removeAll(SimContainer*);
 	bool findContained(const SimContainerQuery&,SimContainerList* list);
 	SimContainer* findOpenContainer(const SimContainerQuery&);
 	bool findIntersections(const SimContainerQuery&,SimContainerList* list);
@@ -387,7 +387,7 @@ public:
 	~SimDefaultContainerDatabase();
 };
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 // Implements a container using the default database
 //
 class SimDefaultOpenContainer: public SimContainer

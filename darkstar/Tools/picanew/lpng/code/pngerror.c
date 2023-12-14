@@ -18,9 +18,9 @@
 #include "png.h"
 
 static void png_default_error PNGARG((png_structp png_ptr,
-                                      png_const_charp message));
+												  png_const_charp message));
 static void png_default_warning PNGARG((png_structp png_ptr,
-                                        png_const_charp message));
+													 png_const_charp message));
 
 /* This function is called whenever there is a fatal error.  This function
  * should not be changed.  If there is a need to handle errors differently,
@@ -30,12 +30,12 @@ static void png_default_warning PNGARG((png_structp png_ptr,
 void
 png_error(png_structp png_ptr, png_const_charp message)
 {
-   if (png_ptr->error_fn != NULL)
-      (*(png_ptr->error_fn))(png_ptr, message);
+	if (png_ptr->error_fn != NULL)
+		(*(png_ptr->error_fn))(png_ptr, message);
 
-   /* if the following returns or doesn't exist, use the default function,
-      which will not return */
-   png_default_error(png_ptr, message);
+	/* if the following returns or doesn't exist, use the default function,
+		which will not return */
+	png_default_error(png_ptr, message);
 }
 
 /* This function is called whenever there is a non-fatal error.  This function
@@ -46,10 +46,10 @@ png_error(png_structp png_ptr, png_const_charp message)
 void
 png_warning(png_structp png_ptr, png_const_charp message)
 {
-   if (png_ptr->warning_fn != NULL)
-      (*(png_ptr->warning_fn))(png_ptr, message);
-   else
-      png_default_warning(png_ptr, message);
+	if (png_ptr->warning_fn != NULL)
+		(*(png_ptr->warning_fn))(png_ptr, message);
+	else
+		png_default_warning(png_ptr, message);
 }
 
 /* These utilities are used internally to build an error message which relates
@@ -60,50 +60,50 @@ png_warning(png_structp png_ptr, png_const_charp message)
  */
 #define isnonalpha(c) ((c) < 41 || (c) > 122 || ((c) > 90 && (c) < 97))
 static PNG_CONST char png_digit[16] = {
-   '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'
+	'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'
 };
 
 static void
 png_format_buffer(png_structp png_ptr, png_charp buffer, png_const_charp message)
 {
-   int iout = 0, iin = 0;
+	int iout = 0, iin = 0;
 
-   while (iin < 4) {
-      int c = png_ptr->chunk_name[iin++];
-      if (isnonalpha(c)) {
-         buffer[iout++] = '[';
-         buffer[iout++] = png_digit[(c & 0xf0) >> 4];
-         buffer[iout++] = png_digit[c & 0xf];
-         buffer[iout++] = ']';
-      } else {
-         buffer[iout++] = c;
-      }
-   }
+	while (iin < 4) {
+		int c = png_ptr->chunk_name[iin++];
+		if (isnonalpha(c)) {
+			buffer[iout++] = '[';
+			buffer[iout++] = png_digit[(c & 0xf0) >> 4];
+			buffer[iout++] = png_digit[c & 0xf];
+			buffer[iout++] = ']';
+		} else {
+			buffer[iout++] = c;
+		}
+	}
 
-   if (message == NULL)
-      buffer[iout] = 0;
-   else {
-      buffer[iout++] = ':';
-      buffer[iout++] = ' ';
-      png_memcpy(buffer+iout, message, 64);
-      buffer[iout+63] = 0;
-   }
+	if (message == NULL)
+		buffer[iout] = 0;
+	else {
+		buffer[iout++] = ':';
+		buffer[iout++] = ' ';
+		png_memcpy(buffer+iout, message, 64);
+		buffer[iout+63] = 0;
+	}
 }
 
 void
 png_chunk_error(png_structp png_ptr, png_const_charp message)
 {
-   char msg[16+64];
-   png_format_buffer(png_ptr, msg, message);
-   png_error(png_ptr, msg);
+	char msg[16+64];
+	png_format_buffer(png_ptr, msg, message);
+	png_error(png_ptr, msg);
 }
 
 void
 png_chunk_warning(png_structp png_ptr, png_const_charp message)
 {
-   char msg[16+64];
-   png_format_buffer(png_ptr, msg, message);
-   png_warning(png_ptr, msg);
+	char msg[16+64];
+	png_format_buffer(png_ptr, msg, message);
+	png_warning(png_ptr, msg);
 }
 
 /* This is the default error handling function.  Note that replacements for
@@ -115,17 +115,17 @@ static void
 png_default_error(png_structp png_ptr, png_const_charp message)
 {
 #ifndef PNG_NO_STDIO
-   fprintf(stderr, "libpng error: %s\n", message);
+	fprintf(stderr, "libpng error: %s\n", message);
 #endif
 
 #ifdef USE_FAR_KEYWORD
-   {
-      jmp_buf jmpbuf;
-      png_memcpy(jmpbuf,png_ptr->jmpbuf,sizeof(jmp_buf));
-      longjmp(jmpbuf, 1);
-   }
+	{
+		jmp_buf jmpbuf;
+		png_memcpy(jmpbuf,png_ptr->jmpbuf,sizeof(jmp_buf));
+		longjmp(jmpbuf, 1);
+	}
 #else
-   longjmp(png_ptr->jmpbuf, 1);
+	longjmp(png_ptr->jmpbuf, 1);
 #endif
 }
 
@@ -137,11 +137,11 @@ png_default_error(png_structp png_ptr, png_const_charp message)
 static void
 png_default_warning(png_structp png_ptr, png_const_charp message)
 {
-   if (png_ptr == NULL)
-      return;
+	if (png_ptr == NULL)
+		return;
 
 #ifndef PNG_NO_STDIO
-   fprintf(stderr, "libpng warning: %s\n", message);
+	fprintf(stderr, "libpng warning: %s\n", message);
 #endif
 }
 
@@ -152,11 +152,11 @@ png_default_warning(png_structp png_ptr, png_const_charp message)
  */
 void
 png_set_error_fn(png_structp png_ptr, png_voidp error_ptr,
-   png_error_ptr error_fn, png_error_ptr warning_fn)
+	png_error_ptr error_fn, png_error_ptr warning_fn)
 {
-   png_ptr->error_ptr = error_ptr;
-   png_ptr->error_fn = error_fn;
-   png_ptr->warning_fn = warning_fn;
+	png_ptr->error_ptr = error_ptr;
+	png_ptr->error_fn = error_fn;
+	png_ptr->warning_fn = warning_fn;
 }
 
 
@@ -167,7 +167,7 @@ png_set_error_fn(png_structp png_ptr, png_voidp error_ptr,
 png_voidp
 png_get_error_ptr(png_structp png_ptr)
 {
-   return ((png_voidp)png_ptr->error_ptr);
+	return ((png_voidp)png_ptr->error_ptr);
 }
 
 

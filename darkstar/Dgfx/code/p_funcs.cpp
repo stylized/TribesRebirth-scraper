@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -49,23 +49,23 @@ GFXPrefInfo    GFXPrefs;                                 // exported in gfxmetri
 //  unnamed namespace preferred...
 //
 namespace {
-   Int32 sg_hazeOffset      = 0;
-   Int32 sg_hazeTableOffset = 0;
-   Int32 sg_shadeOffset     = 0;
+	Int32 sg_hazeOffset      = 0;
+	Int32 sg_hazeTableOffset = 0;
+	Int32 sg_shadeOffset     = 0;
 
-   GFXPolyDrawContext *sg_curPoly = &gfxPDC;
+	GFXPolyDrawContext *sg_curPoly = &gfxPDC;
 
-   int   sg_zsortEnable   = false;
-   bool  sg_outlineMode   = false;
-   bool  sg_wrapEnable    = false;
-   bool  sg_triFanEnabled = false;
+	int   sg_zsortEnable   = false;
+	bool  sg_outlineMode   = false;
+	bool  sg_wrapEnable    = false;
+	bool  sg_triFanEnabled = false;
 
 inline void
 evalTriFanFlag()
 {
-   sg_triFanEnabled = ((g_shadeSource == GFX_SHADE_VERTEX) ||
-                       (g_hazeSource == GFX_HAZE_VERTEX)   ||
-                       (g_fillMode != GFX_FILL_CONSTANT && g_texturePerspective == false));
+	sg_triFanEnabled = ((g_shadeSource == GFX_SHADE_VERTEX) ||
+							  (g_hazeSource == GFX_HAZE_VERTEX)   ||
+							  (g_fillMode != GFX_FILL_CONSTANT && g_texturePerspective == false));
 }
 
 
@@ -73,9 +73,9 @@ Int32 sg_triFanSeqKey = -1;
 inline Int32
 getNextTriFanKey()
 {
-   return sg_triFanSeqKey--;
+	return sg_triFanSeqKey--;
 }
-   
+
 };
 
 
@@ -136,14 +136,14 @@ extern "C" void __cdecl GFXRenderSpanS();
 void __cdecl
 badRendererCalled()
 {
-   AssertFatal(0, "You should not have reached here!");
+	AssertFatal(0, "You should not have reached here!");
 }
 
 int __cdecl
 badDeltaCalcCalled(void*)
 {
-   AssertFatal(0, "You should not have reached here!");
-   return -1;
+	AssertFatal(0, "You should not have reached here!");
+	return -1;
 }
 
 
@@ -174,7 +174,7 @@ rendererManager::rendererManager()
 
 	installFunction(0, (renderSpanFunc) GFXRenderSpan);
 	installFunction(renderTransparent, (renderSpanFunc) GFXRenderSpan);
-	installFunction(renderInterpS, 
+	installFunction(renderInterpS,
 					(renderSpanFunc) GFXRenderSpanS);
 	installFunction(renderInterpH,
 					(renderSpanFunc) GFXRenderSpanS);
@@ -182,8 +182,8 @@ rendererManager::rendererManager()
 					(renderSpanFunc) GFXRenderSpanS);
 	installFunction(renderConstantA, (renderSpanFunc)GFXRenderSpanA);
 
-   installFunction(renderConstantS,
-	       (renderSpanFunc) GFXRenderSpanC);
+	installFunction(renderConstantS,
+			 (renderSpanFunc) GFXRenderSpanC);
 
 	installFunction(renderInterpUV,
 					(renderSpanFunc) GFXRenderSpanUV);
@@ -195,15 +195,15 @@ rendererManager::rendererManager()
 					(renderSpanFunc) GFXRenderSpanUVWTR);
 	installFunction(renderInterpUV | renderInterpW | renderTransparent | renderWrapped,
 					(renderSpanFunc) GFXRenderSpanUVWTR);
-	installFunction(renderInterpUV | renderTransparent, 
+	installFunction(renderInterpUV | renderTransparent,
 					(renderSpanFunc) GFXRenderSpanUVT);
-	installFunction(renderInterpUV | renderConstantA, 
+	installFunction(renderInterpUV | renderConstantA,
 					(renderSpanFunc) GFXRenderSpanUVA);
-	installFunction(renderInterpUV | renderConstantA | renderConstantS, 
+	installFunction(renderInterpUV | renderConstantA | renderConstantS,
 					(renderSpanFunc) GFXRenderSpanUVA);
-	installFunction(renderInterpUV | renderConstantA | renderInterpW, 
+	installFunction(renderInterpUV | renderConstantA | renderInterpW,
 					(renderSpanFunc) GFXRenderSpanUVWA);
-	installFunction(renderInterpUV | renderConstantA | renderInterpW | renderConstantS, 
+	installFunction(renderInterpUV | renderConstantA | renderInterpW | renderConstantS,
 					(renderSpanFunc) GFXRenderSpanUVWA);
 	installFunction(renderInterpUV | renderConstantS,
 					(renderSpanFunc) GFXRenderSpanUVC);
@@ -245,65 +245,65 @@ GFXPalette::MultiPalette *curMultiPalette = NULL;
 
 void clearMultiPalette()
 {
-   curMultiPalette = NULL;
-}   
+	curMultiPalette = NULL;
+}
 
 void GFXSetupShadeMap(GFXSurface *)
 {
-   if(!curMultiPalette)
-      return;
-   switch (g_shadeSource | g_hazeSource)
-   {
-     case GFX_SHADE_CONSTANT | GFX_HAZE_NONE:
-      gfxPDC.shadeMap = curMultiPalette->shadeMap + sg_shadeOffset;
-	   break;
-     case GFX_SHADE_NONE | GFX_HAZE_CONSTANT:
-	   gfxPDC.shadeMap = curMultiPalette->hazeMap + sg_hazeOffset;
-	   break; 
-     case GFX_SHADE_CONSTANT | GFX_HAZE_CONSTANT:
-	   gfxPDC.shadeMap = curMultiPalette->shadeMap + sg_shadeOffset + sg_hazeTableOffset;
-	   break;
-     case GFX_SHADE_VERTEX | GFX_HAZE_NONE:
-	   gfxPDC.shadeMap = curMultiPalette->shadeMap;
-	   break;
-     case GFX_SHADE_VERTEX | GFX_HAZE_CONSTANT:
-	   gfxPDC.shadeMap = curMultiPalette->shadeMap + sg_hazeTableOffset;
-	   break;
-     case GFX_SHADE_NONE | GFX_HAZE_VERTEX:
-	   gfxPDC.shadeMap = curMultiPalette->hazeMap;
-	   break;
-   }
+	if(!curMultiPalette)
+		return;
+	switch (g_shadeSource | g_hazeSource)
+	{
+	  case GFX_SHADE_CONSTANT | GFX_HAZE_NONE:
+		gfxPDC.shadeMap = curMultiPalette->shadeMap + sg_shadeOffset;
+		break;
+	  case GFX_SHADE_NONE | GFX_HAZE_CONSTANT:
+		gfxPDC.shadeMap = curMultiPalette->hazeMap + sg_hazeOffset;
+		break;
+	  case GFX_SHADE_CONSTANT | GFX_HAZE_CONSTANT:
+		gfxPDC.shadeMap = curMultiPalette->shadeMap + sg_shadeOffset + sg_hazeTableOffset;
+		break;
+	  case GFX_SHADE_VERTEX | GFX_HAZE_NONE:
+		gfxPDC.shadeMap = curMultiPalette->shadeMap;
+		break;
+	  case GFX_SHADE_VERTEX | GFX_HAZE_CONSTANT:
+		gfxPDC.shadeMap = curMultiPalette->shadeMap + sg_hazeTableOffset;
+		break;
+	  case GFX_SHADE_NONE | GFX_HAZE_VERTEX:
+		gfxPDC.shadeMap = curMultiPalette->hazeMap;
+		break;
+	}
 }
 
 void GFXShadeHazeChanged(GFXSurface *io_pSurface)
 {
-   gfxPDC.shadeScale = float((io_pSurface->getPalette()->getMaxShade() << 16) | 0xFF00);
-   GFXSetupShadeMap(io_pSurface);
-   switch(g_shadeSource | g_hazeSource)
-   {
-      case GFX_SHADE_NONE | GFX_HAZE_NONE:
+	gfxPDC.shadeScale = float((io_pSurface->getPalette()->getMaxShade() << 16) | 0xFF00);
+	GFXSetupShadeMap(io_pSurface);
+	switch(g_shadeSource | g_hazeSource)
+	{
+		case GFX_SHADE_NONE | GFX_HAZE_NONE:
 	 g_renderTable.clearRenderFlag(renderInterpS);
 	 g_renderTable.clearRenderFlag(renderInterpH);
 	 g_renderTable.clearRenderFlag(renderConstantS);
 	 break;
-      case GFX_SHADE_CONSTANT | GFX_HAZE_CONSTANT:
-      case GFX_SHADE_CONSTANT | GFX_HAZE_NONE:
-      case GFX_SHADE_NONE | GFX_HAZE_CONSTANT:
+		case GFX_SHADE_CONSTANT | GFX_HAZE_CONSTANT:
+		case GFX_SHADE_CONSTANT | GFX_HAZE_NONE:
+		case GFX_SHADE_NONE | GFX_HAZE_CONSTANT:
 	 g_renderTable.clearRenderFlag(renderInterpS);
 	 g_renderTable.clearRenderFlag(renderInterpH);
 	 g_renderTable.setRenderFlag(renderConstantS);
 	 break;
-      case GFX_SHADE_VERTEX | GFX_HAZE_NONE:
-      case GFX_SHADE_VERTEX | GFX_HAZE_CONSTANT:
+		case GFX_SHADE_VERTEX | GFX_HAZE_NONE:
+		case GFX_SHADE_VERTEX | GFX_HAZE_CONSTANT:
 	 g_renderTable.clearRenderFlag(renderInterpH);
 	 g_renderTable.clearRenderFlag(renderConstantS);
 	 g_renderTable.setRenderFlag(renderInterpS);
 	 break;
-      case GFX_SHADE_NONE | GFX_HAZE_VERTEX:
+		case GFX_SHADE_NONE | GFX_HAZE_VERTEX:
 	 g_renderTable.clearRenderFlag(renderInterpS);
 	 g_renderTable.clearRenderFlag(renderConstantS);
 	 g_renderTable.setRenderFlag(renderInterpH);
-   }
+	}
 }
 
 void GFXSetShadeSource(GFXSurface *io_pSurface, GFXShadeSource src)
@@ -311,8 +311,8 @@ void GFXSetShadeSource(GFXSurface *io_pSurface, GFXShadeSource src)
 	if(src == g_shadeSource)
 		return;
 	g_shadeSource = src;
-   GFXShadeHazeChanged(io_pSurface);
-   evalTriFanFlag();
+	GFXShadeHazeChanged(io_pSurface);
+	evalTriFanFlag();
 }
 
 
@@ -321,8 +321,8 @@ void GFXSetHazeSource(GFXSurface *io_pSurface, GFXHazeSource src)
 	if(src == g_hazeSource)
 		return;
 	g_hazeSource = src;
-   GFXShadeHazeChanged(io_pSurface);
-   evalTriFanFlag();
+	GFXShadeHazeChanged(io_pSurface);
+	evalTriFanFlag();
 }
 
 
@@ -352,16 +352,16 @@ void GFXSetAlphaSource(GFXSurface *, GFXAlphaSource src)
 			g_renderTable.setRenderFlag(renderConstantA);
 			break;
 		case GFX_ALPHA_FILL:
-         if(curMultiPalette)
-	         gfxPDC.shadeMap = curMultiPalette->transMap;
+			if(curMultiPalette)
+				gfxPDC.shadeMap = curMultiPalette->transMap;
 			g_renderTable.setRenderFlag(renderConstantA);
 			break;
-	}       
+	}
 }
 
 void GFXSetZMode(GFXSurface *, bool wBuffer)
 {
-   g_wBuffer = wBuffer;
+	g_wBuffer = wBuffer;
 }
 
 
@@ -369,16 +369,16 @@ void GFXSetTexturePerspective(GFXSurface * /*io_pSurface*/, Bool persp)
 {
 	if(g_texturePerspective == persp)
 		return;
-   if(g_wBuffer)
-	   g_texturePerspective = persp;
-   else
-      g_texturePerspective = false;
+	if(g_wBuffer)
+		g_texturePerspective = persp;
+	else
+		g_texturePerspective = false;
 	if(g_texturePerspective)
 		g_renderTable.setRenderFlag(renderInterpW);
 	else
 		g_renderTable.clearRenderFlag(renderInterpW);
 
-   evalTriFanFlag();
+	evalTriFanFlag();
 }
 
 
@@ -386,7 +386,7 @@ void GFXSetTransparency(GFXSurface *, Bool t)
 {
 	if(t == g_transparent)
 		return;
-   g_transparent = t;
+	g_transparent = t;
 	if(t)
 		g_renderTable.setRenderFlag(renderTransparent);
 	else
@@ -398,7 +398,7 @@ void GFXSetFillMode(GFXSurface * io_pSurface, GFXFillMode fm)
 	if(fm == g_fillMode)
 		return;
 	g_fillMode = fm;
-   evalTriFanFlag();
+	evalTriFanFlag();
 	if(fm == GFX_FILL_CONSTANT)
 	{
 		g_renderTable.clearRenderFlag(renderInterpUV);
@@ -412,8 +412,8 @@ void GFXSetFillMode(GFXSurface * io_pSurface, GFXFillMode fm)
 			g_renderTable.setRenderFlag(renderInterpW);
 		if(g_transparent)
 			g_renderTable.setRenderFlag(renderTransparent);
-      if(fm == GFX_FILL_TWOPASS)
-         curMultiPalette = io_pSurface->getPalette()->palette;
+		if(fm == GFX_FILL_TWOPASS)
+			curMultiPalette = io_pSurface->getPalette()->palette;
 	}
 }
 
@@ -422,7 +422,7 @@ void GFXSetHazeColorCF(GFXSurface *, const ColorF *)
 	// can't set the haze color in software.
 }
 
-void GFXSetHazeColorI(GFXSurface *, Int32 /*index*/) 
+void GFXSetHazeColorI(GFXSurface *, Int32 /*index*/)
 {
 	// can't set the haze color in software.
 }
@@ -430,16 +430,16 @@ void GFXSetHazeColorI(GFXSurface *, Int32 /*index*/)
 void GFXSetConstantHaze(GFXSurface *surf, float haze)
 {
 	GFXPalette *pal = surf->getPalette();
-   g_hazeLevel   = haze;
-   sg_hazeOffset = Int32(pal->getMaxShade() * haze) << PAL_SHIFT;
-   sg_hazeTableOffset = Int32(pal->getMaxHaze() * haze) << (PAL_SHIFT + pal->shadeShift);
-   GFXSetupShadeMap(surf);
+	g_hazeLevel   = haze;
+	sg_hazeOffset = Int32(pal->getMaxShade() * haze) << PAL_SHIFT;
+	sg_hazeTableOffset = Int32(pal->getMaxHaze() * haze) << (PAL_SHIFT + pal->shadeShift);
+	GFXSetupShadeMap(surf);
 }
 
 void GFXSetConstantAlpha(GFXSurface* /*io_pSurface*/,
-                                 float       /*alpha*/)
+											float       /*alpha*/)
 {
-   // not supported in software...
+	// not supported in software...
 }
 
 void GFXSetConstantShadeF(GFXSurface *surf, float shade)
@@ -449,9 +449,9 @@ void GFXSetConstantShadeF(GFXSurface *surf, float shade)
 	else if(shade < 0.0f)
 		shade = 0.0f;
 	GFXPalette *pal = surf->getPalette();
-   g_shadeLevel  = shade;
-   sg_shadeOffset = Int32(pal->getMaxShade() * shade) << PAL_SHIFT;
-   GFXSetupShadeMap(surf);
+	g_shadeLevel  = shade;
+	sg_shadeOffset = Int32(pal->getMaxShade() * shade) << PAL_SHIFT;
+	GFXSetupShadeMap(surf);
 }
 
 void GFXSetConstantShadeCF(GFXSurface *io_pSurface, const ColorF *cf)
@@ -465,7 +465,7 @@ Bool GFXSetTextureHandle(GFXSurface * /*io_pSurface*/, GFXTextureHandle tex)
 }
 
 void GFXRegisterTextureCB(GFXSurface *, GFXTextureHandle tex,
-		GFXCacheCallback cb, int csizeX, 
+		GFXCacheCallback cb, int csizeX,
 		int csizeY, int lightScale, GFXLightMap *map)
 {
 	gfxTextureCache.registerTexture(tex, cb, csizeX, csizeY, lightScale, map);
@@ -503,7 +503,7 @@ void GFXHandleSetMipLevel(GFXSurface *, int mipLevel)
 {
 	gfxTextureCache.setMipLevel(mipLevel);
 }
- 
+
 void GFXHandleSetTextureSize(GFXSurface *, int newSize)
 {
 	gfxTextureCache.setTextureSize(newSize);
@@ -513,27 +513,27 @@ void GFXFlushTextureCache(GFXSurface *)
 {
 	gfxTextureCache.flushCache();
 }
- 
+
 void GFXSetTextureMap(GFXSurface * io_pSurface, const GFXBitmap *pTexture)
 {
 	sg_curPoly->textureMap       = pTexture->getAddress(0,0);
 	sg_curPoly->textureMapStride = pTexture->getStride();
 	sg_curPoly->textureMapHeight = pTexture->getHeight();
-   
-   if(!curMultiPalette || curMultiPalette->paletteIndex != pTexture->paletteIndex)
-   {
-      curMultiPalette = io_pSurface->getPalette()->findMultiPalette(pTexture->paletteIndex);
-      if(g_alphaSource == GFX_ALPHA_TEXTURE ||
-         g_alphaSource == GFX_ALPHA_ADD     ||
-         g_alphaSource == GFX_ALPHA_SUB)
-	      ;//gfxPDC.shadeMap = curMultiPalette->transMap;
-      else
-         GFXSetupShadeMap(io_pSurface);
-   }
-   if(g_alphaSource == GFX_ALPHA_TEXTURE ||
-      g_alphaSource == GFX_ALPHA_ADD     ||
-      g_alphaSource == GFX_ALPHA_SUB)
-	   gfxPDC.shadeMap = curMultiPalette->transMap;
+
+	if(!curMultiPalette || curMultiPalette->paletteIndex != pTexture->paletteIndex)
+	{
+		curMultiPalette = io_pSurface->getPalette()->findMultiPalette(pTexture->paletteIndex);
+		if(g_alphaSource == GFX_ALPHA_TEXTURE ||
+			g_alphaSource == GFX_ALPHA_ADD     ||
+			g_alphaSource == GFX_ALPHA_SUB)
+			;//gfxPDC.shadeMap = curMultiPalette->transMap;
+		else
+			GFXSetupShadeMap(io_pSurface);
+	}
+	if(g_alphaSource == GFX_ALPHA_TEXTURE ||
+		g_alphaSource == GFX_ALPHA_ADD     ||
+		g_alphaSource == GFX_ALPHA_SUB)
+		gfxPDC.shadeMap = curMultiPalette->transMap;
 }
 
 void GFXSetFillColorCF(GFXSurface *, const ColorF *)
@@ -543,27 +543,27 @@ void GFXSetFillColorCF(GFXSurface *, const ColorF *)
 
 void GFXSetFillColorI(GFXSurface * io_pSurface, Int32 index, DWORD paletteIndex)
 {
-   if(!curMultiPalette || paletteIndex != curMultiPalette->paletteIndex)
-   {
-      curMultiPalette = io_pSurface->getPalette()->findMultiPalette(paletteIndex);
-      GFXSetupShadeMap(io_pSurface);
-      if(g_alphaSource == GFX_ALPHA_FILL)
-         gfxPDC.shadeMap = curMultiPalette->transMap;
-   }
-   if (((g_shadeSource | g_hazeSource) == (GFX_SHADE_CONSTANT | GFX_HAZE_NONE)) ||
-       ((g_shadeSource | g_hazeSource) == (GFX_SHADE_NONE | GFX_HAZE_CONSTANT)) ||
-       ((g_shadeSource | g_hazeSource) == (GFX_SHADE_CONSTANT | GFX_HAZE_CONSTANT)))
-      sg_curPoly->color = gfxPDC.shadeMap[index];
-   else
-   {
-      if(paletteIndex == 0xFFFFFFFF || g_alphaSource == GFX_ALPHA_FILL)
-         sg_curPoly->color = index;
-      else
-      {
-         Int32 offset = (io_pSurface->getPalette()->getMaxShade() << 8) + index;
-         sg_curPoly->color = curMultiPalette->shadeMap[offset];
-      }
-   }
+	if(!curMultiPalette || paletteIndex != curMultiPalette->paletteIndex)
+	{
+		curMultiPalette = io_pSurface->getPalette()->findMultiPalette(paletteIndex);
+		GFXSetupShadeMap(io_pSurface);
+		if(g_alphaSource == GFX_ALPHA_FILL)
+			gfxPDC.shadeMap = curMultiPalette->transMap;
+	}
+	if (((g_shadeSource | g_hazeSource) == (GFX_SHADE_CONSTANT | GFX_HAZE_NONE)) ||
+		 ((g_shadeSource | g_hazeSource) == (GFX_SHADE_NONE | GFX_HAZE_CONSTANT)) ||
+		 ((g_shadeSource | g_hazeSource) == (GFX_SHADE_CONSTANT | GFX_HAZE_CONSTANT)))
+		sg_curPoly->color = gfxPDC.shadeMap[index];
+	else
+	{
+		if(paletteIndex == 0xFFFFFFFF || g_alphaSource == GFX_ALPHA_FILL)
+			sg_curPoly->color = index;
+		else
+		{
+			Int32 offset = (io_pSurface->getPalette()->getMaxShade() << 8) + index;
+			sg_curPoly->color = curMultiPalette->shadeMap[offset];
+		}
+	}
 }
 
 Bool VertexValid(GFXSurface *io_pSurface, const Point3F *vert, const Point2F *tex)
@@ -577,46 +577,46 @@ Bool VertexValid(GFXSurface *io_pSurface, const Point3F *vert, const Point2F *te
 	}
 	if(vert->x < -0.5f || vert->y < -0.5f || vert->x > width || vert->y > height)
 		return FALSE;
-	return TRUE;            
+	return TRUE;
 }
 
-void 
+void
 GFXAddVertexVTC(GFXSurface*          io_pSurface,
-                const Point3F*       vert,
-                const Point2F*       tex,
-                const GFXColorInfoF* c,
-                DWORD                k)
+					 const Point3F*       vert,
+					 const Point2F*       tex,
+					 const GFXColorInfoF* c,
+					 DWORD                k)
 {
 	AssertFatal(vertexCount < GFX_MAX_POLY_VERTEX, "GFXAddVertexVTC: Exceeded max vertex count");
 
 //   AssertFatal(vert->z != 0, "Error, not possible...");
 
 	if(!VertexValid(io_pSurface, vert, tex))
-      g_triError = true;
+		g_triError = true;
 	//AssertFatal(VertexValid(io_pSurface, vert, tex), "Invalid vertex in call to GFXAddVertex");
 
-   // Automatic trifan handling...
-   //
-   if (vertexCount      == 3 &&
-       sg_triFanEnabled == true) {
-      // Replace the edge key for the fan with a sequence key and emit the
-      //  fan poly
-      //
-      UInt32 kTemp = kList[2];
-      kList[2]     = UInt32(getNextTriFanKey());
-      io_pSurface->emitPoly();
+	// Automatic trifan handling...
+	//
+	if (vertexCount      == 3 &&
+		 sg_triFanEnabled == true) {
+		// Replace the edge key for the fan with a sequence key and emit the
+		//  fan poly
+		//
+		UInt32 kTemp = kList[2];
+		kList[2]     = UInt32(getNextTriFanKey());
+		io_pSurface->emitPoly();
 
-      // Reset the vertex list...
-      //
-      vertexCount = 2;
-      vList[1]    = vList[2];
-      tList[1]    = tList[2];
-      cList[1]    = cList[2];
-      kList[1]    = kTemp;
-      kList[0]    = kList[2];
-   }
-	
-   vList[vertexCount] = vert;
+		// Reset the vertex list...
+		//
+		vertexCount = 2;
+		vList[1]    = vList[2];
+		tList[1]    = tList[2];
+		cList[1]    = cList[2];
+		kList[1]    = kTemp;
+		kList[0]    = kList[2];
+	}
+
+	vList[vertexCount] = vert;
 	tList[vertexCount] = tex;
 	cList[vertexCount] = c;
 	kList[vertexCount] = k;
@@ -643,12 +643,12 @@ void GFXEmitPolyLines(GFXSurface *io_pSurface)
 	AssertFatal(vertexCount >= 3, "Too few vertices in polygon");
 	GFXMetrics.incEmittedPolys();
 
-   if(g_triError)
-   {
-      g_triError = false;
-      vertexCount = 0;
-      return;
-   }
+	if(g_triError)
+	{
+		g_triError = false;
+		vertexCount = 0;
+		return;
+	}
 
 	if(g_renderTable.calcDelta(&gfxPDC, vertexCount == 3))
 	{
@@ -659,8 +659,8 @@ void GFXEmitPolyLines(GFXSurface *io_pSurface)
 		for(i = 0; i < vertexCount; i++)
 		{
 			const Point3F *end = vList[i];
-			io_pSurface->drawLine2d(&Point2I(Int32(start->x), Int32(start->y)), 
-                                 &Point2I(Int32(end->x),   Int32(end->y)), 255);
+			io_pSurface->drawLine2d(&Point2I(Int32(start->x), Int32(start->y)),
+											&Point2I(Int32(end->x),   Int32(end->y)), 255);
 			start = end;
 		}
 	}
@@ -674,16 +674,16 @@ void GFXEmitPoly(GFXSurface *io_pSurface)
 	gfxPDC.rowAddr   = io_pSurface->getAddress(0, 0);
 	GFXMetrics.incEmittedPolys();
 
-   if(g_triError)
-   {
-      g_triError = false;
-      vertexCount = 0;
-      return;
-   }
+	if(g_triError)
+	{
+		g_triError = false;
+		vertexCount = 0;
+		return;
+	}
 
 	if(g_renderTable.calcDelta(&gfxPDC, vertexCount == 3))
 	{
-      GFXSetupShadeMap(io_pSurface);
+		GFXSetupShadeMap(io_pSurface);
 		if(g_fillMode == GFX_FILL_TWOPASS)
 			gfxTextureCache.prepareForDraw(gfxTextureCache.getCurrentEntry(), io_pSurface->getPalette());
 
@@ -698,11 +698,11 @@ void GFXDraw3DBeginLines(GFXSurface *io_pSurface)
 {
 	GFXMetrics.reset();
 	io_pSurface->clear(0);
-   
+
 #ifdef DEBUG
-   GFXMetrics.textureSpaceUsed       = 0;
-   GFXMetrics.textureBytesDownloaded = 0;
-   gfxTextureCache.frameU++;
+	GFXMetrics.textureSpaceUsed       = 0;
+	GFXMetrics.textureBytesDownloaded = 0;
+	gfxTextureCache.frameU++;
 #endif
 }
 
@@ -718,74 +718,74 @@ void GFXSetZTest(GFXSurface *, int enable)
 {
 	if(enable == sg_zsortEnable)
 		return;
-   if(enable != -1) {
-	   sg_zsortEnable = enable;
-   } else {
-      rclip_table.fnDraw3DBegin = GFXDraw3DBegin;
-   }
-   
+	if(enable != -1) {
+		sg_zsortEnable = enable;
+	} else {
+		rclip_table.fnDraw3DBegin = GFXDraw3DBegin;
+	}
+
 	if(sg_outlineMode)
-      return;
+		return;
 	else if(sg_zsortEnable == GFX_ZTEST  ||
-           sg_zsortEnable == GFX_ZWRITE ||
-           sg_zsortEnable == GFX_ZTEST_AND_WRITE ||
-           sg_zsortEnable == GFX_ZALWAYSBEHIND) {
+			  sg_zsortEnable == GFX_ZWRITE ||
+			  sg_zsortEnable == GFX_ZTEST_AND_WRITE ||
+			  sg_zsortEnable == GFX_ZALWAYSBEHIND) {
 		rclip_table.fnDraw3DEnd  = GFXSort3dEnd;
 		rclip_table.fnEmitPoly   = GFXSortEmitPoly;
 		rclip_table.fnDrawPoint  = GFXSortDrawPoint3d;
 		rclip_table.fnDrawRect_f = GFXSortDrawRect3d;
-      if(sg_zsortEnable == GFX_ZALWAYSBEHIND)
-         g_polyFlags = FLAG_ALWAYS_BEHIND;
-      else if(sg_zsortEnable == GFX_ZWRITE)
-         g_polyFlags = FLAG_ALWAYS_BEHIND;
-      else
-         g_polyFlags = 0;
+		if(sg_zsortEnable == GFX_ZALWAYSBEHIND)
+			g_polyFlags = FLAG_ALWAYS_BEHIND;
+		else if(sg_zsortEnable == GFX_ZWRITE)
+			g_polyFlags = FLAG_ALWAYS_BEHIND;
+		else
+			g_polyFlags = 0;
 	}
 	else if(sg_zsortEnable == GFX_NO_ZTEST) {
-      rclip_table.fnDraw3DEnd  = GFXDraw3DEnd;
-      rclip_table.fnEmitPoly   = GFXEmitPoly;
-      rclip_table.fnDrawPoint  = GFXDrawPoint2d;
-      rclip_table.fnDrawRect_f = GFXDrawRect2d_f;
+		rclip_table.fnDraw3DEnd  = GFXDraw3DEnd;
+		rclip_table.fnEmitPoly   = GFXEmitPoly;
+		rclip_table.fnDrawPoint  = GFXDrawPoint2d;
+		rclip_table.fnDrawRect_f = GFXDrawRect2d_f;
 	}
 }
 
 
 void
 GFXSoftwareDevice::messageSurface(const int   in_argc,
-                                  const char* in_argv[])
+											 const char* in_argv[])
 {
-   if (!strcmp(in_argv[0], "flushCache")) {
-      gfxTextureCache.flushCache();
-   }
-   else if (!strcmp(in_argv[0], "enableCacheNoise")) {
-      extern void setupCacheNoise(const float);
+	if (!strcmp(in_argv[0], "flushCache")) {
+		gfxTextureCache.flushCache();
+	}
+	else if (!strcmp(in_argv[0], "enableCacheNoise")) {
+		extern void setupCacheNoise(const float);
 
-      if (in_argc == 1) {
-         setupCacheNoise(0.5f);
-      } else {
-         float newBias = atof(in_argv[1]);
-         setupCacheNoise(newBias);
-      }
-   }
-   else if (!strcmp(in_argv[0], "disableCacheNoise")) {
-      extern void disableCacheNoise();
-      disableCacheNoise();
-   }
+		if (in_argc == 1) {
+			setupCacheNoise(0.5f);
+		} else {
+			float newBias = atof(in_argv[1]);
+			setupCacheNoise(newBias);
+		}
+	}
+	else if (!strcmp(in_argv[0], "disableCacheNoise")) {
+		extern void disableCacheNoise();
+		disableCacheNoise();
+	}
 #ifdef DEBUG
-   else if (!strcmp(in_argv[0], "outline")) {
-      sg_outlineMode = !sg_outlineMode;
+	else if (!strcmp(in_argv[0], "outline")) {
+		sg_outlineMode = !sg_outlineMode;
 
-      if(sg_outlineMode) {
-         rclip_table.fnDraw3DBegin = GFXDraw3DBeginLines;
-         rclip_table.fnDraw3DEnd   = GFXDraw3DEnd;
-         rclip_table.fnEmitPoly    = GFXEmitPolyLines;
-         rclip_table.fnDrawPoint   = GFXDrawPoint2d;
-         rclip_table.fnDrawRect_f  = GFXDrawRect2d_f;
-      }
-      else {
-         GFXSetZTest(NULL, -1);
-      }
-   }
+		if(sg_outlineMode) {
+			rclip_table.fnDraw3DBegin = GFXDraw3DBeginLines;
+			rclip_table.fnDraw3DEnd   = GFXDraw3DEnd;
+			rclip_table.fnEmitPoly    = GFXEmitPolyLines;
+			rclip_table.fnDrawPoint   = GFXDrawPoint2d;
+			rclip_table.fnDrawRect_f  = GFXDrawRect2d_f;
+		}
+		else {
+			GFXSetZTest(NULL, -1);
+		}
+	}
 #endif
 }
 
@@ -806,28 +806,28 @@ void GFXSetTextureWrap(GFXSurface *, Bool wrap)
 		g_renderTable.clearRenderFlag(renderWrapped);
 }
 
-void 
+void
 GFXFlushTexture(GFXSurface*, const GFXBitmap*, const bool)
 {
-   //
+	//
 }
 
 void
 GFXSetClipPlanes(GFXSurface* /*io_pSurface*/,
-                 const float /*in_nearDist*/,
-                 const float /*in_farDist*/)
+					  const float /*in_nearDist*/,
+					  const float /*in_farDist*/)
 {
-   //
+	//
 }
 
 GFXHazeSource
 GFXGetHazeSource(GFXSurface* /*io_pSurface*/)
 {
-   return g_hazeSource;
+	return g_hazeSource;
 }
 
 float
 GFXGetConstantHaze(GFXSurface* /*io_pSurface*/)
 {
-   return g_hazeLevel;
+	return g_hazeLevel;
 }

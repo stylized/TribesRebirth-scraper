@@ -5,10 +5,10 @@
 // $Revission$
 // $Date:   16 Nov 1994 19:23:50  $
 // $Log:   N:\arena\code\base\vcs\memory.cpv  $
-//	
+//
 
 //---------------------------------------------------------------------------
- 
+
 //---------------------------------------------------------------------------
 
 #include <stdlib.h>
@@ -63,7 +63,7 @@ void Memory::init(int size, int commit,void* ptr)
 #endif
 	base = ptr;
 	baseSize = size;
-   commitSize = commit;
+	commitSize = commit;
 	head = (MemoryHeader*) ptr;
 	head->next = 0;
 	head->size = size & MemoryBlockMask;
@@ -138,7 +138,7 @@ void* Memory::alloc(int size, bool array)
 {
 	if (!base) {
 		void *mem = VirtualAlloc(NULL, MallocMin, MEM_RESERVE, PAGE_READWRITE);
-      VirtualAlloc(mem, CommitMin, MEM_COMMIT, PAGE_READWRITE);
+		VirtualAlloc(mem, CommitMin, MEM_COMMIT, PAGE_READWRITE);
 
 		init(MallocMin,CommitMin,mem);
 	}
@@ -172,7 +172,7 @@ void* Memory::alloc(int size, bool array)
 			// Set allocated ID and clear the free ID
 			//
 			ptr->next = MemoryAllocID;
-         ptr->arrayAlloc = (UInt32)array;
+			ptr->arrayAlloc = (UInt32)array;
 			int *mptr = (int*) memPtr(ptr);
 			*mptr = 0;
 			memFree -= size;
@@ -180,7 +180,7 @@ void* Memory::alloc(int size, bool array)
 			return mptr;
 		}
 		else
-			// Make sure that after allocation the free 
+			// Make sure that after allocation the free
 			// block has the minimum of MemoryBlockSize worth
 			// of space (including header).
 			//
@@ -188,17 +188,17 @@ void* Memory::alloc(int size, bool array)
 				// Take memory from the beginning of the
 				// block.
 				//
-				
-            // check for size overrun
-            int totalSize = DWORD(ptr) - DWORD(base) + size + int(sizeof(MemoryHeader) + MemoryBlockSize) + 256;
-            if(totalSize > commitSize)
-            {
-               while(commitSize <= totalSize)
-                  commitSize += ResizeMin;
 
-               VirtualAlloc(base, commitSize, MEM_COMMIT, PAGE_READWRITE);
-            }
-				
+				// check for size overrun
+				int totalSize = DWORD(ptr) - DWORD(base) + size + int(sizeof(MemoryHeader) + MemoryBlockSize) + 256;
+				if(totalSize > commitSize)
+				{
+					while(commitSize <= totalSize)
+						commitSize += ResizeMin;
+
+					VirtualAlloc(base, commitSize, MEM_COMMIT, PAGE_READWRITE);
+				}
+
 				MemoryHeader* npt = (MemoryHeader*)(((char*)ptr) + size);
 				npt->size = ptr->size - size;
 				npt->next = ptr->next;
@@ -210,7 +210,7 @@ void* Memory::alloc(int size, bool array)
 
 				ptr->size = size;
 				ptr->next = MemoryAllocID;
-            ptr->arrayAlloc = (UInt32)array;
+				ptr->arrayAlloc = (UInt32)array;
 				*(int*) memPtr(ptr) = 0;
 				memFree -= size;
 				LeaveCriticalSection(&lock);
@@ -238,7 +238,7 @@ void Memory::free(void *mem, bool array)
 	AssertFatal(isValidPtr(mem),"Memory::free: Bad pointer");
 	AssertFatal(isValidBlock(mem),"Memory::free: Block overrun");
 	MemoryHeader* block = headerPtr(mem);
-   AssertFatal(block->arrayAlloc == (UInt32)array, "Memory::free: inconsistent [] usage");
+	AssertFatal(block->arrayAlloc == (UInt32)array, "Memory::free: inconsistent [] usage");
 
 	memFree += block->size;
 
@@ -317,14 +317,14 @@ void* Memory::realloc(void* mem,int size)
 		free(mem, false);
 		return 0;
 	}
-   if(!mem)
-      return malloc(size);
+	if(!mem)
+		return malloc(size);
 	EnterCriticalSection(&lock);
 
 	AssertFatal(isValidPtr(mem),"Memory::realloc:: Bad pointer");
 	AssertFatal(isValidBlock(mem),"Memory::realloc: Block overrun");
 	MemoryHeader* block = headerPtr(mem);
-   AssertFatal(block->arrayAlloc == 0, "Memory:realloc: bad things happen when you move new[]'ed ptrs");
+	AssertFatal(block->arrayAlloc == 0, "Memory:realloc: bad things happen when you move new[]'ed ptrs");
 
 	void* np = mem;
 
@@ -354,7 +354,7 @@ void* Memory::realloc(void* mem,int size)
 			MemoryHeader* nnptr = (MemoryHeader*)(int(nptr) - shrink);
 			nnptr->size = nptr->size + shrink;
 			nnptr->next = nptr->next;
-         nnptr->arrayAlloc = 0;
+			nnptr->arrayAlloc = 0;
 			*((int*) memPtr(nnptr)) = MemoryFreeID;
 			*((int*) memPtr(nptr)) = 0;
 			if (nptr == head)
@@ -375,7 +375,7 @@ void* Memory::realloc(void* mem,int size)
 				MemoryHeader* fptr = nextIncHeader(block);
 				fptr->size = shrink;
 				fptr->next = MemoryAllocID;
-            fptr->arrayAlloc = 0;
+				fptr->arrayAlloc = 0;
 				free(memPtr(fptr), false);
 			}
 			else
@@ -393,14 +393,14 @@ void* Memory::realloc(void* mem,int size)
 			if (nptr && !isAllocatedHeader(nptr) && nptr->size -
 				int(sizeof(MemoryHeader) + MemoryBlockSize) >= expand) {
 
-            int totalSize = DWORD(mem) - DWORD(base) + bsize + int(sizeof(MemoryHeader) + MemoryBlockSize) + 256;
-            if(totalSize > commitSize)
-            {
-               while(commitSize <= totalSize)
-                  commitSize += ResizeMin;
+				int totalSize = DWORD(mem) - DWORD(base) + bsize + int(sizeof(MemoryHeader) + MemoryBlockSize) + 256;
+				if(totalSize > commitSize)
+				{
+					while(commitSize <= totalSize)
+						commitSize += ResizeMin;
 
-               VirtualAlloc(base, commitSize, MEM_COMMIT, PAGE_READWRITE);
-            }
+					VirtualAlloc(base, commitSize, MEM_COMMIT, PAGE_READWRITE);
+				}
 
 				//
 				// Take memory from following free block

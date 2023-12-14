@@ -21,7 +21,7 @@
 GFXBitmap *duplicateBitmap(GFXBitmap *src)
 {
 	// Anonymous bitmap copy function, used mostly for making duplicates
-	// for pasting purposes (paste from the paste buffer but leave a 
+	// for pasting purposes (paste from the paste buffer but leave a
 	// copy *in* the paste buffer)
 
 	GFXBitmap *dst    = new GFXBitmap;
@@ -42,7 +42,7 @@ GFXBitmap *duplicateBitmap(GFXBitmap *src)
 		dst->pMipBits[i] = src->pMipBits[i];
 
 	return(dst);
-}	
+}
 
 ////////////////////////////////////////////////////////////////////////
 
@@ -61,25 +61,25 @@ BitmapArrayWindow::BitmapArrayWindow(char *cmdLine)
 	selectedIndex         = -1;
 	strcpy(bitmapArrayFilename, DEFAULT_FILENAME);
 
-    if (!create(NULL, 
+	 if (!create(NULL,
 				"",
 				WS_OVERLAPPEDWINDOW | WS_CLIPCHILDREN,
 				Point2I(CW_USEDEFAULT,0),
 				Point2I(500, 350),
-				NULL,0)) 
+				NULL,0))
 	{
 		AssertFatal(0,"BitmapArrayWindow:: Could not create main window");
 		exit(1);
 	}
 	hMenu = LoadMenu(GWMain::hInstance, "MainMenu");
-    SetMenu(hWnd, hMenu);
+	 SetMenu(hWnd, hMenu);
 
-	canvas = new BitmapArrayCanvas;	  
-    if (!canvas->create("",
-		                WS_CHILD | WS_VISIBLE,
-		                Point2I(CW_USEDEFAULT,0),
-		                Point2I(200, 200),
-		                this, ID_CANVAS)) 
+	canvas = new BitmapArrayCanvas;
+	 if (!canvas->create("",
+							 WS_CHILD | WS_VISIBLE,
+							 Point2I(CW_USEDEFAULT,0),
+							 Point2I(200, 200),
+							 this, ID_CANVAS))
 	{
 		AssertFatal(0,"BitmapArrayWindow:: Could not create canvas");
 		exit(1);
@@ -87,11 +87,11 @@ BitmapArrayWindow::BitmapArrayWindow(char *cmdLine)
 	canvas->parentWindow = this;
 
 	hScrollbar = CreateWindow("SCROLLBAR",	NULL,
-						      WS_CHILD | WS_VISIBLE | SBS_HORZ,
+								WS_CHILD | WS_VISIBLE | SBS_HORZ,
 							  0, 200,
 							  300, GetSystemMetrics(SM_CYVSCROLL),
-							  hWnd, 
-							  HMENU(ID_SCROLLBAR), 
+							  hWnd,
+							  HMENU(ID_SCROLLBAR),
 							  getHInstance(),
 							  NULL);
 
@@ -118,7 +118,7 @@ BitmapArrayWindow::BitmapArrayWindow(char *cmdLine)
 void BitmapArrayWindow::newBitmapArray()
 {
 	// called when the "New" menu item is selected
-	
+
 	strcpy(bitmapArrayFilename, DEFAULT_FILENAME);
 	bitmaps->Zap();
 	selectedIndex = -1;
@@ -132,10 +132,10 @@ void BitmapArrayWindow::newBitmapArray()
 void BitmapArrayWindow::cut()
 {
 	// called when the "Cut" menu item is selected
-	
+
 	if (selectedIndex == -1)
 		return;
-	
+
 	if (pasteBuffer)
 		delete pasteBuffer;
 
@@ -156,7 +156,7 @@ void BitmapArrayWindow::cut()
 void BitmapArrayWindow::copy()
 {
 	// called when the "Copy" menu item is selected
-	
+
 	if (selectedIndex == -1)
 		return;
 
@@ -206,7 +206,7 @@ void BitmapArrayWindow::paste(GFXBitmap *insertBuffer)
 void BitmapArrayWindow::append()
 {
 	// called when "Paste After" menu item is selected
-	
+
 	if (!pasteBuffer)
 		return;
 
@@ -235,7 +235,7 @@ void BitmapArrayWindow::remove()
 	// Called when "Delete" menu item is selected.
 	// Remove the selected item from the list and delete the bitmap
 	// from memory
-	
+
 	if (selectedIndex == -1)
 		return;
 
@@ -257,7 +257,7 @@ void BitmapArrayWindow::remove()
 void BitmapArrayWindow::promote()
 {
 	// called when "Promote" menu item is selected
-	
+
 	if (selectedIndex <= 0)
 		return;
 	bitmaps->Promote(selectedIndex);
@@ -271,7 +271,7 @@ void BitmapArrayWindow::promote()
 void BitmapArrayWindow::demote()
 {
 	// called when "Demote" menu item is selected
-	
+
 	if (selectedIndex == -1 || selectedIndex == bitmaps->count - 1)
 		return;
 	bitmaps->Demote(selectedIndex);
@@ -286,7 +286,7 @@ void BitmapArrayWindow::leftButtonDown(int x, int y)
 {
 	// Called from BitmapArrayCanvas::onLButtonDown, since it's the
 	// canvas that captures the mouse click
-	
+
 	Point2I clientSize = canvas->getClientSize();
 
 	if (x < clientSize.x && y < clientSize.y)
@@ -305,7 +305,7 @@ void BitmapArrayWindow::updateViewSize(int newSize)
 	// scrollbar ranges, called whenever properties of the group
 	// of bitmaps changes, e.g. a bitmap is pasted or cut, or the
 	// window size changes.
-	
+
 	bitmaps->ReEvaluateDimensions();
 	int bitmapCt = bitmaps->count;
 	viewSize = newSize;
@@ -334,15 +334,15 @@ void BitmapArrayWindow::updateViewSize(int newSize)
 		maxScrollbarPosition = totalWidth - canvasSize.x;
 	}
 
-	if (maxScrollbarPosition > 0)	
+	if (maxScrollbarPosition > 0)
 	{
 		scrollbarPosition = round(oldPosition*float(maxScrollbarPosition));
-		SetScrollRange(hScrollbar, SB_CTL, 0, maxScrollbarPosition, true);	
+		SetScrollRange(hScrollbar, SB_CTL, 0, maxScrollbarPosition, true);
 	}
 	else
 	{
 		// all bitmaps fit in the window, restrict movement of the scrollbar
-		SetScrollRange(hScrollbar, SB_CTL, 0, 0, true);	
+		SetScrollRange(hScrollbar, SB_CTL, 0, 0, true);
 		// set scroll value to max/2, this will center the bitmaps in the window
 		scrollbarPosition = maxScrollbarPosition/2;
 	}
@@ -350,16 +350,16 @@ void BitmapArrayWindow::updateViewSize(int newSize)
 	SetScrollPos(hScrollbar, SB_CTL, scrollbarPosition, true);
 	refreshViewMenu();
 	paint();
-}							 
+}
 
 ////////////////////////////////////////////////////////////////////////
 
 void BitmapArrayWindow::refreshOptionsMenu()
 {
 	// Set check/uncheck stuff on the Options menu
-	
-   CheckMenuItem(hMenu, IDM_OPTIONS_STRIP, stripPalette? MF_CHECKED:MF_UNCHECKED);
-   CheckMenuItem(hMenu, IDM_OPTIONS_TRANSPARENT, transparent? MF_CHECKED:MF_UNCHECKED);
+
+	CheckMenuItem(hMenu, IDM_OPTIONS_STRIP, stripPalette? MF_CHECKED:MF_UNCHECKED);
+	CheckMenuItem(hMenu, IDM_OPTIONS_TRANSPARENT, transparent? MF_CHECKED:MF_UNCHECKED);
 }
 
 ////////////////////////////////////////////////////////////////////////
@@ -367,22 +367,22 @@ void BitmapArrayWindow::refreshOptionsMenu()
 void BitmapArrayWindow::refreshViewMenu()
 {
 	// Set check/uncheck stuff on the View menu
-	
-	if (viewOneBitmap)   CheckMenuItem(hMenu, IDM_VIEW_FIXED, MF_CHECKED);	
+
+	if (viewOneBitmap)   CheckMenuItem(hMenu, IDM_VIEW_FIXED, MF_CHECKED);
 	else                 CheckMenuItem(hMenu, IDM_VIEW_FIXED, MF_UNCHECKED);
-	if (viewSize == 25)  CheckMenuItem(hMenu, IDM_VIEW_25,    MF_CHECKED);	
+	if (viewSize == 25)  CheckMenuItem(hMenu, IDM_VIEW_25,    MF_CHECKED);
 	else                 CheckMenuItem(hMenu, IDM_VIEW_25,    MF_UNCHECKED);
-	if (viewSize == 50)  CheckMenuItem(hMenu, IDM_VIEW_50,    MF_CHECKED);	
+	if (viewSize == 50)  CheckMenuItem(hMenu, IDM_VIEW_50,    MF_CHECKED);
 	else                 CheckMenuItem(hMenu, IDM_VIEW_50,    MF_UNCHECKED);
-	if (viewSize == 100) CheckMenuItem(hMenu, IDM_VIEW_100,   MF_CHECKED);	
+	if (viewSize == 100) CheckMenuItem(hMenu, IDM_VIEW_100,   MF_CHECKED);
 	else                 CheckMenuItem(hMenu, IDM_VIEW_100,   MF_UNCHECKED);
-	if (viewSize == 200) CheckMenuItem(hMenu, IDM_VIEW_200,   MF_CHECKED);	
+	if (viewSize == 200) CheckMenuItem(hMenu, IDM_VIEW_200,   MF_CHECKED);
 	else                 CheckMenuItem(hMenu, IDM_VIEW_200,   MF_UNCHECKED);
-	if (viewSize == 400) CheckMenuItem(hMenu, IDM_VIEW_400,   MF_CHECKED);	
+	if (viewSize == 400) CheckMenuItem(hMenu, IDM_VIEW_400,   MF_CHECKED);
 	else                 CheckMenuItem(hMenu, IDM_VIEW_400,   MF_UNCHECKED);
-	if (viewSize == 400) CheckMenuItem(hMenu, IDM_VIEW_400,   MF_CHECKED);	
+	if (viewSize == 400) CheckMenuItem(hMenu, IDM_VIEW_400,   MF_CHECKED);
 	else                 CheckMenuItem(hMenu, IDM_VIEW_400,   MF_UNCHECKED);
-	if (viewSize == 800) CheckMenuItem(hMenu, IDM_VIEW_800,   MF_CHECKED);	
+	if (viewSize == 800) CheckMenuItem(hMenu, IDM_VIEW_800,   MF_CHECKED);
 	else                 CheckMenuItem(hMenu, IDM_VIEW_800,   MF_UNCHECKED);
 }
 
@@ -391,39 +391,39 @@ void BitmapArrayWindow::refreshViewMenu()
 void BitmapArrayWindow::refreshEditMenu()
 {
 	// Set check/uncheck stuff on the Edit menu
-	
+
 	if (selectedIndex >= 0)
 	{
-		EnableMenuItem(hMenu, IDM_EDIT_CUT,     MF_ENABLED);	
-		EnableMenuItem(hMenu, IDM_EDIT_COPY,    MF_ENABLED);	
-		EnableMenuItem(hMenu, IDM_EDIT_DELETE,  MF_ENABLED);	
+		EnableMenuItem(hMenu, IDM_EDIT_CUT,     MF_ENABLED);
+		EnableMenuItem(hMenu, IDM_EDIT_COPY,    MF_ENABLED);
+		EnableMenuItem(hMenu, IDM_EDIT_DELETE,  MF_ENABLED);
 	}
 	else
 	{
-		EnableMenuItem(hMenu, IDM_EDIT_CUT,     MF_GRAYED);	
-		EnableMenuItem(hMenu, IDM_EDIT_COPY,    MF_GRAYED);	
-		EnableMenuItem(hMenu, IDM_EDIT_DELETE,  MF_GRAYED);	
+		EnableMenuItem(hMenu, IDM_EDIT_CUT,     MF_GRAYED);
+		EnableMenuItem(hMenu, IDM_EDIT_COPY,    MF_GRAYED);
+		EnableMenuItem(hMenu, IDM_EDIT_DELETE,  MF_GRAYED);
 	}
 
 	if (selectedIndex > 0)
-		EnableMenuItem(hMenu, IDM_EDIT_PROMOTE, MF_ENABLED);	
+		EnableMenuItem(hMenu, IDM_EDIT_PROMOTE, MF_ENABLED);
 	else
-		EnableMenuItem(hMenu, IDM_EDIT_PROMOTE, MF_GRAYED);	
+		EnableMenuItem(hMenu, IDM_EDIT_PROMOTE, MF_GRAYED);
 
 	if (selectedIndex < bitmaps->count - 1)
-		EnableMenuItem(hMenu, IDM_EDIT_DEMOTE,  MF_ENABLED);	
+		EnableMenuItem(hMenu, IDM_EDIT_DEMOTE,  MF_ENABLED);
 	else
-		EnableMenuItem(hMenu, IDM_EDIT_DEMOTE,  MF_GRAYED);	
+		EnableMenuItem(hMenu, IDM_EDIT_DEMOTE,  MF_GRAYED);
 
 	if (pasteBuffer)
 	{
-		EnableMenuItem(hMenu, IDM_EDIT_PASTE,   MF_ENABLED);	
-		EnableMenuItem(hMenu, IDM_EDIT_APPEND,  MF_ENABLED);	
+		EnableMenuItem(hMenu, IDM_EDIT_PASTE,   MF_ENABLED);
+		EnableMenuItem(hMenu, IDM_EDIT_APPEND,  MF_ENABLED);
 	}
 	else
-	{	
-		EnableMenuItem(hMenu, IDM_EDIT_PASTE,   MF_GRAYED);	
-		EnableMenuItem(hMenu, IDM_EDIT_APPEND,  MF_GRAYED);	
+	{
+		EnableMenuItem(hMenu, IDM_EDIT_PASTE,   MF_GRAYED);
+		EnableMenuItem(hMenu, IDM_EDIT_APPEND,  MF_GRAYED);
 	}
 }
 
@@ -450,8 +450,8 @@ void BitmapArrayWindow::onSize(UINT, int, int)
 	{
 		Point2I clientSize = getClientSize();
 		canvas->setPosition(Point2I(0,0));
-		canvas->setClientSize(Point2I(clientSize.x, 
-		   						      clientSize.y - SCROLLBAR_HEIGHT));
+		canvas->setClientSize(Point2I(clientSize.x,
+											clientSize.y - SCROLLBAR_HEIGHT));
 	}
 	positionScrollbar();
 	updateViewSize(viewSize);
@@ -492,8 +492,8 @@ void BitmapArrayWindow::adjustScrollbar(UINT code, int pos)
 	switch (code)
 	{
 		case SCROLLBAR_GO_TOP:    scrollbarPosition = 0;   break;
-		case SCROLLBAR_GO_BOTTOM: 
-			scrollbarPosition = maxScrollbarPosition;   
+		case SCROLLBAR_GO_BOTTOM:
+			scrollbarPosition = maxScrollbarPosition;
 			break;
 		case SB_LEFT:             scrollbarPosition--;     break;
 		case SB_LINELEFT:         scrollbarPosition--;     break;
@@ -541,8 +541,8 @@ void BitmapArrayWindow::onKey(UINT vk, BOOL fDown, int cRepeat, UINT flags)
 
 	if (!fDown)
 	{
-		switch (vk)                
-		{                          
+		switch (vk)
+		{
 		case VK_PRIOR:
 			adjustScrollbar(SB_PAGELEFT, 0);
 			return;
@@ -550,7 +550,7 @@ void BitmapArrayWindow::onKey(UINT vk, BOOL fDown, int cRepeat, UINT flags)
 		case VK_NEXT:
 			adjustScrollbar(SB_PAGERIGHT, 0);
 			return;
-		
+
 		case VK_UP:
 		case VK_RIGHT:
 			if (selectedIndex != -1 && selectedIndex < bitmaps->count - 1)
@@ -609,10 +609,10 @@ void BitmapArrayWindow::onKey(UINT vk, BOOL fDown, int cRepeat, UINT flags)
 		case 'a':
 		case 'A':
 			if (controlKeyDown) append();
-      }
-   }
-   Parent::onKey(vk, fDown, cRepeat, flags);
-}   
+		}
+	}
+	Parent::onKey(vk, fDown, cRepeat, flags);
+}
 
 ////////////////////////////////////////////////////////////////////////
 
@@ -625,7 +625,7 @@ void BitmapArrayWindow::loadBitmap(char *filename)
 	newBitmap = GFXBitmap::load(filename, stripPalette?0:BMF_INCLUDE_PALETTE);
 	if (newBitmap)
 	{
-      newBitmap->attribute |= transparent? BMA_TRANSPARENT:0;
+		newBitmap->attribute |= transparent? BMA_TRANSPARENT:0;
 		// strip off the palette so it doesn't get written in the array
 		if (newBitmap->pPalette)
 		{
@@ -634,14 +634,14 @@ void BitmapArrayWindow::loadBitmap(char *filename)
 		}
 		paste(newBitmap);
 	}
-	else 
+	else
 	{
 		char buffer[1024];
 		sprintf(buffer, "Error loading the array \"%s\".", filename);
 		okMessage(buffer);
 	}
 	paint();
-}	
+}
 
 ////////////////////////////////////////////////////////////////////////
 
@@ -671,7 +671,7 @@ void BitmapArrayWindow::openBitmap()
 		// parse multi-select filename
 		char path[1024];
 		int i, j, pathEndPoint;
-		
+
 		// extract the path
 		i = 0;
 		while (file[i] != '\0')
@@ -712,12 +712,12 @@ void BitmapArrayWindow::loadBitmapArray(char *filename)
 	// a bitmap array from a file.
 
 	GFXBitmapArray *newBitmaps;
-	newBitmaps = GFXBitmapArray::load(filename, 
-	                                  stripPalette?0:BMF_INCLUDE_PALETTE);
+	newBitmaps = GFXBitmapArray::load(filename,
+												 stripPalette?0:BMF_INCLUDE_PALETTE);
 	if (newBitmaps)
 	{
-      for ( int i=0; i<newBitmaps->getCount(); i++ )
-         newBitmaps->getBitmap(i)->attribute |= transparent? BMA_TRANSPARENT:0;
+		for ( int i=0; i<newBitmaps->getCount(); i++ )
+			newBitmaps->getBitmap(i)->attribute |= transparent? BMA_TRANSPARENT:0;
 
 		bitmaps->SetBitmapArray(newBitmaps);
 		delete newBitmaps;
@@ -727,14 +727,14 @@ void BitmapArrayWindow::loadBitmapArray(char *filename)
 		updateViewSize(viewSize);
 		setTitle();
 	}
-	else 
+	else
 	{
 		char buffer[1024];
 		sprintf(buffer, "Error loading the bitmap array \"%s\".", filename);
 		okMessage(buffer);
 	}
 	paint();
-}	
+}
 
 ////////////////////////////////////////////////////////////////////////
 
@@ -742,16 +742,16 @@ void BitmapArrayWindow::writeBitmapArray(char *filename)
 {
 	// Called by save() and/or saveAs(), performs actual writing of
 	// the bitmap array
-	
+
 	GFXBitmapArray bitmapArray;
 	bitmapArray.array      = new GFXBitmap*[bitmaps->count];
 	bitmapArray.numBitmaps = bitmaps->count;
-	
+
 	bitmaps->Rewind();
 	for (int i = 0; i < bitmaps->count; i++)
 	{
 		bitmapArray.array[i] = bitmaps->GetCurrent();
-      bitmapArray.array[i]->attribute |= transparent? BMA_TRANSPARENT:0;
+		bitmapArray.array[i]->attribute |= transparent? BMA_TRANSPARENT:0;
 		bitmaps->Skip();
 	}
 	if (bitmapArray.write(filename, stripPalette?0:BMF_INCLUDE_PALETTE))
@@ -847,7 +847,7 @@ void BitmapArrayWindow::loadPalette(char *filename)
 		canvas->setPalette(newPalette);
 		paint();
 	}
-	else 
+	else
 	{
 		char buffer[1024];
 		sprintf(buffer, "Error loading the palette \"%s\".", filename);
@@ -906,7 +906,7 @@ void BitmapArrayWindow::onCommand( int id, HWND hwndCtl, UINT codeNotify )
 
 		case IDM_VIEW_FIXED:
 			viewOneBitmap = !viewOneBitmap;
-			updateViewSize(viewSize);  
+			updateViewSize(viewSize);
 			break;
 
 		case IDM_VIEW_25:     updateViewSize(25);  break;
@@ -915,22 +915,22 @@ void BitmapArrayWindow::onCommand( int id, HWND hwndCtl, UINT codeNotify )
 		case IDM_VIEW_200:    updateViewSize(200); break;
 		case IDM_VIEW_400:    updateViewSize(400); break;
 		case IDM_VIEW_800:    updateViewSize(800); break;
-	
+
 		case IDM_OPTIONS_STRIP:
 			stripPalette = !stripPalette;
 			refreshOptionsMenu();
 			break;
 
-      case IDM_OPTIONS_TRANSPARENT:
-         transparent = !transparent;
+		case IDM_OPTIONS_TRANSPARENT:
+			transparent = !transparent;
 			refreshOptionsMenu();
 			break;
 
 		case IDM_ABOUT:
 			DialogBox(GWMain::hInstance, "AboutBox", hWnd, GenericDlg);
 			break;
-   }
-}   
+	}
+}
 
 ////////////////////////////////////////////////////////////////////////
 

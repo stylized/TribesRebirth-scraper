@@ -1,6 +1,6 @@
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 // SimDebrisRecord.h
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 #ifndef _SIMDEBRISRECORD_H_
 #define _SIMDEBRISRECORD_H_
@@ -43,8 +43,8 @@ struct SimDebrisRecord
 
 	float p;                        // probability density of this item
 
-   int   explodeOnRest;
-   int   collisionDetail;          // 0 for sphere, 1 for box, and 2 for detailed
+	int   explodeOnRest;
+	int   collisionDetail;          // 0 for sphere, 1 for box, and 2 for detailed
 };
 
 

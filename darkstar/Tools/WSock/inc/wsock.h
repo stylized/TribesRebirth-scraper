@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -27,37 +27,37 @@ char* logBuffer(const char *buf, int len);
 
 struct Packet
 {
-   int   sendTime;
-   SOCKET s;
-   char  buf[8024];
-   int   len;
-   int   flags;
-   char  sockaddr[256];
-   int   tolen;
-   int   error;
-   Packet *next;
+	int   sendTime;
+	SOCKET s;
+	char  buf[8024];
+	int   len;
+	int   flags;
+	char  sockaddr[256];
+	int   tolen;
+	int   error;
+	Packet *next;
 };
 #define QUEUE_SIZE    300
-#define THREAD_FREQ    30      
+#define THREAD_FREQ    30
 
 //--------------------------------------
 class PacketQueue
 {
 private:
-   Packet store[QUEUE_SIZE];
-   Packet *freeList;
-   Packet *head;
-   Packet *tail;
+	Packet store[QUEUE_SIZE];
+	Packet *freeList;
+	Packet *head;
+	Packet *tail;
 
 public:
-   PacketQueue();
-   bool isEmpty() { return ( head == tail); }
-   bool isFull()  { return ( freeList == NULL); }
-   Packet*  alloc();
-   void     free(Packet *);
-   void     enqueue(Packet *);
-   Packet*  dequeue();
-   Packet*  peek();
+	PacketQueue();
+	bool isEmpty() { return ( head == tail); }
+	bool isFull()  { return ( freeList == NULL); }
+	Packet*  alloc();
+	void     free(Packet *);
+	void     enqueue(Packet *);
+	Packet*  dequeue();
+	Packet*  peek();
 };
 
 //--------------------------------------
@@ -66,34 +66,34 @@ public:
 class WSockLag: public ThreadBase
 {
 private:
-   HINSTANCE hDll;
-   CRITICAL_SECTION csLock;
-   int lag;                // base lag in ms
-   int lagDeviation;       // addional lag in ms
-   int dropRate;           // 0-100 percent droped packet rate
+	HINSTANCE hDll;
+	CRITICAL_SECTION csLock;
+	int lag;                // base lag in ms
+	int lagDeviation;       // addional lag in ms
+	int dropRate;           // 0-100 percent droped packet rate
 
-   PacketQueue recvQueue;
-   PacketQueue sendQueue;
+	PacketQueue recvQueue;
+	PacketQueue sendQueue;
 
-   void lock();
-   void unlock();
-   void fillPacket(Packet *p, SOCKET s, const char FAR * buf, int len);
-   void fillPacket(Packet *p, SOCKET s, const char FAR * buf, int len, int flags,const struct sockaddr FAR *to, int tolen);
-   void flushPackets();
+	void lock();
+	void unlock();
+	void fillPacket(Packet *p, SOCKET s, const char FAR * buf, int len);
+	void fillPacket(Packet *p, SOCKET s, const char FAR * buf, int len, int flags,const struct sockaddr FAR *to, int tolen);
+	void flushPackets();
 
-   bool isCommand(SOCKET s, const char FAR *buf, int len, int flags,const struct sockaddr FAR *to, int tolen);
+	bool isCommand(SOCKET s, const char FAR *buf, int len, int flags,const struct sockaddr FAR *to, int tolen);
 
 public:
-   WSockLag();
-   ~WSockLag();
+	WSockLag();
+	~WSockLag();
 
-   int threadProcess();     
-   bool open();
-   void updateReg();
-   void restoreReg();
+	int threadProcess();
+	bool open();
+	void updateReg();
+	void restoreReg();
 
-   int recvfrom (SOCKET s, char FAR * buf, int len, int flags,struct sockaddr FAR *from, int FAR * fromlen);
-   int sendto (SOCKET s, const char FAR * buf, int len, int flags,const struct sockaddr FAR *to, int tolen);
+	int recvfrom (SOCKET s, char FAR * buf, int len, int flags,struct sockaddr FAR *from, int FAR * fromlen);
+	int sendto (SOCKET s, const char FAR * buf, int len, int flags,const struct sockaddr FAR *to, int tolen);
 };
 
 extern WSockLag *wsockLag;

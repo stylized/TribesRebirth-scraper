@@ -1,15 +1,15 @@
-//±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
-//±±   
-//±±  $Workfile:   LS_Block.cpp  $
-//±±  $Version$
-//±±  $Revision:   1.00  $
-//±±    
-//±±  DESCRIPTION:
-//±±        Fills a grid block height map from stack(0) and sub-region
-//±±        
-//±±  (c) Copyright 1996, 1997, Dynamix Inc.   All rights reserved.
-//±± 
-//±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+//ï¿½ï¿½
+//ï¿½ï¿½  $Workfile:   LS_Block.cpp  $
+//ï¿½ï¿½  $Version$
+//ï¿½ï¿½  $Revision:   1.00  $
+//ï¿½ï¿½
+//ï¿½ï¿½  DESCRIPTION:
+//ï¿½ï¿½        Fills a grid block height map from stack(0) and sub-region
+//ï¿½ï¿½
+//ï¿½ï¿½  (c) Copyright 1996, 1997, Dynamix Inc.   All rights reserved.
+//ï¿½ï¿½
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
 #include "ls.h"      // base class defined
 
@@ -18,18 +18,18 @@
 
 void  LandScape::setGrdHeightMap( float *_pGrdHeightMap, Box2I& _box )
 {
-   if (!stack.size())
-      return;
+	if (!stack.size())
+		return;
 
-   int mask = stack[0]->size - 1;
-   Point2I start = _box.fMin;
-   Point2I end = _box.fMax;
-   
-   for ( int y=start.y; y < end.y; y++ )
-   {
-      float *basePtr = stack[0]->real + ((y-1) & mask) * stack[0]->size;
+	int mask = stack[0]->size - 1;
+	Point2I start = _box.fMin;
+	Point2I end = _box.fMax;
 
-      for ( int x=start.x; x < end.x; x++ )
-         *_pGrdHeightMap++ = *(basePtr + ((x) & mask));
-   }
+	for ( int y=start.y; y < end.y; y++ )
+	{
+		float *basePtr = stack[0]->real + ((y-1) & mask) * stack[0]->size;
+
+		for ( int x=start.x; x < end.x; x++ )
+			*_pGrdHeightMap++ = *(basePtr + ((x) & mask));
+	}
 }

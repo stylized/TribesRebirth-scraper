@@ -1,7 +1,7 @@
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 #ifndef _SIMMOVEMENT_H_
 #define _SIMMOVEMENT_H_
@@ -11,7 +11,7 @@
 #include <bitset.h>
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 // The force tolerance is this constant multiplied
 // by the forces on the object for a single time slice
@@ -21,7 +21,7 @@
 #define SimMovementRotationalRestTolerance		0.02f
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 // Some default force types values
 
 #define SimMovementGravityForce			BIT(0)
@@ -29,7 +29,7 @@
 #define SimMovementAppForce				8
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 class SimMovementCollisionEvent: public SimEvent
 {
@@ -46,7 +46,7 @@ public:
 
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 class DLLAPI SimMovement:  public SimContainer
 {
@@ -78,21 +78,21 @@ public:
 		// Collision surface information.
 		SimCollisionInfoList collisionList;
 		SimObjectList collidedList;
-      
-      // this produces different release and debug behavior... it is only
-      // temporary code for the next few days for debugging
-      #ifdef DEBUG
-      MovementInfo() 
-      {
-         retryCount = 0;
-         startTime = 0;
-         transform = NULL;
-         collisionTime = 0;
-         collision = NULL;
-         target = NULL;
-         image = NULL;
-      }
-      #endif
+
+		// this produces different release and debug behavior... it is only
+		// temporary code for the next few days for debugging
+		#ifdef DEBUG
+		MovementInfo()
+		{
+			retryCount = 0;
+			startTime = 0;
+			transform = NULL;
+			collisionTime = 0;
+			collision = NULL;
+			target = NULL;
+			image = NULL;
+		}
+		#endif
 	};
 
 	// Displacement info
@@ -103,13 +103,13 @@ public:
 		int collisionMask;
 		Vector3F lVelocity;
 
-      #ifdef DEBUG
-      MovementState() 
-      {
-         object = NULL;
-         collisionMask = 0;
-      }
-      #endif
+		#ifdef DEBUG
+		MovementState()
+		{
+			object = NULL;
+			collisionMask = 0;
+		}
+		#endif
 	};
 	typedef Vector<MovementState> StateList;
 
@@ -119,22 +119,22 @@ public:
 		bool ignoreMass;
 		Point3F vector;
 
-      #ifdef DEBUG
-      Force()
-      {
-         type = 0;
-         ignoreMass = false;
-      }
-      #endif
+		#ifdef DEBUG
+		Force()
+		{
+			type = 0;
+			ignoreMass = false;
+		}
+		#endif
 	};
 	class ForceList: public Vector<Force> {
 	public:
 		iterator find(int type);
 		const_iterator find(int type) const;
-      Point3F forceSumExcept(int exceptFor) const;
+		Point3F forceSumExcept(int exceptFor) const;
 	};
 
-	// 
+	//
 	struct Coefficient {
 		float mass,invMass;
 		float density;
@@ -158,8 +158,8 @@ private:
 	TMat3F transform;
 	TMat3F invTransform;
 
-   // rotation matrix good till timeSlice changes or aVelocity changes:
-	RMat3F dRM; 
+	// rotation matrix good till timeSlice changes or aVelocity changes:
+	RMat3F dRM;
 
 	// Forces currently integrated during motion update
 	float containerDrag;
@@ -221,7 +221,7 @@ protected:
 	int collisionMask;
  	int collisionRetryCount;
 	bool contact;
-   int excludedId;
+	int excludedId;
 
 	//
 	void setTransform(const TMat3F& mat);
@@ -260,7 +260,7 @@ public:
 	// Constant and Dynamic Forces, Currents & Drag
 	void setMass(float m);
 	void setWeight(float w);
-   float getMass();
+	float getMass();
 	float getVolume();
 	void setElasticity(float b);
 	float getElasticity();
@@ -268,11 +268,11 @@ public:
 	void setDensity(float b);
 	void setFriction(float b);
 	float getDensity();
-   Point3F forceSumExcept(int exceptFor) const { return forceList.forceSumExcept(exceptFor); }
+	Point3F forceSumExcept(int exceptFor) const { return forceList.forceSumExcept(exceptFor); }
 	virtual bool addForce(int ftype,const Point3F& vector,bool ignoreMass = false);
 	bool removeForce(int ftype);
 	bool getForce(int ftype,Point3F* vec);
-   bool isForceActive(int ftype) const;
+	bool isForceActive(int ftype) const;
 	void applyImpulse(const Vector3F& force);
 	void applyImpulse(const Point3F& pos,const Vector3F& force);
 	void collide(const Point3F& point,const Point3F& normal);
@@ -308,7 +308,7 @@ public:
 	bool didContact();
 
 	// Default scoping provided by movement class
-   void buildScopeAndCameraInfo(Net::GhostManager *cr, CameraInfo *camInfo);
+	void buildScopeAndCameraInfo(Net::GhostManager *cr, CameraInfo *camInfo);
 
 	//
 	const Vector3F& getLinearVelocity() const { return lVelocity; }
@@ -317,10 +317,10 @@ public:
 	const Vector3F& getAngulerPosition();
 	void getVelocity(const Point3F& pos, Vector3F* vel);
 
-   const TMat3F& getTransform() const    { return transform; }
-   const TMat3F& getInvTransform() const { return invTransform; }
-   const RMat3F& getRotation() const     { return (RMat3F&)transform; }
-   const RMat3F& getInvRotation() const  { return (RMat3F&)invTransform; }
+	const TMat3F& getTransform() const    { return transform; }
+	const TMat3F& getInvTransform() const { return invTransform; }
+	const RMat3F& getRotation() const     { return (RMat3F&)transform; }
+	const RMat3F& getInvRotation() const  { return (RMat3F&)invTransform; }
 };
 
 typedef SimMovement::MovementInfo SimMovementInfo;
@@ -388,12 +388,12 @@ inline bool SimMovement::didContact()
 
 inline const Vector3F& SimMovement::getAngulerPosition()
 {
-   if (aPositionChanged)
-   {
-	   transform.angles(reinterpret_cast<EulerF*>(&aPosition));
-      aPositionChanged = false;
-   }
-   return aPosition;
+	if (aPositionChanged)
+	{
+		transform.angles(reinterpret_cast<EulerF*>(&aPosition));
+		aPositionChanged = false;
+	}
+	return aPosition;
 }
 
 inline void SimMovement::clearRestFlag()

@@ -1,7 +1,7 @@
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 #ifdef _BORLANDC_
 #pragma warn -inl
@@ -39,12 +39,12 @@ Mine::MineData::MineData()
 
 void Mine::MineData::pack(BitStream *stream)
 {
-   Parent::pack(stream);
+	Parent::pack(stream);
 }
 
 void Mine::MineData::unpack(BitStream *stream)
 {
-   Parent::unpack(stream);
+	Parent::unpack(stream);
 }
 
 
@@ -68,19 +68,19 @@ Mine::~Mine()
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 bool Mine::processArguments(int argc, const char **argv)
 {
-   if (argc != 1) {
-     	Console->printf("Mine: <dataFile>");
-      return false;
-   }
+	if (argc != 1) {
+	  	Console->printf("Mine: <dataFile>");
+		return false;
+	}
 	// Skip the Item argument processing
-   if(!StaticBase::processArguments(1, argv))
-      return false;
+	if(!StaticBase::processArguments(1, argv))
+		return false;
 
-   return true;
+	return true;
 }
 
 bool Mine::initResources(GameBase::GameBaseData *data)
@@ -97,7 +97,7 @@ bool Mine::initResources(GameBase::GameBaseData *data)
 
 int Mine::getDatGroup()
 {
-   return DataBlockManager::MineDataType;
+	return DataBlockManager::MineDataType;
 }
 
 
@@ -133,13 +133,13 @@ bool Mine::processCollision(SimMovementInfo *info)
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 void Mine::onDamageStateChange(DamageState oldState)
 {
 	Parent::onDamageStateChange(oldState);
 	if (getState() == Destroyed && !isGhost()) {
-	   MineData* mineData = static_cast<MineData *>(getDatPtr());
+		MineData* mineData = static_cast<MineData *>(getDatPtr());
 		Explosion::applyRadiusDamage(manager,
 			mineData->damageType,
 			getBoxCenter(),Point3F(0,0,0),
@@ -246,7 +246,7 @@ DWORD Mine::packUpdate(Net::GhostManager *gm, DWORD mask, BitStream *stream)
 //			stream->writeFloat(rot.z / M_2PI,8);
 //		}
 //
-   return 0;
+	return 0;
 }
 
 void Mine::unpackUpdate(Net::GhostManager *gm, BitStream *stream)

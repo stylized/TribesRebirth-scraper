@@ -1,7 +1,7 @@
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 #include <ts.h>
 #include <base.h>
@@ -21,16 +21,16 @@ void Eset( RMat3F const &mat, EulerF & e)
 #define IsEqual(a,b) (fabs(a-b)<=.00001f)
 	e.x = m_asin(mat.m[1][2]);
 
-   if( IsEqual(e.x,(float) M_PI/2) || IsEqual(e.x,(float) -M_PI/2) ) 
-   {
+	if( IsEqual(e.x,(float) M_PI/2) || IsEqual(e.x,(float) -M_PI/2) )
+	{
 		e.y = 0;
-	   	e.z = m_atan(mat.m[0][0], mat.m[0][1]);
-   }
-   else 
-   {
+			e.z = m_atan(mat.m[0][0], mat.m[0][1]);
+	}
+	else
+	{
 		e.y = m_atan(mat.m[2][2], -mat.m[0][2]);
-     	e.z = m_atan(mat.m[1][1], -mat.m[1][0]);
-   }
+	  	e.z = m_atan(mat.m[1][1], -mat.m[1][0]);
+	}
 }
 
 void moverHelper::init()
@@ -53,7 +53,7 @@ moverHelper::~moverHelper()
 {
 }
 
-void moverHelper::processAction(int action, float mag) 
+void moverHelper::processAction(int action, float mag)
 {
   switch(action)
   {
@@ -72,7 +72,7 @@ void moverHelper::processAction(int action, float mag)
 		break;
 	case MoveDown:
 		if (moveMode!=moveOrbital)
-			posVel.z=-mag*POS_STANDARD_VEL;		
+			posVel.z=-mag*POS_STANDARD_VEL;
 		break;
 	case MoveForward:
 		posVel.y=mag*POS_STANDARD_VEL;
@@ -105,7 +105,7 @@ void moverHelper::update(SimTime dt)
 
 	// first deal with position offset
 	Point3F absPosVel;
-	switch(moveMode) 
+	switch(moveMode)
 	{
 	  case moveAbsolute:
 		  absPosVel.set(posVel.x,posVel.y,posVel.z);
@@ -122,8 +122,8 @@ void moverHelper::update(SimTime dt)
 		  float totV = absPosVel.lenf();
 		  absPosVel.z = 0.0f;
 		  if ((totV>.01f) && (absPosVel.lenf()>.01f)) // safety's sake
-		    absPosVel.normalizef(totV);
-		  absPosVel.z = zVel;	
+			 absPosVel.normalizef(totV);
+		  absPosVel.z = zVel;
 		  break;
 	  }
 	}
@@ -143,7 +143,7 @@ void moverHelper::update(SimTime dt)
 	RMat3F laterMat;
 	m_mul(rotMat,curMat,&laterMat);
 	Eset(laterMat,rot);
- 
-   return;
+
+	return;
 } // end of moverHelper::update
 

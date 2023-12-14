@@ -1,6 +1,6 @@
 //--------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -31,11 +31,11 @@ GWMain::GWMain()
 {
 	AssertFatal(pMain == 0,
 		"GWMain::GWMain: Application main instantiated twice");
-   hAccel = 0;
+	hAccel = 0;
 	pMain = this;
 	checkFocus = true;
-   nonfocusTimeout = 100;
-   foreground = false;
+	nonfocusTimeout = 100;
+	foreground = false;
 	processId = GetCurrentProcessId();
 }
 
@@ -49,25 +49,25 @@ GWMain::~GWMain()
 
 int GWMain::messageLoop()
 {
-	while (processMessage()) 
+	while (processMessage())
 	{
-		if (checkFocus) 
+		if (checkFocus)
 		{
 			HWND window = GetForegroundWindow();
-			if (window) 
+			if (window)
 			{
-            DWORD wndProcessId;
-            GetWindowThreadProcessId(window, &wndProcessId);
-            foreground = (wndProcessId == processId);
-            if (!foreground)
-			   	// We're in the background, go to sleep until something 
-			   	// interesting happens...
-               MsgWaitForMultipleObjects(0, NULL, false, nonfocusTimeout, QS_ALLINPUT);
+				DWORD wndProcessId;
+				GetWindowThreadProcessId(window, &wndProcessId);
+				foreground = (wndProcessId == processId);
+				if (!foreground)
+					// We're in the background, go to sleep until something
+					// interesting happens...
+					MsgWaitForMultipleObjects(0, NULL, false, nonfocusTimeout, QS_ALLINPUT);
 			}
 		}
 		onIdle();
 	}
-   onExit();
+	onExit();
 	return exitCode;
 }
 
@@ -77,7 +77,7 @@ bool GWMain::processMessage()
 		// Check for exit.
 		if (currentMsg.message == WM_QUIT) {
 			exitCode = currentMsg.wParam;
-       	return false;
+		 	return false;
 		}
 		// Dialog boxes need to have their messages
 		// translated differently.
@@ -86,13 +86,13 @@ bool GWMain::processMessage()
 			if (IsDialogMessage(currentMsg.hwnd,&currentMsg))
 				return true;
 
-      if (hAccel && TranslateAccelerator(currentMsg.hwnd,hAccel,&currentMsg))
-         return true;
+		if (hAccel && TranslateAccelerator(currentMsg.hwnd,hAccel,&currentMsg))
+			return true;
 
 		// Normal translate/dispatch
 		TranslateMessage(&currentMsg);
 		DispatchMessage(&currentMsg);
-   }
+	}
 	return true;
 }
 
@@ -106,7 +106,7 @@ void GWMain::onIdle()
 //----------------------------------------------------------------------------
 void GWMain::onExit()
 {
-}   
+}
 
 
 //----------------------------------------------------------------------------
@@ -118,25 +118,25 @@ int PASCAL WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance,
 	GWMain::hPrevInstance = hPrevInstance;
 	GWMain::cmdShow = nCmdShow;
 
-   // Process the command line...
-   //
-   GWMain::cmdLine = lpszCmdLine;
-   GWMain::processedCmdLine.clear();
-   const char* tokCmdLine;
+	// Process the command line...
+	//
+	GWMain::cmdLine = lpszCmdLine;
+	GWMain::processedCmdLine.clear();
+	const char* tokCmdLine;
 
-   char* searchLine = new char[strlen(lpszCmdLine) + 1];
-   strcpy(searchLine, lpszCmdLine);
-   while ((tokCmdLine = strtok(searchLine, " \t")) != NULL) {
-      // search the same line...
-      searchLine = NULL;
+	char* searchLine = new char[strlen(lpszCmdLine) + 1];
+	strcpy(searchLine, lpszCmdLine);
+	while ((tokCmdLine = strtok(searchLine, " \t")) != NULL) {
+		// search the same line...
+		searchLine = NULL;
 
-      Int32 strSize = strlen(tokCmdLine) + 1;
-      char* cmd = new char[strSize];
-      strcpy(cmd, tokCmdLine);
+		Int32 strSize = strlen(tokCmdLine) + 1;
+		char* cmd = new char[strSize];
+		strcpy(cmd, tokCmdLine);
 
-      GWMain::processedCmdLine.push_back(cmd);
-   }
-   delete [] searchLine;
+		GWMain::processedCmdLine.push_back(cmd);
+	}
+	delete [] searchLine;
 
 	if (!GWMain::hPrevInstance)
 		GWMain::pMain->initApplication();
@@ -146,26 +146,26 @@ int PASCAL WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance,
 
 int main(int argc, const char **argv)
 {
-   char commandLine[512];
-   int i;
+	char commandLine[512];
+	int i;
 
-   GWMain::hInstance = GetModuleHandle(argv[0]);
-   GWWindow::setHInstance(GWMain::hInstance);
-   GWMain::hPrevInstance = 0;
-   GWMain::cmdShow = SW_SHOW;
+	GWMain::hInstance = GetModuleHandle(argv[0]);
+	GWWindow::setHInstance(GWMain::hInstance);
+	GWMain::hPrevInstance = 0;
+	GWMain::cmdShow = SW_SHOW;
 
-   commandLine[0] = 0;
-   for(i = 1; i < argc; i++)
-   {
-      strcat(commandLine, argv[i]);
-      strcat(commandLine, " ");
-      GWMain::processedCmdLine.push_back(argv[i]);
-   }
-   GWMain::cmdLine = commandLine;
-   if(!GWMain::hPrevInstance)
-      GWMain::pMain->initApplication();
-   GWMain::pMain->initInstance();
-   return GWMain::pMain->messageLoop();
+	commandLine[0] = 0;
+	for(i = 1; i < argc; i++)
+	{
+		strcat(commandLine, argv[i]);
+		strcat(commandLine, " ");
+		GWMain::processedCmdLine.push_back(argv[i]);
+	}
+	GWMain::cmdLine = commandLine;
+	if(!GWMain::hPrevInstance)
+		GWMain::pMain->initApplication();
+	GWMain::pMain->initInstance();
+	return GWMain::pMain->messageLoop();
 }
 
 //----------------------------------------------------------------------------

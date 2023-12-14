@@ -53,55 +53,55 @@ Player::ItemImageData::ItemImageData()
 	sfxReloadTag = -1;
 	sfxSpinUpTag = -1;
 	sfxSpinDownTag = -1;
-   activationSequence = -1;
-   ambientSequence = -1;
-   spinSequence = -1;
-   fireSequence = -1;
-   reloadSequence = -1;
-   noammoSequence = -1;
-   readySequence = -1;
+	activationSequence = -1;
+	ambientSequence = -1;
+	spinSequence = -1;
+	fireSequence = -1;
+	reloadSequence = -1;
+	noammoSequence = -1;
+	readySequence = -1;
 }
 
 bool Player::ItemImageData::preload(ResourceManager *rm, bool server, char errorBuffer[256])
 {
-   server;
-   if(shapeFile[0])
-   {
-      char shapeName[256];
-      strcpy(shapeName, shapeFile);
-      strcat(shapeName, ".dts");
-      shape = rm->load(shapeName);
-      if(!bool(shape))
-      {
-         sprintf(errorBuffer, "Unable to load ItemImageData shape: %s", shapeName);
-         return false;
-      }
-      TSShapeInstance *si = new TSShapeInstance(shape, *rm);
-      TS::ShapeInstance::Thread *thread;
-      thread = si->CreateThread();
+	server;
+	if(shapeFile[0])
+	{
+		char shapeName[256];
+		strcpy(shapeName, shapeFile);
+		strcat(shapeName, ".dts");
+		shape = rm->load(shapeName);
+		if(!bool(shape))
+		{
+			sprintf(errorBuffer, "Unable to load ItemImageData shape: %s", shapeName);
+			return false;
+		}
+		TSShapeInstance *si = new TSShapeInstance(shape, *rm);
+		TS::ShapeInstance::Thread *thread;
+		thread = si->CreateThread();
 
-      if(thread)
-      {
-         activationSequence = thread->GetSequenceIndex("activation");
-         ambientSequence = thread->GetSequenceIndex("ambient");
-         spinSequence = thread->GetSequenceIndex("spin");
-         fireSequence = thread->GetSequenceIndex("fire");
-         reloadSequence = thread->GetSequenceIndex("reload");
-         noammoSequence = thread->GetSequenceIndex("noammo");
-         readySequence = thread->GetSequenceIndex("ready");
-         si->DestroyThread(thread);
-      }
-      delete si;
-   }
-   return true;
+		if(thread)
+		{
+			activationSequence = thread->GetSequenceIndex("activation");
+			ambientSequence = thread->GetSequenceIndex("ambient");
+			spinSequence = thread->GetSequenceIndex("spin");
+			fireSequence = thread->GetSequenceIndex("fire");
+			reloadSequence = thread->GetSequenceIndex("reload");
+			noammoSequence = thread->GetSequenceIndex("noammo");
+			readySequence = thread->GetSequenceIndex("ready");
+			si->DestroyThread(thread);
+		}
+		delete si;
+	}
+	return true;
 }
 
 void Player::ItemImageData::pack(BitStream* stream)
 {
 	Parent::pack(stream);
 
-   stream->writeString(shapeFile);
-   stream->write(sizeof(projectile), &projectile);
+	stream->writeString(shapeFile);
+	stream->write(sizeof(projectile), &projectile);
 	stream->write(int(mountPoint));
 	stream->write(sizeof(mountOffset),&mountOffset);
 	stream->write(sizeof(mountRotation),&mountRotation);
@@ -128,8 +128,8 @@ void Player::ItemImageData::pack(BitStream* stream)
 	stream->write(lightTime);
 	stream->write(sizeof(lightColor),&lightColor);
 
-   stream->write(minEnergy);
-   stream->write(maxEnergy);
+	stream->write(minEnergy);
+	stream->write(maxEnergy);
 }
 
 void Player::ItemImageData::unpack(BitStream* stream)
@@ -137,8 +137,8 @@ void Player::ItemImageData::unpack(BitStream* stream)
 	Parent::unpack(stream);
 
 	int mount;
-   shapeFile = stream->readSTString();
-   stream->read(sizeof(projectile), &projectile);
+	shapeFile = stream->readSTString();
+	stream->read(sizeof(projectile), &projectile);
 	stream->read(&mount); mountPoint = (MountPoint)mount;
 	stream->read(sizeof(mountOffset),&mountOffset);
 	stream->read(sizeof(mountRotation),&mountRotation);
@@ -165,8 +165,8 @@ void Player::ItemImageData::unpack(BitStream* stream)
 	stream->read(&lightTime);
 	stream->read(sizeof(lightColor),&lightColor);
 
-   stream->read(&minEnergy);
-   stream->read(&maxEnergy);
+	stream->read(&minEnergy);
+	stream->read(&maxEnergy);
 }
 
 
@@ -212,7 +212,7 @@ int Player::setItemCount(int type,int count)
 int Player::getItemClassCount(const char* itemClass)
 {
 	int count = 0;
-   itemClass = stringTable.insert(itemClass);
+	itemClass = stringTable.insert(itemClass);
 	for (int i = 0; i < MaxItemTypes; i++)
 		if (itemTypeList[i].count) {
 			Item::ItemData& itemData = *getItemData(i);
@@ -228,7 +228,7 @@ void Player::resetItemCounts()
 		itemTypeList[i].count = 0;
 		itemTypeList[i].imageSlot = -1;
 	}
-}	
+}
 
 
 //----------------------------------------------------------------------------
@@ -346,7 +346,7 @@ const char* Player::scriptItemName(int type,const char* callback)
 {
 	static char name[256];
 
-	// Dat file name 
+	// Dat file name
 	sprintf(name,"%s::%s",getItemName(type),callback);
 	if (Console->isFunction(name))
 		return name;
@@ -532,11 +532,11 @@ bool Player::getMountTransform(MountPoint mountPoint,TMat3F* mat)
 	// Returns mount point in world space
 	//int node = image.shape->getShape().findNode(NodeMountName[mountPoint]);
 	int node = mountNode[mountPoint];
-   
+
 	if (node != -1) {
 		const TMat3F& nmat = image.shape->getTransform(node);
 		if (mountPoint == PrimaryMount || mountPoint == SecondaryMount)
-		   mat->set(EulerF(viewPitch, 0, 0), nmat.p);
+			mat->set(EulerF(viewPitch, 0, 0), nmat.p);
 		else
 			m_mul(nmat,getTransform(),mat);
 		return true;
@@ -547,48 +547,48 @@ bool Player::getMountTransform(MountPoint mountPoint,TMat3F* mat)
 
 void Player::calcImagePullIn()
 {
-   gunPullIn = 0;
-   for(int imageSlot = 0; imageSlot < MaxItemImages; imageSlot++)
-   {
-	   ItemImageEntry& itemImage = itemImageList[imageSlot];
-	   if (itemImage.imageId == -1)
-         continue;
-	   ItemImageData& imageData = *getItemImageData(itemImage.imageId);
-      if (imageData.mountPoint != PrimaryMount)
-         continue;
-      TMat3F imageTransform, muzzleTransform;
-      if(!getImageTransform(imageSlot, &imageTransform) || !getMuzzleTransform(imageSlot, &muzzleTransform))
-         return;
-      // run a los between imageTransform.p and muzzleTransform.p
-   
-	   SimContainerQuery cq;
-	   cq.id = getId();
-	   cq.type = -1;
-	   cq.mask = -1 & (~CorpseObjectType);
-      m_mul(imageTransform.p, getTransform(), &cq.box.fMin);
-      m_mul(muzzleTransform.p, getTransform(), &cq.box.fMax);
-      Point3F ovec = cq.box.fMax - cq.box.fMin;
-      Point3F nvec = -cq.box.fMin;
+	gunPullIn = 0;
+	for(int imageSlot = 0; imageSlot < MaxItemImages; imageSlot++)
+	{
+		ItemImageEntry& itemImage = itemImageList[imageSlot];
+		if (itemImage.imageId == -1)
+			continue;
+		ItemImageData& imageData = *getItemImageData(itemImage.imageId);
+		if (imageData.mountPoint != PrimaryMount)
+			continue;
+		TMat3F imageTransform, muzzleTransform;
+		if(!getImageTransform(imageSlot, &imageTransform) || !getMuzzleTransform(imageSlot, &muzzleTransform))
+			return;
+		// run a los between imageTransform.p and muzzleTransform.p
 
-      SimCollisionInfo info;
-	   SimContainer* root = findObject(manager,SimRootContainerId,(SimContainer*)0);
+		SimContainerQuery cq;
+		cq.id = getId();
+		cq.type = -1;
+		cq.mask = -1 & (~CorpseObjectType);
+		m_mul(imageTransform.p, getTransform(), &cq.box.fMin);
+		m_mul(muzzleTransform.p, getTransform(), &cq.box.fMax);
+		Point3F ovec = cq.box.fMax - cq.box.fMin;
+		Point3F nvec = -cq.box.fMin;
 
-      if(!root->findLOS(cq,&info))
-         return;
-   
-	   // Should be only one surface.
-	   CollisionSurfaceList& surfaceList = info.surfaces;
-      Point3F endpos;
-   	m_mul(surfaceList[0].position,surfaceList.tWorld,&endpos);
+		SimCollisionInfo info;
+		SimContainer* root = findObject(manager,SimRootContainerId,(SimContainer*)0);
 
-      nvec += endpos;
+		if(!root->findLOS(cq,&info))
+			return;
 
-      Point3F ffdv;
-      getTransform().getRow(1, &ffdv);
-      gunPullIn = m_dot(nvec, ffdv) - m_dot(ovec, ffdv) - 0.2;
+		// Should be only one surface.
+		CollisionSurfaceList& surfaceList = info.surfaces;
+		Point3F endpos;
+		m_mul(surfaceList[0].position,surfaceList.tWorld,&endpos);
 
-      return;
-   }
+		nvec += endpos;
+
+		Point3F ffdv;
+		getTransform().getRow(1, &ffdv);
+		gunPullIn = m_dot(nvec, ffdv) - m_dot(ovec, ffdv) - 0.2;
+
+		return;
+	}
 }
 
 bool Player::getImageTransform(int imageSlot,TMat3F* mat)
@@ -597,9 +597,9 @@ bool Player::getImageTransform(int imageSlot,TMat3F* mat)
 	ItemImageEntry& itemImage = itemImageList[imageSlot];
 	ItemImageData& imageData = *getItemImageData(itemImage.imageId);
 
-   Point3F offset = imageData.mountOffset;
-   if(imageData.mountPoint == PrimaryMount)
-      offset.y += gunPullIn;
+	Point3F offset = imageData.mountOffset;
+	if(imageData.mountPoint == PrimaryMount)
+		offset.y += gunPullIn;
 
 	TMat3F off(EulerF(imageData.mountRotation.x,
 		imageData.mountRotation.y,imageData.mountRotation.z),
@@ -609,11 +609,11 @@ bool Player::getImageTransform(int imageSlot,TMat3F* mat)
 	//int node = image.shape->getShape().findNode(NodeMountName[mountPoint]);
 	if (node != -1) {
 		const TMat3F& nmat = image.shape->getTransform(node);
-		if (!dead && (imageData.mountPoint == PrimaryMount || 
+		if (!dead && (imageData.mountPoint == PrimaryMount ||
 				imageData.mountPoint == SecondaryMount) &&
 				(image.shape->getOverride() || aiControlled) ) {
 			TMat3F imat;
-		   imat.set(EulerF(viewPitch, 0, 0),nmat.p);
+			imat.set(EulerF(viewPitch, 0, 0),nmat.p);
 			m_mul(off,imat,mat);
 		}
 		else
@@ -666,7 +666,7 @@ Player::ItemImageEntry::ItemImageEntry()
 	triggerDown = false;
 	fireCount = 0;
 	lightStart = 0;
-   pProjectile = NULL;
+	pProjectile = NULL;
 	muzzleNode = -1;
 	lightStart = 0;
 	light.fLight.fType = TSLight::LightInvalid;
@@ -740,8 +740,8 @@ void Player::setImageType(int imageSlot, int typeId, int team)
 
 	// Delay item changes untill these states are through
 	if (!isGhost()) {
-		if (typeId != -1 && 
-				(itemImage.state == ItemImageEntry::Fire || 
+		if (typeId != -1 &&
+				(itemImage.state == ItemImageEntry::Fire ||
 				itemImage.state == ItemImageEntry::Reload)) {
 			itemImage.nextId = typeId;
 			itemImage.nextTeam = team;
@@ -778,49 +778,49 @@ void Player::setImageType(int imageSlot, int typeId, int team)
 	itemImage.ambientThread = 0;
 	itemImage.animThread = 0;
 	itemImage.spinThread = 0;
-   itemImage.materialList = 0;
+	itemImage.materialList = 0;
 
 	itemImage.muzzleNode = itemImage.image.shape->getShape().findNode("dummyalways muzzle");
 
 	if (isGhost()) {
-      // build the material list on the item image
-      if(itemImage.teamId != -1)
-      {
-         const char *skinBase = cg.playerManager->getTeamSkinBase(itemImage.teamId);
-         if(strcmp(skinBase, "base"))
-         {
-            char name[256];
-            sprintf(name, "%s_0_%s.dml", imageData.shapeFile, skinBase);
-            ResourceObject *ro = wg->resManager->find(name);
+		// build the material list on the item image
+		if(itemImage.teamId != -1)
+		{
+			const char *skinBase = cg.playerManager->getTeamSkinBase(itemImage.teamId);
+			if(strcmp(skinBase, "base"))
+			{
+				char name[256];
+				sprintf(name, "%s_0_%s.dml", imageData.shapeFile, skinBase);
+				ResourceObject *ro = wg->resManager->find(name);
 
-            if(!ro || !ro->resource)
-            {
-               TS::MaterialList *newML = new TS::MaterialList();
-               *newML = *(itemImage.image.shape->getShape().getMaterialList());
-               int cnt = newML->getMaterialsCount();
+				if(!ro || !ro->resource)
+				{
+					TS::MaterialList *newML = new TS::MaterialList();
+					*newML = *(itemImage.image.shape->getShape().getMaterialList());
+					int cnt = newML->getMaterialsCount();
 
-               for(int i = 0; i < cnt; i++)
-               {
-                  TS::Material *material = &newML->getMaterial(i);
-                  if ((material->fParams.fFlags & TS::Material::MatFlags) == TS::Material::MatTexture)
-                  {
-                     static char baseName[64];
-                     if(!strncmp("base.", material->fParams.fMapFile, 5))
-                     {
-                        // test if we have the base material at all
-                        sprintf(baseName, "%s.%s", skinBase, material->fParams.fMapFile + 5);
-                        if(wg->resManager->findFile(baseName))
-                           strcpy(material->fParams.fMapFile, baseName);
-                     }
-                  }
-               }
-               wg->resManager->add(ResourceType::typeof(name), name, (void *) newML);
-            }
-            itemImage.materialList = wg->resManager->load(name, true);
-            itemImage.materialList->load(*wg->resManager, true);
-            itemImage.image.shape->setMaterialList(itemImage.materialList);
-         }
-      }
+					for(int i = 0; i < cnt; i++)
+					{
+						TS::Material *material = &newML->getMaterial(i);
+						if ((material->fParams.fFlags & TS::Material::MatFlags) == TS::Material::MatTexture)
+						{
+							static char baseName[64];
+							if(!strncmp("base.", material->fParams.fMapFile, 5))
+							{
+								// test if we have the base material at all
+								sprintf(baseName, "%s.%s", skinBase, material->fParams.fMapFile + 5);
+								if(wg->resManager->findFile(baseName))
+									strcpy(material->fParams.fMapFile, baseName);
+							}
+						}
+					}
+					wg->resManager->add(ResourceType::typeof(name), name, (void *) newML);
+				}
+				itemImage.materialList = wg->resManager->load(name, true);
+				itemImage.materialList->load(*wg->resManager, true);
+				itemImage.image.shape->setMaterialList(itemImage.materialList);
+			}
+		}
 		if (imageData.activationSequence != -1) {
 			itemImage.animThread = itemImage.image.shape->CreateThread();
 			itemImage.animThread->setTimeScale( 1.0f );
@@ -857,7 +857,7 @@ void Player::resetImageSlot(int imageSlot)
 	}
 	delete itemImage.image.shape;
 	itemImage.image.shape = 0;
-   itemImage.materialList = 0;
+	itemImage.materialList = 0;
 	itemImage.shapeRes.unlock();
 	if (itemImage.animSound) {
 		Sfx::Manager::Stop(manager, itemImage.animSound);
@@ -900,13 +900,13 @@ SimRenderImage* Player::getImage(int imageSlot,TSRenderContext* rc)
 		itemImage.image.sortValue = 0.999f;
 	}
 	else {
-	   itemImage.image.itype = SimRenderImage::Translucent;
+		itemImage.image.itype = SimRenderImage::Translucent;
 
-	   Point3F pCam;
-	   TS::Camera* camera = rc->getCamera();
-	   float nd = camera->getNearDist();
-	   m_mul(itemImage.image.transform.p, camera->getTWC(), &pCam);
-	   itemImage.image.sortValue = (pCam.y <= nd) ? 0.99f : nd / pCam.y;
+		Point3F pCam;
+		TS::Camera* camera = rc->getCamera();
+		float nd = camera->getNearDist();
+		m_mul(itemImage.image.transform.p, camera->getTWC(), &pCam);
+		itemImage.image.sortValue = (pCam.y <= nd) ? 0.99f : nd / pCam.y;
 	}
 
 	// Transform
@@ -1127,9 +1127,9 @@ void Player::updateImageAnimation(int imageSlot, float dt)
 		Sfx::Manager *man = Sfx::Manager::find(manager);
 		if(man)
 		{
-   		man->selectHandle(itemImage.animSound);
-   		man->setTransform(getTransform(), Point3F(0, 0, 0));
-      }
+			man->selectHandle(itemImage.animSound);
+			man->setTransform(getTransform(), Point3F(0, 0, 0));
+		}
 	}
 }
 
@@ -1157,17 +1157,17 @@ void Player::updateImageState(int imageSlot,float dt)
 	switch (itemImage.state) {
 		case ItemImageEntry::Fire: {
 			if (imageData.weaponType == Sustained) {
-			   updateImageFire(imageSlot);
-			   if (imageData.ammoType == -1) {
-				   if ((energy -= imageData.maxEnergy * dt) < 0)
-				   	energy = 0;
+				updateImageFire(imageSlot);
+				if (imageData.ammoType == -1) {
+					if ((energy -= imageData.maxEnergy * dt) < 0)
+						energy = 0;
 					else
-						// Just in case someone puts in a negative 
+						// Just in case someone puts in a negative
 						// energy value.
 						if (energy > data->maxEnergy)
 							energy = data->maxEnergy;
-            }
-         }
+				}
+			}
 			if (itemImage.delayTime <= 0) {
 				if (imageData.weaponType == Spinning) {
 					if (!itemImage.triggerDown || !itemImage.ammo)
@@ -1295,7 +1295,7 @@ void Player::setImageSound(int imageSlot,int soundTag)
 {
 	if (isGhost() && soundTag != -1) {
 		ItemImageEntry& itemImage = itemImageList[imageSlot];
-		itemImage.animSound = 
+		itemImage.animSound =
 			TSFX::PlayAt(soundTag, getTransform(), Point3F(0, 0, 0));
 		Sfx::Manager *man = Sfx::Manager::find(cg.manager);
 		if (man) {
@@ -1329,14 +1329,14 @@ void Player::startImageFire(int imageSlot)
 	ItemImageEntry& itemImage = itemImageList[imageSlot];
 	ItemImageData& imageData = *getItemImageData(itemImage.imageId);
 
-   if (isGhost() == false) {
-	   if (imageData.projectile.type == -1) {
-	   	if (const char* script = scriptImageName(imageSlot,"onActivate")) {
-	   		sprintf(ImageSlotBuff,"%d",imageSlot);
-	   		Console->executef(3,script,scriptThis(),ImageSlotBuff);
-	   	}
-      } else {
-		   TMat3F mat,total;
+	if (isGhost() == false) {
+		if (imageData.projectile.type == -1) {
+			if (const char* script = scriptImageName(imageSlot,"onActivate")) {
+				sprintf(ImageSlotBuff,"%d",imageSlot);
+				Console->executef(3,script,scriptThis(),ImageSlotBuff);
+			}
+		} else {
+			TMat3F mat,total;
 
 			if (imageData.accuFire && !dead)
 				getAimedMuzzleTransform (imageSlot, &total);
@@ -1346,30 +1346,30 @@ void Player::startImageFire(int imageSlot)
 					m_mul(mat,getTransform(),&total);
 				}
 
-		   Projectile* pr = createProjectile(imageData.projectile);
-		   pr->initProjectile(total,getLinearVelocity(),getId());
+			Projectile* pr = createProjectile(imageData.projectile);
+			pr->initProjectile(total,getLinearVelocity(),getId());
 
-         if (pr->isTargetable() == true) {
-            Point3F pos, norm;
-            SimObject* pLOSObject = findLOSObject(getEyeTransform(), pr->getTargetRange(), -1, &pos, &norm);
-            ShapeBase* pShape = dynamic_cast<ShapeBase*>(pLOSObject);
+			if (pr->isTargetable() == true) {
+				Point3F pos, norm;
+				SimObject* pLOSObject = findLOSObject(getEyeTransform(), pr->getTargetRange(), -1, &pos, &norm);
+				ShapeBase* pShape = dynamic_cast<ShapeBase*>(pLOSObject);
 
-            pr->setTarget(pShape);
-         }
-         SimGroup *grp = NULL;
-         if(SimObject *obj = manager->findObject("MissionCleanup"))
-            grp = dynamic_cast<SimGroup*>(obj);
-         if(!manager->registerObject(pr)) {
-            AssertWarn(0, "unable to register projectile");
-            delete pr;
-         } else {
-            if(grp)
-               grp->addObject(pr);
-            else
-               manager->addObject(pr);
-            itemImage.pProjectile = pr;
-         }
-      }
+				pr->setTarget(pShape);
+			}
+			SimGroup *grp = NULL;
+			if(SimObject *obj = manager->findObject("MissionCleanup"))
+				grp = dynamic_cast<SimGroup*>(obj);
+			if(!manager->registerObject(pr)) {
+				AssertWarn(0, "unable to register projectile");
+				delete pr;
+			} else {
+				if(grp)
+					grp->addObject(pr);
+				else
+					manager->addObject(pr);
+				itemImage.pProjectile = pr;
+			}
+		}
 	}
 }
 
@@ -1379,17 +1379,17 @@ Player::updateImageFire(int imageSlot)
 	ItemImageEntry& itemImage = itemImageList[imageSlot];
 	ItemImageData& imageData = *getItemImageData(itemImage.imageId);
 
-   if (isGhost() == false) {
-      if (imageData.projectile.type == -1) {
-		   if (const char* script = scriptImageName(imageSlot,"onUpdateFire")) {
-		   	sprintf(ImageSlotBuff,"%d",imageSlot);
-		   	Console->executef(3,script,scriptThis(),ImageSlotBuff);
-		   }
-      } else if (itemImage.pProjectile != NULL) {
-         AssertFatal(itemImage.pProjectile->isSustained() == true,
-                     "Projectile isn't a sustained projectile");
+	if (isGhost() == false) {
+		if (imageData.projectile.type == -1) {
+			if (const char* script = scriptImageName(imageSlot,"onUpdateFire")) {
+				sprintf(ImageSlotBuff,"%d",imageSlot);
+				Console->executef(3,script,scriptThis(),ImageSlotBuff);
+			}
+		} else if (itemImage.pProjectile != NULL) {
+			AssertFatal(itemImage.pProjectile->isSustained() == true,
+							"Projectile isn't a sustained projectile");
 
-		   TMat3F mat,total;
+			TMat3F mat,total;
 
 			if (imageData.accuFire && !dead)
 				getAimedMuzzleTransform (imageSlot, &total);
@@ -1399,9 +1399,9 @@ Player::updateImageFire(int imageSlot)
 					m_mul(mat,getTransform(),&total);
 				}
 
-         itemImage.pProjectile->updateImageTransform(total);
-      }
-   }
+			itemImage.pProjectile->updateImageTransform(total);
+		}
+	}
 }
 
 void Player::stopImageFire(int imageSlot)
@@ -1409,24 +1409,24 @@ void Player::stopImageFire(int imageSlot)
 	ItemImageEntry& itemImage = itemImageList[imageSlot];
 	ItemImageData& imageData = *getItemImageData(itemImage.imageId);
 
-   if (isGhost() == false) {
-      if (imageData.projectile.type == -1) {
-		   if (const char* script = scriptImageName(imageSlot,"onDeactivate")) {
-		   	sprintf(ImageSlotBuff,"%d",imageSlot);
-		   	Console->executef(3,script,scriptThis(),ImageSlotBuff);
-		   }
-      } else {
-         AssertFatal(itemImage.pProjectile, "NULL projectile -Dave check this out!");
-         if(itemImage.pProjectile) {
-            AssertFatal(itemImage.pProjectile->isSustained() == true,
-                        "Projectile isn't a sustained projectile");
+	if (isGhost() == false) {
+		if (imageData.projectile.type == -1) {
+			if (const char* script = scriptImageName(imageSlot,"onDeactivate")) {
+				sprintf(ImageSlotBuff,"%d",imageSlot);
+				Console->executef(3,script,scriptThis(),ImageSlotBuff);
+			}
+		} else {
+			AssertFatal(itemImage.pProjectile, "NULL projectile -Dave check this out!");
+			if(itemImage.pProjectile) {
+				AssertFatal(itemImage.pProjectile->isSustained() == true,
+								"Projectile isn't a sustained projectile");
 
-            itemImage.pProjectile->shutOffProjectile();
-            itemImage.pProjectile = NULL;
-         }
-      }
-   }
-}	
+				itemImage.pProjectile->shutOffProjectile();
+				itemImage.pProjectile = NULL;
+			}
+		}
+	}
+}
 
 void Player::fireImageProjectile(int imageSlot)
 {
@@ -1454,44 +1454,44 @@ void Player::fireImageProjectile(int imageSlot)
 			Projectile* pr = createProjectile(imageData.projectile);
 			pr->initProjectile(total,getLinearVelocity(),getId());
 
-         if (pr->isTargetable() == true) {
-            Point3F pos, norm;
-            SimObject* pLOSObject = findLOSObject(getEyeTransform(), pr->getTargetRange(), -1, &pos, &norm);
-            ShapeBase* pShape = dynamic_cast<ShapeBase*>(pLOSObject);
+			if (pr->isTargetable() == true) {
+				Point3F pos, norm;
+				SimObject* pLOSObject = findLOSObject(getEyeTransform(), pr->getTargetRange(), -1, &pos, &norm);
+				ShapeBase* pShape = dynamic_cast<ShapeBase*>(pLOSObject);
 
-            pr->setTarget(pShape);
-         }
+				pr->setTarget(pShape);
+			}
 
 			if (imageData.ammoType != -1)
 				decItemCount(imageData.ammoType);
 			else {
 				float pe;
-            float pofm;
+				float pofm;
 				if (imageData.maxEnergy > energy) {
 					pe = energy;
-               pofm = float(energy) / float(imageData.maxEnergy);
+					pofm = float(energy) / float(imageData.maxEnergy);
 					energy = 0;
 				}
 				else {
 					pe = imageData.maxEnergy;
-               pofm = 1.0f;
+					pofm = 1.0f;
 					energy -= pe;
 				}
 				pr->setEnergy(pe, pofm);
 			}
 
-         SimGroup *grp = NULL;
-         if(SimObject *obj = manager->findObject("MissionCleanup"))
-            grp = dynamic_cast<SimGroup*>(obj);
-         if(!manager->registerObject(pr))
-            delete pr;
-         else
-         {
-            if(grp)
-               grp->addObject(pr);
-            else
-               manager->addObject(pr);
-         }
+			SimGroup *grp = NULL;
+			if(SimObject *obj = manager->findObject("MissionCleanup"))
+				grp = dynamic_cast<SimGroup*>(obj);
+			if(!manager->registerObject(pr))
+				delete pr;
+			else
+			{
+				if(grp)
+					grp->addObject(pr);
+				else
+					manager->addObject(pr);
+			}
 		}
 	}
 	else {

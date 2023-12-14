@@ -21,25 +21,25 @@
 
 class SimPlaceContainer : public SimContainer
 {
-   typedef SimContainer Parent;
+	typedef SimContainer Parent;
 
-   SimTerrain * terrain;
-   
-   void findTerrain();
-   
-   bool onAdd();
-   void onDeleteNotify(SimObject *);
-   
-   void enterContainer(SimContainer*);
-   void leaveContainer(SimContainer*);
-   
-   public:
-      SimPlaceContainer(const Box3F & box, Int32 mask = -1, bool ghost = false);
-      SimPlaceContainer(Int32 mask = -1, bool ghost = false);
-      
-      bool render(SimContainerRenderContext &);
-      float getHazeValue(const Point3F &, const Point3F &);
-      float getHazeValue(TSRenderContext & rc, const Point3F & pos);
+	SimTerrain * terrain;
+
+	void findTerrain();
+
+	bool onAdd();
+	void onDeleteNotify(SimObject *);
+
+	void enterContainer(SimContainer*);
+	void leaveContainer(SimContainer*);
+
+	public:
+		SimPlaceContainer(const Box3F & box, Int32 mask = -1, bool ghost = false);
+		SimPlaceContainer(Int32 mask = -1, bool ghost = false);
+
+		bool render(SimContainerRenderContext &);
+		float getHazeValue(const Point3F &, const Point3F &);
+		float getHazeValue(TSRenderContext & rc, const Point3F & pos);
 };
 
 

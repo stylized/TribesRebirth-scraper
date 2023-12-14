@@ -1,11 +1,11 @@
 //========================================================================
-//   
+//
 // $Workfile:$
 // $Version$
 // $Revision:$
-//   
+//
 // DESCRIPTION:   GFX Font Class Member Functions
-//   
+//
 // (c) Copyright 1995, Dynamix Inc.   All rights reserved.
 //
 //========================================================================
@@ -38,42 +38,42 @@ struct Header
 //the old reader.
 #define GFXFONT_VERSION 0x00000000
 
-static inline UInt8 max_UInt8(UInt8 v0, UInt8 v1) 
-{ 
+static inline UInt8 max_UInt8(UInt8 v0, UInt8 v1)
+{
 	if (v0 > v1) return(v0);
 	else         return(v1);
 }
 
 //========================================================================
-//   
+//
 // NAME  GFXDrawText_p
-//   
+//
 // DESCRIPTION
 //         Draws an ASCIIZ string at given coordinates
-//       
-// ARGUMENTS 
+//
+// ARGUMENTS
 //       *io_pSurface- pointer to graphics buffer
 //       *in_font    - pointer to font to be used
 //       *in_atRect  - x,y coordinates where character is drawn
 //       *in_char    - ASCIIZ character string
-//       
-// RETURNS 
+//
+// RETURNS
 //       Position at end of string
-//       
-// NOTES 
+//
+// NOTES
 //       This function draws the character indexed by the ASCII code
 //       into the graphics buffer specified using font specified.
 //       The x,y coordinates specifies the top-left corner of the
-//       output field.  The character's vertical position is adjusted 
+//       output field.  The character's vertical position is adjusted
 //       based on the font's baseline and the characters baseline
 //       values.
-//       
+//
 //========================================================================
 
 Int32 GFXDrawText_p(GFXSurface    *io_pSurface,
-                            GFXFont       *in_font,
-                            const Point2I *in_at,
-                            const void    *in_string )
+									 GFXFont       *in_font,
+									 const Point2I *in_at,
+									 const void    *in_string )
 {
 	Point2I      pt;
 	Point2I      pt2;
@@ -82,7 +82,7 @@ Int32 GFXDrawText_p(GFXSurface    *io_pSurface,
 	RectI       *lastRect;
 	GFXCharInfo *charInfo;
 	const GFXBitmap *bmp;
-   RectI in_subRegion;
+	RectI in_subRegion;
 
 	pt.x = in_at->x;
 
@@ -103,9 +103,9 @@ Int32 GFXDrawText_p(GFXSurface    *io_pSurface,
 
 		if ( (in_font->fi.scale.x != (1<<16)) || (in_font->fi.scale.y != (1<<16)) )   // if font scaled
 		{
-        	pt.y = in_at->y +
-                ((in_font->fi.baseline +
-                charInfo->baseline - in_subRegion.len_y() + 1) * in_font->fi.scale.y) / 65536;
+		  	pt.y = in_at->y +
+					 ((in_font->fi.baseline +
+					 charInfo->baseline - in_subRegion.len_y() + 1) * in_font->fi.scale.y) / 65536;
 
  			pt2.x = ((in_subRegion.len_x()+1)*in_font->fi.scale.x)/65536;
 			pt2.y = ((in_subRegion.len_y()+1)*in_font->fi.scale.y)/65536;
@@ -124,11 +124,11 @@ Int32 GFXDrawText_p(GFXSurface    *io_pSurface,
 		else                    // font is not scaled
 		{
 			pt.y = in_at->y +
-                   in_font->fi.baseline + 
-                   charInfo->baseline - in_subRegion.len_y() +1 ;
+						 in_font->fi.baseline +
+						 charInfo->baseline - in_subRegion.len_y() +1 ;
 
 			io_pSurface->drawBitmap2d(bmp, &in_subRegion, &pt);
-         
+
 			extent.upperL.x = min(lastRect->upperL.x, extent.upperL.x);
 			extent.upperL.y = min(lastRect->upperL.y, extent.upperL.y);
 			extent.lowerR.x = max(lastRect->lowerR.x, extent.lowerR.x);
@@ -143,7 +143,7 @@ Int32 GFXDrawText_p(GFXSurface    *io_pSurface,
 		// Both Watcom and MSVC have problems with the following:
 		// ((const FOO *)cptr)+=1;
 		// MS doesn't understand that left side IS an Lvalue
-		// WAT has apparent compiler bug that compiles 
+		// WAT has apparent compiler bug that compiles
 		// ((const char*)cptr)+=1; to *((const char *)cptr)+=1;
 
 		if (in_font->fi.flags & FONT_UNICODE)
@@ -164,34 +164,34 @@ Int32 GFXDrawText_p(GFXSurface    *io_pSurface,
 
 
 //========================================================================
-//   
+//
 // NAME  GFXDrawText_r
-//   
+//
 // DESCRIPTION
 //         Draws a text string justified to the rectangle
-//       
-// ARGUMENTS 
+//
+// ARGUMENTS
 //       *io_pSurface - pointer to graphics buffer
 //       *in_font - pointer to font to be used
 //       *in_at   - x,y coordinates where character is drawn
 //       *in_string - ASCIIZ character string
-//       
-// RETURNS 
+//
+// RETURNS
 //       position at end of string
-//       
-// NOTES 
+//
+// NOTES
 //       This function draws the character indexed by the ASCII code
 //       into the graphics buffer specified using font specified.
 //       The x,y coordinates specifies the top-left corner of the
 //       output field.  The string is justified inside the rectangle
 //       based on its justification flags.
-//       
+//
 //========================================================================
 
 Int32 GFXDrawText_r(GFXSurface        *io_pSurface,
-                            GFXFont           *io_font,
-                            const RectI        *in_at,
-                            const void        *in_string )
+									 GFXFont           *io_font,
+									 const RectI        *in_at,
+									 const void        *in_string )
 {
 	Point2I   pt;
 	Point2I   oldScale;                  // holds old scale for TEXT_FIT
@@ -204,11 +204,11 @@ Int32 GFXDrawText_r(GFXSurface        *io_pSurface,
 	{
 		oldScale = io_font->fi.scale;
 		io_font->fi.scale.x = ( (in_at->lowerR.x - in_at->upperL.x + 1) << 16) /
-                                io_font->getStrWidth(in_string);
+										  io_font->getStrWidth(in_string);
 
 		io_font->fi.scale.y = ( (in_at->lowerR.y - in_at->upperL.y + 1) << 16) /
-                                io_font->fi.fontHeight;
-   }
+										  io_font->fi.fontHeight;
+	}
 
 	pt.x = in_at->upperL.x;             // default for x position
 	pt.y = in_at->upperL.y;             // default for y position
@@ -219,8 +219,8 @@ Int32 GFXDrawText_r(GFXSurface        *io_pSurface,
 		case TEXT_RIGHT:
 			if ( io_font->fi.scale.x != (1<<16) )
 				pt.x = in_at->lowerR.x -
-                       (((io_font->getStrWidth(in_string) - 1) *
-                       io_font->fi.scale.x)/65536);
+							  (((io_font->getStrWidth(in_string) - 1) *
+							  io_font->fi.scale.x)/65536);
 			else
 				pt.x = in_at->lowerR.x - io_font->getStrWidth(in_string) + 1;
 			break;
@@ -245,8 +245,8 @@ Int32 GFXDrawText_r(GFXSurface        *io_pSurface,
 		case TEXT_BOTTOM:
 			if ( io_font->fi.scale.y != (1<<16) )
 				pt.y = in_at->lowerR.y -
-	                   (((io_font->fi.baseline - 1) *
-	                   io_font->fi.scale.y)/65536);
+							 (((io_font->fi.baseline - 1) *
+							 io_font->fi.scale.y)/65536);
 			else
 				pt.y = in_at->lowerR.y - io_font->fi.baseline + 1;
 			break;
@@ -254,8 +254,8 @@ Int32 GFXDrawText_r(GFXSurface        *io_pSurface,
 		case TEXT_CENTER_V:
 			if ( io_font->fi.scale.y != (1<<16) )
 				pt.y += ((in_at->lowerR.y - pt.y) -
-        	            (((io_font->fi.baseline - 1) *
-            	        io_font->fi.scale.y)/65536))/2;
+		  	            (((io_font->fi.baseline - 1) *
+							  io_font->fi.scale.y)/65536))/2;
 			else
 				pt.y += ((in_at->lowerR.y - pt.y) - io_font->fi.baseline)/2;
 			break;
@@ -275,34 +275,34 @@ Int32 GFXDrawText_r(GFXSurface        *io_pSurface,
 }
 
 
-//±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
-//±
-//± NAME
-//±   SetMonoBits( pBitmap, oldBackColor, newForeColor, newBackColor, flags)
-//±   
-//± DESCRIPTION
-//±   This function translates foreground and background colors in a mono
-//±   font to their new values.  Any color that is not a background color
-//±   is considered to be a foreground color and is converted.
-//±   
-//±   flags are either TRANSLATE_FOREGROUND or TRANSLATE_BACKGROUND
-//±   
-//±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+//ï¿½
+//ï¿½ NAME
+//ï¿½   SetMonoBits( pBitmap, oldBackColor, newForeColor, newBackColor, flags)
+//ï¿½
+//ï¿½ DESCRIPTION
+//ï¿½   This function translates foreground and background colors in a mono
+//ï¿½   font to their new values.  Any color that is not a background color
+//ï¿½   is considered to be a foreground color and is converted.
+//ï¿½
+//ï¿½   flags are either TRANSLATE_FOREGROUND or TRANSLATE_BACKGROUND
+//ï¿½
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
 void SetMonoBits( GFXBitmap *pBitmap, UInt32 obgc, UInt32 nfgc, UInt32 nbgc, Int32 flags )
 {
-   BYTE  *bPtr;      // bit pointer
+	BYTE  *bPtr;      // bit pointer
 
-   bPtr = pBitmap->pBits;  // get pointer to bitmaps bits
+	bPtr = pBitmap->pBits;  // get pointer to bitmaps bits
 
-   for ( int i=0; i<pBitmap->imageSize; i++)
-   {
-      if ( (flags&TRANSLATE_BACKGROUND) && (UInt32(*bPtr) == obgc) ) // if color is old background color, set to new color
-         *bPtr = (BYTE) nbgc;
-      else if ( (flags&TRANSLATE_FOREGROUND) && (UInt32(*bPtr) != obgc) )
-         *bPtr = (BYTE) nfgc;     // else set it to new foreground color
-      bPtr++;
-   }
+	for ( int i=0; i<pBitmap->imageSize; i++)
+	{
+		if ( (flags&TRANSLATE_BACKGROUND) && (UInt32(*bPtr) == obgc) ) // if color is old background color, set to new color
+			*bPtr = (BYTE) nbgc;
+		else if ( (flags&TRANSLATE_FOREGROUND) && (UInt32(*bPtr) != obgc) )
+			*bPtr = (BYTE) nfgc;     // else set it to new foreground color
+		bPtr++;
+	}
 }
 
 

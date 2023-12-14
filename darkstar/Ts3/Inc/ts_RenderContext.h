@@ -5,7 +5,7 @@
 // $Version$
 //	$Date:   15 Sep 1995 10:27:12  $
 //	$Log:   R:\darkstar\develop\ts\vcs\ts_mesh.h_v  $
-//	
+//
 
 //---------------------------------------------------------------------------
 
@@ -18,7 +18,7 @@ class GFXSurface;
 
 namespace TS
 {
-   //---------------------------------------------------------------------------
+	//---------------------------------------------------------------------------
 
 #ifdef __BORLANDC__
 #pragma option -a4
@@ -34,39 +34,39 @@ class PointArray;
 class RenderContext
 {
   private:
-   GFXSurface *      fpSurface;
-   Camera *          fpCamera;
-   SceneLighting *   fpLights;
-   PointArray *      fpPointArray;
-   bool              fOwnPointArray;
-   bool              fLocked;
+	GFXSurface *      fpSurface;
+	Camera *          fpCamera;
+	SceneLighting *   fpLights;
+	PointArray *      fpPointArray;
+	bool              fOwnPointArray;
+	bool              fLocked;
 
   public:
-   RenderContext( );
-   RenderContext(GFXSurface*    pSurface,
-                 Camera*        pCamera,
-                 SceneLighting* pLights );
-   ~RenderContext();
+	RenderContext( );
+	RenderContext(GFXSurface*    pSurface,
+					  Camera*        pCamera,
+					  SceneLighting* pLights );
+	~RenderContext();
 
-   void lock(const bool in_doubleLock = false);
-   void unlock();
-   bool isLocked() const;
+	void lock(const bool in_doubleLock = false);
+	void unlock();
+	bool isLocked() const;
 
-   void setPointArray( PointArray* pArray );
-   void setSurface( GFXSurface *pSurface );
-   void setCamera( Camera *pCamera );
-   void setLights( SceneLighting *pLights );
-   
+	void setPointArray( PointArray* pArray );
+	void setSurface( GFXSurface *pSurface );
+	void setCamera( Camera *pCamera );
+	void setLights( SceneLighting *pLights );
 
-   GFXSurface*    getSurface() const;
-   Camera*        getCamera() const;
-   SceneLighting* getLights() const;
-   PointArray*    getPointArray();
-   float getDetailScale();
 
-   operator GFXSurface*()    const;
-   operator Camera*()        const;
-   operator SceneLighting*() const;
+	GFXSurface*    getSurface() const;
+	Camera*        getCamera() const;
+	SceneLighting* getLights() const;
+	PointArray*    getPointArray();
+	float getDetailScale();
+
+	operator GFXSurface*()    const;
+	operator Camera*()        const;
+	operator SceneLighting*() const;
 };
 
 #ifdef __BORLANDC__
@@ -81,7 +81,7 @@ class RenderContext
 inline bool
 RenderContext::isLocked() const
 {
-   return fLocked;
+	return fLocked;
 }
 
 //---------------------------------------------------------------------------
@@ -89,8 +89,8 @@ RenderContext::isLocked() const
 inline void
 RenderContext::setSurface( GFXSurface *pSurface )
 {
-   AssertFatal(pSurface, "TS::RenderContext::setSurface: invalid surface" );
-   fpSurface = pSurface;
+	AssertFatal(pSurface, "TS::RenderContext::setSurface: invalid surface" );
+	fpSurface = pSurface;
 }
 
 //---------------------------------------------------------------------------
@@ -98,8 +98,8 @@ RenderContext::setSurface( GFXSurface *pSurface )
 inline void
 RenderContext::setCamera( Camera *pCamera )
 {
-   AssertFatal(pCamera, "TS::RenderContext::setCamera: invalid camera" );
-   fpCamera = pCamera;
+	AssertFatal(pCamera, "TS::RenderContext::setCamera: invalid camera" );
+	fpCamera = pCamera;
 }
 
 //---------------------------------------------------------------------------
@@ -107,8 +107,8 @@ RenderContext::setCamera( Camera *pCamera )
 inline void
 RenderContext::setLights( SceneLighting *pLights )
 {
-   AssertFatal(pLights, "TS::RenderContext::setLights: invalid lights" );
-   fpLights = pLights;
+	AssertFatal(pLights, "TS::RenderContext::setLights: invalid lights" );
+	fpLights = pLights;
 }
 
 //---------------------------------------------------------------------------
@@ -116,7 +116,7 @@ RenderContext::setLights( SceneLighting *pLights )
 inline GFXSurface*
 RenderContext::getSurface() const
 {
-   return fpSurface;
+	return fpSurface;
 }
 
 //---------------------------------------------------------------------------
@@ -124,7 +124,7 @@ RenderContext::getSurface() const
 inline Camera*
 RenderContext::getCamera() const
 {
-   return fpCamera;
+	return fpCamera;
 }
 
 //---------------------------------------------------------------------------
@@ -132,7 +132,7 @@ RenderContext::getCamera() const
 inline SceneLighting*
 RenderContext::getLights() const
 {
-   return fpLights;
+	return fpLights;
 }
 
 //---------------------------------------------------------------------------
@@ -140,7 +140,7 @@ RenderContext::getLights() const
 inline PointArray*
 RenderContext::getPointArray()
 {
-   return fpPointArray;
+	return fpPointArray;
 }
 
 //---------------------------------------------------------------------------
@@ -148,7 +148,7 @@ RenderContext::getPointArray()
 inline
 RenderContext::operator GFXSurface*() const
 {
-   return getSurface();
+	return getSurface();
 }
 
 //---------------------------------------------------------------------------
@@ -156,7 +156,7 @@ RenderContext::operator GFXSurface*() const
 inline
 RenderContext::operator Camera*() const
 {
-   return getCamera();
+	return getCamera();
 }
 
 //---------------------------------------------------------------------------
@@ -164,10 +164,10 @@ RenderContext::operator Camera*() const
 inline
 RenderContext::operator SceneLighting*() const
 {
-   return getLights();
+	return getLights();
 }
 
-   //---------------------------------------------------------------------------
+	//---------------------------------------------------------------------------
 }; // namespace TS
 
 //

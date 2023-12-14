@@ -11,10 +11,10 @@
 #include "bmp.h"
 
 typedef struct {
-   u8 r;
-   u8 g;
-   u8 b;
-   f32 start_intensity;  
+	u8 r;
+	u8 g;
+	u8 b;
+	f32 start_intensity;
 } blend_color;
 
 

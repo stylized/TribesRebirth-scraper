@@ -42,19 +42,19 @@ END_MESSAGE_MAP()
 /////////////////////////////////////////////////////////////////////////////
 // CLightingDialog message handlers
 
-BOOL CLightingDialog::OnInitDialog() 
+BOOL CLightingDialog::OnInitDialog()
 {
 	CDialog::OnInitDialog();
-	
-    // Initialize slider values...
+
+	 // Initialize slider values...
 	((CSliderCtrl*)GetDlgItem(IDC_LIGHTING_SLIDER))->SetRange(0, 15, TRUE);
 	((CSliderCtrl*)GetDlgItem(IDC_LIGHTING_SLIDER))->SetPos(lightval);
-	
+
 	return TRUE;  // return TRUE unless you set the focus to a control
-	              // EXCEPTION: OCX Property Pages should return FALSE
+					  // EXCEPTION: OCX Property Pages should return FALSE
 }
 
-void CLightingDialog::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar) 
+void CLightingDialog::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
 {
 	UINT	new_pos;
 
@@ -65,7 +65,7 @@ void CLightingDialog::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
 		switch (which_slider)
 		{
 		case IDC_LIGHTING_SLIDER:
-            lightval = nPos;
+				lightval = nPos;
 			break;
 
 		default:
@@ -76,14 +76,14 @@ void CLightingDialog::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
 		switch (which_slider)
 		{
 		case IDC_LIGHTING_SLIDER:
-   			new_pos = ((CSliderCtrl*)GetDlgItem(IDC_LIGHTING_SLIDER))->GetPos();
-            lightval = new_pos;
+				new_pos = ((CSliderCtrl*)GetDlgItem(IDC_LIGHTING_SLIDER))->GetPos();
+				lightval = new_pos;
 			break;
 
 		default:
 			break;
 		}
 	}
-	
+
 	CDialog::OnHScroll(nSBCode, nPos, pScrollBar);
 }

@@ -8,18 +8,18 @@ namespace FearGui
 
 bool FGHudArrayCtrl::onAdd()
 {
-   if(!Parent::onAdd())
-      return false;
+	if(!Parent::onAdd())
+		return false;
 
-   //set the pba tag
-   //pbaTag = IDPBA_SHELL_COLUMNS;
-   //loadBitmapArray();
-   
-   //other misc vars
-   columnsSortable = FALSE;
-   columnsResizeable = FALSE;
-   
-   return true;
+	//set the pba tag
+	//pbaTag = IDPBA_SHELL_COLUMNS;
+	//loadBitmapArray();
+
+	//other misc vars
+	columnsSortable = FALSE;
+	columnsResizeable = FALSE;
+
+	return true;
 }
 
 };

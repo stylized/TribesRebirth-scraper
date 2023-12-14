@@ -12,7 +12,7 @@ class FontInfoWindow : public GWWindow
   private:
 	GFXPalette         *currentPalette;
 	GFXFontEdit        *fontEdit;
-    FontEditMainWindow *parent;
+	 FontEditMainWindow *parent;
 
 	HWND hWndTransparent;
 	HWND hWndTranslucent;
@@ -21,7 +21,7 @@ class FontInfoWindow : public GWWindow
 	HWND hWndSavePalette;
 	HWND hWndProportional;
 	HWND hWndFixed;
-	
+
 	HWND hWndFontCt;
 	HWND hWndFontHeight;
 	HWND hWndFontWidth;
@@ -34,11 +34,11 @@ class FontInfoWindow : public GWWindow
 	HWND hWndFontForegroundSet;
 	HWND hWndFontBackgroundSet;
 	HWND hWndFontSpacingSet;
-		
+
   public:
 	bool savePalette;
-    FontInfoWindow(FontEditMainWindow *p);
-    ~FontInfoWindow();
+	 FontInfoWindow(FontEditMainWindow *p);
+	 ~FontInfoWindow();
 
 	void setPalette(GFXPalette *p) { currentPalette = p; }
 	HWND createCheckBox(int id, int x, int y, char *text);
@@ -73,4 +73,3 @@ class FontInfoWindow : public GWWindow
 
 
 
-								  

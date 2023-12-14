@@ -21,7 +21,7 @@ public:
 	CGlobalEnvironment();
 	void DoDialog();
 	int mAxis;
-   bool  mLockTexturePositions;
+	bool  mLockTexturePositions;
 	CString mWadPath;
 	CString mPalettePath;
 };

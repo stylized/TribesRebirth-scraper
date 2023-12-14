@@ -28,68 +28,68 @@ struct GridBlockInfo
 class DLLAPI GridFile : public Persistent::VersionedBase
 {
 public:
-   enum GBPatternMap {
-      OneBlockMapsToAll = 0,
-      EachBlockUnique,
-      MosaicBlockPattern1,
+	enum GBPatternMap {
+		OneBlockMapsToAll = 0,
+		EachBlockUnique,
+		MosaicBlockPattern1,
 	};
 
 private:
 	friend GridRender;
   	struct Block {
   		GridBlock::Id blockId;
-   };
-   int lastBlockId;					// Last unassigned blockid.
-   int detailCount;					// Range covered by details
-   int scale;							// Scale of detail 0 (shift value)
+	};
+	int lastBlockId;					// Last unassigned blockid.
+	int detailCount;					// Range covered by details
+	int scale;							// Scale of detail 0 (shift value)
 	Point2I size;						// File size (NOT shift values)
-   Box3F bounds;						// World bounds of file
+	Box3F bounds;						// World bounds of file
 	Point2I origin;					// Center of file blockMap
 	GridRange<float> heightRange;
 	Block* blockMap;
-   Resource<TSMaterialList> materialHandle;
+	Resource<TSMaterialList> materialHandle;
 	TSMaterialList* materialList; //dereferenced materialHandle
   	Block* getBlockMap(const Point2I& pos);
-   GridBlockList blockList;		// List of sub blocks
-   GBPatternMap blockPattern;   // type of grid block layout pattern
+	GridBlockList blockList;		// List of sub blocks
+	GBPatternMap blockPattern;   // type of grid block layout pattern
 
-   //file io related members
-   char *matListName;
-   VolumeStream *ioVol;
-   ResourceManager *resManager;
-   int blockListSize;
-   bool readFile(VolumeStream *vol);
+	//file io related members
+	char *matListName;
+	VolumeStream *ioVol;
+	ResourceManager *resManager;
+	int blockListSize;
+	bool readFile(VolumeStream *vol);
 	static const char* stripPath(const char* fname);
 
 public:
 	GridFile();
 	~GridFile();
 	void setSize(Point2I ss);		// Not shift values
-   Point2I getSize() {return (size);};
-   int getDetailCount() {return ( detailCount);};
+	Point2I getSize() {return (size);};
+	int getDetailCount() {return ( detailCount);};
 	void setMaterialList(Resource<TSMaterialList>& mlist);
-   TSMaterialList* getMaterialList();
+	TSMaterialList* getMaterialList();
 	GridRange<float> getHeightRange(bool rebuild);
 	void addBlock(GridBlock* blk);
 	void setScale(int ss);
 	int getScale(void);
 	void updateHeightRange();
-   GridBlockList *getBlockList();
-   GBPatternMap getBlockPattern() { return blockPattern; }
-   void setBlockPattern( GBPatternMap pm ){ blockPattern = pm; }
-   
-   //assigns block to/from a position in the blockMap
-   bool positionBlock(const Point2I& pos, GridBlock *block);
+	GridBlockList *getBlockList();
+	GBPatternMap getBlockPattern() { return blockPattern; }
+	void setBlockPattern( GBPatternMap pm ){ blockPattern = pm; }
+
+	//assigns block to/from a position in the blockMap
+	bool positionBlock(const Point2I& pos, GridBlock *block);
 	GridBlock* getBlock(const Point2I& pos);
-   void loadAllBlocks();
-   void markLoadedBlocksAsDirty();
+	void loadAllBlocks();
+	void markLoadedBlocksAsDirty();
 
 	// Pin the square at detail which contains the point.
 	// pos is in grid file space
 	bool pinSquare(int detail, const Point2F& pos);
 
-   //zeroes out any occurance of an Id in the blockMap
-   void invalidateId(GridBlock::Id);
+	//zeroes out any occurance of an Id in the blockMap
+	void invalidateId(GridBlock::Id);
 
 	bool getBlockInfo(const Point2F& pos, GridBlockInfo* info);
 	bool getSurfaceInfo(const Point2F& pos,CollisionSurface* info);
@@ -99,23 +99,23 @@ public:
 	GridBlock::Material *getMaterial(const Point2F& pos);
 	int getBlockSizeShift() { return detailCount - 1; }
 
-   //Persistent and related functions
-   DECLARE_PERSISTENT(GridFile);
-   Persistent::Base::Error read(StreamIO&, int version, int user );
-   Persistent::Base::Error write(StreamIO&, int version, int user);
-   int version();
+	//Persistent and related functions
+	DECLARE_PERSISTENT(GridFile);
+	Persistent::Base::Error read(StreamIO&, int version, int user );
+	Persistent::Base::Error write(StreamIO&, int version, int user);
+	int version();
 
-   static void writeString(const char *str, StreamIO& sio);
-   static char *readString(StreamIO& sio);
-   static char *fixName(const char *fname, const char *extn);
+	static void writeString(const char *str, StreamIO& sio);
+	static char *readString(StreamIO& sio);
+	static char *fixName(const char *fname, const char *extn);
 
-   void setFileName (const char *fname);
-   const char *getFileName();
-   void setMaterialListName (const char *mListName);
-   const char *getMaterialListName();
+	void setFileName (const char *fname);
+	const char *getFileName();
+	void setMaterialListName (const char *mListName);
+	const char *getMaterialListName();
 
-   bool setResourceManager(ResourceManager* rm);
-   bool save(const char *volumeName);
+	bool setResourceManager(ResourceManager* rm);
+	bool save(const char *volumeName);
 };
 
 //---------------------------------------------------------------------------
@@ -126,7 +126,7 @@ public:
 		ResourceType(ResourceType::typeof(ext)) {}
 	void* construct (StreamIO *stream,int)
 		{
-         Persistent::Base::Error err;
+			Persistent::Base::Error err;
 			Persistent::Base* obj = Persistent::Base::load(*stream, &err);
 			AssertFatal(dynamic_cast<GridFile*>(obj) != 0,
 				"ResourceTypeGridFile::construct: "
@@ -135,19 +135,19 @@ public:
 		}
 	void destruct (void *p) {delete (GridFile*)p;}
 };
-		
+
 //---------------------------------------------------------------------------
 
 //---------------------------------------------------------------------------
 inline const char *GridFile::getMaterialListName()
 {
-   return ( matListName );
+	return ( matListName );
 }
 
 //---------------------------------------------------------------------------
 inline GridBlockList *GridFile::getBlockList()
 {
-   return &blockList;
+	return &blockList;
 }
 
 //---------------------------------------------------------------------------
@@ -162,12 +162,12 @@ inline GridRange<float> GridFile::getHeightRange(bool rebuild = false)
 	if (rebuild)
 		updateHeightRange();
 	return heightRange;
-}	
+}
 
 //---------------------------------------------------------------------------
-inline TSMaterialList*  GridFile::getMaterialList() 
+inline TSMaterialList*  GridFile::getMaterialList()
 {
-   return materialList;
+	return materialList;
 }
 
 #endif

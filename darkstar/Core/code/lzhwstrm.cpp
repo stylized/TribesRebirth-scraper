@@ -1,11 +1,11 @@
 //================================================================
-//   
+//
 // $Workfile:   lzhwstrm.cpp  $
 // $Version$
 // $Revision:   1.2  $
-//   
+//
 // DESCRIPTION:
-//   
+//
 // (c) Copyright Dynamix Inc.   All rights reserved.
 //================================================================
 
@@ -20,8 +20,8 @@
 
 LZHWStream::LZHWStream()
 {
-   initialize();
-   strm_status = STRM_FLTR_DETACHED;
+	initialize();
+	strm_status = STRM_FLTR_DETACHED;
 }
 
 
@@ -29,8 +29,8 @@ LZHWStream::LZHWStream()
 
 LZHWStream::LZHWStream(StreamIO& s)
 {
-   initialize();
-   attach(s);
+	initialize();
+	attach(s);
 }
 
 
@@ -69,11 +69,11 @@ void LZHWStream::initialize()
 
 void LZHWStream::attach(StreamIO &s)
 {
-   detach();
-   d_stream = &s;
-   strm_status = s.getStatus();
+	detach();
+	d_stream = &s;
+	strm_status = s.getStatus();
 
-   d_huff->attach(s);
+	d_huff->attach(s);
 
 	int  i;
 
@@ -96,7 +96,7 @@ void LZHWStream::attach(StreamIO &s)
 	ELEN = 0;
 	ELM = ELF = 0;
 	curPos = 0;
-   iFileSize = 0;
+	iFileSize = 0;
 
 }
 
@@ -105,16 +105,16 @@ void LZHWStream::attach(StreamIO &s)
 
 void LZHWStream::detach()
 {
-   if (!d_stream) return;
-   flush();
-   d_stream = NULL;
-   strm_status = STRM_FLTR_DETACHED;
+	if (!d_stream) return;
+	flush();
+	d_stream = NULL;
+	strm_status = STRM_FLTR_DETACHED;
 }
 
 
 void LZHWStream::close()
 {
-   detach();
+	detach();
 }
 
 //----------------------------------------------------------------------------
@@ -236,12 +236,12 @@ void LZHWStream::deleteNode(int p)
 Bool LZHWStream::write(int length, const void *data)
 {
 	unsigned char cc;
-   const unsigned char *pdata = (const unsigned char*)data;
+	const unsigned char *pdata = (const unsigned char*)data;
 
-   iFileSize += length;
+	iFileSize += length;
 
-   if (strm_status == STRM_FLTR_DETACHED)
-      return 0;
+	if (strm_status == STRM_FLTR_DETACHED)
+		return 0;
 
 	// Check for zero length first.
 
@@ -388,8 +388,8 @@ Bool LZHWStream::flush()
 
 	// Cannote write to the stream after it has been flushed. so detach.
 
-   d_stream = NULL;
-   strm_status = STRM_FLTR_DETACHED;
+	d_stream = NULL;
+	strm_status = STRM_FLTR_DETACHED;
 
 	return 1;
 }
@@ -399,13 +399,13 @@ Bool LZHWStream::flush()
 
 Int32 LZHWStream::getPosition() const
 {
-   return iFileSize;
-   /*
+	return iFileSize;
+	/*
 	if (strm_status != STRM_FLTR_DETACHED)
-      return curPos;
-   else
-      return 0;
-   */
+		return curPos;
+	else
+		return 0;
+	*/
 }
 
 
@@ -416,7 +416,7 @@ Bool LZHWStream::setPosition(Int32 pos)
 	if (pos != curPos)
 	{
 		AssertFatal(0,"LZHWStream::setPosition: Cannot reposition LZHWStream.");
-	   strm_status = STRM_ILLEGAL_CALL;
+		strm_status = STRM_ILLEGAL_CALL;
 		return 0;
 	}
 	return 1;
@@ -428,7 +428,7 @@ Bool LZHWStream::setPosition(Int32 pos)
 Bool LZHWStream::read(int, void*)
 {
 	AssertFatal(0,"LZHWStream::read: Can on write to LZHWStream.");
-   strm_status = STRM_ILLEGAL_CALL;
+	strm_status = STRM_ILLEGAL_CALL;
 	return FALSE;
 }
 

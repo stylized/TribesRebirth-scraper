@@ -7,33 +7,33 @@ class SimNetObject;
 
 class MainPlayerManager : public SimObject
 {
-   bool isServer;
+	bool isServer;
 public:
-   struct PlayerRep
-   {
-      int id;
-      char name[MaxPlayerNameLen];
-      SimNetObject *player;
-   };
-   Vector<PlayerRep> playerList;
+	struct PlayerRep
+	{
+		int id;
+		char name[MaxPlayerNameLen];
+		SimNetObject *player;
+	};
+	Vector<PlayerRep> playerList;
 
-   MainPlayerManager(bool onServer);
-   void playerAdded(int playerId, const char *playerName);
-   void playerDropped(int playerId);
-   void reset();
-   void dropInGame(int playerId);
+	MainPlayerManager(bool onServer);
+	void playerAdded(int playerId, const char *playerName);
+	void playerDropped(int playerId);
+	void reset();
+	void dropInGame(int playerId);
 
-   bool processQuery(SimQuery *q);
-   bool processEvent(const SimEvent *event);
+	bool processQuery(SimQuery *q);
+	bool processEvent(const SimEvent *event);
 
-   PlayerRep *findPlayer(int id);
+	PlayerRep *findPlayer(int id);
 
-   static MainPlayerManager *get(SimManager *manager);
+	static MainPlayerManager *get(SimManager *manager);
 };
 
 inline MainPlayerManager *MainPlayerManager::get(SimManager *manager)
 {
-   return (MainPlayerManager *) manager->findObject(MainPlayerManagerId);
+	return (MainPlayerManager *) manager->findObject(MainPlayerManagerId);
 }
 
 #endif

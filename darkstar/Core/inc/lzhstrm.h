@@ -84,7 +84,7 @@ public:
 	~LZHuffman();
 
 	void   attach(StreamIO &s);
-   void 	flush();
+	void 	flush();
 	void 	encodeChar(unsigned int c);
 	void 	encodePosition(unsigned c);
 	int    decodeChar(void);
@@ -100,7 +100,7 @@ class LZHWStream: public StreamIO
 private:
 	StreamIO*		d_stream;
 	LZHuffman*		d_huff;
-   int            iFileSize;
+	int            iFileSize;
 	int				ER,ES,ELEN,EFULL,ELM,ELF;
 
 	int				match_position;
@@ -115,16 +115,16 @@ private:
 	void 	insertNode(int r);
 	void 	deleteNode(int p);
 
-   void   initialize();
+	void   initialize();
 
 public:
 
 	LZHWStream();
 	LZHWStream(StreamIO& s);
 
-   void   attach(StreamIO &s);
-   void   detach();
-   void   close();
+	void   attach(StreamIO &s);
+	void   detach();
+	void   close();
 
 	// Virtual methods:
 
@@ -132,7 +132,7 @@ public:
 	Int32 	getPosition() const;
 	Bool  	setPosition(Int32 pos);
 	Int32		getCapabilities(StreamCap) const;
-   Bool  	flush();
+	Bool  	flush();
 
 	using StreamIO::write;
 	using StreamIO::read;
@@ -153,16 +153,16 @@ private:
 	int				DI,DJ,DK,DR;
 	Int32				curPos;
 
-   void  initialize();
+	void  initialize();
 
 public:
 
 	LZHRStream();
 	LZHRStream(StreamIO& s);
 
-   void   attach(StreamIO &s);
-   void   detach();
-   void   close();
+	void   attach(StreamIO &s);
+	void   detach();
+	void   close();
 
 	// Virtual methods:
 
@@ -170,7 +170,7 @@ public:
 	Int32 	getPosition() const;
 	Bool  	setPosition(Int32 pos);
 	Int32		getCapabilities(StreamCap) const;
-   Bool  	flush();
+	Bool  	flush();
 
 	using StreamIO::write;
 	using StreamIO::read;

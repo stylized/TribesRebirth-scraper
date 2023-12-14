@@ -10,7 +10,7 @@ public:
 	CMain();
 	~CMain();
 	virtual bool initInstance();
-   virtual void onIdle();
+	virtual void onIdle();
 } Main;
 
 //--------------------------------------------------------------------------------
@@ -19,7 +19,7 @@ CMain::CMain()
 {
 	window = 0;
 }
- 
+
 CMain::~CMain()
 {
 	delete window;
@@ -27,16 +27,16 @@ CMain::~CMain()
 
 bool CMain::initInstance()
 {
-   window = new GridWindow();
-   if (window) 
-   {
-      if (window->init(cmdLine))
-         return true;
-   }
-   return false; 
+	window = new GridWindow();
+	if (window)
+	{
+		if (window->init(cmdLine))
+			return true;
+	}
+	return false;
 }
 
 void CMain::onIdle()
 {
-   if (window) window->render();
+	if (window) window->render();
 }

@@ -40,7 +40,7 @@ CBrushGroup& CBrushGroup::operator=(CBrushGroup &Group )
 {
 	mName = Group.mName;
 	mColour = Group.mColour;
-	mVisible = Group.mVisible;	
+	mVisible = Group.mVisible;
 
 	mBrushPosition = Group.mBrushPosition;
 	mBrushRotation = Group.mBrushRotation;
@@ -202,14 +202,14 @@ void CBrushGroup::DoneMoveBrush(double GridSize)
 
 	// if we are pusing the shit key we want to move only on greatest
 	// on the axis we have the most movement on
-	
+
 	if(GetAsyncKeyState(VK_SHIFT) & 0x8000) {
 		double XDis, YDis, ZDis;
 		XDis = fabs(mRenderBrushPosition.X - mBrushPosition.X);
 		YDis = fabs(mRenderBrushPosition.Y - mBrushPosition.Y);
 		ZDis = fabs(mRenderBrushPosition.Z - mBrushPosition.Z);
 		if(XDis > YDis ) {
-			if(XDis > ZDis ) 
+			if(XDis > ZDis )
 				mBrushPosition.X = mRenderBrushPosition.X;
 			else
 				mBrushPosition.Z = mRenderBrushPosition.Z;
@@ -234,18 +234,18 @@ void CBrushGroup::DoneRotateBrush(double RotateSnap)
 		mRenderBrushRotation.Y = RoundFloat((mRenderBrushRotation.Y/RotateSnap) ) * RotateSnap;
 	if(Globals.mAxis & AXIS_Z )
 		mRenderBrushRotation.Z = RoundFloat((mRenderBrushRotation.Z/RotateSnap) ) * RotateSnap;
-	
+
 	// if we are pushing the shift key we want to move only on greatest
 	// on the axis we have the most movement on
-	
+
 	if(GetAsyncKeyState(VK_SHIFT) & 0x8000)
-    {
+	 {
 		double XDis, YDis, ZDis;
 		XDis = fabs(mRenderBrushRotation.X - mBrushRotation.X);
 		YDis = fabs(mRenderBrushRotation.Y - mBrushRotation.Y);
 		ZDis = fabs(mRenderBrushRotation.Z - mBrushRotation.Z);
 		if(XDis > YDis ) {
-			if(XDis > ZDis ) 
+			if(XDis > ZDis )
 				mBrushRotation.X = mRenderBrushRotation.X;
 			else
 				mBrushRotation.Z = mRenderBrushRotation.Z;
@@ -306,7 +306,7 @@ void CBrushGroup::SetGroupOrigin(CThredBrush* mBrushList, int mCurrentGroup)
 		if(Current->mFlags & BRUSH_SELECTED ) {
 			AveragePoint = AveragePoint + Current->GetAveragePoint();
 #endif	// DPW - 10/23
-		if((mCurrentGroup == -1) && (Current->mFlags & BRUSH_SELECTED) 
+		if((mCurrentGroup == -1) && (Current->mFlags & BRUSH_SELECTED)
 			|| mCurrentGroup == Current->mBrushGroup) {
 			p = Current->GetAveragePoint();
 			AveragePoint = AveragePoint + p;

@@ -17,11 +17,11 @@ class FontTypingWindow : public GWCanvas
   private:
 	char                typeBuffer[TYPE_BUFFER_SIZE];
 	GFXFontEdit        *fontEdit;
-    FontEditMainWindow *parent;
-		
+	 FontEditMainWindow *parent;
+
   public:
-    FontTypingWindow(FontEditMainWindow *p);
-    ~FontTypingWindow();
+	 FontTypingWindow(FontEditMainWindow *p);
+	 ~FontTypingWindow();
 
 	bool create(Point2I pos, Point2I size);
 	void setPalette(GFXPalette *p) { getSurface()->setPalette(p, false); }

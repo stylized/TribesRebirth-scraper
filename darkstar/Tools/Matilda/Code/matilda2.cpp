@@ -83,7 +83,7 @@ BOOL CMatilda2App::InitInstance()
 	SetRegistryKey("Dynamix");
 
 	//z rm test
-//JOHNF	
+//JOHNF
 //	rm.add( &vrStream );
 
 	// Create the rasters for GFX
@@ -91,7 +91,7 @@ BOOL CMatilda2App::InitInstance()
 	// GFXSurface::createRasterList(3000);
 	// Create the mapping palette
 	//
-	
+
 	initMapPalette();
 
 	CMatilda2Dlg dlg;
@@ -125,69 +125,69 @@ BOOL CMatilda2App::InitInstance()
 
 BOOL CMatilda2App::ProcessMessageFilter(int code, LPMSG lpMsg)
 {
-     if (code < 0)
-       CWinApp::ProcessMessageFilter(code, lpMsg);
- 
-     if (ghDlg && ghAccelTable)
-     {
-        if (::TranslateAccelerator(ghDlg, ghAccelTable, lpMsg))
-           return(TRUE);
-     }
- 
-         return CWinApp::ProcessMessageFilter(code, lpMsg);
+	  if (code < 0)
+		 CWinApp::ProcessMessageFilter(code, lpMsg);
+
+	  if (ghDlg && ghAccelTable)
+	  {
+		  if (::TranslateAccelerator(ghDlg, ghAccelTable, lpMsg))
+			  return(TRUE);
+	  }
+
+			return CWinApp::ProcessMessageFilter(code, lpMsg);
 }
- 
 
 
 
-void CMatilda2App::OnFileExit() 
+
+void CMatilda2App::OnFileExit()
 {
 	// TODO: Add your command handler code here
 	((CMatilda2Dlg *)m_pMainWnd)->OnFileExit();
 }
 
-void CMatilda2App::OnFileNew() 
+void CMatilda2App::OnFileNew()
 {
 	((CMatilda2Dlg *)m_pMainWnd)->OnFileNew();
 }
 
-void CMatilda2App::OnFileSave() 
+void CMatilda2App::OnFileSave()
 {
 	((CMatilda2Dlg *)m_pMainWnd)->OnFileSave();
 }
 
-void CMatilda2App::OnFileSaveas() 
+void CMatilda2App::OnFileSaveas()
 {
 	((CMatilda2Dlg *)m_pMainWnd)->OnFileSaveas();
 }
 
-void CMatilda2App::OnFileOpen() 
+void CMatilda2App::OnFileOpen()
 {
-	((CMatilda2Dlg *)m_pMainWnd)->OnFileOpen();	
+	((CMatilda2Dlg *)m_pMainWnd)->OnFileOpen();
 }
 
-void CMatilda2App::OnEditCopy() 
+void CMatilda2App::OnEditCopy()
 {
 	((CMatilda2Dlg *)m_pMainWnd)->OnEditCopy();
 }
 
-void CMatilda2App::OnEditPaste() 
+void CMatilda2App::OnEditPaste()
 {
-	((CMatilda2Dlg *)m_pMainWnd)->OnEditPaste();	
+	((CMatilda2Dlg *)m_pMainWnd)->OnEditPaste();
 }
 
 
-void CMatilda2App::OnPaletteSetcurrentpal() 
+void CMatilda2App::OnPaletteSetcurrentpal()
 {
 	((CMatilda2Dlg *)m_pMainWnd)->OnPaletteSetcurrentpalette();
 }
 
-void CMatilda2App::OnEditPastetoend() 
+void CMatilda2App::OnEditPastetoend()
 {
 	((CMatilda2Dlg *)m_pMainWnd)->OnEditPastetoend();
 }
 
-void CMatilda2App::OnChangelightingflags() 
+void CMatilda2App::OnChangelightingflags()
 {
 	((CMatilda2Dlg *)m_pMainWnd)->OnChangelightingflags();
 }

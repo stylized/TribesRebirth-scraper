@@ -52,12 +52,12 @@ FontEditWindow::~FontEditWindow()
 
 bool FontEditWindow::create(Point2I pos, Point2I size)
 {
-	if (createMDIChild(NULL, "Edit", 
-                       WS_HSCROLL | WS_VSCROLL | WS_VISIBLE | WS_THICKFRAME | WS_CAPTION, 
-                       pos, 
-                       size,
-                       parent,
-		               0))
+	if (createMDIChild(NULL, "Edit",
+							  WS_HSCROLL | WS_VSCROLL | WS_VISIBLE | WS_THICKFRAME | WS_CAPTION,
+							  pos,
+							  size,
+							  parent,
+							0))
 	{
 		refreshVScrollbar();
 		return(true);
@@ -82,7 +82,7 @@ void FontEditWindow::render()
 		return;
 
 	const GFXBitmap *bitmap;
-   RectI inSubRegion;
+	RectI inSubRegion;
 
 	fontEdit->getCharInfo(selectedASCII, &bitmap, &inSubRegion, &currentCharInfo);
 
@@ -111,9 +111,9 @@ void FontEditWindow::render()
 
 	// draw scaffolding
 	getSurface()->drawLine2d(&Point2I(0,fontBaseline),
-	                     &Point2I(clientSize.x,fontBaseline), 0);
+								&Point2I(clientSize.x,fontBaseline), 0);
 	getSurface()->drawLine2d(&Point2I(0,charBaseline),
-	                     &Point2I(clientSize.x,charBaseline), 0);
+								&Point2I(clientSize.x,charBaseline), 0);
 	fontBaselineRect.upperL.x = clientSize.x - 30;
 	fontBaselineRect.upperL.y = fontBaseline - 4;
 	fontBaselineRect.lowerR.x = clientSize.x - 21;
@@ -169,7 +169,7 @@ void FontEditWindow::onMouseMove(int, int y, UINT)
 		case Grab_None:
 //			FORWARD_WM_MOUSEMOVE( x, y, keyFlags, defWindowProc);
 			break;
-	}	
+	}
 }
 
 ////////////////////////////////////////////////////////////////////////
@@ -193,7 +193,7 @@ void FontEditWindow::onLButtonDown(BOOL, int x, int y, UINT)
 		baselineMouseDownY = currentCharInfo->baseline;
 		grabbed = Grab_Char_Base;
 	}
-	else		
+	else
 ;//		FORWARD_WM_LBUTTONDOWN( fDoubleClick, x, y, keyFlags, defWindowProc);
 }
 
@@ -213,27 +213,27 @@ void FontEditWindow::onHScroll(HWND, UINT code, int pos)
 {
 	switch (code)
 	{
-		case SCROLLBAR_GO_TOP: 
+		case SCROLLBAR_GO_TOP:
 			parent->setSelectedIth(1);
 			break;
-		case SCROLLBAR_GO_BOTTOM: 
+		case SCROLLBAR_GO_BOTTOM:
 			parent->setSelectedIth(LARGE_INT);
 			break;
 
-		case SB_LEFT:             
-		case SB_LINELEFT:         
+		case SB_LEFT:
+		case SB_LINELEFT:
 		case SB_PAGELEFT:
 			parent->adjustSelectedIth(-1);
 			break;
 
-		case SB_RIGHT:            
-		case SB_LINERIGHT:        
+		case SB_RIGHT:
+		case SB_LINERIGHT:
 		case SB_PAGERIGHT:
 			parent->adjustSelectedIth(1);
 			break;
 
 		case SB_THUMBTRACK:
-		case SB_THUMBPOSITION: 
+		case SB_THUMBPOSITION:
 			parent->setSelectedIth(pos + 1);
 			break;
 
@@ -248,27 +248,27 @@ void FontEditWindow::onVScroll(HWND, UINT code, int pos)
 {
 	switch (code)
 	{
-		case SCROLLBAR_GO_TOP: 
+		case SCROLLBAR_GO_TOP:
 			magPosition = 0;
 			break;
-		case SCROLLBAR_GO_BOTTOM: 
+		case SCROLLBAR_GO_BOTTOM:
 			magPosition = 6;
 			break;
 
-		case SB_LEFT:             
-		case SB_LINELEFT:         
+		case SB_LEFT:
+		case SB_LINELEFT:
 		case SB_PAGELEFT:
 			magPosition = max(0, magPosition - 1);
 			break;
 
-		case SB_RIGHT:            
-		case SB_LINERIGHT:        
+		case SB_RIGHT:
+		case SB_LINERIGHT:
 		case SB_PAGERIGHT:
 			magPosition = min(6, magPosition + 1);
 			break;
 
 		case SB_THUMBTRACK:
-		case SB_THUMBPOSITION: 
+		case SB_THUMBPOSITION:
 			magPosition = pos;
 			break;
 

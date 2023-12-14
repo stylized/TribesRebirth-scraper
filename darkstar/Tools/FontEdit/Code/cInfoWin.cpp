@@ -1,4 +1,4 @@
-//			   
+//
 //  cInfoWin.cpp
 //
 
@@ -58,65 +58,65 @@ void CharInfoWindow::setSelectedASCII(int newSelected)
 HWND CharInfoWindow::createGet(int id, int x, int y, int w, int h)
 {
 	CreateWindow("STATIC", "", WS_CHILD | WS_VISIBLE| SS_BLACKFRAME,
-                 x, y, w, h, hWnd, (HMENU)0, hInstance, NULL);
-		
+					  x, y, w, h, hWnd, (HMENU)0, hInstance, NULL);
+
 	return(CreateWindow("EDIT", "", WS_TABSTOP | WS_CHILD | WS_VISIBLE,
-	                    x+2, y+4, w-4, h-6, hWnd, (HMENU)id, hInstance, NULL));
-}		
+							  x+2, y+4, w-4, h-6, hWnd, (HMENU)id, hInstance, NULL));
+}
 
 ////////////////////////////////////////////////////////////////////////
 
 bool CharInfoWindow::create(Point2I pos, Point2I size)
 {
 	if (!createMDIChild(NULL,
-                        "Character Info",
-                        WS_CAPTION | WS_VISIBLE,
-                        pos,
-                        size,
-                        parent,
-                        0))
+								"Character Info",
+								WS_CAPTION | WS_VISIBLE,
+								pos,
+								size,
+								parent,
+								0))
 		return(false);
-	
+
 	CreateWindow("STATIC", "ASCII:",
-	             WS_CHILD | SS_SIMPLE | WS_VISIBLE,
+					 WS_CHILD | SS_SIMPLE | WS_VISIBLE,
 				 10, 5, ITEM_WIDTH, 20, hWnd, (HMENU)0, hInstance, NULL);
 	CreateWindow("STATIC", "Baseline:",
-	             WS_CHILD | SS_SIMPLE | WS_VISIBLE,
+					 WS_CHILD | SS_SIMPLE | WS_VISIBLE,
 				 10, 30, ITEM_WIDTH, 20, hWnd, (HMENU)0, hInstance, NULL);
 	CreateWindow("STATIC", "Width:",
-	             WS_CHILD | SS_SIMPLE | WS_VISIBLE,
+					 WS_CHILD | SS_SIMPLE | WS_VISIBLE,
 				 10, 80, ITEM_WIDTH, 20, hWnd, (HMENU)0, hInstance, NULL);
 	CreateWindow("STATIC", "Height:",
-	             WS_CHILD | SS_SIMPLE | WS_VISIBLE,
+					 WS_CHILD | SS_SIMPLE | WS_VISIBLE,
 				 10, 105, ITEM_WIDTH, 20, hWnd, (HMENU)0, hInstance, NULL);
 
 	hWndASCII    = createGet(ID_GET_ASCII, ITEM_COLUMN, 5,  70, 20);
 	hWndASCIISet = CreateWindow("Button", "Set",
-	                            WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON,
-				        		ITEM_COLUMN + 75, 5, 30, 20,
+										 WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON,
+						  		ITEM_COLUMN + 75, 5, 30, 20,
 						  		hWnd, (HMENU)ID_SET_ASCII, hInstance, NULL);
 
 	hWndBaseline = createGet(ID_GET_BASELINE, ITEM_COLUMN, 30, 70, 20);
 	hWndASCIISet = CreateWindow("Button", "Set",
-	                            WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON,
-				        		ITEM_COLUMN + 75, 30, 30, 20,
+										 WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON,
+						  		ITEM_COLUMN + 75, 30, 30, 20,
 						  		hWnd, (HMENU)ID_SET_BASELINE, hInstance, NULL);
 
 #if 0
 	hWndWidth    =	CreateWindow("STATIC", "",
-                                 WS_CHILD | SS_SIMPLE | WS_VISIBLE,
-				                 ITEM_COLUMN, 80, ITEM_WIDTH, 20, hWnd, (HMENU)0, hInstance, NULL);
+											WS_CHILD | SS_SIMPLE | WS_VISIBLE,
+									  ITEM_COLUMN, 80, ITEM_WIDTH, 20, hWnd, (HMENU)0, hInstance, NULL);
 #endif
 	hWndWidth    = createGet(ID_GET_WIDTH, ITEM_COLUMN, 80, 70, 20);
 	hWndWidthSet = CreateWindow("Button", "Set",
-	                            WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON,
-				        		ITEM_COLUMN + 75, 80, 30, 20,
+										 WS_CHILD | WS_VISIBLE | BS_PUSHBUTTON,
+						  		ITEM_COLUMN + 75, 80, 30, 20,
 						  		hWnd, (HMENU)ID_SET_WIDTH, hInstance, NULL);
 
 
 	hWndHeight   = CreateWindow("STATIC", "",
-	                            WS_CHILD | SS_SIMPLE | WS_VISIBLE,
-				                ITEM_COLUMN, 105, ITEM_WIDTH, 20, hWnd, (HMENU)0, hInstance, NULL);
+										 WS_CHILD | SS_SIMPLE | WS_VISIBLE,
+									 ITEM_COLUMN, 105, ITEM_WIDTH, 20, hWnd, (HMENU)0, hInstance, NULL);
 	return(true);
 }
 
@@ -215,21 +215,21 @@ void CharInfoWindow::onLButtonDown(BOOL, int x, int y, UINT)
 
 HWND CharInfoWindow::createCheckBox(int id, int x, int y, char *text)
 {
-   return(CreateWindow("BUTTON", text, 
-	                   WS_VISIBLE | WS_CHILD | BS_AUTOCHECKBOX | BS_TEXT,
+	return(CreateWindow("BUTTON", text,
+							 WS_VISIBLE | WS_CHILD | BS_AUTOCHECKBOX | BS_TEXT,
 		  	  		   x, y,
-					   100, 20,
-					   hWnd,
-					   (HMENU)id,
-					   hInstance,
-					   NULL));
+						100, 20,
+						hWnd,
+						(HMENU)id,
+						hInstance,
+						NULL));
 }
 
 ////////////////////////////////////////////////////////////////////////
 
 void CharInfoWindow::refresh()
 {
-	if ((selectedASCII == -1) || (!fontEdit) || (fontEdit->getNumChars() < 1))	
+	if ((selectedASCII == -1) || (!fontEdit) || (fontEdit->getNumChars() < 1))
 		return;
 
 	if (selectedASCII == 32)

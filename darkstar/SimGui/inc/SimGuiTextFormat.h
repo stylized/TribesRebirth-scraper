@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -20,15 +20,15 @@ namespace SimGui
 // abstract class to serve primary needs of buttons
 class TextFormat : public ActiveCtrl
 {
-   private:
-      typedef ActiveCtrl Parent;
+	private:
+		typedef ActiveCtrl Parent;
 
-   protected:
+	protected:
 		#define MAX_NUM_FONTS 10
 		struct FontItem {
-         Resource<GFXFont> font;
-         Int32 tag;
-      };
+			Resource<GFXFont> font;
+			Int32 tag;
+		};
 
 		FontItem fontArray[MAX_NUM_FONTS];
 
@@ -37,15 +37,15 @@ class TextFormat : public ActiveCtrl
 		int mHeight;
 
 		//formatting vars
-	   GFXFont *curFont;
-	   Point2I curOffset;
-	   int spacing;
-	   int hardLeftEdge;
-	   int hardRightEdge;
-	   int leftEdge;
-	   int rightEdge;
-	   int bmpLeftBottom;
-	   int bmpRightBottom;
+		GFXFont *curFont;
+		Point2I curOffset;
+		int spacing;
+		int hardLeftEdge;
+		int hardRightEdge;
+		int leftEdge;
+		int rightEdge;
+		int bmpLeftBottom;
+		int bmpRightBottom;
 
 		void carriageReturn(int width);
 		bool beyondBitmap();
@@ -86,13 +86,13 @@ class TextFormat : public ActiveCtrl
 		};
 		bmpFormat mBitmaps[MAX_NUM_BITMAPS];
 
-   protected:
-      bool onAdd();
-      void init();
+	protected:
+		bool onAdd();
+		void init();
 
 	public:
 		TextFormat(void);
-      ~TextFormat();
+		~TextFormat();
 
 		void setFont(int index, Int32 tag);
 		void setFont(int index, const char *fontName);
@@ -103,9 +103,9 @@ class TextFormat : public ActiveCtrl
 		int getMinWidth(void);
 		virtual int getHeight(void);
 
-	   void onRender(GFXSurface *sfc, Point2I offset, const Box2I &updateRect);
+		void onRender(GFXSurface *sfc, Point2I offset, const Box2I &updateRect);
 
-	   DECLARE_PERSISTENT(TextFormat);
+		DECLARE_PERSISTENT(TextFormat);
 		Persistent::Base::Error write( StreamIO &sio, int a, int b);
 		Persistent::Base::Error read( StreamIO &sio, int a, int b);
 

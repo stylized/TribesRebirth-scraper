@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -20,31 +20,31 @@ namespace TS
 //-------------------------------------- TS::Shape
 class ResourceTypeTSShape : public ResourceType
 {
-public:   
-   ResourceTypeTSShape(const char *ext = ".dts"):
-      ResourceType( ResourceType::typeof(ext) )  { }
-   void* construct(StreamIO *stream,int) 
-      { 
-      Persistent::Base::Error err; 
-      return (void*)Persistent::Base::load(*stream,&err); 
-      }
-   void destruct(void *p)            { delete (Shape*)p; }
-};   
+public:
+	ResourceTypeTSShape(const char *ext = ".dts"):
+		ResourceType( ResourceType::typeof(ext) )  { }
+	void* construct(StreamIO *stream,int)
+		{
+		Persistent::Base::Error err;
+		return (void*)Persistent::Base::load(*stream,&err);
+		}
+	void destruct(void *p)            { delete (Shape*)p; }
+};
 
 //-------------------------------------- TS::MaterialList
 class ResourceTypeTSMaterialList : public ResourceType
 {
-public:   
-   ResourceTypeTSMaterialList(const char *ext = ".dml"):
-      ResourceType( ResourceType::typeof(ext) )  { }
-   void* construct(StreamIO *stream,int)
-      { 
-      Persistent::Base::Error err; 
-      return Persistent::Base::load(*stream,&err); 
-      }
-   void destruct(void *p)            { delete (MaterialList*)p; }
-};   
+public:
+	ResourceTypeTSMaterialList(const char *ext = ".dml"):
+		ResourceType( ResourceType::typeof(ext) )  { }
+	void* construct(StreamIO *stream,int)
+		{
+		Persistent::Base::Error err;
+		return Persistent::Base::load(*stream,&err);
+		}
+	void destruct(void *p)            { delete (MaterialList*)p; }
+};
 
-   //---------------------------------------------------------------------------
+	//---------------------------------------------------------------------------
 }; // namespace TS
 #endif

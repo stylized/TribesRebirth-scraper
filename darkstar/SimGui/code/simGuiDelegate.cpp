@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -18,41 +18,41 @@ int DelegateLinkFlag = 0;
 
 void Delegate::preRender()
 {
-   return;
+	return;
 }
 
 void Delegate::onLoseDelegation()
 {
-   return;  
-}  
- 
+	return;
+}
+
 void Delegate::onGainDelegation()
 {
-   return;
-} 
+	return;
+}
 
 void Delegate::onRegainTopDelegation()
 {
-   return;
-}  
+	return;
+}
 
 void Delegate::onDialogPush(Control *oldTopControl, Control *dialogControl, Int32 message)
 {
-   oldTopControl;
-   dialogControl;
-   message;
+	oldTopControl;
+	dialogControl;
+	message;
 }
 
 Int32 Delegate::onDialogPop(Control *dialog, Int32 message)
 {
-   dialog;
-   message;
-   return 0;
+	dialog;
+	message;
+	return 0;
 }
- 
-void Delegate::onNewContentControl(Control *, Control *) 
+
+void Delegate::onNewContentControl(Control *, Control *)
 {
-   return;   
-}   
+	return;
+}
 
 };

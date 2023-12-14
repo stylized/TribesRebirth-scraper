@@ -27,13 +27,13 @@ class CTHREDDoc;
 class Point3D
 {
  public:
-   double x, y, z;
-   Point3D( double _x, double _y, double _z ) { x = _x; y = _y; z = _z; };
-   Point3D( float _x, float _y, float _z ) { x = ( double )_x; y = ( double )_y; z = ( double )_z; };
-   Point3D() { x = 0.0; y = 0.0; z = 0.0; };
-   Point3D& normalize();
-   Point3D& set( const double _x, const double _y, const double _z );
-   
+	double x, y, z;
+	Point3D( double _x, double _y, double _z ) { x = _x; y = _y; z = _z; };
+	Point3D( float _x, float _y, float _z ) { x = ( double )_x; y = ( double )_y; z = ( double )_z; };
+	Point3D() { x = 0.0; y = 0.0; z = 0.0; };
+	Point3D& normalize();
+	Point3D& set( const double _x, const double _y, const double _z );
+
 	Point3D& operator +=( const double c );
 	Point3D& operator +=( const Point3D& c );
 	Point3D& operator -=( const double c );
@@ -43,121 +43,121 @@ class Point3D
 	Point3D& operator /=( const double c );
 	Point3D& operator /=( const Point3D& c );
 	double len( void );
-   Point3D& neg( void );
+	Point3D& neg( void );
 };
 
 inline Point3D& Point3D::neg( void )
 {
 	x = -x;
 	y = -y;
-   z = -z;
+	z = -z;
 	return *this;
 }
 
 inline Point3D& Point3D::set( const double _x, const double _y, const double _z )
-{  
-   x = _x;
-   y = _y;
-   z = _z;
-   return *this;
+{
+	x = _x;
+	y = _y;
+	z = _z;
+	return *this;
 }
 
 inline Point3D& Point3D::operator +=( const double c )
-{ 
+{
 	x += c;
 	y += c;
 	z += c;
-   return *this;
+	return *this;
 }
 
 inline Point3D& Point3D::operator +=( const Point3D& c )
-{ 
-	x += c.x; 
-	y += c.y; 
-	z += c.z; 
-   return *this;
+{
+	x += c.x;
+	y += c.y;
+	z += c.z;
+	return *this;
 }
 
 inline Point3D& Point3D::operator -=( const double c )
-{ 
+{
 	x -= c;
 	y -= c;
 	z -= c;
-   return *this;
+	return *this;
 }
 
 inline Point3D& Point3D::operator -=( const Point3D& c )
-{ 
-	x -= c.x; 
-	y -= c.y; 
-	z -= c.z; 
-   return *this;
+{
+	x -= c.x;
+	y -= c.y;
+	z -= c.z;
+	return *this;
 }
 
 inline Point3D& Point3D::operator *=( const double c )
-{ 
-	x *= c; 
-	y *= c; 
-	z *= c; 
-   return *this;
+{
+	x *= c;
+	y *= c;
+	z *= c;
+	return *this;
 }
 
-inline Point3D& Point3D::operator *=( const Point3D& c )		
-{ 
-	x *= c.x; 
-	y *= c.y; 
-	z *= c.z; 
-	return *this; 
+inline Point3D& Point3D::operator *=( const Point3D& c )
+{
+	x *= c.x;
+	y *= c.y;
+	z *= c.z;
+	return *this;
 }
 
 inline Point3D& Point3D::operator /=( const double c )
-{ 
+{
 	x /= c;
 	y /= c;
 	z /= c;
-   return *this;
+	return *this;
 }
 
-inline Point3D& Point3D::operator /=( const Point3D& c )		
-{ 
-	x /= c.x; 
-	y /= c.y; 
-	z /= c.z; 
-	return *this; 
+inline Point3D& Point3D::operator /=( const Point3D& c )
+{
+	x /= c.x;
+	y /= c.y;
+	z /= c.z;
+	return *this;
 }
 
 inline double Point3D::len( void )
 {
-   return( sqrt( ( x * x ) + ( y * y ) + ( z * z ) ) );
+	return( sqrt( ( x * x ) + ( y * y ) + ( z * z ) ) );
 }
 
 // Double precision plane
 // -------------------------------------------------
 struct TPlaneD : public Point3D
 {
-   public:
-      enum Side {
-         OnPlane = 0,
-         Inside = 1,
-         Outside = -1,
-         Intersect = 2,
-         Undefined = 3 };
-      
-      double d;
-      
-      TPlaneD() {}
-      TPlaneD( const Point3D& p, const Point3D& n );
-      TPlaneD( double _x, double _y, double _z, double _d ) 
-         { x = x; y = y; z = z; d = d; };
-         
-      // methods
-      void neg();
-      void set( const Point3D& k, const Point3D& j, const Point3D& l );
-      void set( const Point3D& p, const Point3D& n );
-      bool set( int count, Point3D ** vl );
-      Side whichSide( const Point3D& cp ) const;
-      bool intersect( const Point3D& start, const Point3D& end, double * value ) const;
-      void normalize();
+	public:
+		enum Side {
+			OnPlane = 0,
+			Inside = 1,
+			Outside = -1,
+			Intersect = 2,
+			Undefined = 3 };
+
+		double d;
+
+		TPlaneD() {}
+		TPlaneD( const Point3D& p, const Point3D& n );
+		TPlaneD( double _x, double _y, double _z, double _d )
+			{ x = x; y = y; z = z; d = d; };
+
+		// methods
+		void neg();
+		void set( const Point3D& k, const Point3D& j, const Point3D& l );
+		void set( const Point3D& p, const Point3D& n );
+		bool set( int count, Point3D ** vl );
+		Side whichSide( const Point3D& cp ) const;
+		bool intersect( const Point3D& start, const Point3D& end, double * value ) const;
+		void normalize();
 };
 
 inline void TPlaneD::normalize()
@@ -171,8 +171,8 @@ inline void TPlaneD::normalize()
 
 inline void TPlaneD::set( const Point3D& p, const Point3D& n )
 {
-   x = n.x; y = n.y; z = n.z;
-   normalize();
+	x = n.x; y = n.y; z = n.z;
+	normalize();
 
 	// Calculate the last plane coefficient.
 	d = -(p.x * x + p.y * y + p.z * z);
@@ -183,38 +183,38 @@ inline void TPlaneD::set( const Point3D& p, const Point3D& n )
 
 struct TDPolyVertex
 {
-   enum Flag { ClippedEdge = 0x1, };
-   int flags;
-   Point3D point;
-   TDPolyVertex();
-   void set( TDPolyVertex& start, TDPolyVertex& end, double scale )
-   {
+	enum Flag { ClippedEdge = 0x1, };
+	int flags;
+	Point3D point;
+	TDPolyVertex();
+	void set( TDPolyVertex& start, TDPolyVertex& end, double scale )
+	{
 		point.x = start.point.x + (end.point.x - start.point.x) * scale;
 		point.y = start.point.y + (end.point.y - start.point.y) * scale;
 		point.z = start.point.z + (end.point.z - start.point.z) * scale;
-   }
+	}
 };
 
 inline TDPolyVertex::TDPolyVertex()
 {
-   flags = 0;
+	flags = 0;
 }
 
 //------------------------------------------
 
 typedef struct
 {
-    Point3D startws;
-    Point3D endws;
-    int     startlm;
-    int     endlm;
+	 Point3D startws;
+	 Point3D endws;
+	 int     startlm;
+	 int     endlm;
 } slinetype;
 
 class lmscanline
 {
 public:
   lmscanline();
-  
+
   void clearlines();
   void addpoint(int scanline, Point3D wspoint, int lmxpoint);
 
@@ -281,7 +281,7 @@ public:
 template <class V>
 TDPoly<V>::TDPoly()
 {
-}	
+}
 
 template <class V>
 TDPoly<V>::~TDPoly()
@@ -566,7 +566,7 @@ class Poly: public TDPoly<PolyVertex>
 		//BoxMapping boxMapping;
 		TPlaneD plane;
 		int material;
-        GFXTextureHandle handle;
+		  GFXTextureHandle handle;
 		//
 		void rotate();
 		bool isPointPtr(Point3D* ptr);
@@ -588,50 +588,50 @@ class CConstructiveBsp : public CObject
 {
 // Construction
 public:
-    void    ProcessVolumeBrush(CBspNode* Polygon);
-    void    ProcessVolumeBrush(CBspNode* Node, CBspNode* Polygon);
-    static  void FlushCacheInfo();
-    BOOL    CombinePolygons(CBspNode* node1, CBspNode* node2, CTransformMatrix* rotmat);
-    double  FindAngle(Point3D vect1, Point3D vect2);
-    int     isPointColinear(Point3D start, Point3D end, Point3D point);
-    GFXLightMap* CopyLightMap(GFXLightMap* src);
-    BOOL isEdgeShared(Point3D srcstart, Point3D srcend, Point3D deststart, Point3D destend);
-    ThredPoint ComputePolyCenter(ThredPolygon* poly);
-    void    CalculateLightMaps(CBspNode* Node, ThredPoint* lightpos, double lightdist1, double lightdist2, double maxintensity);
-    void    AssignLightMap(CBspNode* Node, int inval);
-    void    AssignGenericLightMaps(CBspNode* Node, int inval);
-    BOOL    isConvex(ThredPolygon* poly);
+	 void    ProcessVolumeBrush(CBspNode* Polygon);
+	 void    ProcessVolumeBrush(CBspNode* Node, CBspNode* Polygon);
+	 static  void FlushCacheInfo();
+	 BOOL    CombinePolygons(CBspNode* node1, CBspNode* node2, CTransformMatrix* rotmat);
+	 double  FindAngle(Point3D vect1, Point3D vect2);
+	 int     isPointColinear(Point3D start, Point3D end, Point3D point);
+	 GFXLightMap* CopyLightMap(GFXLightMap* src);
+	 BOOL isEdgeShared(Point3D srcstart, Point3D srcend, Point3D deststart, Point3D destend);
+	 ThredPoint ComputePolyCenter(ThredPolygon* poly);
+	 void    CalculateLightMaps(CBspNode* Node, ThredPoint* lightpos, double lightdist1, double lightdist2, double maxintensity);
+	 void    AssignLightMap(CBspNode* Node, int inval);
+	 void    AssignGenericLightMaps(CBspNode* Node, int inval);
+	 BOOL    isConvex(ThredPolygon* poly);
 	void    DoCSGFilterKeepInsideCoplanars(CBspNode* Polygon);
-    void    DoCSGFilterKeepInsideCoplanars(CBspNode* Node, CBspNode* Polygon, int& NumberFront, int& NumberBack);
+	 void    DoCSGFilterKeepInsideCoplanars(CBspNode* Node, CBspNode* Polygon, int& NumberFront, int& NumberBack);
 	void    DoCSGFilterKeepInsideNoCoplanars(CBspNode* Polygon);
-    void    DoCSGFilterKeepInsideNoCoplanars(CBspNode* Node, CBspNode* Polygon, int& NumberFront, int& NumberBack);
-    bool    isAWithinB(ThredPolygon* polyA, ThredPolygon* polyB);
-    double  ComputeArea(ThredPolygon* poly);
-    void    DeleteCoplanarPolygons(CBspNode** PolygonList);
-    void	DoCSGFilterKeepOutsideNoCoplanars(CBspNode* Polygon);
-    void	DoCSGFilterKeepOutsideCoplanars(CBspNode* Polygon);
-    void	DoCSGFilterKeepOutsideNoCoplanars(CBspNode* Node, 
-	        CBspNode* Polygon, int& NumberFront, int& NumberBack);
-    void	DoCSGFilterKeepOutsideCoplanars(CBspNode* Node, 
-	        CBspNode* Polygon, int& NumberFront, int& NumberBack);
+	 void    DoCSGFilterKeepInsideNoCoplanars(CBspNode* Node, CBspNode* Polygon, int& NumberFront, int& NumberBack);
+	 bool    isAWithinB(ThredPolygon* polyA, ThredPolygon* polyB);
+	 double  ComputeArea(ThredPolygon* poly);
+	 void    DeleteCoplanarPolygons(CBspNode** PolygonList);
+	 void	DoCSGFilterKeepOutsideNoCoplanars(CBspNode* Polygon);
+	 void	DoCSGFilterKeepOutsideCoplanars(CBspNode* Polygon);
+	 void	DoCSGFilterKeepOutsideNoCoplanars(CBspNode* Node,
+			  CBspNode* Polygon, int& NumberFront, int& NumberBack);
+	 void	DoCSGFilterKeepOutsideCoplanars(CBspNode* Node,
+			  CBspNode* Polygon, int& NumberFront, int& NumberBack);
 
-    void  ValidateNodeTextureIndex(CBspNode* Node, int TMax);
-    void  InvalidateNodeCacheKeys (CBspNode* Node);
-    void  ReverseVertices(ThredPolygon* poly);
-    void  CoagulateCoplanars(CBspNode* node);
-    void  SetLighting(CBspNode* Node);
-    void  ProcessCacheInfoHere(CBspNode* Node, bool do_poly_splitting);
-    void  ProcessTreeCacheInfo(CBspNode* Node, bool do_poly_splitting);
+	 void  ValidateNodeTextureIndex(CBspNode* Node, int TMax);
+	 void  InvalidateNodeCacheKeys (CBspNode* Node);
+	 void  ReverseVertices(ThredPolygon* poly);
+	 void  CoagulateCoplanars(CBspNode* node);
+	 void  SetLighting(CBspNode* Node);
+	 void  ProcessCacheInfoHere(CBspNode* Node, bool do_poly_splitting);
+	 void  ProcessTreeCacheInfo(CBspNode* Node, bool do_poly_splitting);
 
-    static GFXTextureHandle GetNextCacheKey(CBspNode* node);
-    bool PointInPoly(CBspNode* Node, Point3D point);
-    int NormalizeTreePolyTextures(CBspNode* Node);
-    CBspNode* GetSelectedNode();
-    bool APolyIsSelected();
+	 static GFXTextureHandle GetNextCacheKey(CBspNode* node);
+	 bool PointInPoly(CBspNode* Node, Point3D point);
+	 int NormalizeTreePolyTextures(CBspNode* Node);
+	 CBspNode* GetSelectedNode();
+	 bool APolyIsSelected();
 //    bool PointInPoly (Point3F point, ThredPolygon polygon, TSPerspectiveCamera* ts_cam);
-    bool FindIntersectingNode(CBspNode* Node, Point3D pos, Point3D line_o_sight);
-    void WalkSolidTreeFrontToBack(CBspNode* Node, ThredPoint* pos, Point3D line_o_sight);
-    void SelectAPolygon(CPoint pos, CRenderCamera* Camera, TSRenderContext* rc);
+	 bool FindIntersectingNode(CBspNode* Node, Point3D pos, Point3D line_o_sight);
+	 void WalkSolidTreeFrontToBack(CBspNode* Node, ThredPoint* pos, Point3D line_o_sight);
+	 void SelectAPolygon(CPoint pos, CRenderCamera* Camera, TSRenderContext* rc);
 	void FixupRecursive(CThredBrush* BrushList, CBspNode* Node);
 	void FixupPointers(CThredBrush* BrushList );
 	int MakeSurePolygonIn(CBspNode* Node, ThredPolygon* Polygon);
@@ -667,31 +667,31 @@ public:
 	CConstructiveBsp();
 	~CConstructiveBsp();
 	void	FilterBrushBsp(CConstructiveBsp& BrushBsp);
-    void    FilterCSGOnly(CThredBrush* Brush);
+	 void    FilterCSGOnly(CThredBrush* Brush);
 	CBspNode	*TreeTop;
 	CBspNode	*CSGTop;
 	CThredBrush* mBrushList;
-    GFXSurface*   localpBuffer;
+	 GFXSurface*   localpBuffer;
 
-    // For point array's drawPoly() method...
-    TS::VertexIndexPair         pairs[1000];
-    Point2F                     texture_indices[1000];
+	 // For point array's drawPoly() method...
+	 TS::VertexIndexPair         pairs[1000];
+	 Point2F                     texture_indices[1000];
 
 
 // DPW - Added for TS compatibility
 protected:
-    double maxval(double val1, double val2);
-    double minval(double val1, double val2);
-    void splitX(Poly* poly,PolyList* polyList);
-    void splitY(Poly* poly,PolyList* polyList);
-    void normalizeTexture(Poly* poly);
-    void FindTextureCenter(CBspNode* curr_node, CThredBrush* brush, int which_poly);
+	 double maxval(double val1, double val2);
+	 double minval(double val1, double val2);
+	 void splitX(Poly* poly,PolyList* polyList);
+	 void splitY(Poly* poly,PolyList* polyList);
+	 void normalizeTexture(Poly* poly);
+	 void FindTextureCenter(CBspNode* curr_node, CThredBrush* brush, int which_poly);
 
-    struct
-    {
-      double start;
-      double end;
-    } polyspan[MAX_POLY_SPANS];
+	 struct
+	 {
+		double start;
+		double end;
+	 } polyspan[MAX_POLY_SPANS];
 
 	Point2I*			poly_point_2d[MAX_POLYGON_VERTS];
 //	Point4I*			poly_point_3d[MAX_POLYGON_VERTS];
@@ -699,10 +699,10 @@ protected:
 //	Point4I*			render_poly_point_3d[MAX_POLYGON_VERTS];
 	Point2F*			render_tex_point_2d[MAX_POLYGON_VERTS];
 	TSMaterialList*		poly_mat_list;
-   GFXLightMap *        genericLightmap;
-      
+	GFXLightMap *        genericLightmap;
+
 private:
-    void DeleteBrushIDNodes(CBspNode* Node, int BrushId);
+	 void DeleteBrushIDNodes(CBspNode* Node, int BrushId);
 	CBspNode* GetNewQuickNode();
 	void QuickFilterPoly(CBspNode* Node, ThredPolygon* Polygon, CThredBrush* parentbrush);
 	int  CountChildren(CBspNode* Node );
@@ -715,7 +715,7 @@ private:
 	CBspNode* GetBestNode(CBspNode *PolyList);
 	void CollectBspStats(CBspNode* Node);
 	//void DrawSolidNode(CBspNode* Node, CRenderCamera* Camera, TSRenderContext* rc, int TextureType);
-    void DrawSolidNode(CBspNode* Node, CRenderCamera* Camera, TSRenderContext* rc, int TextureType, BOOL showvolumes);
+	 void DrawSolidNode(CBspNode* Node, CRenderCamera* Camera, TSRenderContext* rc, int TextureType, BOOL showvolumes);
 	void RenderSolidTreeBackToFront(CBspNode* Node, CRenderCamera* Camera, TSRenderContext* rc, int TextureType, BOOL showvolumes);
 	//int RenderSolidTreeBackToFront(CBspNode* Node, CRenderCamera* Camera, TSRenderContext* rc, int TextureType);
 	void	FilterBrushBsp(CBspNode* Node, CConstructiveBsp& BrushBsp);
@@ -735,8 +735,8 @@ private:
 	//int PolygonCount, VertCount;
 	CPoint mPointList[MAX_POLYGON_VERTS];
 
-    CBspNode* found_node;
-    double    found_distance;
+	 CBspNode* found_node;
+	 double    found_distance;
 
 	// Some stats for the BSP
 	int mNodes, mCoplanarNodes, mOriginalPolys, mSplits, mTotalPolys;
@@ -747,7 +747,7 @@ private:
 	int       mNumberOfQuickNodes;
 	int       mCurrentQuickNode;
 
-    bool      found;
+	 bool      found;
 };
 
 

@@ -5,7 +5,7 @@
 // $Version$
 //	$Date:   15 Sep 1995 10:27:12  $
 //	$Log:   R:\darkstar\develop\ts\vcs\ts_mesh.h_v  $
-//	
+//
 
 //---------------------------------------------------------------------------
 
@@ -23,8 +23,8 @@ namespace TS
 
 class ShapeInstance;
 
-   //---------------------------------------------------------------------------
-   //------------------------------------------------------------------
+	//---------------------------------------------------------------------------
+	//------------------------------------------------------------------
 
 #ifdef __BORLANDC__
 #pragma option -a4
@@ -33,59 +33,59 @@ class ShapeInstance;
 #pragma pack(push,4)
 #endif
 
-   //------------------------------------------------------------------
-   class CelAnimMesh : public Shape::Mesh
-      {
-      //----------------------------------------------------
-      // Persistent Methods:
-   public:
-      DECLARE_PERSISTENT(CelAnimMesh);
-      int                    version();
-      Persistent::Base::Error read( StreamIO &, int version, int user = 0 );
-      Persistent::Base::Error write( StreamIO &, int version, int user = 0 );
-   private:
-      //
-      //----------------------------------------------------
+	//------------------------------------------------------------------
+	class CelAnimMesh : public Shape::Mesh
+		{
+		//----------------------------------------------------
+		// Persistent Methods:
+	public:
+		DECLARE_PERSISTENT(CelAnimMesh);
+		int                    version();
+		Persistent::Base::Error read( StreamIO &, int version, int user = 0 );
+		Persistent::Base::Error write( StreamIO &, int version, int user = 0 );
+	private:
+		//
+		//----------------------------------------------------
 
-   public:
-      class Face
-         {
-      public:
-         VertexIndexPair   fVIP[3];
-         Int32             fMaterial;
-         };
+	public:
+		class Face
+			{
+		public:
+			VertexIndexPair   fVIP[3];
+			Int32             fMaterial;
+			};
 
-      class v2Frame
-         {
-      public:
-         Int32             fFirstVert; // min vert, max vert, other verts
-         };
+		class v2Frame
+			{
+		public:
+			Int32             fFirstVert; // min vert, max vert, other verts
+			};
 
-      class Frame
-         {
-      public:
-         Int32             fFirstVert; // min vert, max vert, other verts
+		class Frame
+			{
+		public:
+			Int32             fFirstVert; // min vert, max vert, other verts
 			Point3F				fScale;
 			Point3F				fOrigin;
-         };
+			};
 
 public:
-      Int32                fnVertsPerFrame;
-      Int32                fnTextureVertsPerFrame;
+		Int32                fnVertsPerFrame;
+		Int32                fnTextureVertsPerFrame;
 
-      Vector<PackedVertex> fVerts;
-      Vector<Point2F>      fTextureVerts;
-      Vector<Face>         fFaces;
-      Vector<Frame>        fFrames;
+		Vector<PackedVertex> fVerts;
+		Vector<Point2F>      fTextureVerts;
+		Vector<Face>         fFaces;
+		Vector<Frame>        fFrames;
 
-      RealF                fRadius;    // for clipping sphere
+		RealF                fRadius;    // for clipping sphere
 
-   protected:
-      void      validateFace( //RenderContext &rc, 
-      										  MaterialList const & mats,
-      										  Face const & face, int matFrameIndex ) const;
-      int       faceVisibility( PointArray * pa, Face const & face, 
-                           int first ) const;
+	protected:
+		void      validateFace( //RenderContext &rc,
+												  MaterialList const & mats,
+												  Face const & face, int matFrameIndex ) const;
+		int       faceVisibility( PointArray * pa, Face const & face,
+									int first ) const;
 
 		enum
 		{
@@ -98,9 +98,9 @@ public:
 		};
 		Vector<Int8>			faceReuseFlags;
 
-   public:
-      void      render( RenderContext & rc, const ShapeInstance *shape,
-      								  MaterialList const & mats, int frame, 
+	public:
+		void      render( RenderContext & rc, const ShapeInstance *shape,
+										  MaterialList const & mats, int frame,
 										  int matFrameIndex, int *matRemap ) const;
 		int  		importFrame( const Shape::Mesh & fromMesh, int fromFrameIndex);
 		void 	setCommonScale( Shape::Mesh & otherMesh );
@@ -122,26 +122,26 @@ public:
 												 objectList &otherOL,
 												 objectList & thisOL) const;
 		bool 	collideBoxBox(int frameIndex,
-		                                  TMat3F &trans,
-		                                  const Point3F & bRadii,
-		                                  Point3F & aOverlap,
-		                                  Point3F & bOverlap) const;
+													 TMat3F &trans,
+													 const Point3F & bRadii,
+													 Point3F & aOverlap,
+													 Point3F & bOverlap) const;
 		bool 	collideBox(int frameIndex,
-	                                   const TMat3F & trans,       // from box to mesh space (box center origin)
-                                       const TMat3F & invTrans,    // from mesh to box space
-	                                   const Point3F &radii,
-	                                   CollisionSurface & cs) const;
+												  const TMat3F & trans,       // from box to mesh space (box center origin)
+													const TMat3F & invTrans,    // from mesh to box space
+												  const Point3F &radii,
+												  CollisionSurface & cs) const;
 
 		void 		getPolys(int frameIndex, int matFrameIndex,
-		                             const TMat3F * objToShape, unpackedFaceList & fl) const;
+											  const TMat3F * objToShape, unpackedFaceList & fl) const;
 
 		void 	getBox( int frameIndex, Box3F & box) const;
 
-      CelAnimMesh();
-      ~CelAnimMesh();
-      };
+		CelAnimMesh();
+		~CelAnimMesh();
+		};
 
-   //------------------------------------------------------------------
+	//------------------------------------------------------------------
 #ifdef __BORLANDC__
 #pragma option -a.
 #endif

@@ -115,7 +115,7 @@ bool TransitionDialog::editTransition(myGuy *newobj,int transIndex)
 
 	// set translation edit boxes
 	const Point3F &pt = pTrans->fTransform.getTranslate();
-	
+
 	SendDlgItemMessage( getHandle(),IEB_transX,WM_SETTEXT,0,
 		(LPARAM) ftos(tmpStr,pt.x) );
 	SendDlgItemMessage( getHandle(),IEB_transY,WM_SETTEXT,0,
@@ -172,15 +172,15 @@ void TransitionDialog::deactivate()
 void TransitionDialog::setShowFrom()
 {
 	obj->setAnimPos(0.0f,true);
-	SendDlgItemMessage(getHandle(),IRB_showFrom,BM_SETCHECK,(WPARAM) 1,0);	
-	SendDlgItemMessage(getHandle(),IRB_showTo,BM_SETCHECK,(WPARAM) 0,0);	
+	SendDlgItemMessage(getHandle(),IRB_showFrom,BM_SETCHECK,(WPARAM) 1,0);
+	SendDlgItemMessage(getHandle(),IRB_showTo,BM_SETCHECK,(WPARAM) 0,0);
 }
 
 void TransitionDialog::setShowTo()
 {
 	obj->setAnimPos(1.0f,true);
-	SendDlgItemMessage(getHandle(),IRB_showFrom,BM_SETCHECK,(WPARAM) 0,0);	
-	SendDlgItemMessage(getHandle(),IRB_showTo,BM_SETCHECK,(WPARAM) 1,0);	
+	SendDlgItemMessage(getHandle(),IRB_showFrom,BM_SETCHECK,(WPARAM) 0,0);
+	SendDlgItemMessage(getHandle(),IRB_showTo,BM_SETCHECK,(WPARAM) 1,0);
 }
 
 // -- returns true iff legal number entered
@@ -213,7 +213,7 @@ bool TransitionDialog::handleEB(int wparam,int id,float &val)
 	if (wparam!=EN_KILLFOCUS)
 		return false;
 
-	// get text from box	
+	// get text from box
 	char text[32];
 	SendDlgItemMessage(getHandle(),id,WM_GETTEXT,32,(LPARAM) text);
 
@@ -224,7 +224,7 @@ bool TransitionDialog::handleEB(int wparam,int id,float &val)
 		return true;
 
 	changeEBText(id,oldVal);
-	return false;	
+	return false;
 }
 
 void TransitionDialog::changeEBText(int id,float val)
@@ -274,15 +274,15 @@ bool TransitionDialog::handleToSeqCLB(int wparam)
 
 LRESULT TransitionDialog::windowProc(UINT message, WPARAM wParam, LPARAM lParam)
 {
-    switch (message)
-    {
+	 switch (message)
+	 {
 		case WM_CLOSE:
 			rejectTransition();
 			return 0;
 		case WM_COMMAND:
 		{
 			Point3F trans = pTrans->fTransform.getTranslate();
-		
+
 			switch (LOWORD(wParam))
 			{
 				case IPB_OK :
@@ -298,7 +298,7 @@ LRESULT TransitionDialog::windowProc(UINT message, WPARAM wParam, LPARAM lParam)
 					alternateMode=
 						SendDlgItemMessage(getHandle(),ICB_altMode,BM_GETCHECK,0,0);
 					break;
-				case ICLB_toSeq : 
+				case ICLB_toSeq :
 					return handleToSeqCLB(HIWORD(wParam));
 				case IRB_showFrom :
 					if (HIWORD(wParam)!=BN_CLICKED) break;
@@ -436,14 +436,14 @@ bool TransitionDialog::onAdd()
 {
 	if (!ObjParent::onAdd())
 		return false;
-    addToSet(SimTimerSetId);
-    return true;
+	 addToSet(SimTimerSetId);
+	 return true;
 }
 
 bool TransitionDialog::processEvent(const SimEvent* event)
 {
-	switch (event->type) 
-   {
+	switch (event->type)
+	{
 		case SimTimerEventType:
 		{
 			// Occurs every 1/30 sec.
@@ -468,13 +468,13 @@ bool TransitionDialog::processEvent(const SimEvent* event)
 				// if anything changed w/ the transition, update
 				if ( obj && pTrans &&
 					 ( (prevStartSeq!=pTrans->fStartSequence) ||
-					   (prevEndSeq!=pTrans->fEndSequence) ||
-					   (prevStartPos!=pTrans->fStartPosition) ||
-					   (prevEndPos!=pTrans->fEndPosition) ||
-					   (prevDur!=pTrans->fDuration) ||
-					   (prevXtran!=pTrans->fTransform.getTranslate().x) ||
-					   (prevYtran!=pTrans->fTransform.getTranslate().y) ||
-					   (prevZtran!=pTrans->fTransform.getTranslate().z) ) )
+						(prevEndSeq!=pTrans->fEndSequence) ||
+						(prevStartPos!=pTrans->fStartPosition) ||
+						(prevEndPos!=pTrans->fEndPosition) ||
+						(prevDur!=pTrans->fDuration) ||
+						(prevXtran!=pTrans->fTransform.getTranslate().x) ||
+						(prevYtran!=pTrans->fTransform.getTranslate().y) ||
+						(prevZtran!=pTrans->fTransform.getTranslate().z) ) )
 				{
 					shapeDBox->updateTransitions();
 					prevStartSeq=pTrans->fStartSequence;
@@ -491,13 +491,13 @@ bool TransitionDialog::processEvent(const SimEvent* event)
 		}
 		default :
 			return false;
-   }
-   return true;
+	}
+	return true;
 }
 
 bool TransitionDialog::processQuery( SimQuery *q )
 {
-   q;
+	q;
 	return false;
 }
 

@@ -5,7 +5,7 @@
 // $Version$
 //	$Date:   15 Sep 1995 10:27:12  $
 //	$Log:   R:\darkstar\develop\ts\vcs\ts_mesh.h_v  $
-//	
+//
 
 //---------------------------------------------------------------------------
 
@@ -23,8 +23,8 @@ namespace TS
 
 class ShapeInstance;
 
-   //---------------------------------------------------------------------------
-   //------------------------------------------------------------------
+	//---------------------------------------------------------------------------
+	//------------------------------------------------------------------
 
 #ifdef __BORLANDC__
 #pragma option -a4
@@ -33,54 +33,54 @@ class ShapeInstance;
 #pragma pack(push,4)
 #endif
 
-   //------------------------------------------------------------------
+	//------------------------------------------------------------------
 
 	class TransAnimMesh : public Shape::Mesh
 		{
-      //----------------------------------------------------
-      // Persistent Methods:
-   public:
-      DECLARE_PERSISTENT(TransAnimMesh);
-      int                    version();
-      Persistent::Base::Error read( StreamIO &, int version, int user = 0 );
-      Persistent::Base::Error write( StreamIO &, int version, int user = 0 );
-   private:
-      //
-      //----------------------------------------------------
+		//----------------------------------------------------
+		// Persistent Methods:
+	public:
+		DECLARE_PERSISTENT(TransAnimMesh);
+		int                    version();
+		Persistent::Base::Error read( StreamIO &, int version, int user = 0 );
+		Persistent::Base::Error write( StreamIO &, int version, int user = 0 );
+	private:
+		//
+		//----------------------------------------------------
 
-   public:
-      class Face
-         {
-      public:
-         VertexIndexPair   fVIP[3];
-         Int32             fMaterial;
-         };
+	public:
+		class Face
+			{
+		public:
+			VertexIndexPair   fVIP[3];
+			Int32             fMaterial;
+			};
 
-      class Frame
-         {
-      public:
-         Int32             fFirstVert; // min vert, max vert, other verts
-         };
+		class Frame
+			{
+		public:
+			Int32             fFirstVert; // min vert, max vert, other verts
+			};
 
 public:
-      Int32                fnVertsPerFrame;
+		Int32                fnVertsPerFrame;
 
 		Vector<TransformedVertex> fCooked;
-      Vector<Point2F>      fTextureVerts;
-      Vector<Face>         fFaces;
-      Vector<Frame>        fFrames;
+		Vector<Point2F>      fTextureVerts;
+		Vector<Face>         fFaces;
+		Vector<Frame>        fFrames;
 
-      RealF                fRadius;    // for clipping sphere
+		RealF                fRadius;    // for clipping sphere
 
-   protected:
-      void      validateFace( //RenderContext &rc, 
-                           MaterialList const & mats, Face const & face ) const;
-      int       faceVisibility( RenderContext &rc, Face const & face, 
-                           int first ) const;
+	protected:
+		void      validateFace( //RenderContext &rc,
+									MaterialList const & mats, Face const & face ) const;
+		int       faceVisibility( RenderContext &rc, Face const & face,
+									int first ) const;
 
-   public:
-      void      render( RenderContext & rc, const ShapeInstance *shapeInst,
-      								  MaterialList const & mats, int frame, int ) const;
+	public:
+		void      render( RenderContext & rc, const ShapeInstance *shapeInst,
+										  MaterialList const & mats, int frame, int ) const;
 		int  importFrame( const Shape::Mesh & fromMesh, int fromFrameIndex);
 		void setCommonScale( Shape::Mesh & otherMesh);
 		bool collideLineBox( int frameIndex, const Point3F & a, const Point3F & b, float & hitTime) const
@@ -101,33 +101,33 @@ public:
 												 objectList & thisOL) const
 				 { return false; }
 		bool collideBoxBox(int frameIndex, TMat3F &trans, const Point3F & bRadii,
-                                   Point3F & aOverlap, Point3F & bOverlap) const
-   				 { return false; }
+											  Point3F & aOverlap, Point3F & bOverlap) const
+					 { return false; }
 
 		void getBox( int frameIndex, Box3F & box)
 				 	 { frameIndex,box; }
 
 		void getPolys(int frameIndex, int matFrameIndex,
-		                      const TMat3F * objToShape, unpackedFaceList & fl) const
+									 const TMat3F * objToShape, unpackedFaceList & fl) const
 				{ objToShape,fl; }
 
-      TransAnimMesh();
-      ~TransAnimMesh();
-      };
+		TransAnimMesh();
+		~TransAnimMesh();
+		};
 
 
-   class TransAnimSubMesh : public Shape::Mesh
-      {
-      //----------------------------------------------------
-      // Persistent Methods:
-   public:
-      DECLARE_PERSISTENT(TransAnimSubMesh);
-      int                    version();
-      Persistent::Base::Error read( StreamIO &, int version, int user = 0 );
-      Persistent::Base::Error write( StreamIO &, int version, int user = 0 );
-   private:
-      //
-      //----------------------------------------------------
+	class TransAnimSubMesh : public Shape::Mesh
+		{
+		//----------------------------------------------------
+		// Persistent Methods:
+	public:
+		DECLARE_PERSISTENT(TransAnimSubMesh);
+		int                    version();
+		Persistent::Base::Error read( StreamIO &, int version, int user = 0 );
+		Persistent::Base::Error write( StreamIO &, int version, int user = 0 );
+	private:
+		//
+		//----------------------------------------------------
 
 		class SubVertex
 		{
@@ -141,9 +141,9 @@ public:
 		Int32						fMeshIndex;
 		Vector<SubVertex>    fVerts;
 
-   public:
-      void      render( RenderContext & rc, const ShapeInstance *shapeInst,
-      								  MaterialList const & mats, int frame,int ) const;
+	public:
+		void      render( RenderContext & rc, const ShapeInstance *shapeInst,
+										  MaterialList const & mats, int frame,int ) const;
 		int  importFrame( const Shape::Mesh & fromMesh, int fromFrameIndex);
 		void setCommonScale( Shape::Mesh & otherMesh);
 		bool collideLineBox( int frameIndex, const Point3F & a, const Point3F & b, float & hitTime) const
@@ -164,21 +164,21 @@ public:
 												 objectList & thisOL) const
 				 { return false; }
 		bool collideBoxBox(int frameIndex, TMat3F &trans, const Point3F & bRadii,
-                                   Point3F & aOverlap, Point3F & bOverlap) const
+											  Point3F & aOverlap, Point3F & bOverlap) const
 				 { return false; }
 
 		void getBox( int frameIndex, Box3F & box)
 				 	 { frameIndex,box; }
 
 		void getPolys(int frameIndex, int matFrameIndex,
-		                      const TMat3F * objToShape, unpackedFaceList & fl) const 
+									 const TMat3F * objToShape, unpackedFaceList & fl) const
 				{ objToShape,fl; }
 
-      TransAnimSubMesh();
-      ~TransAnimSubMesh();
-      };
+		TransAnimSubMesh();
+		~TransAnimSubMesh();
+		};
 
-   //------------------------------------------------------------------
+	//------------------------------------------------------------------
 #ifdef __BORLANDC__
 #pragma option -a.
 #endif

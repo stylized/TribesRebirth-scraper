@@ -35,5 +35,5 @@ protected:
 	DECLARE_MESSAGE_MAP()
 
 public:
-    int   lightval;
+	 int   lightval;
 };

@@ -82,11 +82,11 @@ int FARDATA png_pass_dsp_mask[] = {0xff, 0x0f, 0xff, 0x33, 0xff, 0x55, 0xff};
 void
 png_set_sig_bytes(png_structp png_ptr, int num_bytes)
 {
-   png_debug(1, "in png_set_sig_bytes\n");
-   if (num_bytes > 8)
-      png_error(png_ptr, "Too many bytes for PNG signature.");
+	png_debug(1, "in png_set_sig_bytes\n");
+	if (num_bytes > 8)
+		png_error(png_ptr, "Too many bytes for PNG signature.");
 
-   png_ptr->sig_bytes = num_bytes < 0 ? 0 : num_bytes;
+	png_ptr->sig_bytes = num_bytes < 0 ? 0 : num_bytes;
 }
 
 /* Checks whether the supplied bytes match the PNG signature.  We allow
@@ -100,18 +100,18 @@ png_set_sig_bytes(png_structp png_ptr, int num_bytes)
 int
 png_sig_cmp(png_bytep sig, png_size_t start, png_size_t num_to_check)
 {
-   if (num_to_check > 8)
-      num_to_check = 8;
-   else if (num_to_check < 1)
-      return (0);
+	if (num_to_check > 8)
+		num_to_check = 8;
+	else if (num_to_check < 1)
+		return (0);
 
-   if (start > 7)
-      return (0);
+	if (start > 7)
+		return (0);
 
-   if (start + num_to_check > 8)
-      num_to_check = 8 - start;
+	if (start + num_to_check > 8)
+		num_to_check = 8 - start;
 
-   return ((int)(png_memcmp(&sig[start], &png_sig[start], num_to_check)));
+	return ((int)(png_memcmp(&sig[start], &png_sig[start], num_to_check)));
 }
 
 /* (Obsolete) function to check signature bytes.  It does not allow one
@@ -128,29 +128,29 @@ png_check_sig(png_bytep sig, int num)
 voidpf
 png_zalloc(voidpf png_ptr, uInt items, uInt size)
 {
-   png_voidp ptr;
-   png_uint_32 num_bytes;
+	png_voidp ptr;
+	png_uint_32 num_bytes;
 
-   num_bytes = (png_uint_32)items * size;
-   ptr = (png_voidp)png_malloc((png_structp)png_ptr, num_bytes);
-   if (num_bytes > (png_uint_32)0x8000)
-   {
-      png_memset(ptr, 0, (png_size_t)0x8000L);
-      png_memset((png_bytep)ptr + (png_size_t)0x8000L, 0,
-         (png_size_t)(num_bytes - (png_uint_32)0x8000L));
-   }
-   else
-   {
-      png_memset(ptr, 0, (png_size_t)num_bytes);
-   }
-   return ((voidpf)ptr);
+	num_bytes = (png_uint_32)items * size;
+	ptr = (png_voidp)png_malloc((png_structp)png_ptr, num_bytes);
+	if (num_bytes > (png_uint_32)0x8000)
+	{
+		png_memset(ptr, 0, (png_size_t)0x8000L);
+		png_memset((png_bytep)ptr + (png_size_t)0x8000L, 0,
+			(png_size_t)(num_bytes - (png_uint_32)0x8000L));
+	}
+	else
+	{
+		png_memset(ptr, 0, (png_size_t)num_bytes);
+	}
+	return ((voidpf)ptr);
 }
 
 /* function to free memory for zlib */
 void
 png_zfree(voidpf png_ptr, voidpf ptr)
 {
-   png_free((png_structp)png_ptr, (png_voidp)ptr);
+	png_free((png_structp)png_ptr, (png_voidp)ptr);
 }
 
 /* Reset the CRC variable to 32 bits of 1's.  Care must be taken
@@ -159,7 +159,7 @@ png_zfree(voidpf png_ptr, voidpf ptr)
 void
 png_reset_crc(png_structp png_ptr)
 {
-   png_ptr->crc = crc32(0, Z_NULL, 0);
+	png_ptr->crc = crc32(0, Z_NULL, 0);
 }
 
 /* Calculate the CRC over a section of data.  We can only pass as
@@ -170,22 +170,22 @@ png_reset_crc(png_structp png_ptr)
 void
 png_calculate_crc(png_structp png_ptr, png_bytep ptr, png_size_t length)
 {
-   int need_crc = 1;
+	int need_crc = 1;
 
-   if (png_ptr->chunk_name[0] & 0x20)                     /* ancillary */
-   {
-      if ((png_ptr->flags & PNG_FLAG_CRC_ANCILLARY_MASK) ==
-          (PNG_FLAG_CRC_ANCILLARY_USE | PNG_FLAG_CRC_ANCILLARY_NOWARN))
-         need_crc = 0;
-   }
-   else                                                    /* critical */
-   {
-      if (png_ptr->flags & PNG_FLAG_CRC_CRITICAL_IGNORE)
-         need_crc = 0;
-   }
+	if (png_ptr->chunk_name[0] & 0x20)                     /* ancillary */
+	{
+		if ((png_ptr->flags & PNG_FLAG_CRC_ANCILLARY_MASK) ==
+			 (PNG_FLAG_CRC_ANCILLARY_USE | PNG_FLAG_CRC_ANCILLARY_NOWARN))
+			need_crc = 0;
+	}
+	else                                                    /* critical */
+	{
+		if (png_ptr->flags & PNG_FLAG_CRC_CRITICAL_IGNORE)
+			need_crc = 0;
+	}
 
-   if (need_crc)
-      png_ptr->crc = crc32(png_ptr->crc, ptr, (uInt)length);
+	if (need_crc)
+		png_ptr->crc = crc32(png_ptr->crc, ptr, (uInt)length);
 }
 
 /* Allocate the memory for an info_struct for the application.  We don't
@@ -197,16 +197,16 @@ png_calculate_crc(png_structp png_ptr, png_bytep ptr, png_size_t length)
 png_infop
 png_create_info_struct(png_structp png_ptr)
 {
-   png_infop info_ptr;
+	png_infop info_ptr;
 
-   png_debug(1, "in png_create_info_struct\n");
-   if(png_ptr == NULL) return (NULL);
-   if ((info_ptr = (png_infop)png_create_struct(PNG_STRUCT_INFO)) != NULL)
-   {
-      png_info_init(info_ptr);
-   }
+	png_debug(1, "in png_create_info_struct\n");
+	if(png_ptr == NULL) return (NULL);
+	if ((info_ptr = (png_infop)png_create_struct(PNG_STRUCT_INFO)) != NULL)
+	{
+		png_info_init(info_ptr);
+	}
 
-   return (info_ptr);
+	return (info_ptr);
 }
 
 /* This function frees the memory associated with a single info struct.
@@ -217,19 +217,19 @@ png_create_info_struct(png_structp png_ptr)
 void
 png_destroy_info_struct(png_structp png_ptr, png_infopp info_ptr_ptr)
 {
-   png_infop info_ptr = NULL;
+	png_infop info_ptr = NULL;
 
-   png_debug(1, "in png_destroy_info_struct\n");
-   if (info_ptr_ptr != NULL)
-      info_ptr = *info_ptr_ptr;
+	png_debug(1, "in png_destroy_info_struct\n");
+	if (info_ptr_ptr != NULL)
+		info_ptr = *info_ptr_ptr;
 
-   if (info_ptr != NULL)
-   {
-      png_info_destroy(png_ptr, info_ptr);
+	if (info_ptr != NULL)
+	{
+		png_info_destroy(png_ptr, info_ptr);
 
-      png_destroy_struct((png_voidp)info_ptr);
-      *info_ptr_ptr = (png_infop)NULL;
-   }
+		png_destroy_struct((png_voidp)info_ptr);
+		*info_ptr_ptr = (png_infop)NULL;
+	}
 }
 
 /* Initialize the info structure.  This is now an internal function (0.89)
@@ -239,9 +239,9 @@ png_destroy_info_struct(png_structp png_ptr, png_infopp info_ptr_ptr)
 void
 png_info_init(png_infop info_ptr)
 {
-   png_debug(1, "in png_info_init\n");
-   /* set everything to 0 */
-   png_memset(info_ptr, 0, sizeof (png_info));
+	png_debug(1, "in png_info_init\n");
+	/* set everything to 0 */
+	png_memset(info_ptr, 0, sizeof (png_info));
 }
 
 /* This is an internal routine to free any memory that the info struct is
@@ -252,32 +252,32 @@ void
 png_info_destroy(png_structp png_ptr, png_infop info_ptr)
 {
 #if defined(PNG_READ_tEXt_SUPPORTED) || defined(PNG_READ_zTXt_SUPPORTED)
-   int i;
+	int i;
 
-   png_debug(1, "in png_info_destroy\n");
-   if (info_ptr->text != NULL)
-   {
-      for (i = 0; i < info_ptr->num_text; i++)
-      {
-         png_free(png_ptr, info_ptr->text[i].key);
-      }
-      png_free(png_ptr, info_ptr->text);
-   }
+	png_debug(1, "in png_info_destroy\n");
+	if (info_ptr->text != NULL)
+	{
+		for (i = 0; i < info_ptr->num_text; i++)
+		{
+			png_free(png_ptr, info_ptr->text[i].key);
+		}
+		png_free(png_ptr, info_ptr->text);
+	}
 #endif
 #if defined(PNG_READ_pCAL_SUPPORTED)
-   png_free(png_ptr, info_ptr->pcal_purpose);
-   png_free(png_ptr, info_ptr->pcal_units);
-   if (info_ptr->pcal_params != NULL)
-   {
-      for (i = 0; i < (int)info_ptr->pcal_nparams; i++)
-      {
-         png_free(png_ptr, info_ptr->pcal_params[i]);
-      }
-      png_free(png_ptr, info_ptr->pcal_params);
-   }
+	png_free(png_ptr, info_ptr->pcal_purpose);
+	png_free(png_ptr, info_ptr->pcal_units);
+	if (info_ptr->pcal_params != NULL)
+	{
+		for (i = 0; i < (int)info_ptr->pcal_nparams; i++)
+		{
+			png_free(png_ptr, info_ptr->pcal_params[i]);
+		}
+		png_free(png_ptr, info_ptr->pcal_params);
+	}
 #endif
 
-   png_info_init(info_ptr);
+	png_info_init(info_ptr);
 }
 
 /* This function returns a pointer to the io_ptr associated with the user
@@ -287,7 +287,7 @@ png_info_destroy(png_structp png_ptr, png_infop info_ptr)
 png_voidp
 png_get_io_ptr(png_structp png_ptr)
 {
-   return (png_ptr->io_ptr);
+	return (png_ptr->io_ptr);
 }
 
 #if !defined(PNG_NO_STDIO)
@@ -298,7 +298,7 @@ png_get_io_ptr(png_structp png_ptr)
 void
 png_init_io(png_structp png_ptr, FILE *fp)
 {
-   png_debug(1, "in png_init_io\n");
-   png_ptr->io_ptr = (png_voidp)fp;
+	png_debug(1, "in png_init_io\n");
+	png_ptr->io_ptr = (png_voidp)fp;
 }
 #endif

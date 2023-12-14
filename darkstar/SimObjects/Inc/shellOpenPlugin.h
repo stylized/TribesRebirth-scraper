@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -25,12 +25,12 @@ class ShellOpenPlugin : public SimConsolePlugin
 {
 	enum CallbackID
 	{
-      ShellOpen,
-      ShellOpenAndGoWin,
-      HTMLOpen,
-      HTMLOpenAndGoWin,
-      Notepad
-   };
+		ShellOpen,
+		ShellOpenAndGoWin,
+		HTMLOpen,
+		HTMLOpenAndGoWin,
+		Notepad
+	};
 
 public:
 	void init();

@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -24,35 +24,35 @@ namespace SimGui
 class BitmapCtrl : public ActiveCtrl
 {
 private:
-   typedef ActiveCtrl Parent;
+	typedef ActiveCtrl Parent;
 
-   ChunkedBitmap *cBmp;
+	ChunkedBitmap *cBmp;
 
-   Int32 bmpTag;
-   bool transparent;
+	Int32 bmpTag;
+	bool transparent;
 
-   bool flushTextureCache;
+	bool flushTextureCache;
 
 protected:
-   Resource<GFXBitmap> hBmp;  
+	Resource<GFXBitmap> hBmp;
 
-public:   
-   BitmapCtrl();
-   ~BitmapCtrl();
-   
-   void setBitmap();
-   void setBitmap(const char *name);
-   void setBitmap(Resource<GFXBitmap> bmp);
-   void setTransparent(bool tf);
-   void onRender(GFXSurface *sfc, Point2I offset, const Box2I &updateRect);
+public:
+	BitmapCtrl();
+	~BitmapCtrl();
 
-   bool onAdd();
-   void inspectRead(Inspect *insp);
-   void inspectWrite(Inspect *insp);
+	void setBitmap();
+	void setBitmap(const char *name);
+	void setBitmap(Resource<GFXBitmap> bmp);
+	void setTransparent(bool tf);
+	void onRender(GFXSurface *sfc, Point2I offset, const Box2I &updateRect);
 
-   DECLARE_PERSISTENT(BitmapCtrl);
-   Persistent::Base::Error write( StreamIO &sio, int, int );
-   Persistent::Base::Error read( StreamIO &sio, int, int );
+	bool onAdd();
+	void inspectRead(Inspect *insp);
+	void inspectWrite(Inspect *insp);
+
+	DECLARE_PERSISTENT(BitmapCtrl);
+	Persistent::Base::Error write( StreamIO &sio, int, int );
+	Persistent::Base::Error read( StreamIO &sio, int, int );
 };
 
 };

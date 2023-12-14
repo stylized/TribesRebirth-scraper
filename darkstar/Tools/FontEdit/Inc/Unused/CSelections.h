@@ -5,10 +5,10 @@
 #include "filstrm.h"
 
 class CSelections {
-   public:
+	public:
 	bool m_selections[256];
 
-   public:
+	public:
 	CSelections();
 
 	void markSelected(int in_index, bool in_state) { m_selections[in_index] = in_state; }

@@ -26,14 +26,14 @@ public:
 	void SetScale(double XScale, double YScale, double ZScale);
 	void SetShear(double XShear, double YShear, double ZShear);
 
-    void SetXYShear(double XShear);
-    void SetXZShear(double XShear);
-    void SetYXShear(double YShear);
-    void SetYZShear(double YShear);
-    void SetZXShear(double ZShear);
-    void SetZYShear(double ZShear);
+	 void SetXYShear(double XShear);
+	 void SetXZShear(double XShear);
+	 void SetYXShear(double YShear);
+	 void SetYZShear(double YShear);
+	 void SetZXShear(double ZShear);
+	 void SetZYShear(double ZShear);
 
-    // our code to multiply this matrix
+	 // our code to multiply this matrix
 	// by another one and store
 	// into this one
 	void MultiplyMatrix(CTransformMatrix& Matrix);

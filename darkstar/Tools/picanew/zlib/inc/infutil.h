@@ -1,27 +1,27 @@
 /* infutil.h -- types and macros common to blocks and codes
  * Copyright (C) 1995-1996 Mark Adler
- * For conditions of distribution and use, see copyright notice in zlib.h 
+ * For conditions of distribution and use, see copyright notice in zlib.h
  */
 
 /* WARNING: this file should *not* be used by applications. It is
-   part of the implementation of the compression library and is
-   subject to change. Applications should only use zlib.h.
+	part of the implementation of the compression library and is
+	subject to change. Applications should only use zlib.h.
  */
 
 #ifndef _INFUTIL_H
 #define _INFUTIL_H
 
 typedef enum {
-      TYPE,     /* get type bits (3, including end bit) */
-      LENS,     /* get lengths for stored */
-      STORED,   /* processing stored block */
-      TABLE,    /* get table lengths */
-      BTREE,    /* get bit lengths tree for a dynamic block */
-      DTREE,    /* get length, distance trees for a dynamic block */
-      CODES,    /* processing fixed or dynamic block */
-      DRY,      /* output remaining window bytes */
-      DONE,     /* finished last block, done */
-      BAD}      /* got a data error--stuck here */
+		TYPE,     /* get type bits (3, including end bit) */
+		LENS,     /* get lengths for stored */
+		STORED,   /* processing stored block */
+		TABLE,    /* get table lengths */
+		BTREE,    /* get bit lengths tree for a dynamic block */
+		DTREE,    /* get length, distance trees for a dynamic block */
+		CODES,    /* processing fixed or dynamic block */
+		DRY,      /* output remaining window bytes */
+		DONE,     /* finished last block, done */
+		BAD}      /* got a data error--stuck here */
 inflate_block_mode;
 
 /* inflate blocks semi-private state */
@@ -32,20 +32,20 @@ struct inflate_blocks_state {
 
   /* mode dependent information */
   union {
-    uInt left;          /* if STORED, bytes left to copy */
-    struct {
-      uInt table;               /* table lengths (14 bits) */
-      uInt index;               /* index into blens (or border) */
-      uIntf *blens;             /* bit lengths of codes */
-      uInt bb;                  /* bit length tree depth */
-      inflate_huft *tb;         /* bit length decoding tree */
-    } trees;            /* if DTREE, decoding info for trees */
-    struct {
-      inflate_huft *tl;
-      inflate_huft *td;         /* trees to free */
-      inflate_codes_statef 
-         *codes;
-    } decode;           /* if CODES, current state */
+	 uInt left;          /* if STORED, bytes left to copy */
+	 struct {
+		uInt table;               /* table lengths (14 bits) */
+		uInt index;               /* index into blens (or border) */
+		uIntf *blens;             /* bit lengths of codes */
+		uInt bb;                  /* bit length tree depth */
+		inflate_huft *tb;         /* bit length decoding tree */
+	 } trees;            /* if DTREE, decoding info for trees */
+	 struct {
+		inflate_huft *tl;
+		inflate_huft *td;         /* trees to free */
+		inflate_codes_statef
+			*codes;
+	 } decode;           /* if CODES, current state */
   } sub;                /* submode */
   uInt last;            /* true if this block is the last block */
 
@@ -90,9 +90,9 @@ extern uInt inflate_mask[17];
 
 /* copy as much as possible from the sliding window to the output area */
 extern int inflate_flush OF((
-    inflate_blocks_statef *,
-    z_streamp ,
-    int));
+	 inflate_blocks_statef *,
+	 z_streamp ,
+	 int));
 
 struct internal_state      {int dummy;}; /* for buggy compilers */
 

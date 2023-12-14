@@ -64,7 +64,7 @@ void ShapeDialog::updateThreads()
 	// if no shape selected then just return (dialog box will be hidden when no shape)
 	if (!obj)
 		return;
-	
+
 	// how many items currently in the list box
 	int oldSize = SendDlgItemMessage(getHandle(),ILB_Threads,LB_GETCOUNT,0,0);
 	// how many do we want
@@ -95,7 +95,7 @@ void ShapeDialog::updateSequences()
 	// if no shape selected then just return (dialog box will be hidden when no shape)
 	if (!obj)
 		return;
-	
+
 	// how many sequences
 	int newSize = obj->numAnimSeq();
 
@@ -197,7 +197,7 @@ void ShapeDialog::updateTransitions()
 	// if no shape selected then just return (dialog box will be hidden when no shape)
 	if (!obj)
 		return;
-	
+
 	// get rid of current entries
 	SendDlgItemMessage(getHandle(),ILB_Transitions,LB_RESETCONTENT,0,0);
 
@@ -254,7 +254,7 @@ bool ShapeDialog::handleThreadLB(int wparam)
 {
 	switch (wparam)
 	{
-		case LBN_SELCHANGE: 
+		case LBN_SELCHANGE:
 		{
 			int threadNum = SendDlgItemMessage(getHandle(),ILB_Threads,LB_GETCURSEL,0,0);
 			obj->selectThread(threadNum);
@@ -271,7 +271,7 @@ bool ShapeDialog::handleSequenceLB(int wparam)
 {
 	switch (wparam)
 	{
-		case LBN_SELCHANGE: 
+		case LBN_SELCHANGE:
 		{
 			int seqNum = SendDlgItemMessage(getHandle(),ILB_Sequences,LB_GETCURSEL,0,0);
 			if (SendDlgItemMessage(getHandle(),IRB_TransitionTo,BM_GETCHECK,0,0))
@@ -293,7 +293,7 @@ bool ShapeDialog::handleTransitionLB(int wparam)
 {
 	switch (wparam)
 	{
-		case LBN_SELCHANGE: 
+		case LBN_SELCHANGE:
 		{
 			int selIndex=SendDlgItemMessage(getHandle(),ILB_Transitions,LB_GETANCHORINDEX,0,0);
 			int tranIndex = SendDlgItemMessage(getHandle(),ILB_Transitions,LB_GETITEMDATA,selIndex,0);
@@ -311,7 +311,7 @@ bool ShapeDialog::handleTransitionLB(int wparam)
 			SetFocus(getHandle());
 			return true;
 		}
-		case LBN_DBLCLK : 
+		case LBN_DBLCLK :
 		{
 			int clickIndex=SendDlgItemMessage(getHandle(),ILB_Transitions,LB_GETANCHORINDEX,0,0);
 			int tranIndex = SendDlgItemMessage(getHandle(),ILB_Transitions,LB_GETITEMDATA,clickIndex,0);
@@ -333,7 +333,7 @@ void ShapeDialog::handlePlayTB(WPARAM wparam)
 
   switch (LOWORD(wparam))
   {
-    case TB_ENDTRACK : 
+	 case TB_ENDTRACK :
 	 	if (wasPlaying)
 			obj->play();
 		wasPlaying=false;
@@ -394,7 +394,7 @@ bool ShapeDialog::handleSpeedEB(int wparam)
 	if (wparam==EN_CHANGE)
 	{
 		// check to see if return was pressed...if so, lose focus
-		// get text from box	
+		// get text from box
 		char text[32];
 		char *tmpPtr;
 		SendDlgItemMessage(getHandle(),IEB_Speed,WM_GETTEXT,32,(LPARAM) text);
@@ -416,7 +416,7 @@ bool ShapeDialog::handleSpeedEB(int wparam)
 	if (!obj)
 		return true;
 
-	// get text from box	
+	// get text from box
 	char text[32];
 	SendDlgItemMessage(getHandle(),IEB_Speed,WM_GETTEXT,32,(LPARAM) text);
 
@@ -437,9 +437,9 @@ bool ShapeDialog::handleSpeedEB(int wparam)
 
 LRESULT ShapeDialog::windowProc(UINT message, WPARAM wParam, LPARAM lParam)
 {
-    CMDConsole *console = CMDConsole::getLocked();
-    switch (message)
-    {
+	 CMDConsole *console = CMDConsole::getLocked();
+	 switch (message)
+	 {
 		case WM_CLOSE:
 			setHide(true);
 			return 0;
@@ -447,7 +447,7 @@ LRESULT ShapeDialog::windowProc(UINT message, WPARAM wParam, LPARAM lParam)
 		{
 			switch (LOWORD(wParam))
 			{
-				case ILB_Threads : 
+				case ILB_Threads :
 					return handleThreadLB(HIWORD(wParam));
 				case ILB_Sequences :
 					return handleSequenceLB(HIWORD(wParam));
@@ -529,18 +529,18 @@ LRESULT ShapeDialog::windowProc(UINT message, WPARAM wParam, LPARAM lParam)
 
 bool ShapeDialog::onAdd()
 {
-   if (!ObjParent::onAdd())
-      return false;
-    addToSet(SimTimerSetId);
-    manager->addObject(transDBox);
+	if (!ObjParent::onAdd())
+		return false;
+	 addToSet(SimTimerSetId);
+	 manager->addObject(transDBox);
 
-    return true;
+	 return true;
 }
 
 bool ShapeDialog::processEvent(const SimEvent* event)
 {
-	switch (event->type) 
-   {
+	switch (event->type)
+	{
 		case SimTimerEventType:
 		{
 			// Occurs every 1/30 sec.
@@ -603,10 +603,10 @@ bool ShapeDialog::processEvent(const SimEvent* event)
 			  // update speed if nec.
 			  if (obj && (prevSpeed!=obj->getAnimSpeed()) )
 			  {
-			    updateSpeed();
+				 updateSpeed();
 				 prevSpeed=obj->getAnimSpeed();
 			  }
-		   }
+			}
 			break;
 		}
 		default :
@@ -617,6 +617,6 @@ bool ShapeDialog::processEvent(const SimEvent* event)
 
 bool ShapeDialog::processQuery( SimQuery *q )
 {
-   q;
+	q;
 	return false;
 }

@@ -33,59 +33,59 @@
 
 int subDistAlternate(Point3D *pPoints, int stopIndex, RealD *D_P, RealD Di_P[][4], int *Is, int c2)
 {
-   RealD	  sum, v_aff, best_v_aff;
+	RealD	  sum, v_aff, best_v_aff;
 
-   Bool first = TRUE;
-   int best_s = -1;
-   for( int s = 0; s < stopIndex; s++ )
-      {
-      Bool pass = TRUE;
-      if (D_P[s] > 0.0)
-         {
-	      for( int i = 1; i <= Is[s*c2]; i++ )
-            {
-	         int is = Is[s*c2+i];
-	         if (Di_P[s][is] <= 0.0)
-	            pass = FALSE;
-	         }
-         }
-      else
-	      pass = FALSE;
+	Bool first = TRUE;
+	int best_s = -1;
+	for( int s = 0; s < stopIndex; s++ )
+		{
+		Bool pass = TRUE;
+		if (D_P[s] > 0.0)
+			{
+			for( int i = 1; i <= Is[s*c2]; i++ )
+				{
+				int is = Is[s*c2+i];
+				if (Di_P[s][is] <= 0.0)
+					pass = FALSE;
+				}
+			}
+		else
+			pass = FALSE;
 
-      if (pass)
-         {
-         /*** Compute equation (33) in Gilbert ***/
+		if (pass)
+			{
+			/*** Compute equation (33) in Gilbert ***/
 
-	      int k = Is[s*c2+1];
-	      sum = 0;
-	      for (int i = 1; i <= Is[s*c2]; i++)
-            {
-	         int is = Is[s*c2+i];
-	         sum += Di_P[s][is] * m_dot( pPoints[is], pPoints[k] );
-	         }
-	      v_aff = sqrt( sum / D_P[s] );
-	      if (first)
-            {
-	         best_s = s;
-	         best_v_aff = v_aff;
-	         first = FALSE;
-	         }
-	      else
-            {
-	         if (v_aff < best_v_aff)
-               {
-	            best_s = s;
-	            best_v_aff = v_aff;
-	            }
-	         }
-         }
-      }
-   if( best_s == -1 )
-      {
-      StatusPrintf("backup failed\n");
-      exit(0);
-      }
-   return best_s;
+			int k = Is[s*c2+1];
+			sum = 0;
+			for (int i = 1; i <= Is[s*c2]; i++)
+				{
+				int is = Is[s*c2+i];
+				sum += Di_P[s][is] * m_dot( pPoints[is], pPoints[k] );
+				}
+			v_aff = sqrt( sum / D_P[s] );
+			if (first)
+				{
+				best_s = s;
+				best_v_aff = v_aff;
+				first = FALSE;
+				}
+			else
+				{
+				if (v_aff < best_v_aff)
+					{
+					best_s = s;
+					best_v_aff = v_aff;
+					}
+				}
+			}
+		}
+	if( best_s == -1 )
+		{
+		StatusPrintf("backup failed\n");
+		exit(0);
+		}
+	return best_s;
 }
 
 /****************************************************************************
@@ -115,83 +115,83 @@ int subDistAlternate(Point3D *pPoints, int stopIndex, RealD *D_P, RealD Di_P[][4
  ****************************************************************************/
 
 int compSubDist(Point3D *pPoints, int nPoints, int *pJo, int *pIs, int *pIsC,
-   Point3D *pNearPoint, int *pNearIndexes, RealD lambda[])
+	Point3D *pNearPoint, int *pNearIndexes, RealD lambda[])
 {
-   RealD	    D_P[15];
-   RealD       Di_P[15][4];
-   static int	    combinations[5] = {0,0,3,7,15};
+	RealD	    D_P[15];
+	RealD       Di_P[15][4];
+	static int	    combinations[5] = {0,0,3,7,15};
 
-   int stopIndex = combinations[nPoints];    /** how many subsets in P **/
-   int c1 = nPoints;
-   int c2 = nPoints + 1;		    /** row offsets for IsC and Is **/
+	int stopIndex = combinations[nPoints];    /** how many subsets in P **/
+	int c1 = nPoints;
+	int c2 = nPoints + 1;		    /** row offsets for IsC and Is **/
 
-   /** Initialize Di_P for singletons **/
+	/** Initialize Di_P for singletons **/
 
-   Di_P[0][0] = Di_P[1][1] = Di_P[2][2] = Di_P[3][3] = 1.0;
-   int s = 0;
-   Bool pass = FALSE;
+	Di_P[0][0] = Di_P[1][1] = Di_P[2][2] = Di_P[3][3] = 1.0;
+	int s = 0;
+	Bool pass = FALSE;
 
-   while ((s < stopIndex) && (!pass))
-      {	/* loop through each subset */
-      D_P[s] = 0.0;
-      Bool fail = FALSE;
-      for( int i = 1; i <= pIs[s*c2]; i++ )
-         {	/** loop through all Is **/
-	      int is = pIs[s*c2+i];
-	      if (Di_P[s][is] > 0.00001)			/** Condition 2 Theorem 2 **/
-	         D_P[s] += Di_P[s][is];		/** sum from eq. (16)	  **/
-	      else
-	         fail = TRUE;
-         }
+	while ((s < stopIndex) && (!pass))
+		{	/* loop through each subset */
+		D_P[s] = 0.0;
+		Bool fail = FALSE;
+		for( int i = 1; i <= pIs[s*c2]; i++ )
+			{	/** loop through all Is **/
+			int is = pIs[s*c2+i];
+			if (Di_P[s][is] > 0.00001)			/** Condition 2 Theorem 2 **/
+				D_P[s] += Di_P[s][is];		/** sum from eq. (16)	  **/
+			else
+				fail = TRUE;
+			}
 
-      for( int j = 1; j <= pIsC[s*c1]; j++)
-         {	/** loop through all IsC **/
-	      RealD Dj_P = 0;
-         int k = pIs[s*c2+1];
-	      int isp = pIsC[s*c1+j];
-         Point3D x = pPoints[k];
-         x -= pPoints[isp];		  /** Wk - Wj  eq. (18) **/
+		for( int j = 1; j <= pIsC[s*c1]; j++)
+			{	/** loop through all IsC **/
+			RealD Dj_P = 0;
+			int k = pIs[s*c2+1];
+			int isp = pIsC[s*c1+j];
+			Point3D x = pPoints[k];
+			x -= pPoints[isp];		  /** Wk - Wj  eq. (18) **/
 
-	      for (i = 1; i <= pIs[s*c2]; i++)
-            {
-	         int is = pIs[s*c2+i];
-	         Dj_P += Di_P[s][is] * m_dot(pPoints[is], x); /** sum from eq. (18) **/
-	         }
-	      int row = GET3(pJo,s,isp,0,c1);
-	      int col = GET3(pJo,s,isp,1,c1);
-	      Di_P[row][col] = Dj_P;			 /** add new cofactors	**/
+			for (i = 1; i <= pIs[s*c2]; i++)
+				{
+				int is = pIs[s*c2+i];
+				Dj_P += Di_P[s][is] * m_dot(pPoints[is], x); /** sum from eq. (18) **/
+				}
+			int row = GET3(pJo,s,isp,0,c1);
+			int col = GET3(pJo,s,isp,1,c1);
+			Di_P[row][col] = Dj_P;			 /** add new cofactors	**/
 
-	      if (Dj_P > 0.00001)			 /** Condition 3 Theorem 2 **/
-	         fail = TRUE;
-         }
-      if ((!fail) && (D_P[s] > 0.0))  /** Conditions 2 && 3 && 1 Theorem 2  **/
-	      pass = TRUE;
-      else
-	      s++;
-      }
-   if (!pass)
-      {
-      StatusPrintf("*** using alternate procedure in sub_dist\n");
-      s = subDistAlternate(pPoints, stopIndex, D_P, Di_P, pIs, c2);
-      }
-   else
-      {
-      AssertFatal( s < 15, "bad stuff in compSubDist" );
-      }
+			if (Dj_P > 0.00001)			 /** Condition 3 Theorem 2 **/
+				fail = TRUE;
+			}
+		if ((!fail) && (D_P[s] > 0.0))  /** Conditions 2 && 3 && 1 Theorem 2  **/
+			pass = TRUE;
+		else
+			s++;
+		}
+	if (!pass)
+		{
+		StatusPrintf("*** using alternate procedure in sub_dist\n");
+		s = subDistAlternate(pPoints, stopIndex, D_P, Di_P, pIs, c2);
+		}
+	else
+		{
+		AssertFatal( s < 15, "bad stuff in compSubDist" );
+		}
 
-   pNearPoint->set();
-   for( int i = 0; i < pIs[s*c2]; i++ )
-      {	 /** loop through all Is **/
-      int is = pIs[s*c2+1+i];
-      AssertFatal( is < nPoints, "bad index?" );
-      pNearIndexes[i] = is;
-      lambda[i] = Di_P[s][is] / D_P[s];		      /** eq. (17)  **/
-      Point3D temp = pPoints[is];
-      temp *= lambda[i];
-      *pNearPoint += temp;                          /** eq. (17)  **/
-      }
+	pNearPoint->set();
+	for( int i = 0; i < pIs[s*c2]; i++ )
+		{	 /** loop through all Is **/
+		int is = pIs[s*c2+1+i];
+		AssertFatal( is < nPoints, "bad index?" );
+		pNearIndexes[i] = is;
+		lambda[i] = Di_P[s][is] / D_P[s];		      /** eq. (17)  **/
+		Point3D temp = pPoints[is];
+		temp *= lambda[i];
+		*pNearPoint += temp;                          /** eq. (17)  **/
+		}
 
-   return i;
+	return i;
 }
 
 /****************************************************************************
@@ -218,7 +218,7 @@ int compSubDist(Point3D *pPoints, int nPoints, int *pJo, int *pIs, int *pIsC,
  ****************************************************************************/
 
 int subDist(Point3D *pPoints, int nPoints, Point3D *pNearPoint,
-   int *pNearIndexes, RealD lambda[])
+	int *pNearIndexes, RealD lambda[])
 {
 /*
  *
@@ -227,30 +227,30 @@ int subDist(Point3D *pPoints, int nPoints, Point3D *pNearPoint,
  *
  */
 
-   static int	   jo_2[2][2][2]  = { {{0,0}, {2,1}},
-				      {{2,0}, {0,0}}};
+	static int	   jo_2[2][2][2]  = { {{0,0}, {2,1}},
+						{{2,0}, {0,0}}};
 
-   static int	   jo_3[6][3][2]  = { {{0,0}, {3,1}, {4,2}},
-				      {{3,0}, {0,0}, {5,2}},
-				      {{4,0}, {5,1}, {0,0}},
-				      {{0,0}, {0,0}, {6,2}},
-				      {{0,0}, {6,1}, {0,0}},
-				      {{6,0}, {0,0}, {0,0}}};
+	static int	   jo_3[6][3][2]  = { {{0,0}, {3,1}, {4,2}},
+						{{3,0}, {0,0}, {5,2}},
+						{{4,0}, {5,1}, {0,0}},
+						{{0,0}, {0,0}, {6,2}},
+						{{0,0}, {6,1}, {0,0}},
+						{{6,0}, {0,0}, {0,0}}};
 
-   static int	  jo_4[14][4][2] = { { {0,0}, {4,1}, {5,2}, {6,3}},
-				     { {4,0}, {0,0}, {7,2}, {8,3}},
-				     { {5,0}, {7,1}, {0,0}, {9,3}},
-				     { {6,0}, {8,1}, {9,2}, {0,0}},
-				     { {0,0}, {0,0},{10,2},{11,3}},
-				     { {0,0},{10,1}, {0,0},{12,3}},
-				     { {0,0},{11,1},{12,2}, {0,0}},
-				     {{10,0}, {0,0}, {0,0},{13,3}},
-				     {{11,0}, {0,0},{13,2}, {0,0}},
-				     {{12,0},{13,1}, {0,0}, {0,0}},
-				     { {0,0}, {0,0}, {0,0},{14,3}},
-				     { {0,0}, {0,0},{14,2}, {0,0}},
-				     { {0,0},{14,1}, {0,0}, {0,0}},
-				     {{14,0}, {0,0}, {0,0}, {0,0}}};
+	static int	  jo_4[14][4][2] = { { {0,0}, {4,1}, {5,2}, {6,3}},
+					  { {4,0}, {0,0}, {7,2}, {8,3}},
+					  { {5,0}, {7,1}, {0,0}, {9,3}},
+					  { {6,0}, {8,1}, {9,2}, {0,0}},
+					  { {0,0}, {0,0},{10,2},{11,3}},
+					  { {0,0},{10,1}, {0,0},{12,3}},
+					  { {0,0},{11,1},{12,2}, {0,0}},
+					  {{10,0}, {0,0}, {0,0},{13,3}},
+					  {{11,0}, {0,0},{13,2}, {0,0}},
+					  {{12,0},{13,1}, {0,0}, {0,0}},
+					  { {0,0}, {0,0}, {0,0},{14,3}},
+					  { {0,0}, {0,0},{14,2}, {0,0}},
+					  { {0,0},{14,1}, {0,0}, {0,0}},
+					  {{14,0}, {0,0}, {0,0}, {0,0}}};
 
 
 /*
@@ -258,12 +258,12 @@ int subDist(Point3D *pPoints, int nPoints, Point3D *pNearPoint,
  *  the size of the set.
  *
  */
-   static int	  Is_2[3][3] = { {1,0,0}, {1,1,0}, {2,0,1}};
+	static int	  Is_2[3][3] = { {1,0,0}, {1,1,0}, {2,0,1}};
 
-   static int	  Is_3[7][4] = { {1,0,0,0}, {1,1,0,0}, {1,2,0,0}, {2,0,1,0},
+	static int	  Is_3[7][4] = { {1,0,0,0}, {1,1,0,0}, {1,2,0,0}, {2,0,1,0},
 				 {2,0,2,0}, {2,1,2,0}, {3,0,1,2}};
 
-   static int	 Is_4[15][5] = { {1,0,0,0,0}, {1,1,0,0,0}, {1,2,0,0,0},
+	static int	 Is_4[15][5] = { {1,0,0,0,0}, {1,1,0,0,0}, {1,2,0,0,0},
 				 {1,3,0,0,0}, {2,0,1,0,0}, {2,0,2,0,0},
 				 {2,0,3,0,0}, {2,1,2,0,0}, {2,1,3,0,0},
 				 {2,2,3,0,0}, {3,0,1,2,0}, {3,0,1,3,0},
@@ -274,41 +274,41 @@ int subDist(Point3D *pPoints, int nPoints, Point3D *pNearPoint,
  *  indicates the size of the set.
  *
  */
-   static int	 IsC_2[3][2] = { {1,1}, {1,0}, {0,0}};
+	static int	 IsC_2[3][2] = { {1,1}, {1,0}, {0,0}};
 
-   static int	 IsC_3[7][3] = { {2,1,2}, {2,0,2}, {2,0,1}, {1,2,0}, {1,1,0},
+	static int	 IsC_3[7][3] = { {2,1,2}, {2,0,2}, {2,0,1}, {1,2,0}, {1,1,0},
 				 {1,0,0}, {0,0,0}};
 
-   static int	IsC_4[15][4] = { {3,1,2,3}, {3,0,2,3}, {3,0,1,3}, {3,0,1,2},
+	static int	IsC_4[15][4] = { {3,1,2,3}, {3,0,2,3}, {3,0,1,3}, {3,0,1,2},
 				 {2,2,3,0}, {2,1,3,0}, {2,1,2,0}, {2,0,3,0},
 				 {2,0,2,0}, {2,0,1,0}, {1,3,0,0}, {1,2,0,0},
 				 {1,1,0,0}, {1,0,0,0}, {0,0,0,0}};
 
 
-   /** Call comp_sub_dist with appropriate tables according to size of P **/
-   int size;
-   switch (nPoints)
-      {
-      case 2:
-	      size = compSubDist(pPoints, nPoints, (int*)jo_2, (int*)Is_2,
-            (int*)IsC_2, pNearPoint, pNearIndexes, lambda);
-         break;
-      case 3:
-	      size = compSubDist(pPoints, nPoints, (int*)jo_3, (int*)Is_3,
-            (int*)IsC_3, pNearPoint, pNearIndexes, lambda);
-         break;
-      case 4:
-	      size = compSubDist(pPoints, nPoints, (int*)jo_4, (int*)Is_4,
-            (int*)IsC_4, pNearPoint, pNearIndexes, lambda);
-         break;
-      default:
-         StatusPrintf("I:{%d,%d,%d,%d}\n",pNearIndexes[0],pNearIndexes[1],
-            pNearIndexes[2],pNearIndexes[3]);
-         AssertFatal(0,"call to subDist with invalid number of points");
-         break;
-      }
+	/** Call comp_sub_dist with appropriate tables according to size of P **/
+	int size;
+	switch (nPoints)
+		{
+		case 2:
+			size = compSubDist(pPoints, nPoints, (int*)jo_2, (int*)Is_2,
+				(int*)IsC_2, pNearPoint, pNearIndexes, lambda);
+			break;
+		case 3:
+			size = compSubDist(pPoints, nPoints, (int*)jo_3, (int*)Is_3,
+				(int*)IsC_3, pNearPoint, pNearIndexes, lambda);
+			break;
+		case 4:
+			size = compSubDist(pPoints, nPoints, (int*)jo_4, (int*)Is_4,
+				(int*)IsC_4, pNearPoint, pNearIndexes, lambda);
+			break;
+		default:
+			StatusPrintf("I:{%d,%d,%d,%d}\n",pNearIndexes[0],pNearIndexes[1],
+				pNearIndexes[2],pNearIndexes[3]);
+			AssertFatal(0,"call to subDist with invalid number of points");
+			break;
+		}
 
-   return size;
+	return size;
 }
 
 /****************************************************************************
@@ -334,14 +334,14 @@ int subDist(Point3D *pPoints, int nPoints, Point3D *pNearPoint,
 
 RealD Couple::Hs( Point3D &A, Point3D *pContact, int *pIndex1, int *pIndex2 )
 {
-   RealD Hp_1 = ppolyhedron1->Hp( A, pIndex1);
-   A.neg();
-   RealD Hp_2 = ppolyhedron2->Hp( A, pIndex2 );
+	RealD Hp_1 = ppolyhedron1->Hp( A, pIndex1);
+	A.neg();
+	RealD Hp_2 = ppolyhedron2->Hp( A, pIndex2 );
 
-   *pContact = ppolyhedron1->GetVert(*pIndex1);
-   *pContact -= ppolyhedron2->GetVert(*pIndex2);
+	*pContact = ppolyhedron1->GetVert(*pIndex1);
+	*pContact -= ppolyhedron2->GetVert(*pIndex2);
 
-   return (Hp_1 + Hp_2);
+	return (Hp_1 + Hp_2);
 }
 
 /*** RJR 05/26/93 ***********************************************************
@@ -372,82 +372,82 @@ RealD Couple::Hs( Point3D &A, Point3D *pContact, int *pIndex1, int *pIndex2 )
 
 RealD Couple::dist3d()
 {
-   int         iters = 0;
-   int		   I[4];
-   Point3D     Pk[4], Pk_subset[4];
+	int         iters = 0;
+	int		   I[4];
+	Point3D     Pk[4], Pk_subset[4];
 
-   n = 1;
-   vert_indx[0][0] = 0;
-   vert_indx[0][1] = 0;
-   Pk[0] = ppolyhedron1->GetVert(0);
-   Pk[0] -= ppolyhedron2->GetVert(0);	 /** first elementary polytope **/
+	n = 1;
+	vert_indx[0][0] = 0;
+	vert_indx[0][1] = 0;
+	Pk[0] = ppolyhedron1->GetVert(0);
+	Pk[0] -= ppolyhedron2->GetVert(0);	 /** first elementary polytope **/
 
-   Bool pass = FALSE;
-   Point3D Vk;
-   while (!pass)
-      {
-      iters++;
-      /** compute Vk **/
-      if (n == 1)
-         {
-	      Vk = Pk[0];
-	      I[0] = 0;
-         }
-      else
-         {
-         if( 0 && iters > 10 )
-            {
-            StatusPrintf( "Iters[%d]\n",iters );
+	Bool pass = FALSE;
+	Point3D Vk;
+	while (!pass)
+		{
+		iters++;
+		/** compute Vk **/
+		if (n == 1)
+			{
+			Vk = Pk[0];
+			I[0] = 0;
+			}
+		else
+			{
+			if( 0 && iters > 10 )
+				{
+				StatusPrintf( "Iters[%d]\n",iters );
 
-            for(int i = 0; i < n; i++)
-               StatusPrintf( "  I[%d]: P1: %d, P2: %d\n", 
-                  i, vert_indx[I[i]][0], vert_indx[I[i]][1] );
-            }
-	      n = subDist(Pk, n, &Vk, I, lambda);
-         /** keep track of indices for P1 and P2 **/
-         for(int i = 0; i < n; i++)
-            {
-            AssertFatal(I[i]<=4, "Invalid point index from subDist" );
-            if( 0 && iters > 10 )
-               StatusPrintf( "  I[%d]: P1: %d, P2: %d\n", 
-                  i, vert_indx[I[i]][0], vert_indx[I[i]][1] );
-	         vert_indx[i][0] = vert_indx[I[i]][0];
-   	      vert_indx[i][1] = vert_indx[I[i]][1];
-            }
-         }
+				for(int i = 0; i < n; i++)
+					StatusPrintf( "  I[%d]: P1: %d, P2: %d\n",
+						i, vert_indx[I[i]][0], vert_indx[I[i]][1] );
+				}
+			n = subDist(Pk, n, &Vk, I, lambda);
+			/** keep track of indices for P1 and P2 **/
+			for(int i = 0; i < n; i++)
+				{
+				AssertFatal(I[i]<=4, "Invalid point index from subDist" );
+				if( 0 && iters > 10 )
+					StatusPrintf( "  I[%d]: P1: %d, P2: %d\n",
+						i, vert_indx[I[i]][0], vert_indx[I[i]][1] );
+				vert_indx[i][0] = vert_indx[I[i]][0];
+				vert_indx[i][1] = vert_indx[I[i]][1];
+				}
+			}
 
-      // Do we have a solution ? (eq. 13)
-      Point3D     Cp;
-      int		   P1_i, P2_i;
-      Point3D negVk = Vk; negVk.neg();
-      RealD Gp = m_dot(negVk, negVk) + Hs( negVk, &Cp, &P1_i, &P2_i );
-      if( EqZ( Gp ) || n == 4 )
-         {
-	      pass = TRUE;
-         if( !EqZ(Gp) )
-            StatusPrintf("Gp = %lf, n = %d\n", Gp, n );
-         }
-      else
-         {
-         AssertFatal( n < 4, "Too many points in subset" );  // beware !
+		// Do we have a solution ? (eq. 13)
+		Point3D     Cp;
+		int		   P1_i, P2_i;
+		Point3D negVk = Vk; negVk.neg();
+		RealD Gp = m_dot(negVk, negVk) + Hs( negVk, &Cp, &P1_i, &P2_i );
+		if( EqZ( Gp ) || n == 4 )
+			{
+			pass = TRUE;
+			if( !EqZ(Gp) )
+				StatusPrintf("Gp = %lf, n = %d\n", Gp, n );
+			}
+		else
+			{
+			AssertFatal( n < 4, "Too many points in subset" );  // beware !
 
-	      for (int i = 0; i < n; i++)
-            Pk_subset[i] = Pk[I[i]];  /** extract affine subset of Pk **/
+			for (int i = 0; i < n; i++)
+				Pk_subset[i] = Pk[I[i]];  /** extract affine subset of Pk **/
 
-	      for (i = 0; i < n; i++)
-	         Pk[i] = Pk_subset[i];  /** load into Pk+1 **/
+			for (i = 0; i < n; i++)
+				Pk[i] = Pk_subset[i];  /** load into Pk+1 **/
 
-         vert_indx[n][0] = P1_i;
-         vert_indx[n][1] = P2_i;
-         if( 0 && iters > 10 )
-            StatusPrintf( "  I[%d]: P1: %d, P2: %d\n", 
-               n, vert_indx[n][0], vert_indx[n][1] );
-	      Pk[n] = Cp;		     /** Union of Pk+1 with Cp **/
-	      n++;
-         }
-      }
+			vert_indx[n][0] = P1_i;
+			vert_indx[n][1] = P2_i;
+			if( 0 && iters > 10 )
+				StatusPrintf( "  I[%d]: P1: %d, P2: %d\n",
+					n, vert_indx[n][0], vert_indx[n][1] );
+			Pk[n] = Cp;		     /** Union of Pk+1 with Cp **/
+			n++;
+			}
+		}
 
-   return Vk.len();
+	return Vk.len();
 }
 
 /****************************************************************************
@@ -469,32 +469,32 @@ RealD Couple::dist3d()
 
 Bool Couple::Collision()
 {
-   // determine tolerance value to use:
-   fFuzz = 0.00005 * (ppolyhedron1->GetRadius() + ppolyhedron2->GetRadius());
-   if( fFuzz < 0.0000001 )
-      fFuzz = 0.0000001;
+	// determine tolerance value to use:
+	fFuzz = 0.00005 * (ppolyhedron1->GetRadius() + ppolyhedron2->GetRadius());
+	if( fFuzz < 0.0000001 )
+		fFuzz = 0.0000001;
 
-   /** solve eq. (1) for two polytopes **/
-   Bool     planeExists = FALSE;
+	/** solve eq. (1) for two polytopes **/
+	Bool     planeExists = FALSE;
 
-   if( !EQZ( dist3d() ) )
-      {	       /** Does a separating plane exist **/
-      planeExists = TRUE;
-      pln_pnt1.set();
-      pln_pnt2.set();
-      for (int i = 0; i < n; i++)
-         {
-         Point3D temp = ppolyhedron1->GetVert(vert_indx[i][0]);
-         temp *= lambda[i];
-         pln_pnt1 += temp;
+	if( !EQZ( dist3d() ) )
+		{	       /** Does a separating plane exist **/
+		planeExists = TRUE;
+		pln_pnt1.set();
+		pln_pnt2.set();
+		for (int i = 0; i < n; i++)
+			{
+			Point3D temp = ppolyhedron1->GetVert(vert_indx[i][0]);
+			temp *= lambda[i];
+			pln_pnt1 += temp;
 
-         temp = ppolyhedron2->GetVert(vert_indx[i][1]);
-         temp *= lambda[i];
-         pln_pnt2 += temp;
-         }
-      }
+			temp = ppolyhedron2->GetVert(vert_indx[i][1]);
+			temp *= lambda[i];
+			pln_pnt2 += temp;
+			}
+		}
 
-   return !planeExists;
+	return !planeExists;
 }
 
 

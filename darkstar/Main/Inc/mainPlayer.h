@@ -14,20 +14,20 @@
 
 class MainPlayer :  public SimMovement
 {
-   typedef SimMovement Parent;
+	typedef SimMovement Parent;
 protected:
-   SimRenderDefaultImage image;
+	SimRenderDefaultImage image;
 	Point3F throttle;
 	Point3F desired_throttle;
 	SimCollisionSphereImage collisionImage;
 	Resource<SimActionMap> actionMap;
 
 	void update(SimTime time);
-   Net::GhostManager *ghostManager;
-   Int32 playerId;
+	Net::GhostManager *ghostManager;
+	Int32 playerId;
 public:
 
-   void setGhostInfo(Net::GhostManager *, Int32);
+	void setGhostInfo(Net::GhostManager *, Int32);
 
 	MoveLinear movement;
 	MoveLinear rotation;
@@ -38,21 +38,21 @@ public:
 
 	MainPlayer();
 	~MainPlayer();
-   bool processArguments(int argc, const char **argv);
+	bool processArguments(int argc, const char **argv);
 	bool processEvent(const SimEvent*);
 	bool processQuery(SimQuery*);
-   bool onAdd();
-   
-   DWORD packUpdate(Net::GhostManager *gm, DWORD mask, BitStream *stream);
-   void unpackUpdate(Net::GhostManager *, BitStream *stream);
+	bool onAdd();
 
-   DECLARE_PERSISTENT(MainPlayer);
+	DWORD packUpdate(Net::GhostManager *gm, DWORD mask, BitStream *stream);
+	void unpackUpdate(Net::GhostManager *, BitStream *stream);
 
-   enum
-   {
-      PositionMask = 1 << 0,
-      InitMask = 1 << 31,
-   };
+	DECLARE_PERSISTENT(MainPlayer);
+
+	enum
+	{
+		PositionMask = 1 << 0,
+		InitMask = 1 << 31,
+	};
 };
 
 

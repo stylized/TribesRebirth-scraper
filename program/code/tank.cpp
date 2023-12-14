@@ -24,27 +24,27 @@ Tank::Tank()
 
 bool Tank::initResources(GameBase::GameBaseData *in_data)
 {
-   if(!Parent::initResources(in_data))
-      return false;
+	if(!Parent::initResources(in_data))
+		return false;
 
 	if (isGhost() && ((TSShapeInstance *)(image.shape))->getShape().lookupName("track") != -1)
 	{
-	   track1Thread = Parent::createThread(0);
-	   if (track1Thread)
-		   track1Thread->SetSequence("track");
+		track1Thread = Parent::createThread(0);
+		if (track1Thread)
+			track1Thread->SetSequence("track");
 		track1Thread->SetPosition (0);
 	}
 	else
-	   track1Thread = NULL;
+		track1Thread = NULL;
 
 	if (((TSShapeInstance *)(image.shape))->getShape().lookupName("elevate") != -1)
 	{
-	   gunThread = Parent::createThread(0);
-	   if (gunThread)
-		   gunThread->SetSequence("elevate");
+		gunThread = Parent::createThread(0);
+		if (gunThread)
+			gunThread->SetSequence("elevate");
 	}
 	else
-	   gunThread = NULL;
+		gunThread = NULL;
 
 	data = dynamic_cast<TankData *>(in_data);
 
@@ -179,10 +179,10 @@ void Tank::airMechanics (float adjust)
 
 float Tank::getSuspensionHeight (Point3F pos)
 {
-   // look for the terrain normal
+	// look for the terrain normal
 	SimContainer *container = getContainer ();
-   SimContainer *root = findObject(manager, SimRootContainerId, root);
-	
+	SimContainer *root = findObject(manager, SimRootContainerId, root);
+
 	while (container != root && !(container->getType () & SimTerrainObjectType))
 		container = container->getContainer();
 
@@ -190,27 +190,27 @@ float Tank::getSuspensionHeight (Point3F pos)
 	if (container->getType () & SimTerrainObjectType)
 		{
 			SimTerrain *terrain = (SimTerrain *)container;
-		   CollisionSurface collisionSurface;
-		   if (terrain->getSurfaceInfo(Point2F(pos.x, pos.y), &collisionSurface))
-	      	terrainHeight = collisionSurface.position.z;
+			CollisionSurface collisionSurface;
+			if (terrain->getSurfaceInfo(Point2F(pos.x, pos.y), &collisionSurface))
+				terrainHeight = collisionSurface.position.z;
 		}
 
-   // look for the zed normal
-   SimCollisionInfo info;
-   SimContainerQuery query;
-   query.id = -1;
-   query.type = -1;
-   query.mask = SimInteriorObjectType;
-   query.box.fMax.set(pos.x, pos.y, pos.z - 1.0);
-   query.box.fMin.set(pos.x, pos.y, pos.z + 0.5);
-   float zedHeight = terrainHeight;
-   if (root->findLOS(query, &info))
+	// look for the zed normal
+	SimCollisionInfo info;
+	SimContainerQuery query;
+	query.id = -1;
+	query.type = -1;
+	query.mask = SimInteriorObjectType;
+	query.box.fMax.set(pos.x, pos.y, pos.z - 1.0);
+	query.box.fMin.set(pos.x, pos.y, pos.z + 0.5);
+	float zedHeight = terrainHeight;
+	if (root->findLOS(query, &info))
 		{
-	      Point3F p;
-	      m_mul(info.surfaces[0].position, info.surfaces.tWorld, &p);
+			Point3F p;
+			m_mul(info.surfaces[0].position, info.surfaces.tWorld, &p);
 			if (p.z <= pos.z + 0.5)
-		      zedHeight = p.z;
-	   }
+				zedHeight = p.z;
+		}
 
 	return zedHeight > terrainHeight ? zedHeight : terrainHeight;
 }
@@ -335,7 +335,7 @@ bool Tank::updateMove(PlayerMove *move, float interval)
 	float turn = 0;
 	float oldDS = desiredSpeed;
 	float oldS = speed;
-	
+
 	setDesiredRot (adjust);
 
 	if (move)
@@ -346,7 +346,7 @@ bool Tank::updateMove(PlayerMove *move, float interval)
 			if (pitch < 0)
 				pitch = 0;
 			turn = move->turnRot * 0.25 * adjust;
-	
+
 			if (move->trigger)
 				{
 					if (!isGhost ())
@@ -376,23 +376,23 @@ bool Tank::updateMove(PlayerMove *move, float interval)
 
 	if (!hasFocus)
 		desiredSpeed = 0;
-		
+
 	if (desiredSpeed < data->minSpeed)	// -7
 		desiredSpeed = data->minSpeed;
-		
+
 	if (desiredSpeed > data->maxSpeed)	// 10
 		desiredSpeed = data->maxSpeed;
-	
+
 	Point3F oldPos = getPos();
 	Point3F rot = getRot();
-	
+
 	float maxSpeed;
-	
+
 	if (onGround)
 		maxSpeed = desiredSpeed;
 	else
 		maxSpeed = speed;
-		
+
 	if (speed > maxSpeed)
 		{
 			speed -= 0.25 * adjust;
@@ -400,11 +400,11 @@ bool Tank::updateMove(PlayerMove *move, float interval)
 			if (speed < maxSpeed)
 				speed = maxSpeed;
 		}
-		
+
 	if (speed < maxSpeed)
 		{
 			speed += 0.2 * adjust;
-			
+
 			if (speed > maxSpeed)
 				speed = maxSpeed;
 		}
@@ -455,7 +455,7 @@ bool Tank::updateMove(PlayerMove *move, float interval)
 							rot.y = desiredRot.y;
 					}
 		}
-	
+
 		{
 //			if (isGhost())
 //				Console->printf("speed = %f, desiredSpeed = %f, onGround = %d", speed, desiredSpeed, onGround);
@@ -466,7 +466,7 @@ bool Tank::updateMove(PlayerMove *move, float interval)
 				airMechanics (adjust);
 			updateMovement (interval);
 		}
-	
+
 	if (!isGhost())
 		{
 			if (oldPos != getPos() || turn)
@@ -486,9 +486,9 @@ bool Tank::updateMove(PlayerMove *move, float interval)
 Persistent::Base::Error Tank::read(StreamIO &sio, int, int)
 {
 	Parent::read (sio, 0, 0);
-	
-   DWORD vers;
-   sio.read(&vers);
+
+	DWORD vers;
+	sio.read(&vers);
 
 	return (sio.getStatus() == STRM_OK)? Ok: ReadError;
 }
@@ -496,10 +496,10 @@ Persistent::Base::Error Tank::read(StreamIO &sio, int, int)
 
 Persistent::Base::Error Tank::write(StreamIO &sio, int, int)
 {
-   Parent::write(sio, 0, 0);
-	
-   sio.write(DWORD(0));
-	
+	Parent::write(sio, 0, 0);
+
+	sio.write(DWORD(0));
+
 	return (sio.getStatus() == STRM_OK)? Ok: ReadError;
 }
 
@@ -508,22 +508,22 @@ Persistent::Base::Error Tank::write(StreamIO &sio, int, int)
 
 int Tank::getDatGroup()
 {
-   return DataBlockManager::TankDataType;
+	return DataBlockManager::TankDataType;
 }
 
 //----------------------------------------------------------------------------
 
 void Tank::TankData::pack(BitStream *stream)
 {
-   Vehicle::VehicleData::pack(stream);
-	
-   stream->write(maxGrade);
+	Vehicle::VehicleData::pack(stream);
+
+	stream->write(maxGrade);
 }
 
 void Tank::TankData::unpack(BitStream *stream)
 {
-   Vehicle::VehicleData::unpack(stream);
-	
-   stream->read(&maxGrade);
+	Vehicle::VehicleData::unpack(stream);
+
+	stream->read(&maxGrade);
 }
 

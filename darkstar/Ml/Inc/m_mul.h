@@ -1,16 +1,16 @@
 //================================================================
-//   
+//
 // $Workfile:   m_mul.h  $
 // $Revision:   1.4  $
 // $Version$
-//	
+//
 // DESCRIPTION:
 //    Overloaded Functions to multiply Points, RMats and TMats.
-//	
+//
 // (c) Copyright Dynamix Inc.   All rights reserved.
 //================================================================
 
-#ifndef _M_MUL_H_    
+#ifndef _M_MUL_H_
 #define _M_MUL_H_
 
 class RMat2F;
@@ -60,9 +60,9 @@ extern TMat3F& DLLAPI m_mul( const Point3F & trans, const TMat3F &, TMat3F * );
 // ** function inlined for speed **
 inline TMat3F & m_mul( const TMat3F&a, const TMat3F&b, TMat3F*c )
 {
-   AssertWarn( &a != c, "m_mul: dest should not be same as source" );
-   m_TMat3F_TMat3F_mul( &a, &b, c);
-   return *c;
+	AssertWarn( &a != c, "m_mul: dest should not be same as source" );
+	m_TMat3F_TMat3F_mul( &a, &b, c);
+	return *c;
 }
 
 // Multiply point/vector with matrix
@@ -74,18 +74,18 @@ extern Point2F& DLLAPI m_mul( const Point2F&, const TMat2F&, Point2F* );
 // ** function inlined for speed **
 inline Point3F & m_mul( const Point3F&a, const RMat3F&m, Point3F*r )
 {
-   AssertWarn( &a != r, "m_mul: dest should not be same as source" );
-   m_Point3F_RMat3F_mul( &a, &m, r);
-   return *r;
+	AssertWarn( &a != r, "m_mul: dest should not be same as source" );
+	m_Point3F_RMat3F_mul( &a, &m, r);
+	return *r;
 }
 
 //extern Point3F& DLLAPI m_mul( const Point3F&, const TMat3F&, Point3F* );
 // ** function inlined for speed **
 inline Point3F & m_mul( const Point3F&a, const TMat3F&m, Point3F*r )
 {
-   AssertWarn( &a != r, "m_mul: dest should not be same as source" );
-   m_Point3F_TMat3F_mul( &a, &m, r);
-   return *r;
+	AssertWarn( &a != r, "m_mul: dest should not be same as source" );
+	m_Point3F_TMat3F_mul( &a, &m, r);
+	return *r;
 }
 
 extern Point3F& DLLAPI m_mulInverse( const Point3F&, const RMat3F&, Point3F* );
@@ -97,7 +97,7 @@ extern Point3F& DLLAPI m_mulInverse( const Point3F&, const TMat3F&, Point3F* );
 extern Point3F& DLLAPI m_mul( const Point3F&, const QuatF&, Point3F* );
 extern QuatF&   DLLAPI m_mul( const QuatF&, const QuatF&, QuatF* );
 
-                                            
+
 // Box
 
 extern Box3F& DLLAPI m_mul( const Box3F&, const RMat3F&, Box3F* );

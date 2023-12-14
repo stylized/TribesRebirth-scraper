@@ -1,6 +1,6 @@
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 #include "esfTrail.h"
 #include <g_surfac.h>
@@ -8,9 +8,9 @@
 
 static Random trailRand;
 
-void 
-ESFTrailImage::init(int _numParticles, float _duration, 
-                    float _speed, float _radius, float _spread)
+void
+ESFTrailImage::init(int _numParticles, float _duration,
+						  float _speed, float _radius, float _spread)
 {
 	numParticles = _numParticles;
 	numActive = 0.0f;
@@ -46,7 +46,7 @@ ESFTrailImage::~ESFTrailImage()
 }
 
 
-void 
+void
 ESFTrailImage::setPos(const Point3F & _pos, const Point3F & _backend)
 {
 	prevPos = pos;
@@ -55,13 +55,13 @@ ESFTrailImage::setPos(const Point3F & _pos, const Point3F & _backend)
 }
 
 
-void 
+void
 ESFTrailImage::setDrift(const Point3F & _drift)
 {
 	drift = _drift;
 }
 
-void 
+void
 ESFTrailImage::setColors(const ColorF & _birth, const ColorF & _death, int _numColors)
 {
 	birthColor = _birth;
@@ -72,14 +72,14 @@ ESFTrailImage::setColors(const ColorF & _birth, const ColorF & _death, int _numC
 		numColors  = _numColors;
 }
 
-void 
+void
 ESFTrailImage::setDetailDistance(float _pdist, float _tdist)
 {
 	profileDetailDistance = _pdist;
 	trailingDetailDistance = _tdist;
 }
 
-void 
+void
 ESFTrailImage::update(float dt)
 {
 	if (!updatedYet)
@@ -141,7 +141,7 @@ ESFTrailImage::update(float dt)
 	numActive += newActive;
 }
 
-void 
+void
 ESFTrailImage::newParticle(Particle * p,const Point3F & step, int & numNew)
 {
 	// use step and numNew to determine where from pos to pos+step to place particle
@@ -163,7 +163,7 @@ ESFTrailImage::newParticle(Particle * p,const Point3F & step, int & numNew)
 	numNew++;
 
 	Point3F otherComp(trailRand.getFloat(-1,1),
-	                  trailRand.getFloat(-1,1),
+							trailRand.getFloat(-1,1),
 					  trailRand.getFloat(-1,1));
 	p->pos  = otherComp;
 	p->pos *= radius;
@@ -180,7 +180,7 @@ ESFTrailImage::newParticle(Particle * p,const Point3F & step, int & numNew)
 	p->random = trailRand.getInt() & 0xff;
 }
 
-void 
+void
 ESFTrailImage::selectDetail(const Point3F & camPos)
 {
 	Point3F vec;
@@ -242,7 +242,7 @@ ESFTrailImage::selectDetail(const Point3F & camPos)
 }
 
 
-void 
+void
 ESFTrailImage::render(TSRenderContext &rc)
 {
 	if (!updatedYet)
@@ -304,8 +304,8 @@ ESFTrailImage::render(TSRenderContext &rc)
 		TS::TransformedVertex v;
 		if (camera->transformProject(pidx->pos,&v) == TS::TransformedVertex::Projected)
 			gfxSurface->drawPoint3d(&Point2I(v.fPoint.x,v.fPoint.y),
-		   	                      v.fPoint.z,
-		      	                   colors[colorIndex]);
+											 v.fPoint.z,
+											 colors[colorIndex]);
 	}
 }
 

@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -32,8 +32,8 @@ inline float
 getDistSQ(Point3F &in_p1, Point3F &in_p2)
 {
 	return ((in_p1.x - in_p2.x) * (in_p1.x - in_p2.x) +
-	        (in_p1.y - in_p2.y) * (in_p1.y - in_p2.y) +
-	        (in_p1.z - in_p2.z) * (in_p1.z - in_p2.z));
+			  (in_p1.y - in_p2.y) * (in_p1.y - in_p2.y) +
+			  (in_p1.z - in_p2.z) * (in_p1.z - in_p2.z));
 }
 
 //----------------------------------------------------------------------------
@@ -112,7 +112,7 @@ namespace ITRRadiosityLighting
 	bool  statelessRadiosity = true;
 	bool  monoRadiosity = false;
 	bool  alphaTransmission  = false;
-   bool  emittingMaterials  = false;
+	bool  emittingMaterials  = false;
 	int   quantumNumber      = 50;
 	int	maxRadiosityPasses = 20;
 	int	emissionThreshold  = 1;
@@ -210,7 +210,7 @@ ITRRadiosityLighting::emitRadiosityLight(ITRGeometry& geometry,
 			for (int r = 0; r < numQuanta; r++) {
 				Point3F deflectedNormal;
 				if (emittingMaterials &&
-				    matPropList[geometry.surfaceList[surfaceIndex].material].modified == true &&
+					 matPropList[geometry.surfaceList[surfaceIndex].material].modified == true &&
 					 matPropList[geometry.surfaceList[surfaceIndex].material].modifiedPhong == true) {
 					getCosRandDeflectedNormal(plane, deflectedNormal,
 							matPropList[geometry.surfaceList[surfaceIndex].material].phongExp);
@@ -244,7 +244,7 @@ ITRRadiosityLighting::emitRadiosityLight(ITRGeometry& geometry,
 				// Shoot the ray
 				int surfColIndex;
 				if (findCollisionSurface(&geometry, NULL, shootPoint,
-					                      ludicrousPoint, &surfColIndex)) {
+												 ludicrousPoint, &surfColIndex)) {
 					float minLenSQ = 1e50;
 					int minIndex = -1;
 					for (int i = 0; i < globalPoints[surfColIndex].size(); i++) {
@@ -269,7 +269,7 @@ ITRRadiosityLighting::emitRadiosityLight(ITRGeometry& geometry,
 					int mapPosIndex = (globalPoints[surfColIndex])[minIndex].mapIndex;
 
 					if (emittingMaterials &&
-					    matPropList[geometry.surfaceList[surfColIndex].material].modified == true &&
+						 matPropList[geometry.surfaceList[surfColIndex].material].modified == true &&
 						 matPropList[geometry.surfaceList[surfColIndex].material].overrideRadParams == true) {
 						lmap.emissionAbsorb[mapPosIndex] +=
 								quantaColor * matPropList[geometry.surfaceList[surfColIndex].material].absorbance;
@@ -301,7 +301,7 @@ ITRRadiosityLighting::emitRadiosityLight(ITRGeometry& geometry,
 
 ITRRadiosityLighting::MapData::MapData()
 {
-}	
+}
 
 
 //----------------------------------------------------------------------------
@@ -347,7 +347,7 @@ void ITRRadiosityLighting::LightMap::clear(const Point2I& psize)
 	color          = new Color[psize.y * psize.x];
 	emissionBucket = new Color[psize.y * psize.x];
 	emissionAbsorb = new Color[psize.y * psize.x];
-	
+
 	size = psize;
 	memset(&color[0],0,size.x*size.y*sizeof(Color));
 	memset(&emissionBucket[0],0,size.x*size.y*sizeof(Color));
@@ -394,17 +394,17 @@ bool ITRRadiosityLighting::Light::State::light(
 
 				float distance = m_dist(point.pos,pos);
 				float distCoef = 1.0;
-            if (falloff == Distance) {
-               distCoef = 1.0f / (d1 +  (d2 + distance * d3) * distance);
-            } else if (falloff == Linear) {
+				if (falloff == Distance) {
+					distCoef = 1.0f / (d1 +  (d2 + distance * d3) * distance);
+				} else if (falloff == Linear) {
 					if (distance < d1) {
-                  distCoef = 1.0f;
-               } else if (distance > d2) {
-                  distCoef = 0.0f;
-               } else {
-                  distCoef = 1.0f - ((distance - d1) / (d2 - d1));
-               }
-            }
+						distCoef = 1.0f;
+					} else if (distance > d2) {
+						distCoef = 0.0f;
+					} else {
+						distCoef = 1.0f - ((distance - d1) / (d2 - d1));
+					}
+				}
 				if (lightType == SpotLight) {
 					float projDist;
 					Point3F temp = point.pos;
@@ -412,7 +412,7 @@ bool ITRRadiosityLighting::Light::State::light(
 					projDist = m_dot(spotVector, temp);
 					float angle = acos(projDist/distance);
 					if (angle <= spotTheta) {
-						// point is in maximally lit 
+						// point is in maximally lit
 					} else if (angle > spotTheta && angle <= spotPhi) {
 						// point is between inner and outer angles of the spotlight
 						//
@@ -422,8 +422,8 @@ bool ITRRadiosityLighting::Light::State::light(
 						distCoef = 0.0f;
 					}
 				}
-				
-            distCoef *= ndot;
+
+				distCoef *= ndot;
 				lcolor.red   += color.red   * distCoef;
 				lcolor.green += color.green * distCoef;
 				lcolor.blue  += color.blue  * distCoef;
@@ -439,7 +439,7 @@ bool ITRRadiosityLighting::Light::State::light(
 		// Just add the color in, it will get clamped later.
 		map->color[first.mapIndex] += lcolor;
 	}
-	
+
 	// Only mark map as lit if some minimum amount of
 	// light falls on it. DMMNOTE Now always return true...
 	return true;
@@ -479,17 +479,17 @@ bool ITRRadiosityLighting::Light::State::lightRadiosity(
 
 				float distance = m_dist(point.pos,pos);
 				float distCoef = 1.0;
-            if (falloff == Distance) {
-               distCoef = 1.0f / (d1 +  (d2 + distance * d3) * distance);
-            } else if (falloff == Linear) {
+				if (falloff == Distance) {
+					distCoef = 1.0f / (d1 +  (d2 + distance * d3) * distance);
+				} else if (falloff == Linear) {
 					if (distance < d1) {
-                  distCoef = 1.0f;
-               } else if (distance > d2) {
-                  distCoef = 0.0f;
-               } else {
-                  distCoef = 1.0f - ((distance - d1) / (d2 - d1));
-               }
-            }
+						distCoef = 1.0f;
+					} else if (distance > d2) {
+						distCoef = 0.0f;
+					} else {
+						distCoef = 1.0f - ((distance - d1) / (d2 - d1));
+					}
+				}
 				if (lightType == SpotLight) {
 					float projDist;
 					Point3F temp = point.pos;
@@ -497,7 +497,7 @@ bool ITRRadiosityLighting::Light::State::lightRadiosity(
 					projDist = m_dot(spotVector, temp);
 					float angle = acos(projDist/distance);
 					if (angle <= spotTheta) {
-						// point is in maximally lit 
+						// point is in maximally lit
 					} else if (angle > spotTheta && angle <= spotPhi) {
 						// point is between inner and outer angles of the spotlight
 						distCoef *= 1.0f - ((angle-spotTheta)/(spotPhi-spotTheta));
@@ -506,7 +506,7 @@ bool ITRRadiosityLighting::Light::State::lightRadiosity(
 						distCoef = 0.0f;
 					}
 				}
-				
+
 				lcolor.red   += (color.red * ndot) * distCoef;
 				lcolor.green += (color.green * ndot) * distCoef;
 				lcolor.blue  += (color.blue * ndot) * distCoef;
@@ -620,7 +620,7 @@ bool ITRRadiosityLighting::MapData::set(ITRLighting& lighting,ITRGeometry& geome
 	Point2F tv2 = tv[2]; tv2 -= tv[0];
 
 	TMat3F tvs;
-	tvs.flags = TMat3F::Matrix_HasRotation | 
+	tvs.flags = TMat3F::Matrix_HasRotation |
 		TMat3F::Matrix_HasTranslation | TMat3F::Matrix_HasScale;
 	tvs.m[0][0] = tv1.x; tvs.m[0][1] = tv1.y; tvs.m[0][2] = 0;
 	tvs.m[1][0] = tv2.x; tvs.m[1][1] = tv2.y; tvs.m[1][2] = 0;
@@ -738,7 +738,7 @@ void ITRRadiosityLighting::MapData::clampPointList(ITRGeometry& geometry,
 				if (!isEqual(lnormal.len(),.0f)) {
 					pList.increment();
 					pList.last().set(*start,lnormal);
-				} 
+				}
 			}
 			center += *end;
 			start = end;
@@ -833,7 +833,7 @@ void ITRRadiosityLighting::MapData::markPointList(ITRGeometry& geometry,
 				if (!isEqual(lnormal.len(),.0f)) {
 					pList.increment();
 					pList.last().set(*start,lnormal);
-				} 
+				}
 			}
 			center += *end;
 			start = end;
@@ -871,7 +871,7 @@ void ITRRadiosityLighting::MapData::markPointList(ITRGeometry& geometry,
 		if ((*pointList)[i].visible == false) {
 			float minDist = 1e50f;
 			int minIdx = -1;
-			
+
 			for (int j = 0; j < pointList->size(); j++) {
 				if ((*pointList)[j].visible == true) {
 					float dist = getDistSQ(testPoint, (*pointList)[j].pos);
@@ -1027,17 +1027,17 @@ void ITRRadiosityLighting::radLightSurfaceStatic(ITRGeometry& geometry,
 			}
 		}
 
-		//  If the material on this surface emits light, add it to the 
+		//  If the material on this surface emits light, add it to the
 		// appropriate color buckets
 		if (ITRRadiosityLighting::emittingMaterials == true) {
 			if (emittingMaterials &&
-			    matPropList[materialIndex].modified == true) {
-            GFXBitmap* pEmissionMask = matPropList[materialIndex].pEmissionMask;
+				 matPropList[materialIndex].modified == true) {
+				GFXBitmap* pEmissionMask = matPropList[materialIndex].pEmissionMask;
 
 				if (matPropList[materialIndex].emissionType == MaterialProp::flatEmission) {
 					MapData &mapData = mapDataList[ss];
 					LightMap &lmap   = staticMaps[ss];
-               Color emitColor = matPropList[materialIndex].emitColor;
+					Color emitColor = matPropList[materialIndex].emitColor;
 
 					for (int y = 0; y < lmap.size.y; y++) {
 						for (int x = 0; x < lmap.size.x; x++) {
@@ -1045,37 +1045,37 @@ void ITRRadiosityLighting::radLightSurfaceStatic(ITRGeometry& geometry,
 							Point2I texPos;
 							texPos.x = (x * mapData.scale) - mapData.offset.x;
 							texPos.y = (y * mapData.scale) - mapData.offset.y;
-							
+
 							// Average all emission values on the lightmap square...
-                     double colorMul;
-                     if (pEmissionMask == NULL) {
-                        colorMul = 1.0;
-                     } else {
-                        colorMul = 0.0;
-							   for (int i = -(mapData.scale/2); i < (mapData.scale/2); i++) {
-							   	for (int j = -(mapData.scale/2); j < (mapData.scale/2); j++) {
-							   		Point2I tmpPos = texPos;
+							double colorMul;
+							if (pEmissionMask == NULL) {
+								colorMul = 1.0;
+							} else {
+								colorMul = 0.0;
+								for (int i = -(mapData.scale/2); i < (mapData.scale/2); i++) {
+									for (int j = -(mapData.scale/2); j < (mapData.scale/2); j++) {
+										Point2I tmpPos = texPos;
 
-							   		tmpPos.x += i;
-							   		tmpPos.y += j;
+										tmpPos.x += i;
+										tmpPos.y += j;
 
-							   		tmpPos.x %= pEmissionMask->width;
-							   		tmpPos.y %= pEmissionMask->height;
-							   		if (tmpPos.x < 0)
-							   			tmpPos.x += pEmissionMask->width;
-							   		if (tmpPos.y < 0)
-							   			tmpPos.y += pEmissionMask->height;
-							
-							   		colorMul += pEmissionMask->pBits[texPos.y * pEmissionMask->stride + texPos.x];
-							   	}
-							   }
-							   // colorMul now holds our multFactor * (scale^2) * 255
-							   colorMul *= (1.0/double(mapData.scale * mapData.scale));
-                        colorMul /= 255.0;
-                     }
+										tmpPos.x %= pEmissionMask->width;
+										tmpPos.y %= pEmissionMask->height;
+										if (tmpPos.x < 0)
+											tmpPos.x += pEmissionMask->width;
+										if (tmpPos.y < 0)
+											tmpPos.y += pEmissionMask->height;
 
-						   staticMaps[ss].color[y*lmap.size.x + x]          += emitColor * colorMul;
-						   staticMaps[ss].emissionBucket[y*lmap.size.x + x] += emitColor * colorMul;
+										colorMul += pEmissionMask->pBits[texPos.y * pEmissionMask->stride + texPos.x];
+									}
+								}
+								// colorMul now holds our multFactor * (scale^2) * 255
+								colorMul *= (1.0/double(mapData.scale * mapData.scale));
+								colorMul /= 255.0;
+							}
+
+							staticMaps[ss].color[y*lmap.size.x + x]          += emitColor * colorMul;
+							staticMaps[ss].emissionBucket[y*lmap.size.x + x] += emitColor * colorMul;
 						}
 					}
 				}
@@ -1083,48 +1083,48 @@ void ITRRadiosityLighting::radLightSurfaceStatic(ITRGeometry& geometry,
 				else if (matPropList[materialIndex].emissionType == MaterialProp::flatColor) {
 					MapData &mapData = mapDataList[ss];
 					LightMap &lmap   = staticMaps[ss];
-               Color setColor = matPropList[materialIndex].setColor;
+					Color setColor = matPropList[materialIndex].setColor;
 					for (int y = 0; y < lmap.size.y; y++) {
 						for (int x = 0; x < lmap.size.x; x++) {
 							// Create texCoord point
 							Point2I texPos;
 							texPos.x = (x * mapData.scale) - mapData.offset.x;
 							texPos.y = (y * mapData.scale) - mapData.offset.y;
-							
+
 							// Average all emission values on the lightmap square...
-                     double colorMul;
-                     if (pEmissionMask == NULL) {
-                        colorMul = 1.0;
-                     } else {
-                        colorMul = 0.0;
-							   for (int i = -(mapData.scale/2); i < (mapData.scale/2); i++) {
-							   	for (int j = -(mapData.scale/2); j < (mapData.scale/2); j++) {
-							   		Point2I tmpPos = texPos;
+							double colorMul;
+							if (pEmissionMask == NULL) {
+								colorMul = 1.0;
+							} else {
+								colorMul = 0.0;
+								for (int i = -(mapData.scale/2); i < (mapData.scale/2); i++) {
+									for (int j = -(mapData.scale/2); j < (mapData.scale/2); j++) {
+										Point2I tmpPos = texPos;
 
-							   		tmpPos.x += i;
-							   		tmpPos.y += j;
+										tmpPos.x += i;
+										tmpPos.y += j;
 
-							   		tmpPos.x %= pEmissionMask->width;
-							   		tmpPos.y %= pEmissionMask->height;
-							   		if (tmpPos.x < 0)
-							   			tmpPos.x += pEmissionMask->width;
-							   		if (tmpPos.y < 0)
-							   			tmpPos.y += pEmissionMask->height;
-							
-							   		colorMul += pEmissionMask->pBits[texPos.y * pEmissionMask->stride + texPos.x];
-							   	}
-							   }
-							   // colorMul now holds our multFactor * (scale^2) * 255
-							   colorMul *= (1.0/double(mapData.scale * mapData.scale));
-                        colorMul /= 255.0;
-                     }
-						   staticMaps[ss].color[y*lmap.size.x + x] += setColor * colorMul;
+										tmpPos.x %= pEmissionMask->width;
+										tmpPos.y %= pEmissionMask->height;
+										if (tmpPos.x < 0)
+											tmpPos.x += pEmissionMask->width;
+										if (tmpPos.y < 0)
+											tmpPos.y += pEmissionMask->height;
+
+										colorMul += pEmissionMask->pBits[texPos.y * pEmissionMask->stride + texPos.x];
+									}
+								}
+								// colorMul now holds our multFactor * (scale^2) * 255
+								colorMul *= (1.0/double(mapData.scale * mapData.scale));
+								colorMul /= 255.0;
+							}
+							staticMaps[ss].color[y*lmap.size.x + x] += setColor * colorMul;
 						}
 					}
 				}
 
 				else if (emittingMaterials &&
-				         matPropList[materialIndex].emissionType == MaterialProp::loadFromTexture) {
+							matPropList[materialIndex].emissionType == MaterialProp::loadFromTexture) {
 					AssertFatal(matPropList[materialIndex].pBitmap != NULL, "Error, NULL Bitmap!");
 					MapData &mapData = mapDataList[ss];
 					LightMap &lmap   = staticMaps[ss];
@@ -1136,7 +1136,7 @@ void ITRRadiosityLighting::radLightSurfaceStatic(ITRGeometry& geometry,
 							Point2I texPos;
 							texPos.x = (x * mapData.scale) - mapData.offset.x;
 							texPos.y = (y * mapData.scale) - mapData.offset.y;
-							
+
 							Color emitColor;
 							emitColor.clearRGB();
 							// Average all colors on the lightmap square...
@@ -1153,7 +1153,7 @@ void ITRRadiosityLighting::radLightSurfaceStatic(ITRGeometry& geometry,
 										tmpPos.x += pBitmap->width;
 									if (tmpPos.y < 0)
 										tmpPos.y += pBitmap->height;
-							
+
 									UInt8 colorIndex = pBitmap->pBits[texPos.y * pBitmap->width + texPos.x];
 									emitColor.red   +=
 										(pPalette->color[colorIndex].peRed * matPropList[materialIndex].intensity) / 255,0;
@@ -1164,32 +1164,32 @@ void ITRRadiosityLighting::radLightSurfaceStatic(ITRGeometry& geometry,
 								}
 							}
 							// Average all emission values on the lightmap square...
-                     double colorMul;
-                     if (pEmissionMask == NULL) {
-                        colorMul = 1.0;
-                     } else {
-                        colorMul = 0.0;
-							   for (int i = -(mapData.scale/2); i < (mapData.scale/2); i++) {
-							   	for (int j = -(mapData.scale/2); j < (mapData.scale/2); j++) {
-							   		Point2I tmpPos = texPos;
+							double colorMul;
+							if (pEmissionMask == NULL) {
+								colorMul = 1.0;
+							} else {
+								colorMul = 0.0;
+								for (int i = -(mapData.scale/2); i < (mapData.scale/2); i++) {
+									for (int j = -(mapData.scale/2); j < (mapData.scale/2); j++) {
+										Point2I tmpPos = texPos;
 
-							   		tmpPos.x += i;
-							   		tmpPos.y += j;
+										tmpPos.x += i;
+										tmpPos.y += j;
 
-							   		tmpPos.x %= pEmissionMask->width;
-							   		tmpPos.y %= pEmissionMask->height;
-							   		if (tmpPos.x < 0)
-							   			tmpPos.x += pEmissionMask->width;
-							   		if (tmpPos.y < 0)
-							   			tmpPos.y += pEmissionMask->height;
-							
-							   		colorMul += pEmissionMask->pBits[texPos.y * pEmissionMask->stride + texPos.x];
-							   	}
-							   }
-							   // colorMul now holds our multFactor * (scale^2) * 255
-							   colorMul *= (1.0/double(mapData.scale * mapData.scale));
-                        colorMul /= 255.0;
-                     }
+										tmpPos.x %= pEmissionMask->width;
+										tmpPos.y %= pEmissionMask->height;
+										if (tmpPos.x < 0)
+											tmpPos.x += pEmissionMask->width;
+										if (tmpPos.y < 0)
+											tmpPos.y += pEmissionMask->height;
+
+										colorMul += pEmissionMask->pBits[texPos.y * pEmissionMask->stride + texPos.x];
+									}
+								}
+								// colorMul now holds our multFactor * (scale^2) * 255
+								colorMul *= (1.0/double(mapData.scale * mapData.scale));
+								colorMul /= 255.0;
+							}
 
 							// emit Color now holds our color * (scale^2)
 							emitColor = emitColor * (1.0/double(mapData.scale * mapData.scale));
@@ -1203,7 +1203,7 @@ void ITRRadiosityLighting::radLightSurfaceStatic(ITRGeometry& geometry,
 		}
 	}
 	printf("done.\n");
-	
+
 	// We don't need these points anymore...
 	delete [] pMapPList;
 	pMapPList = NULL;
@@ -1230,7 +1230,7 @@ void ITRRadiosityLighting::radLightSurfaceStatic(ITRGeometry& geometry,
 			ITRGeometry::Surface& bsurface = geometry.surfaceList[ss];
 			TPlaneF&	 plane = geometry.planeList[bsurface.planeIndex];
 			LightMap& lmap = staticMaps[ss];
-			
+
 			emitRadiosityLight(geometry,
 									markPMapPList, markPMapPList[ss],
 									staticMaps, lmap,
@@ -1248,7 +1248,7 @@ void ITRRadiosityLighting::radLightSurfaceStatic(ITRGeometry& geometry,
 
 		for (int i = 0; i < pList.size(); ) {
 			int count = pList[i].average;
-			
+
 			int numVisible = 0;
 			for (int j = 0; j < count; j++)
 				if (pList[i+j].visible == true)
@@ -1258,7 +1258,7 @@ void ITRRadiosityLighting::radLightSurfaceStatic(ITRGeometry& geometry,
 				lmap.emissionAbsorb[pList[i].mapIndex] =
 					(lmap.emissionAbsorb[pList[i].mapIndex] * (float(count)/float(numVisible)));
 			}
-			
+
 			i += count;
 		}
 	}
@@ -1285,7 +1285,7 @@ void ITRRadiosityLighting::radLightSurfaceStatic(ITRGeometry& geometry,
 				continue;
 			// if surfaces are on the same plane, push back the index...
 			if ((geometry.surfaceList[ss].planeIndex == geometry.surfaceList[i].planeIndex) &&
-			    (geometry.surfaceList[ss].planeFront == geometry.surfaceList[i].planeFront)) {
+				 (geometry.surfaceList[ss].planeFront == geometry.surfaceList[i].planeFront)) {
 				surfaceMatches.push_back(i);
 			}
 		}
@@ -1309,7 +1309,7 @@ void ITRRadiosityLighting::radLightSurfaceStatic(ITRGeometry& geometry,
 						MapPoint &matchPoint = matchList[mp];
 						if (matchPoint.visible == false)
 							continue;
-						
+
 						float distance = getDistSQ(pList[pp].pos, matchPoint.pos);
 						if (distance < minDist) {
 							minDist = distance;
@@ -1318,7 +1318,7 @@ void ITRRadiosityLighting::radLightSurfaceStatic(ITRGeometry& geometry,
 						}
 					}
 				}
-				
+
 				if (newSurfIndex != -1) {
 					// we found a valid point on another surface...
 					temp += staticMaps[newSurfIndex].color[newLMapIndex];
@@ -1341,8 +1341,8 @@ void ITRRadiosityLighting::radLightSurfaceStatic(ITRGeometry& geometry,
 
 			i += count;
 		}
-      printf(".");
-      fflush(stdout);
+		printf(".");
+		fflush(stdout);
 	}
 	printf("done.\n");
 
@@ -1352,7 +1352,7 @@ void ITRRadiosityLighting::radLightSurfaceStatic(ITRGeometry& geometry,
 		modifyMapRGB(staticMaps[ss], lighting, lsurface.mapIndex);
 	}
 	printf("...done.\n");
-	
+
 	if (pMapPList != NULL)  delete [] pMapPList;
 	if (markPMapPList != NULL)  delete [] markPMapPList;
 	if (staticMaps != NULL) delete [] staticMaps;
@@ -1712,7 +1712,7 @@ bool findCollisionSurfaceLine(int nodeIndex,const Point3F& start,
 			ITRGeometry::Surface &surface = geometry->surfaceList[*itr];
 			TPlaneF &planeRef = geometry->planeList[surface.planeIndex];
 			Point3F  normal    = planeRef;
-			
+
 			if (!surface.planeFront) {
 				normal.neg();
 			}
@@ -1724,7 +1724,7 @@ bool findCollisionSurfaceLine(int nodeIndex,const Point3F& start,
 				//
 				continue;
 			}
-			
+
 			float distance = planeRef.distance(collisionPoint);
 			if (distance < -distTolerance || distance > distTolerance) {
 				// point is not on the surface...

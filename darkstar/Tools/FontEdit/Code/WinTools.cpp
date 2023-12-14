@@ -1,60 +1,60 @@
-//±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
-//±±   
-//±±  $Workfile:   WinTools.cpp  $
-//±±  $Version$
-//±±  $Revision:   1.00  $
-//±±    
-//±±  DESCRIPTION:
-//±±     Functions to aid in Windows Tools development
-//±±        
-//±±  (c) Copyright 1996, Dynamix Inc.   All rights reserved.
-//±± 
-//±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+//ï¿½ï¿½
+//ï¿½ï¿½  $Workfile:   WinTools.cpp  $
+//ï¿½ï¿½  $Version$
+//ï¿½ï¿½  $Revision:   1.00  $
+//ï¿½ï¿½
+//ï¿½ï¿½  DESCRIPTION:
+//ï¿½ï¿½     Functions to aid in Windows Tools development
+//ï¿½ï¿½
+//ï¿½ï¿½  (c) Copyright 1996, Dynamix Inc.   All rights reserved.
+//ï¿½ï¿½
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
 #include "wintools.h"
 
-//±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
-//±   
-//± NAME
-//±   GenericDlg
-//±   
-//± DESCRIPTION
-//±   Handle dialog boxes that simply display a notice
-//±   
-//±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+//ï¿½
+//ï¿½ NAME
+//ï¿½   GenericDlg
+//ï¿½
+//ï¿½ DESCRIPTION
+//ï¿½   Handle dialog boxes that simply display a notice
+//ï¿½
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
 BOOL CALLBACK GenericDlg(HWND hDlg, UINT message, WPARAM wParam, LPARAM)
 {
-   BOOL  msgProcessed;
-   RECT  r;
+	BOOL  msgProcessed;
+	RECT  r;
 
-   msgProcessed = FALSE;
-   switch (message) 
-   {
-      case WM_INITDIALOG:         
-         GetWindowRect(hDlg, &r);
+	msgProcessed = FALSE;
+	switch (message)
+	{
+		case WM_INITDIALOG:
+			GetWindowRect(hDlg, &r);
 
-         r.left = (GetSystemMetrics(SM_CXSCREEN) - (r.right - r.left)) / 2;
-         r.top  = (GetSystemMetrics(SM_CYSCREEN) - (r.bottom - r.top)) / 2;
-         SetWindowPos(hDlg, NULL, r.left,r.top,0,0, SWP_NOSIZE | SWP_NOZORDER);
-         msgProcessed = TRUE;
-         break;
+			r.left = (GetSystemMetrics(SM_CXSCREEN) - (r.right - r.left)) / 2;
+			r.top  = (GetSystemMetrics(SM_CYSCREEN) - (r.bottom - r.top)) / 2;
+			SetWindowPos(hDlg, NULL, r.left,r.top,0,0, SWP_NOSIZE | SWP_NOZORDER);
+			msgProcessed = TRUE;
+			break;
 
-      case WM_COMMAND:            
-         switch(LOWORD(wParam))
-         {
-            case IDYES:
-            case IDNO:
-            case IDOK:
-            case IDCANCEL:
-               EndDialog(hDlg, wParam);         
-               msgProcessed = TRUE;
-               break;  
+		case WM_COMMAND:
+			switch(LOWORD(wParam))
+			{
+				case IDYES:
+				case IDNO:
+				case IDOK:
+				case IDCANCEL:
+					EndDialog(hDlg, wParam);
+					msgProcessed = TRUE;
+					break;
 
-            default:
-               break;
-         }
-         break;
-   }
-   return (msgProcessed);               
+				default:
+					break;
+			}
+			break;
+	}
+	return (msgProcessed);
 }

@@ -41,7 +41,7 @@ deleting etc go through member functions of the document.  This will
 allow us to do fixups on the brushes that are attached to entities
 
 call member function to iterate.  Pass flags to iterate through
-only the types of brushes you want.  For instance 
+only the types of brushes you want.  For instance
 GetNextBrush(BRUSH_ENTITYBRUSHES | BRUSH_ACTIVE ) etc.
 
 
@@ -67,8 +67,8 @@ be pretty darn simple.  This may fix our problems with export.
 the dialogs?? Make a rotational snap system.
 [X] Rotational snap system
 [X] force the brush visible when you select a brush
-[X] filling in groups names on load, 
-[X] setting modified flag, 
+[X] filling in groups names on load,
+[X] setting modified flag,
 [X] fixing dialog box order
 [X] Re-write movement system so that the movement is only
 applied to the brush when it's placed.  Then we can
@@ -104,7 +104,7 @@ and draw these groups correctly.
 	-- make a dialog bar which lists the groups, has
 	a button for visible for the current group.
 	-- have more buttons for show current group, show
-	all, or show visible.  
+	all, or show visible.
 
 [ ]	-- make shortcut keys to go to the next group
 	so that groups can be quickly selected... have
@@ -121,7 +121,7 @@ it later on....
 [X] Redo the CONSTRUCTIVEBSP class and move some of
 the math into other classes such as the node itself etc.
 so that we can use these trees properly in seperate rendering
-classes.  
+classes.
 
 [X]  Also make functions which can be used to transfer
 from world to screen and back again easily and use
@@ -144,7 +144,7 @@ you move in ortho views relevent to how zoomed in you are.
 or make the zoom amount indpendent of window size
 
 [ ] Get some kind of better representation of entities
-so that they actually look like something and scale.  
+so that they actually look like something and scale.
 [ ] Also allow selection of them.
 
 
@@ -216,7 +216,7 @@ just way more brush stats
 	information needs to be updated it should be done
 	so automatically (such as calcing gradients,
 	loading textures, making the texture from the lightmap, etc)
-	
+
 [ ] Put in lighting/mipmapping.
 [X] make wireframe 3d view
 [ ] Move the renderer into a seperate class, maybe just send
@@ -261,7 +261,7 @@ static char THIS_FILE[] = __FILE__;
 
 #define VERSION_HIGH 1
 #define VERSION_LOW  95
-                       
+
 /////////////////////////////////////////////////////////////////////////////
 // CTHREDApp
 
@@ -279,37 +279,37 @@ END_MESSAGE_MAP()
 /////////////////////////////////////////////////////////////////////////////
 // CTHREDApp construction
 CTHREDApp::CTHREDApp() :
-   m_planeDistancePrecision( 0.1 ),
-   m_planeNormalPrecision( 0.0001 ),
-   mExportRun( false ),
-   mPathIsDML( false )
+	m_planeDistancePrecision( 0.1 ),
+	m_planeNormalPrecision( 0.0001 ),
+	mExportRun( false ),
+	mPathIsDML( false )
 {
-   // set the version - high/low
-   m_version = ( VERSION_HIGH << 16 ) + VERSION_LOW;
-   
-   // version of file on open
-   m_fileVersion = 0;
-   
+	// set the version - high/low
+	m_version = ( VERSION_HIGH << 16 ) + VERSION_LOW;
+
+	// version of file on open
+	m_fileVersion = 0;
+
 	// Place all significant initialization in InitInstance
-    //m_resmgr.add(&m_docRvol);
+	 //m_resmgr.add(&m_docRvol);
 //    m_resmgr.add(NULL, NULL);
 
-    m_texturescale = 1.0;
-    minintensity = 1.0;    
+	 m_texturescale = 1.0;
+	 minintensity = 1.0;
 
-    hourglass_cursor = LoadStandardCursor(IDC_WAIT);
-    arrow_cursor = LoadStandardCursor(IDC_ARROW);
+	 hourglass_cursor = LoadStandardCursor(IDC_WAIT);
+	 arrow_cursor = LoadStandardCursor(IDC_ARROW);
 
-    mAllowOpen = TRUE;
-    mAllowNew  = TRUE;
-    multiple_requests = FALSE;
+	 mAllowOpen = TRUE;
+	 mAllowNew  = TRUE;
+	 multiple_requests = FALSE;
 
-    lightval = 0xF;
+	 lightval = 0xF;
 
-    long  brk;
+	 long  brk;
 
-    brk = 44;
-    //_CrtSetBreakAlloc(brk);
+	 brk = 44;
+	 //_CrtSetBreakAlloc(brk);
 }
 
 CTHREDApp::~CTHREDApp()
@@ -330,7 +330,7 @@ BOOL CTHREDApp::InitInstance()
 //   int tmp_flag = _CrtSetDbgFlag( _CRTDBG_REPORT_FLAG );
 //   tmp_flag |= _CRTDBG_CHECK_ALWAYS_DF;
 //   _CrtSetDbgFlag( tmp_flag );
-   
+
 	// Standard initialization
 	// If you are not using these features and wish to reduce the size
 	//  of your final executable, you should remove from the following
@@ -373,42 +373,42 @@ BOOL CTHREDApp::InitInstance()
 	ParseCommandLine(cmdInfo);
 
 	// The main window has been initialized, so show and update it.
-   pMainFrame->ShowWindow(m_nCmdShow);
-   pMainFrame->UpdateWindow();
+	pMainFrame->ShowWindow(m_nCmdShow);
+	pMainFrame->UpdateWindow();
 
-   RegisterHotKey( pMainFrame->m_hWnd, 0x0000, MOD_CONTROL, VK_TAB );
+	RegisterHotKey( pMainFrame->m_hWnd, 0x0000, MOD_CONTROL, VK_TAB );
 
-   // ok.. run without doing any grafx stuff...
-   if( mExportRun )
-   {
-      cmdInfo.m_nShellCommand = CTHREDCommandLineInfo::FileOpen;
-      cmdInfo.m_strFileName = mOpenFileName;
-   }
-   else
-      cmdInfo.m_nShellCommand = CTHREDCommandLineInfo::FileNothing;
-   
+	// ok.. run without doing any grafx stuff...
+	if( mExportRun )
+	{
+		cmdInfo.m_nShellCommand = CTHREDCommandLineInfo::FileOpen;
+		cmdInfo.m_strFileName = mOpenFileName;
+	}
+	else
+		cmdInfo.m_nShellCommand = CTHREDCommandLineInfo::FileNothing;
+
 	// Dispatch commands specified on the command line
 	if (!ProcessShellCommand(cmdInfo))
 		return FALSE;
 
-   // lets leave while the gettin's good
-   if( mExportRun )
-   {
-      CMainFrame* pFrame = (CMainFrame*)AfxGetMainWnd();
-      if( pFrame )
-      {
-         CTHREDDoc * pDoc = ( CTHREDDoc * )pFrame->MDIGetActive()->GetActiveDocument();
-         
-         // check if we should convert the file
-         if( m_fileVersion < makeVersion( 1, 80 ) )
-            pDoc->OnSaveDocument( mOpenFileName );
-         
-         pDoc->OnCloseDocument();
-      }
-   
-      PostQuitMessage( 0 );
-   }
-      
+	// lets leave while the gettin's good
+	if( mExportRun )
+	{
+		CMainFrame* pFrame = (CMainFrame*)AfxGetMainWnd();
+		if( pFrame )
+		{
+			CTHREDDoc * pDoc = ( CTHREDDoc * )pFrame->MDIGetActive()->GetActiveDocument();
+
+			// check if we should convert the file
+			if( m_fileVersion < makeVersion( 1, 80 ) )
+				pDoc->OnSaveDocument( mOpenFileName );
+
+			pDoc->OnCloseDocument();
+		}
+
+		PostQuitMessage( 0 );
+	}
+
 	return TRUE;
 }
 
@@ -450,7 +450,7 @@ CAboutDlg::CAboutDlg() : CDialog(CAboutDlg::IDD)
 void CAboutDlg::DoDataExchange(CDataExchange* pDX)
 {
 	CDialog::DoDataExchange(pDX);
-   
+
 	//{{AFX_DATA_MAP(CAboutDlg)
 	//}}AFX_DATA_MAP
 }
@@ -484,65 +484,65 @@ void CTHREDApp::OnAppAbout()
 
 }
 
-BOOL CAboutDlg::Create(LPCTSTR lpszClassName, LPCTSTR lpszWindowName, DWORD dwStyle, const RECT& rect, CWnd* pParentWnd, UINT nID, CCreateContext* pContext) 
+BOOL CAboutDlg::Create(LPCTSTR lpszClassName, LPCTSTR lpszWindowName, DWORD dwStyle, const RECT& rect, CWnd* pParentWnd, UINT nID, CCreateContext* pContext)
 {
-   return CDialog::Create(IDD, pParentWnd);
+	return CDialog::Create(IDD, pParentWnd);
 }
 
-BOOL CAboutDlg::OnInitDialog() 
+BOOL CAboutDlg::OnInitDialog()
 {
-   CString  Version;
-   CTHREDApp * App = ( CTHREDApp * )AfxGetApp();
-   
-   Version.Format( "Thred Version %d.%d\nDate: %s\nTime: %s", App->m_version >> 16, 
-      App->m_version & 0x0000ffff, __DATE__, __TIME__ );
-   ( ( CWnd * )GetDlgItem( IDC_ABOUT_VERSION ) )->SetWindowText( Version );
-   return( TRUE );
+	CString  Version;
+	CTHREDApp * App = ( CTHREDApp * )AfxGetApp();
+
+	Version.Format( "Thred Version %d.%d\nDate: %s\nTime: %s", App->m_version >> 16,
+		App->m_version & 0x0000ffff, __DATE__, __TIME__ );
+	( ( CWnd * )GetDlgItem( IDC_ABOUT_VERSION ) )->SetWindowText( Version );
+	return( TRUE );
 }
 
 CTHREDCommandLineInfo::CTHREDCommandLineInfo() :
-   parseExport( false ),
-   exportParam( 0 )
+	parseExport( false ),
+	exportParam( 0 )
 {
 }
 
 void CTHREDCommandLineInfo::ParseParam( LPCTSTR lpszParam, BOOL bFlag, BOOL bLast )
 {
-   // check if this is going to be an export run
-   if( bFlag && lpszParam[0] == 'x' )
-   {
-      CTHREDApp * App = ( CTHREDApp * )AfxGetApp();
-      App->mExportRun = true;
-      
-      parseExport = true;
-      exportParam = 0;
-      
-      return;
-   }
-   
-   // check if we are parsing for an export
-   if( !bFlag && parseExport )
-   {
-      CTHREDApp * App = ( CTHREDApp * )AfxGetApp();
-      if( exportParam == 0 )
-      {
-         App->mOpenFileName = lpszParam;
-      }
-      else if( exportParam == 1 )
-      {
-         App->mSearchPath = lpszParam;
-         
-         // do a test to see if '.dml' is at the end of path, 
-         // if so then set flag to indicate a file instead of
-         // a path
-         if( strlen( lpszParam ) > 4 )
-            if( !stricmp( lpszParam + strlen( lpszParam ) - 4, ".dml" ) )
-               App->mPathIsDML = true;
-      }
-      exportParam++;
-      return;
-   }
-   
-   // send to default implementation
-   CCommandLineInfo::ParseParam( lpszParam, bFlag, bLast );
+	// check if this is going to be an export run
+	if( bFlag && lpszParam[0] == 'x' )
+	{
+		CTHREDApp * App = ( CTHREDApp * )AfxGetApp();
+		App->mExportRun = true;
+
+		parseExport = true;
+		exportParam = 0;
+
+		return;
+	}
+
+	// check if we are parsing for an export
+	if( !bFlag && parseExport )
+	{
+		CTHREDApp * App = ( CTHREDApp * )AfxGetApp();
+		if( exportParam == 0 )
+		{
+			App->mOpenFileName = lpszParam;
+		}
+		else if( exportParam == 1 )
+		{
+			App->mSearchPath = lpszParam;
+
+			// do a test to see if '.dml' is at the end of path,
+			// if so then set flag to indicate a file instead of
+			// a path
+			if( strlen( lpszParam ) > 4 )
+				if( !stricmp( lpszParam + strlen( lpszParam ) - 4, ".dml" ) )
+					App->mPathIsDML = true;
+		}
+		exportParam++;
+		return;
+	}
+
+	// send to default implementation
+	CCommandLineInfo::ParseParam( lpszParam, bFlag, bLast );
 }

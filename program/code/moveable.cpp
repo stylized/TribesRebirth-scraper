@@ -31,17 +31,17 @@ Moveable::MoveableData::MoveableData() : StaticBaseData()
 	displace = true;
 	blockForward = true;
 	blockBackward = true;
-   sfxStart = -1;
-   sfxStop = -1;
-   sfxRun = -1;
+	sfxStart = -1;
+	sfxStop = -1;
+	sfxRun = -1;
 	sfxBlocked = -1;
-   speed = 1;
+	speed = 1;
 	side = NULL;
 }
 
 void Moveable::MoveableData::pack(BitStream *stream)
 {
-   Parent::pack(stream);
+	Parent::pack(stream);
 	stream->writeFlag(displace);
 	stream->writeFlag(blockForward);
 	stream->writeFlag(blockBackward);
@@ -54,7 +54,7 @@ void Moveable::MoveableData::pack(BitStream *stream)
 
 void Moveable::MoveableData::unpack(BitStream *stream)
 {
-   Parent::unpack(stream);
+	Parent::unpack(stream);
 	displace = stream->readFlag();
 	blockForward = stream->readFlag();
 	blockBackward = stream->readFlag();
@@ -70,13 +70,13 @@ void Moveable::MoveableData::unpack(BitStream *stream)
 
 Moveable::Moveable()
 {
-   type = MoveableObjectType;
-   data = 0;
-   moveState = Undefined;
+	type = MoveableObjectType;
+	data = 0;
+	moveState = Undefined;
 	waypointStop = UndefinedWaypoint;
 
-   spm = 0;
-   pathId = UndefinedPathId;
+	spm = 0;
+	pathId = UndefinedPathId;
 
 	cachedWaypoint = -1;
 	position.waypoint = 0;
@@ -89,10 +89,10 @@ Moveable::Moveable()
 
 	pathCount = 0;
 	pathTime = 1.0;
-   lPosition.set(0.0f, 0.0f, 0.0f);
-   aPosition.set(0.0f, 0.0f, 0.0f);
-   lVector.set(0.0f, 0.0f, 0.0f);
-   aVector.set(0.0f, 0.0f, 0.0f);
+	lPosition.set(0.0f, 0.0f, 0.0f);
+	aPosition.set(0.0f, 0.0f, 0.0f);
+	lVector.set(0.0f, 0.0f, 0.0f);
+	aVector.set(0.0f, 0.0f, 0.0f);
 }
 
 Moveable::~Moveable()
@@ -104,8 +104,8 @@ Moveable::~Moveable()
 
 bool Moveable::onAdd()
 {
-   if (!Parent::onAdd())
-      return false;
+	if (!Parent::onAdd())
+		return false;
 
 	// Find the path manager
 	spm = dynamic_cast<SimPathManager *>(manager->findObject(SimPathManagerId));
@@ -120,7 +120,7 @@ bool Moveable::onAdd()
 		updatePosition(true);
 		setMoveState(moveState);
 	}
-   return true;
+	return true;
 }
 
 void Moveable::onRemove()
@@ -132,16 +132,16 @@ void Moveable::onRemove()
 
 int Moveable::getDatGroup()
 {
-   return DataBlockManager::MoveableDataType;
+	return DataBlockManager::MoveableDataType;
 }
 
 bool Moveable::initResources(GameBase::GameBaseData *gbData)
 {
-   if (!Parent::initResources(gbData))
+	if (!Parent::initResources(gbData))
 		return false;
-   data = static_cast<MoveableData *>(gbData);
+	data = static_cast<MoveableData *>(gbData);
 
-   return true;
+	return true;
 }
 
 
@@ -161,7 +161,7 @@ void Moveable::serverProcess (DWORD ct)
 
 void Moveable::clientProcess (DWORD curTime)
 {
-   float animTimeDelta = getAnimateDelta(curTime);
+	float animTimeDelta = getAnimateDelta(curTime);
 	Parent::clientProcess(curTime);
 	lastProcessTime = curTime;
 
@@ -186,8 +186,8 @@ void Moveable::clientProcess (DWORD curTime)
 void Moveable::setPathId(int pid)
 {
 	pathId = pid;
-   SimPathManager::Waypoint *pwp = 0;
-   pathCount = spm->getWaypoint(pathId, position.waypoint, &pwp);
+	SimPathManager::Waypoint *pwp = 0;
+	pathCount = spm->getWaypoint(pathId, position.waypoint, &pwp);
 	if (!isGhost())
 		onNewPath();
 	buildMovementVector();
@@ -200,14 +200,14 @@ void Moveable::setPathId(int pid)
 bool Moveable::findPathId()
 {
 	// Search for a SimPath object in our group.
-   SimPathQuery query;
-   SimGroup &group = *getGroup();
-   for (SimGroup::iterator iter = group.begin(); iter < group.end(); iter++) {
-      if ((*iter)->processQuery(&query)) {
-         setPathId(query.iPathID);
+	SimPathQuery query;
+	SimGroup &group = *getGroup();
+	for (SimGroup::iterator iter = group.begin(); iter < group.end(); iter++) {
+		if ((*iter)->processQuery(&query)) {
+			setPathId(query.iPathID);
 			return true;
-      }
-   }
+		}
+	}
 	return false;
 }
 
@@ -403,15 +403,15 @@ void Moveable::buildMovementVector()
 	if (cachedWaypoint != position.waypoint) {
 		cachedWaypoint = position.waypoint;
 
-	   // Get waypoint from path manager
-	   SimPathManager::Waypoint *pwp = 0;
-	   pathCount = spm->getWaypoint(pathId, position.waypoint, &pwp);
-	   if (!pwp || !pathCount || position.waypoint >= pathCount) {
+		// Get waypoint from path manager
+		SimPathManager::Waypoint *pwp = 0;
+		pathCount = spm->getWaypoint(pathId, position.waypoint, &pwp);
+		if (!pwp || !pathCount || position.waypoint >= pathCount) {
 			cachedWaypoint = -1;
 			position.waypoint = 0;
 			position.time = 0;
 			return;
-	   }
+		}
 
 		lPosition = pwp->position;
 		aPosition.x = pwp->rotation.x;
@@ -448,12 +448,12 @@ bool Moveable::updatePosition(bool force)
 	Point3F rot,pos;
 	if (pathTime) {
 		float dt = position.time / pathTime;
-	   pos.x = lPosition.x + (lVector.x * dt);
-	   pos.y = lPosition.y + (lVector.y * dt);
-	   pos.z = lPosition.z + (lVector.z * dt);
-	   rot.x = aPosition.x + (aVector.x * dt);
-	   rot.y = aPosition.y + (aVector.y * dt);
-	   rot.z = aPosition.z + (aVector.z * dt);
+		pos.x = lPosition.x + (lVector.x * dt);
+		pos.y = lPosition.y + (lVector.y * dt);
+		pos.z = lPosition.z + (lVector.z * dt);
+		rot.x = aPosition.x + (aVector.x * dt);
+		rot.y = aPosition.y + (aVector.y * dt);
+		rot.z = aPosition.z + (aVector.z * dt);
 	}
 	else {
 		rot = aPosition;
@@ -481,9 +481,9 @@ bool Moveable::updatePosition(bool force)
 			setRot(rot);
 			setPos(pos);
 			bool clear = displaceObjects(mat);
-		   if ((moveState != ForwardState || data->blockForward) &&
+			if ((moveState != ForwardState || data->blockForward) &&
 					(moveState != BackwardState || data->blockBackward) &&
-		   		!clear && !force) {
+					!clear && !force) {
 				if (!blocked)
 					setMaskBits(StateMask);
 				blocked = true;
@@ -526,7 +526,7 @@ bool Moveable::updatePosition(bool force)
 		}
 	}
 	currentPos = position;
-   return true;
+	return true;
 }
 
 
@@ -595,7 +595,7 @@ const char* Moveable::getMoveStateName()
 			return "Stop";
 	}
 	return "";
-}	
+}
 
 float Moveable::getWaypointPosition()
 {
@@ -607,23 +607,23 @@ float Moveable::getWaypointPosition()
 
 void Moveable::onFirst()
 {
-   if (const char *script = scriptName("onFirst"))
-      Console->executef(2, script, scriptThis());
+	if (const char *script = scriptName("onFirst"))
+		Console->executef(2, script, scriptThis());
 }
 
 void Moveable::onLast()
 {
-   if (const char *script = scriptName("onLast"))
-      Console->executef(2, script, scriptThis());
+	if (const char *script = scriptName("onLast"))
+		Console->executef(2, script, scriptThis());
 }
 
 void Moveable::onWaypoint()
 {
-   if (const char *script = scriptName("onWaypoint")) {
+	if (const char *script = scriptName("onWaypoint")) {
 		char buff[16];
 		sprintf(buff,"%d",position.waypoint);
-      Console->executef(4, script, scriptThis(), buff);
-   }
+		Console->executef(4, script, scriptThis(), buff);
+	}
 }
 
 bool Moveable::processBlocker(SimObject* obj)
@@ -634,11 +634,11 @@ bool Moveable::processBlocker(SimObject* obj)
 			go->clearRestFlag();
 			return false;
 		}
-	   if (const char *script = scriptName("onBlocker")) {
+		if (const char *script = scriptName("onBlocker")) {
 			char buff[200];
 			strcpy(buff,scriptThis());
-	      Console->executef(3, script, buff, go->scriptThis());
-	   }
+			Console->executef(3, script, buff, go->scriptThis());
+		}
 		return true;
 	}
 	return false;
@@ -646,8 +646,8 @@ bool Moveable::processBlocker(SimObject* obj)
 
 void Moveable::onNewPath()
 {
-   if (const char *script = scriptName("onNewPath"))
-      Console->executef(2, script, scriptThis());
+	if (const char *script = scriptName("onNewPath"))
+		Console->executef(2, script, scriptThis());
 }
 
 
@@ -656,47 +656,47 @@ void Moveable::onNewPath()
 DWORD Moveable::packUpdate(Net::GhostManager *gm, DWORD mask, BitStream *stream)
 {
 	int pmask = mask & ~(PositionMask | RotationMask | VelocityMask);
-   Parent::packUpdate(gm,pmask,stream);
+	Parent::packUpdate(gm,pmask,stream);
 
 	if (mask & InitialUpdate) {
-	   packDatFile(stream);
+		packDatFile(stream);
 		// Don't send the rest if there's no path defined
 		if (pathId == UndefinedPathId)
 			mask &= ~(PathMask | PositionMask | StateMask);
 	}
 
 	if (stream->writeFlag(mask & PathMask)) {
-      stream->writeInt(pathId,8);
-   }
-	if (stream->writeFlag(mask & PositionMask)) {
-      stream->writeInt(position.waypoint,WaypointBits);
-      stream->write(position.time);
+		stream->writeInt(pathId,8);
 	}
-   if (stream->writeFlag(mask & StateMask)) {
+	if (stream->writeFlag(mask & PositionMask)) {
+		stream->writeInt(position.waypoint,WaypointBits);
+		stream->write(position.time);
+	}
+	if (stream->writeFlag(mask & StateMask)) {
 		stream->writeFlag(blocked);
 		stream->writeInt(waypointStop,WaypointBits);
 		stream->writeInt(moveState,2);
-   }
-   return 0;
+	}
+	return 0;
 }
 
 void Moveable::unpackUpdate(Net::GhostManager *gm, BitStream *stream)
 {
-   Parent::unpackUpdate(gm,stream);
+	Parent::unpackUpdate(gm,stream);
 
 	if (!manager)
-	   unpackDatFile(stream);
+		unpackDatFile(stream);
 
 	if (stream->readFlag()) {
 		pathId = stream->readInt(PathIdBits);
-   }
+	}
 	if (stream->readFlag()) {
-      position.waypoint = stream->readInt(WaypointBits);
-      stream->read(&position.time);
-   }
-   if (stream->readFlag()) {
+		position.waypoint = stream->readInt(WaypointBits);
+		stream->read(&position.time);
+	}
+	if (stream->readFlag()) {
 		blocked = stream->readFlag();
-      waypointStop = stream->readInt(WaypointBits);
+		waypointStop = stream->readInt(WaypointBits);
 		State newState = (State)stream->readInt(2);
 		if (manager)
 			setMoveState(newState);
@@ -711,15 +711,15 @@ IMPLEMENT_PERSISTENT_TAG( Moveable, FearMoveablePersTag);
 
 Persistent::Base::Error Moveable::read(StreamIO &sio, int iVer, int iUsr)
 {
-   Parent::read(sio, iVer, iUsr);
+	Parent::read(sio, iVer, iUsr);
 
-   return ((sio.getStatus() == STRM_OK) ? Ok : ReadError);
+	return ((sio.getStatus() == STRM_OK) ? Ok : ReadError);
 }
 
 Persistent::Base::Error Moveable::write(StreamIO &sio, int iVer, int iUsr)
 {
-   Parent::write(sio, iVer, iUsr);
+	Parent::write(sio, iVer, iUsr);
 
-   return ((sio.getStatus() == STRM_OK) ? Ok : WriteError);
+	return ((sio.getStatus() == STRM_OK) ? Ok : WriteError);
 }
 

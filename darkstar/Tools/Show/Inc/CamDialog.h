@@ -18,11 +18,11 @@ class tripod;
 
 class CamDialog : public GWDialog, public SimObject
 {
-   typedef SimObject ObjParent;
+	typedef SimObject ObjParent;
 	tripod *showCam;
 	bool hide;
 	bool trackingAngle;
-	EulerF startTrack; 
+	EulerF startTrack;
 	int timeCount;
 	bool prevHasActor;
 	bool prevStickToGround;
@@ -30,16 +30,16 @@ class CamDialog : public GWDialog, public SimObject
 	float prevOrbitDist;
 public:
 	typedef GWDialog Parent;
-   CamDialog(tripod * const sc);
+	CamDialog(tripod * const sc);
 	LRESULT COREAPI windowProc(UINT message, WPARAM wParam, LPARAM lParam);
 	bool handleTB(WPARAM wparam,int ctrlID,float & pos, float min, float max);
 	void handleAngleTB(WPARAM wparam,int ctrlID);
 	void setHide(bool nv);
- 
+
 	// sim object procedures
 	bool COREAPI processEvent(const SimEvent*);
 	bool COREAPI processQuery(SimQuery*);
-    bool onAdd();
+	 bool onAdd();
 };
 
-#endif 
+#endif

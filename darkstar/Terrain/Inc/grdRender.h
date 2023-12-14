@@ -27,7 +27,7 @@ class DLLAPI GridRender {
 public:
 	enum Constants {
 		MaxDetailLevel = 7,
-      IsDynamicLit = (1<<30),
+		IsDynamicLit = (1<<30),
 	};
 
 	struct Detail {
@@ -57,16 +57,16 @@ public:
 		int bpOffset2XY;
 	};
 
-   #ifdef DEBUG
-    private:
-      static GFXBitmap *defaultTexture;
-    public:
-      void setDefaultTexture(GFXBitmap *gbm) {defaultTexture=gbm;};
-   #endif
+	#ifdef DEBUG
+	 private:
+		static GFXBitmap *defaultTexture;
+	 public:
+		void setDefaultTexture(GFXBitmap *gbm) {defaultTexture=gbm;};
+	#endif
 
 private:
 	// Detail settings
-   bool isOrtho;
+	bool isOrtho;
 	Detail detailData[MaxDetailLevel+1];
 	GridRange<float> heightRange;
 	float visibleDistance;
@@ -79,7 +79,7 @@ private:
 	bool customDetailTable;
 	int scanDetailLevel;					// From visibleDistance
 	int scale;
-   int terrainTextureDetail;
+	int terrainTextureDetail;
 
 	// Visible squares
 	struct Square {
@@ -91,63 +91,63 @@ private:
 		const GridBlock::Height* hp;
 		int *bp;
 		int split;
-      UInt16   flags;
-      Point2F  blockOrg;
-      enum  {  MaxLightLevelInc = 4, LevelIncMask = 0xf,
-               SqrUnderDLight = 0x10, SqrDynamicLit = 0x20, SqrHasHighRes = 0x40, };
-      void  checkHighRes ( void ) const { 
-                  if(block->squareHasHighRes(pos, dp->level))
-                     *(UInt16 *)(&flags) |= SqrHasHighRes;
-               }
-      void  stuffLevelInc(int l) const { *(UInt16 *)(&flags) |= (l&LevelIncMask);  }
-      bool  isLit() const  { return(flags & SqrDynamicLit);   }
-      bool  hasHighRes() const  { return(flags & SqrHasHighRes);   }
-      bool  isUnderDLight () const  { return(flags & SqrUnderDLight);   }
-      int   getLevelInc () const { return( flags & LevelIncMask);  }
-      int   lightShift ( int txtrShift ) const;
+		UInt16   flags;
+		Point2F  blockOrg;
+		enum  {  MaxLightLevelInc = 4, LevelIncMask = 0xf,
+					SqrUnderDLight = 0x10, SqrDynamicLit = 0x20, SqrHasHighRes = 0x40, };
+		void  checkHighRes ( void ) const {
+						if(block->squareHasHighRes(pos, dp->level))
+							*(UInt16 *)(&flags) |= SqrHasHighRes;
+					}
+		void  stuffLevelInc(int l) const { *(UInt16 *)(&flags) |= (l&LevelIncMask);  }
+		bool  isLit() const  { return(flags & SqrDynamicLit);   }
+		bool  hasHighRes() const  { return(flags & SqrHasHighRes);   }
+		bool  isUnderDLight () const  { return(flags & SqrUnderDLight);   }
+		int   getLevelInc () const { return( flags & LevelIncMask);  }
+		int   lightShift ( int txtrShift ) const;
 	};
 	typedef Vector<Square> SquareList;
 	SquareList squareList;
 
-   //---------------  Dynamic Lighting
-   void        prepLightsRender (void);
-   void        prepLightsBlock (void);
-   void        prepLightsSquare (Square & square);
+	//---------------  Dynamic Lighting
+	void        prepLightsRender (void);
+	void        prepLightsBlock (void);
+	void        prepLightsSquare (Square & square);
 
-   // light merger routine and it's related data.  Info is set up in 
-   //    prepLightsSquare().  
-   struct DLightInfo {
-      TSLight        *tsl;
-      Box2I          squareBox;     // grid coordinates of the square affected.
-      Box2I          xyGrid;        // grid coordinates to merge into
-      };
-   typedef Vector<DLightInfo>  DLightInfoList;
-   Int16             htStepBits;       // These variables seem a little unclean, they're
-   const Square      *renderSquare;    // active during the square prepare / render 
-   Point3F           blockOrigin;      // process.  
-   Int16             dlightMatFlags;
-   DLightInfoList    dlightInfoList;
-   
-   bool              rangeOverlaps ( Box2I gbox, float zmin, float zmax );
-   void              GetHeights ( float * hts, const Point2I & pos, int N );
-   void              mergeDLight ( DLightInfo * dli, UInt16 * ldata, int lwidth );
-   void              mergeAllDLights ( GFXLightMap* lightMap );
+	// light merger routine and it's related data.  Info is set up in
+	//    prepLightsSquare().
+	struct DLightInfo {
+		TSLight        *tsl;
+		Box2I          squareBox;     // grid coordinates of the square affected.
+		Box2I          xyGrid;        // grid coordinates to merge into
+		};
+	typedef Vector<DLightInfo>  DLightInfoList;
+	Int16             htStepBits;       // These variables seem a little unclean, they're
+	const Square      *renderSquare;    // active during the square prepare / render
+	Point3F           blockOrigin;      // process.
+	Int16             dlightMatFlags;
+	DLightInfoList    dlightInfoList;
 
-   enum  {
-      lightBitsetMax = 8,
-      MaxSquareLightLevel = 6,
-      MaxLightMapWidth = (1 << MaxSquareLightLevel),
-   };
-   // typedef VectorPtr<TSLight *> TSLightBuffer;
-   // TSLightBuffer     lightsOverBlock;
-   BitSquare         *lightedSquares;
-   UInt16            dLightCount;
-   UInt16            dlBitsetSize;
-   Int16             squareLightShift;
-   bool              dlightsEnabled;
-   bool              isUnderLights ( const Square & sqr );
-   bool              isPossiblyLit () { return ( dLightCount != 0 );  }
-   //Dynamic Lighting-----------
+	bool              rangeOverlaps ( Box2I gbox, float zmin, float zmax );
+	void              GetHeights ( float * hts, const Point2I & pos, int N );
+	void              mergeDLight ( DLightInfo * dli, UInt16 * ldata, int lwidth );
+	void              mergeAllDLights ( GFXLightMap* lightMap );
+
+	enum  {
+		lightBitsetMax = 8,
+		MaxSquareLightLevel = 6,
+		MaxLightMapWidth = (1 << MaxSquareLightLevel),
+	};
+	// typedef VectorPtr<TSLight *> TSLightBuffer;
+	// TSLightBuffer     lightsOverBlock;
+	BitSquare         *lightedSquares;
+	UInt16            dLightCount;
+	UInt16            dlBitsetSize;
+	Int16             squareLightShift;
+	bool              dlightsEnabled;
+	bool              isUnderLights ( const Square & sqr );
+	bool              isPossiblyLit () { return ( dLightCount != 0 );  }
+	//Dynamic Lighting-----------
 
 	// Point list & buffer
 	struct Point {
@@ -198,26 +198,26 @@ private:
 
 	// Square rendering
 	int getSquarePoints(const Detail*,const int* bp,Point** points);
-   int getTextureShift( int blkTxtrScale, int mipLevel, int detail );
+	int getTextureShift( int blkTxtrScale, int mipLevel, int detail );
 	void drawSquare(const Square& square);
 	void drawSquareOGL(const Square& square, bool drawPass);
-   void finishSquareAsTempOGL(const Square& square,
-                              int,
-                              int*,
-                              TS::VertexIndexPair*);
+	void finishSquareAsTempOGL(const Square& square,
+										int,
+										int*,
+										TS::VertexIndexPair*);
 	int faceVisibility(int a,int b,int c);
-   int buildPolyList( const Square & square, int * polyVis,
-      TS::VertexIndexPair * ilist );
-   void drawPolys( const int numVisPolys, const int * polyVis,
-      const TS::VertexIndexPair * ilist );
-   
+	int buildPolyList( const Square & square, int * polyVis,
+		TS::VertexIndexPair * ilist );
+	void drawPolys( const int numVisPolys, const int * polyVis,
+		const TS::VertexIndexPair * ilist );
+
 	// Caching.
-   void buildLightMapOGL(const Square&          square,
-                         int                    flags,
-                         int                    txtShift,
-                         GFXLightMap*&          out_rpLightMap,
-                         GFXBitmap::CacheInfo*& out_rpCacheInfo,
-                         RectI&                 out_rSubRegion);
+	void buildLightMapOGL(const Square&          square,
+								 int                    flags,
+								 int                    txtShift,
+								 GFXLightMap*&          out_rpLightMap,
+								 GFXBitmap::CacheInfo*& out_rpCacheInfo,
+								 RectI&                 out_rSubRegion);
 	GFXLightMap* buildLightMap(const Square& square,int flags, int maxTxtShift=1000);
 	static void buildTexture(GFXTextureHandle,GFXBitmap*,int numMipLevels);
 
@@ -229,21 +229,21 @@ public:
 	void setVisibleDistance(float dist);
 	void setScreenSize(float sz);
 	void setHazeDistance(float dist);
-   inline float getHazeDistance() { return hazeDistance; }
+	inline float getHazeDistance() { return hazeDistance; }
 	void setHazeVertical(float minDist,float maxDist);
 	void setPerspectiveDistance(float dist);
-   inline float getPerspectiveDistance();
+	inline float getPerspectiveDistance();
 	void setContext(TSRenderContext& rc);
 	void setScale(int ss);
 	void setHeightRange(GridRange<float> hr);
-   void setTerrainTextureDetail(int level);
+	void setTerrainTextureDetail(int level);
 	void render(GridFile* aFile);
-   void dlightsEnable(void); 
-   void dlightsDisable(void);
+	void dlightsEnable(void);
+	void dlightsDisable(void);
 
 	float getVisibleDistance() const {return visibleDistance;}
-   float getHaze(float distance);
-   float getScreenSize() { return screenSize; }
+	float getHaze(float distance);
+	float getScreenSize() { return screenSize; }
 };
 
 
@@ -262,11 +262,11 @@ inline void GridRender::setHeightRange(GridRange<float> hr)
 inline void GridRender::setPerspectiveDistance(float dist)
 {
 	perspectiveDistance = dist;
-}	
+}
 
 inline float GridRender::getPerspectiveDistance()
 {
-   return (perspectiveDistance);
+	return (perspectiveDistance);
 }
 
 inline float GridRender::getHaze(float distance)
@@ -274,13 +274,13 @@ inline float GridRender::getHaze(float distance)
 	// Haze values are inset a little to avoid some interpolation
 	// problems with GFX.
 	if (distance < hazeDistance)
-      return (0.01f);
+		return (0.01f);
 	else {
 		// Distance haze
 		float distFactor = (distance - hazeDistance) * hazeScale - 1.0;
 		return 1.0-(distFactor*distFactor);      // simple quadratic
 #if 0
-	   return m_fog(distFactor,3.5f);
+		return m_fog(distFactor,3.5f);
 #endif
 #if 0
 		// Vertical haze
@@ -296,7 +296,7 @@ inline float GridRender::getHaze(float distance)
 		tv.fColor.haze *= vertFactor;
 #endif
 	}
-}   
+}
 
 
 #endif

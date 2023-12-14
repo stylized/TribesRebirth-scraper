@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -29,7 +29,7 @@ private:
 	// Only one manager for all SimResource objects (Static manager* in ResourceManager)
 	static int mgrCount;
 
-   ResourceManager *myMgr;
+	ResourceManager *myMgr;
 
 	// List of volumes registered as part of a SimResource set
 	// Only want to register each volume once.
@@ -40,8 +40,8 @@ public:
 	ResourceManager* get();
 	static ResourceManager* get(SimManager *manager);
 	static SimResource* find(SimManager *manager);
-   static ResourceObject *loadByName(SimManager *manager, const char *name, bool block);
-   static ResourceObject *loadByTag(SimManager *manager, Int32 tag, bool block);
+	static ResourceObject *loadByName(SimManager *manager, const char *name, bool block);
+	static ResourceObject *loadByTag(SimManager *manager, Int32 tag, bool block);
 };
 
 
@@ -54,15 +54,15 @@ inline ResourceManager* SimResource::get()
 
 inline ResourceManager* SimResource::get(SimManager *manager)
 {
-   SimResource *p = static_cast<SimResource*>
-   	(manager->findObject(SimResourceObjectId));
+	SimResource *p = static_cast<SimResource*>
+		(manager->findObject(SimResourceObjectId));
 	return p? p->get(): 0;
 }
 
 inline SimResource* SimResource::find(SimManager *manager)
 {
-   return static_cast<SimResource*>
-   	(manager->findObject(SimResourceObjectId));
+	return static_cast<SimResource*>
+		(manager->findObject(SimResourceObjectId));
 }
 
 

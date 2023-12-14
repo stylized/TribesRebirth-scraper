@@ -10,21 +10,21 @@ class HelpCtrl : public Control
 {
 
 private:
-   typedef Control Parent;
+	typedef Control Parent;
 
 protected:
-	Int32		   mHelpTag;		
-   const char *lpszHelpText;
+	Int32		   mHelpTag;
+	const char *lpszHelpText;
 
 public:
-    HelpCtrl();
-   ~HelpCtrl();
+	 HelpCtrl();
+	~HelpCtrl();
 
-   virtual void setHelpText(const char *text, float timeElapsed, bool mouseClicked = FALSE);
+	virtual void setHelpText(const char *text, float timeElapsed, bool mouseClicked = FALSE);
 	virtual void setHelpTag(Int32 helpTag, float timeElapsed, bool mouseClicked = FALSE);
-   virtual void render(GFXSurface *sfc);
+	virtual void render(GFXSurface *sfc);
 
-   DECLARE_PERSISTENT( HelpCtrl );
+	DECLARE_PERSISTENT( HelpCtrl );
 };
 
 };

@@ -6,9 +6,9 @@
 //
 //  DESCRIPTION:  3DFX card gfx interface surface and function table.
 //
-//  These functions are prototypes for the glue functions for all of the 
+//  These functions are prototypes for the glue functions for all of the
 //  primitives that go into the function table in FN_TABLE.H
-//  
+//
 //----------------------------------------------------------------------------
 
 #ifndef _GLIDESFC_H_
@@ -37,33 +37,33 @@ class HandleCache;
 
 class Surface : public GFXSurface
 {
-   int tmuCount;
-   TextureCache *texCache;
-   HandleCache *hndCache;
+	int tmuCount;
+	TextureCache *texCache;
+	HandleCache *hndCache;
 
-   bool sstWinOpen;
+	bool sstWinOpen;
 
-   ColorF alphaColor;
-   float alphaBlend;
+	ColorF alphaColor;
+	float alphaBlend;
 
 	Bool _setPalette(GFXPalette *lpPalette, Int32 in_start, Int32 in_count, bool);
-   void _setGamma();
+	void _setGamma();
 	void _lock(const GFXLockMode in_lockMode);
 	void _unlock() {}
 	public:
 
-   void setSurfaceAlphaBlend(ColorF *color, float alpha);
-   DWORD getCaps();
-   static bool init(Vector<ResSpecifier>* resVector, bool &windowed);
+	void setSurfaceAlphaBlend(ColorF *color, float alpha);
+	DWORD getCaps();
+	static bool init(Vector<ResSpecifier>* resVector, bool &windowed);
 	void drawSurface(GFXSurface *lpSourceSurface, const RectI *in_subRegion, const Point2I *in_at) {};
 	void drawSurfaceToBitmap(GFXBitmap *bmp);
- 	void flip();						   
+ 	void flip();
 	Surface();
 	~Surface();
 	static GFXSurface * create(HWND hwnd, Int32 in_width, Int32 in_height, bool fullscreen);
 
   public:
-   bool isVoodoo2;
+	bool isVoodoo2;
 };
 
 } // namespace Glide

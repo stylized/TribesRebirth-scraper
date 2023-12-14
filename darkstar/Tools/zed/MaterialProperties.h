@@ -26,7 +26,7 @@
 //
 //   bool  modifiedPhong;
 //   float phongExp;
-//   
+//
 //   GFXBitmap *pBitmap;
 //   GFXBitmap *pEmissionMask;
 //};
@@ -37,11 +37,11 @@
 
 class CColorButton : public CButton
 {
-   public: 
-      void DrawItem( LPDRAWITEMSTRUCT lpDrawItemStruct );
-      void SetColor( const ITRBasicLighting::Color& color );
-   private:
-      ITRBasicLighting::Color   m_color;
+	public:
+		void DrawItem( LPDRAWITEMSTRUCT lpDrawItemStruct );
+		void SetColor( const ITRBasicLighting::Color& color );
+	private:
+		ITRBasicLighting::Color   m_color;
 };
 
 class CMaterialProperties : public CDialog
@@ -53,16 +53,16 @@ public:
 	int	            m_materialIndex;
 	GFXPalette*       m_palette;
 	TSMaterialList*   m_materialList;
-   int               m_stretchit;
+	int               m_stretchit;
 	CMatCanvas*	      m_pFrame;
-   bool              m_init;
-   void UpdateMaterialInfo();
-   void EnableControls( bool bModified );
+	bool              m_init;
+	void UpdateMaterialInfo();
+	void EnableControls( bool bModified );
 
 	static ITRBasicLighting::MaterialPropList m_propertyInfo;
 	static int m_materialCount;
-   static void Serialize( CThredParser& Parser );
-   static void Initialize( int MatCount );
+	static void Serialize( CThredParser& Parser );
+	static void Initialize( int MatCount );
 
 // Dialog Data
 	//{{AFX_DATA(CMaterialProperties)

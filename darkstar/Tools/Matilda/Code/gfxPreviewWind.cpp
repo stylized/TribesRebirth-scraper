@@ -59,7 +59,7 @@ END_MESSAGE_MAP()
 
 void gfxPreviewWind::Create(CWnd* parent,CRect pos, UINT resID, Bool in_rsvPal)
 {
- 	const char* cName = AfxRegisterWndClass(CS_OWNDC | 
+ 	const char* cName = AfxRegisterWndClass(CS_OWNDC |
 				 			CS_HREDRAW | CS_VREDRAW | CS_BYTEALIGNCLIENT,
 					 			::LoadCursor(NULL,IDC_ARROW));
 	CWnd::Create(cName, "Canvas" ,WS_VISIBLE, pos, parent, resID,NULL);
@@ -79,7 +79,7 @@ void gfxPreviewWind::Create(CWnd* parent,CRect pos, UINT resID, Bool in_rsvPal)
 		pSurface->setPalette(mlEdit.pGFXPal, in_rsvPal);
 		::RealizePalette(pSurface->getDC());
 	}
-	
+
 	pSurface->lock();
 	pSurface->clear(2);
 	pSurface->unlock();
@@ -88,11 +88,11 @@ void gfxPreviewWind::Create(CWnd* parent,CRect pos, UINT resID, Bool in_rsvPal)
 //	return CWnd::Create(lpszClassName, lpszWindowName, dwStyle, rect, pParentWnd, nID, pContext);
 }
 
-void gfxPreviewWind::OnPaint() 
+void gfxPreviewWind::OnPaint()
 {
 	if (!mlEdit.isMaterialListValid())
 		return;
-	
+
 	if (m_matType == TS::Material::MatPalette || m_matType == TS::Material::MatTexture ||
 		m_matType == TS::Material::MatNull) {
 		RECT rect;
@@ -109,11 +109,11 @@ void gfxPreviewWind::OnPaint()
 		// color mode, or displaying real color in true-color modes...
 		//
 		CPaintDC dc(this); // device context for painting
-		
+
 		UInt8 red   = m_pMaterial->fParams.fRGB.fRed;
 		UInt8 green = m_pMaterial->fParams.fRGB.fGreen;
 		UInt8 blue  = m_pMaterial->fParams.fRGB.fBlue;
-		
+
 		COLORREF m_color = RGB(red, green, blue);
 
 		CBrush brRGB( m_color );
@@ -142,7 +142,7 @@ Point4I vPoints[4] =
 	Point4I(0,0,0,0.0f),
 };
 
-Point4I* pVPoints[4] = 
+Point4I* pVPoints[4] =
 {
 	&vPoints[0],
 	&vPoints[1],
@@ -153,7 +153,7 @@ Point4I* pVPoints[4] =
 
 
 
-void gfxPreviewWind::Refresh() 
+void gfxPreviewWind::Refresh()
 {
 
 	CRect wsize;
@@ -167,22 +167,22 @@ void gfxPreviewWind::Refresh()
 	else if (m_matType == TS::Material::MatTexture) {
 
 		if (updateBitmap() == false) return;
-		
-	
-	
+
+
+
 /*		BOOL found=false;
 		CString tempPath = pSearchPath;
 		CString onePath;*/
 		CString theFile = m_pMaterial->fParams.fMapFile;
 /*		CString oneFullPath;
 		int foundindex;
-		
+
 		while (!found && !tempPath.IsEmpty()) {
 
 			foundindex = tempPath.ReverseFind(';') + 1;
 			onePath= tempPath.Mid(foundindex);
 			tempPath= tempPath.Left(foundindex);
-			
+
 			//look for file here
 			oneFullPath+= onePath+theFile;
 			if (GetFileAttributes(oneFullPath) != -1) found= 1;
@@ -194,7 +194,7 @@ void gfxPreviewWind::Refresh()
 
 		ResourceObject *obj= rm.load(theFile);
 		if (obj && obj->resource) {
-     		m_pMaterial->load(rm, 1);
+	  		m_pMaterial->load(rm, 1);
 			const GFXBitmap *pBitmap= m_pMaterial->getTextureMap();
 			AssertFatal(pBitmap, "gfxPreviewWind::Refresh: get Material TextureMap failed!");
 			pSurface->clear(0);
@@ -204,16 +204,16 @@ void gfxPreviewWind::Refresh()
 			} else {
 				pSurface->drawBitmap2d(pBitmap, &Point2I(0,0));
 			}
-		} else 
-         pSurface->clear(0);
+		} else
+			pSurface->clear(0);
 
 
-	
+
 	}
-	
+
 	pSurface->unlock();
 	pSurface->update();
-	
+
 
 }
 
@@ -244,7 +244,7 @@ bool gfxPreviewWind::updateBitmap()
 
 
 
-BOOL gfxPreviewWind::OnEraseBkgnd(CDC* /*pDC*/) 
+BOOL gfxPreviewWind::OnEraseBkgnd(CDC* /*pDC*/)
 {
 	return TRUE;
 }

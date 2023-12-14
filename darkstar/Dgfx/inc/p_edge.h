@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -41,23 +41,23 @@ extern "C" int __cdecl gfx_add_edges(void *surface);
 extern "C" void __cdecl GFXRenderSpan();
 
 struct span_t {
-   union {
-      struct {
-         unsigned int count : 11;
-         unsigned int x : 11;
-         unsigned int y : 10;
-      } sp;
-      DWORD num;
-   } u;
+	union {
+		struct {
+			unsigned int count : 11;
+			unsigned int x : 11;
+			unsigned int y : 10;
+		} sp;
+		DWORD num;
+	} u;
 };
 
 extern "C" void __cdecl NewRasterizeSpans(DWORD firstSpan, DWORD lastSpan);
 
 struct GFXPolyStore
 {
-   int xstart, xend;
-   GFXPolyStore *myPoly;
-   GFXPolyStore *nextPoly;
+	int xstart, xend;
+	GFXPolyStore *myPoly;
+	GFXPolyStore *nextPoly;
 
 	DWORD spanList;
 	DWORD curblock; // current block of spans (4 to a block)
@@ -75,33 +75,33 @@ struct GFXPolyStore
 	BYTE*  textureMap;
 	Int32  textureMapStride;
 	Int32  textureMapHeight;
-	
-   Int32 color;
-   
+
+	Int32 color;
+
 	GFXTextureCacheEntry *tce;
-   
-   // For devices that use the GFX Spans (RRedline for now) to include
-   //  their own renderstate data w/ the poly...
-   //
+
+	// For devices that use the GFX Spans (RRedline for now) to include
+	//  their own renderstate data w/ the poly...
+	//
 	rendererManager::renderSpanFunc drawFunc;
 
-   DWORD         deviceRenderFlags;
-   GFXColorInfoF deviceColorInfo;
-   float         deviceShade;
-   DWORD         __cacheAlignmentPadding;
+	DWORD         deviceRenderFlags;
+	GFXColorInfoF deviceColorInfo;
+	float         deviceShade;
+	DWORD         __cacheAlignmentPadding;
 };
 
 struct ClippedPolyStore
 {
-   int xstart, xend;
-   GFXPolyStore *myPoly;
-   GFXPolyStore *nextPoly;
+	int xstart, xend;
+	GFXPolyStore *myPoly;
+	GFXPolyStore *nextPoly;
 };
 
 // IMPORTANT!!!!
 // flags 1 and 2 will be zero for all clipped spans
 // the clipped span fags are in the pointer in the next
-// clip span  
+// clip span
 // Ask Mark F before adding new flags.
 
 

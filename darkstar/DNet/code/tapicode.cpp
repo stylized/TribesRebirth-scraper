@@ -44,23 +44,23 @@
 #define g_sizeofNonDialable (sizeof(g_sNonDialable)/sizeof(g_sNonDialable[0]))
 
 typedef struct {
-    LONG lError;
-    DWORD dwDevCapFlag;
-    LPSTR szToken;
-    LPSTR szMsg;
+	 LONG lError;
+	 DWORD dwDevCapFlag;
+	 LPSTR szToken;
+	 LPSTR szMsg;
 } NONDIALTOKENS;
 
 NONDIALTOKENS g_sNonDialable[] = {
-    {LINEERR_DIALBILLING,  LINEDEVCAPFLAGS_DIALBILLING,  "$",
-            "Wait for the credit card bong tone" },
-    {LINEERR_DIALDIALTONE, LINEDEVCAPFLAGS_DIALDIALTONE, "W",
-            "Wait for the second dial tone" },
-    {LINEERR_DIALDIALTONE, LINEDEVCAPFLAGS_DIALDIALTONE, "w",
-            "Wait for the second dial tone" },
-    {LINEERR_DIALQUIET,    LINEDEVCAPFLAGS_DIALQUIET,    "@",
-            "Wait for the remote end to answer" },
-    {LINEERR_DIALPROMPT,   0,                            "?",
-            "Press OK when you are ready to continue dialing"},
+	 {LINEERR_DIALBILLING,  LINEDEVCAPFLAGS_DIALBILLING,  "$",
+				"Wait for the credit card bong tone" },
+	 {LINEERR_DIALDIALTONE, LINEDEVCAPFLAGS_DIALDIALTONE, "W",
+				"Wait for the second dial tone" },
+	 {LINEERR_DIALDIALTONE, LINEDEVCAPFLAGS_DIALDIALTONE, "w",
+				"Wait for the second dial tone" },
+	 {LINEERR_DIALQUIET,    LINEDEVCAPFLAGS_DIALQUIET,    "@",
+				"Wait for the remote end to answer" },
+	 {LINEERR_DIALPROMPT,   0,                            "?",
+				"Press OK when you are ready to continue dialing"},
 };
 
 extern class LogFile log_file;
@@ -79,13 +79,13 @@ TAPITransport *GetMyThis(DWORD id)
 {
 	int i;
 
-   for(i = 0; i < MAX_TAPI_DEVICES; i++)
-   {
-   	if( id == myThisID[i] )
-	   	return myThis[i];
-   }
+	for(i = 0; i < MAX_TAPI_DEVICES; i++)
+	{
+		if( id == myThisID[i] )
+			return myThis[i];
+	}
 
-   return NULL;
+	return NULL;
 }
 
 void TAPITransport::SetMyThis(TAPITransport *my_this, DWORD dev_id, DWORD callback_id)
@@ -94,8 +94,8 @@ void TAPITransport::SetMyThis(TAPITransport *my_this, DWORD dev_id, DWORD callba
 	AssertFatal( dev_id <= MAX_TAPI_DEVICES, "ERROR: Too many TAPI devices" );
 
 //log_file.log("SetMyThis with my_this %lx, dev_id %lx, callback_id %lx",(long)my_this,(long)dev_id,(long)callback_id);
-   myThis[dev_id]   = my_this;
-   myThisID[dev_id] = callback_id;
+	myThis[dev_id]   = my_this;
+	myThisID[dev_id] = callback_id;
 }
 
 
@@ -118,24 +118,24 @@ void TAPITransport::SetMyThis(TAPITransport *my_this, DWORD dev_id, DWORD callba
 
 bool TAPITransport::InitializeTAPI( void )
 {
-   long lReturn;
+	long lReturn;
 
 	g_num_inits++; // keep track of inits, we don't want to shut down tapi if still in use
 
-   // If we're already initialized, then initialization succeeds.
-   if ( g_hLineApp == NULL )
-   {
+	// If we're already initialized, then initialization succeeds.
+	if ( g_hLineApp == NULL )
+	{
 	  	// Initialize TAPI
 		lReturn = lineInitialize(&g_hLineApp, hInstance, lineCallbackFunc, NULL, &g_dwNumDevs);
 	  	log_file.log("TAPITransport::InitializeTAPI lineInit with dwNumDevs %ld, hInst %ld",(long)g_dwNumDevs,(long)hInstance);
-   	if (!HandleLineErr(lReturn))
+		if (!HandleLineErr(lReturn))
 	  	{
 			log_file.log(LOG_ERROR,"TAPITransport::InitializeTAPI error");
 			return false;
 	  	}
-   }
+	}
 
-   return true;
+	return true;
 }
 
 
@@ -160,30 +160,30 @@ bool TAPITransport::InitializeTAPI( void )
 
 bool TAPITransport::ShutdownTAPI()
 {
-   long lReturn;
+	long lReturn;
 
 //   log_file.log("Shutting down TAPI...");
-   // If we aren't initialized, then Shutdown is unnecessary.
+	// If we aren't initialized, then Shutdown is unnecessary.
 	if (g_hLineApp == NULL)
-      return true;
+		return true;
 
-   g_num_inits--;
-   HangupCall();
-   CloseTAPILine();
+	g_num_inits--;
+	HangupCall();
+	CloseTAPILine();
 log_file.log("ShutdownTAPI with g_num_inits %ld",(long)g_num_inits);
-   if( !g_num_inits ) // last instance of TAPI, really shut down
-   {
-	   lReturn = lineShutdown(g_hLineApp);
-   	if (!HandleLineErr(lReturn))
+	if( !g_num_inits ) // last instance of TAPI, really shut down
+	{
+		lReturn = lineShutdown(g_hLineApp);
+		if (!HandleLineErr(lReturn))
 	  		log_file.log(LOG_ERROR,"TAPITransport::ShutdownTAPI error");
-	   g_hLineApp = NULL;
+		g_hLineApp = NULL;
 //   	log_file.log("TAPI uninitialized.");
-   }
+	}
 
-   g_hCall = NULL;
-   g_hLine = NULL;
+	g_hCall = NULL;
+	g_hLine = NULL;
 
-   return true;
+	return true;
 }
 
 
@@ -209,85 +209,85 @@ log_file.log("ShutdownTAPI with g_num_inits %ld",(long)g_num_inits);
 
 bool TAPITransport::HangupCall()
 {
-   LPLINECALLSTATUS pLineCallStatus = NULL;
-   long lReturn;
+	LPLINECALLSTATUS pLineCallStatus = NULL;
+	long lReturn;
 
-   // Prevent HangupCall re-entrancy problems.
-   if (g_bStoppingCall)
-      return true;
+	// Prevent HangupCall re-entrancy problems.
+	if (g_bStoppingCall)
+		return true;
 
-   g_bCalling   = false;
-   g_bConnected = false;
+	g_bCalling   = false;
+	g_bConnected = false;
 
-   // If there is not a line currently open, or a call, no need to proceed.
-   if (!g_hLine || !g_hCall)
-      return true;
+	// If there is not a line currently open, or a call, no need to proceed.
+	if (!g_hLine || !g_hCall)
+		return true;
 
-   g_bStoppingCall = true;
+	g_bStoppingCall = true;
 //   log_file.log("Stopping Call in progress");
 
-   // if there is a living VC, we should terminate it -- this will kill any comm stuff
-   if(!VCList.empty())
-   {
-	   TAPIVC *tapivc = (TAPIVC *)(*(VCList.begin()));
-   	if (tapivc)
-   		deleteVC(tapivc);
-   }
-   g_hCommFile = NULL;
+	// if there is a living VC, we should terminate it -- this will kill any comm stuff
+	if(!VCList.empty())
+	{
+		TAPIVC *tapivc = (TAPIVC *)(*(VCList.begin()));
+		if (tapivc)
+			deleteVC(tapivc);
+	}
+	g_hCommFile = NULL;
 
-   // If there is a call in progress, drop and deallocate it.
+	// If there is a call in progress, drop and deallocate it.
 
 	// I_lineGetCallStatus returns a LocalAlloc()d buffer
-   pLineCallStatus = I_lineGetCallStatus(pLineCallStatus, g_hCall);
-   if (pLineCallStatus == NULL)
-   {
-   	ShutdownTAPI();
-      g_bStoppingCall = false;
-      return false;
-   }
+	pLineCallStatus = I_lineGetCallStatus(pLineCallStatus, g_hCall);
+	if (pLineCallStatus == NULL)
+	{
+		ShutdownTAPI();
+		g_bStoppingCall = false;
+		return false;
+	}
 
-   // Only drop the call when the line is not IDLE.
-   if (!((pLineCallStatus -> dwCallState) & LINECALLSTATE_IDLE))
-   {
+	// Only drop the call when the line is not IDLE.
+	if (!((pLineCallStatus -> dwCallState) & LINECALLSTATE_IDLE))
+	{
 		do
-      {
-      	lReturn = WaitForReply(lineDrop(g_hCall, NULL, 0));
+		{
+			lReturn = WaitForReply(lineDrop(g_hCall, NULL, 0));
 
-         if (lReturn == WAITERR_WAITTIMEDOUT)
-         {
-            log_file.log(LOG_ERROR,"Call timed out in WaitForReply.");
-            break;
-         }
+			if (lReturn == WAITERR_WAITTIMEDOUT)
+			{
+				log_file.log(LOG_ERROR,"Call timed out in WaitForReply.");
+				break;
+			}
 
-         if (lReturn == WAITERR_WAITABORTED)
-         {
-            log_file.log(LOG_ERROR,"lineDrop: WAITERR_WAITABORTED.");
-            break;
-         }
+			if (lReturn == WAITERR_WAITABORTED)
+			{
+				log_file.log(LOG_ERROR,"lineDrop: WAITERR_WAITABORTED.");
+				break;
+			}
 
-         // Was the call already in IDLE?
-         if (lReturn == LINEERR_INVALCALLSTATE)
-            break;
+			// Was the call already in IDLE?
+			if (lReturn == LINEERR_INVALCALLSTATE)
+				break;
 
-         if (!HandleLineErr(lReturn))
-         {
-            log_file.log(LOG_ERROR,"lineDrop unhandled error: %lx",(long)lReturn);
-            break;
-         }
-      }
-      while(lReturn != SUCCESS);
+			if (!HandleLineErr(lReturn))
+			{
+				log_file.log(LOG_ERROR,"lineDrop unhandled error: %lx",(long)lReturn);
+				break;
+			}
+		}
+		while(lReturn != SUCCESS);
 
-      // Wait for the dropped call to go IDLE before continuing.
-      lReturn = WaitForCallState(LINECALLSTATE_IDLE);
+		// Wait for the dropped call to go IDLE before continuing.
+		lReturn = WaitForCallState(LINECALLSTATE_IDLE);
 
-      if (lReturn == WAITERR_WAITTIMEDOUT)
-        	log_file.log(LOG_ERROR,"Call timed out waiting for IDLE state.");
+		if (lReturn == WAITERR_WAITTIMEDOUT)
+		  	log_file.log(LOG_ERROR,"Call timed out waiting for IDLE state.");
 
-      if (lReturn == WAITERR_WAITABORTED)
-       	log_file.log(LOG_ERROR,"WAITERR_WAITABORTED while waiting for IDLE state.");
+		if (lReturn == WAITERR_WAITABORTED)
+		 	log_file.log(LOG_ERROR,"WAITERR_WAITABORTED while waiting for IDLE state.");
 
-      log_file.log("Call Dropped.");
-   }
+		log_file.log("Call Dropped.");
+	}
 
 	// The call is now idle.  Deallocate it!
 	do
@@ -296,15 +296,15 @@ bool TAPITransport::HangupCall()
 		if (!HandleLineErr(lReturn))
 		{
 			log_file.log(LOG_ERROR,"lineDeallocateCall unhandled error: %lx",(long)lReturn);
-         break;
-      }
+			break;
+		}
 	}
 	while(lReturn != SUCCESS);
 
 	log_file.log("Call Deallocated.");
 
 	// Call is taken care of.  Finish cleaning up.
-   g_hCall = NULL;
+	g_hCall = NULL;
 	g_bStoppingCall = false; // allow HangupCall to be called again.
 	log_file.log("Call stopped");
 
@@ -331,9 +331,9 @@ bool TAPITransport::HangupCall()
 
 bool TAPITransport::CloseTAPILine()
 {
-   long lReturn;
+	long lReturn;
 
-   HangupCall();
+	HangupCall();
 
 	// if we have a line open, close it.
 	if (g_hLine)
@@ -352,9 +352,9 @@ bool TAPITransport::CloseTAPILine()
 		log_file.log("Line Closed.");
 	}
 	g_hLine = NULL;
-   g_hCall = NULL;
+	g_hCall = NULL;
 
-   return true;
+	return true;
 }
 
 
@@ -374,106 +374,106 @@ bool TAPITransport::CloseTAPILine()
 
 bool TAPITransport::OpenTAPILine( DWORD device )
 {
-   long lReturn;
+	long lReturn;
 
-   log_file.log("Opening TAPI Line...");
+	log_file.log("Opening TAPI Line...");
 
 	// should already be initialized but doesn't hurt to test
-   if (!g_hLineApp)
-	   return false;
+	if (!g_hLineApp)
+		return false;
 
-   // Check device, Negotiates API version, checks DevCaps, make sure
-   //  the line is not in use already, etc
-   g_dwDeviceID = device;
+	// Check device, Negotiates API version, checks DevCaps, make sure
+	//  the line is not in use already, etc
+	g_dwDeviceID = device;
 	if( !VerifyAndWarnUsableLine() )
-   {
-      log_file.log(LOG_ERROR,"Bad device");
-      return false;
-   }
+	{
+		log_file.log(LOG_ERROR,"Bad device");
+		return false;
+	}
 
-   // Open the Line for monitoring DATAMODEM calls.
-   do
-   {
-	   lReturn = lineOpen(g_hLineApp, g_dwDeviceID, &g_hLine,g_dwAPIVersion, 0, callbackId,
-                         LINECALLPRIVILEGE_OWNER, LINEMEDIAMODE_DATAMODEM, 0);
+	// Open the Line for monitoring DATAMODEM calls.
+	do
+	{
+		lReturn = lineOpen(g_hLineApp, g_dwDeviceID, &g_hLine,g_dwAPIVersion, 0, callbackId,
+								 LINECALLPRIVILEGE_OWNER, LINEMEDIAMODE_DATAMODEM, 0);
 //      log_file.log("OpenTAPILine setting myThis g_hLine %lx",(long)g_hLine);
 
-      if(lReturn == LINEERR_ALLOCATED)
-      {
-         log_file.log(LOG_ERROR,"Line is already in use by a non-TAPI application, or by another TAPI Service Provider., Unable to Use Line");
-         g_hLine = NULL;
-         return false;
-      }
+		if(lReturn == LINEERR_ALLOCATED)
+		{
+			log_file.log(LOG_ERROR,"Line is already in use by a non-TAPI application, or by another TAPI Service Provider., Unable to Use Line");
+			g_hLine = NULL;
+			return false;
+		}
 
-      if (!HandleLineErr(lReturn))
-      {
-         log_file.log(LOG_ERROR,"OpenTAPILine::lineOpen error: %lx",(long)lReturn);
-         g_hLine = NULL;
-         return false;
-      }
-   }
-   while(lReturn != SUCCESS);
+		if (!HandleLineErr(lReturn))
+		{
+			log_file.log(LOG_ERROR,"OpenTAPILine::lineOpen error: %lx",(long)lReturn);
+			g_hLine = NULL;
+			return false;
+		}
+	}
+	while(lReturn != SUCCESS);
 
-   // Tell the service provider that we want all notifications that
-   // have anything to do with this line.
-   do
-   {
-      // Set the messages we are interested in.
+	// Tell the service provider that we want all notifications that
+	// have anything to do with this line.
+	do
+	{
+		// Set the messages we are interested in.
 
-      // Note that while most applications aren't really interested
-      // in dealing with all of the possible messages, its interesting
-      // to see which come through the callback for testing purposes.
+		// Note that while most applications aren't really interested
+		// in dealing with all of the possible messages, its interesting
+		// to see which come through the callback for testing purposes.
 
-      lReturn = lineSetStatusMessages(g_hLine,
-            LINEDEVSTATE_OTHER          |
-            LINEDEVSTATE_RINGING        |
-            LINEDEVSTATE_CONNECTED      |  // Important state!
-            LINEDEVSTATE_DISCONNECTED   |  // Important state!
-            LINEDEVSTATE_MSGWAITON      |
-            LINEDEVSTATE_MSGWAITOFF     |
-            LINEDEVSTATE_INSERVICE      |
-            LINEDEVSTATE_OUTOFSERVICE   |  // Important state!
-            LINEDEVSTATE_MAINTENANCE    |  // Important state!
-            LINEDEVSTATE_OPEN           |
-            LINEDEVSTATE_CLOSE          |
-            LINEDEVSTATE_NUMCALLS       |
-            LINEDEVSTATE_NUMCOMPLETIONS |
-            LINEDEVSTATE_TERMINALS      |
-            LINEDEVSTATE_ROAMMODE       |
-            LINEDEVSTATE_BATTERY        |
-            LINEDEVSTATE_SIGNAL         |
-            LINEDEVSTATE_DEVSPECIFIC    |
-            LINEDEVSTATE_REINIT         |  // Not allowed to disable this.
-            LINEDEVSTATE_LOCK           |
-            LINEDEVSTATE_CAPSCHANGE     |
-            LINEDEVSTATE_CONFIGCHANGE   |
-            LINEDEVSTATE_COMPLCANCEL    ,
+		lReturn = lineSetStatusMessages(g_hLine,
+				LINEDEVSTATE_OTHER          |
+				LINEDEVSTATE_RINGING        |
+				LINEDEVSTATE_CONNECTED      |  // Important state!
+				LINEDEVSTATE_DISCONNECTED   |  // Important state!
+				LINEDEVSTATE_MSGWAITON      |
+				LINEDEVSTATE_MSGWAITOFF     |
+				LINEDEVSTATE_INSERVICE      |
+				LINEDEVSTATE_OUTOFSERVICE   |  // Important state!
+				LINEDEVSTATE_MAINTENANCE    |  // Important state!
+				LINEDEVSTATE_OPEN           |
+				LINEDEVSTATE_CLOSE          |
+				LINEDEVSTATE_NUMCALLS       |
+				LINEDEVSTATE_NUMCOMPLETIONS |
+				LINEDEVSTATE_TERMINALS      |
+				LINEDEVSTATE_ROAMMODE       |
+				LINEDEVSTATE_BATTERY        |
+				LINEDEVSTATE_SIGNAL         |
+				LINEDEVSTATE_DEVSPECIFIC    |
+				LINEDEVSTATE_REINIT         |  // Not allowed to disable this.
+				LINEDEVSTATE_LOCK           |
+				LINEDEVSTATE_CAPSCHANGE     |
+				LINEDEVSTATE_CONFIGCHANGE   |
+				LINEDEVSTATE_COMPLCANCEL    ,
 
-            LINEADDRESSSTATE_OTHER      |
-            LINEADDRESSSTATE_DEVSPECIFIC|
-            LINEADDRESSSTATE_INUSEZERO  |
-            LINEADDRESSSTATE_INUSEONE   |
-            LINEADDRESSSTATE_INUSEMANY  |
-            LINEADDRESSSTATE_NUMCALLS   |
-            LINEADDRESSSTATE_FORWARD    |
-            LINEADDRESSSTATE_TERMINALS  |
-            LINEADDRESSSTATE_CAPSCHANGE);
-
-
-      if (!HandleLineErr(lReturn))
-      {
-         // If we do get an unhandled problem, we don't care.
-         // We just won't get notifications.
-         log_file.log(LOG_ERROR,"lineSetStatusMessages unhandled error: %lx",(long)lReturn);
-         break;
-      }
-   }
-   while(lReturn != SUCCESS);
+				LINEADDRESSSTATE_OTHER      |
+				LINEADDRESSSTATE_DEVSPECIFIC|
+				LINEADDRESSSTATE_INUSEZERO  |
+				LINEADDRESSSTATE_INUSEONE   |
+				LINEADDRESSSTATE_INUSEMANY  |
+				LINEADDRESSSTATE_NUMCALLS   |
+				LINEADDRESSSTATE_FORWARD    |
+				LINEADDRESSSTATE_TERMINALS  |
+				LINEADDRESSSTATE_CAPSCHANGE);
 
 
-   // if we made it this far, everything worked
+		if (!HandleLineErr(lReturn))
+		{
+			// If we do get an unhandled problem, we don't care.
+			// We just won't get notifications.
+			log_file.log(LOG_ERROR,"lineSetStatusMessages unhandled error: %lx",(long)lReturn);
+			break;
+		}
+	}
+	while(lReturn != SUCCESS);
+
+
+	// if we made it this far, everything worked
 //	log_file.log("Line is open and available");
-   return true;
+	return true;
 }
 
 
@@ -498,74 +498,74 @@ bool TAPITransport::OpenTAPILine( DWORD device )
 bool TAPITransport::DialCall( const char * phone_number )
 {
 	char phoneNumber[32];
-   bool call_successful = false;
-   LPLINEDEVCAPS lpLineDevCaps = NULL;
+	bool call_successful = false;
+	LPLINEDEVCAPS lpLineDevCaps = NULL;
 
-   if(!phone_number || phone_number[0] == 0)
-   	return false;
-   strcpy(phoneNumber,phone_number);
-   log_file.log("Dialing %s", phoneNumber);
+	if(!phone_number || phone_number[0] == 0)
+		return false;
+	strcpy(phoneNumber,phone_number);
+	log_file.log("Dialing %s", phoneNumber);
 
-   if( !g_hLine ) // line hasn't successfully opened
-   {
-   	log_file.log(LOG_ERROR,"Dial failed, line not open");
-      return false;
-   }
+	if( !g_hLine ) // line hasn't successfully opened
+	{
+		log_file.log(LOG_ERROR,"Dial failed, line not open");
+		return false;
+	}
 
-   // Get a phone number
-   // Phone number will be placed in global variables if successful
+	// Get a phone number
+	// Phone number will be placed in global variables if successful
 	if( !TranslatePhoneNumber(phoneNumber) )
-   {
-      log_file.log(LOG_ERROR,"Bad phone number: TranslatePhoneNumber failed");
-      HangupCall();
-      goto DeleteBuffers;
-   }
+	{
+		log_file.log(LOG_ERROR,"Bad phone number: TranslatePhoneNumber failed");
+		HangupCall();
+		goto DeleteBuffers;
+	}
 
-    // Need to check the DevCaps to make sure this line is usable.
-    lpLineDevCaps = I_lineGetDevCaps(lpLineDevCaps,g_dwDeviceID, g_dwAPIVersion);
-    if (lpLineDevCaps == NULL)
-    {
-        HangupCall();
-        log_file.log(LOG_ERROR,"Error on Requested line, Unable to Use Line");
-        goto DeleteBuffers;
-    }
+	 // Need to check the DevCaps to make sure this line is usable.
+	 lpLineDevCaps = I_lineGetDevCaps(lpLineDevCaps,g_dwDeviceID, g_dwAPIVersion);
+	 if (lpLineDevCaps == NULL)
+	 {
+		  HangupCall();
+		  log_file.log(LOG_ERROR,"Error on Requested line, Unable to Use Line");
+		  goto DeleteBuffers;
+	 }
 
-    // Does this line have the capability to make calls?
-    // It is possible that some lines can't make outbound calls.
-    if (!(lpLineDevCaps->dwLineFeatures & LINEFEATURE_MAKECALL))
-    {
-        HangupCall();
-        log_file.log(LOG_ERROR,"Error on Requested line, The selected line doesn't support MAKECALL capabilities");
-        goto DeleteBuffers;
-    }
+	 // Does this line have the capability to make calls?
+	 // It is possible that some lines can't make outbound calls.
+	 if (!(lpLineDevCaps->dwLineFeatures & LINEFEATURE_MAKECALL))
+	 {
+		  HangupCall();
+		  log_file.log(LOG_ERROR,"Error on Requested line, The selected line doesn't support MAKECALL capabilities");
+		  goto DeleteBuffers;
+	 }
 
-    // Start dialing the number
-    g_bCalling = TRUE;
-    if (DialCallInParts(lpLineDevCaps, g_szDialableAddress,
-            g_szDisplayableAddress))
-    {
-        log_file.log("DialCallInParts succeeded.");
-    }
-    else
-    {
-        log_file.log(LOG_ERROR,"DialCallInParts failed.");
-        HangupCall();
-        goto DeleteBuffers;
-    }
+	 // Start dialing the number
+	 g_bCalling = TRUE;
+	 if (DialCallInParts(lpLineDevCaps, g_szDialableAddress,
+				g_szDisplayableAddress))
+	 {
+		  log_file.log("DialCallInParts succeeded.");
+	 }
+	 else
+	 {
+		  log_file.log(LOG_ERROR,"DialCallInParts failed.");
+		  HangupCall();
+		  goto DeleteBuffers;
+	 }
 
-    call_successful = true;
+	 call_successful = true;
 
 DeleteBuffers:
 
-    if (lpLineDevCaps)
-        LocalFree(lpLineDevCaps);
+	 if (lpLineDevCaps)
+		  LocalFree(lpLineDevCaps);
 
-    return call_successful;
+	 return call_successful;
 }
 
 
 //**************************************************
-// These APIs are specific to this module 
+// These APIs are specific to this module
 //**************************************************
 
 
@@ -598,220 +598,220 @@ DeleteBuffers:
 //
 
 bool TAPITransport::DialCallInParts(LPLINEDEVCAPS lpLineDevCaps,
-    LPCSTR lpszAddress, LPCSTR lpszDisplayableAddress)
+	 LPCSTR lpszAddress, LPCSTR lpszDisplayableAddress)
 {
-    LPLINECALLPARAMS  lpCallParams = NULL;
-    LPLINEADDRESSCAPS lpAddressCaps = NULL;
-    LPLINECALLSTATUS  lpLineCallStatus = NULL;
+	 LPLINECALLPARAMS  lpCallParams = NULL;
+	 LPLINEADDRESSCAPS lpAddressCaps = NULL;
+	 LPLINECALLSTATUS  lpLineCallStatus = NULL;
 
-    long lReturn;
-    int i;
-    DWORD dwDevCapFlags;
-    char szFilter[1+sizeof(g_sNonDialable)] = "";
-    bool bFirstDial = TRUE;
+	 long lReturn;
+	 int i;
+	 DWORD dwDevCapFlags;
+	 char szFilter[1+sizeof(g_sNonDialable)] = "";
+	 bool bFirstDial = TRUE;
 
-    // Variables to handle Dialable Substring dialing.
-    LPSTR lpDS; // This is just so we can free lpszDialableSubstring later.
-    LPSTR lpszDialableSubstring;
-    int nAddressLength;
-    int nCurrentAddress = 0;
-    char chUnhandledCharacter;
+	 // Variables to handle Dialable Substring dialing.
+	 LPSTR lpDS; // This is just so we can free lpszDialableSubstring later.
+	 LPSTR lpszDialableSubstring;
+	 int nAddressLength;
+	 int nCurrentAddress = 0;
+	 char chUnhandledCharacter;
 
-    // Get the capabilities for the line device we're going to use.
-    lpAddressCaps = I_lineGetAddressCaps(lpAddressCaps,
-        g_dwDeviceID, 0, g_dwAPIVersion, 0);
-    if (lpAddressCaps == NULL)
-        return FALSE;
+	 // Get the capabilities for the line device we're going to use.
+	 lpAddressCaps = I_lineGetAddressCaps(lpAddressCaps,
+		  g_dwDeviceID, 0, g_dwAPIVersion, 0);
+	 if (lpAddressCaps == NULL)
+		  return FALSE;
 
-    // Setup our CallParams for DATAMODEM settings.
-    lpCallParams = CreateCallParams (lpCallParams, lpszDisplayableAddress);
-    if (lpCallParams == NULL)
-        return FALSE;
+	 // Setup our CallParams for DATAMODEM settings.
+	 lpCallParams = CreateCallParams (lpCallParams, lpszDisplayableAddress);
+	 if (lpCallParams == NULL)
+		  return FALSE;
 
-    // Determine which special characters the service provider
-    // does *not* handle so we can handle them manually.
-    // Keep list of unhandled characters in szFilter.
+	 // Determine which special characters the service provider
+	 // does *not* handle so we can handle them manually.
+	 // Keep list of unhandled characters in szFilter.
 
-    dwDevCapFlags = lpLineDevCaps -> dwDevCapFlags;  // SP handled characters.
-    for (i = 0; i < g_sizeofNonDialable ; i++)
-    {
-        if ((dwDevCapFlags & g_sNonDialable[i].dwDevCapFlag) == 0)
-        {
-            strcat(szFilter, g_sNonDialable[i].szToken);
-        }
-    }
+	 dwDevCapFlags = lpLineDevCaps -> dwDevCapFlags;  // SP handled characters.
+	 for (i = 0; i < g_sizeofNonDialable ; i++)
+	 {
+		  if ((dwDevCapFlags & g_sNonDialable[i].dwDevCapFlag) == 0)
+		  {
+				strcat(szFilter, g_sNonDialable[i].szToken);
+		  }
+	 }
 
-    // szFilter now contains the set of tokens which delimit dialable substrings
+	 // szFilter now contains the set of tokens which delimit dialable substrings
 
-    // Setup the strings for substring dialing.
+	 // Setup the strings for substring dialing.
 
-    nAddressLength = strlen(lpszAddress);
-    lpDS = lpszDialableSubstring = (LPSTR) LocalAlloc(LPTR, nAddressLength + 1);
-    if (lpszDialableSubstring == NULL)
-    {
-        log_file.log(LOG_ERROR,"LocalAlloc failed: %lx",(long)GetLastError());
-        HandleNoMem();
-        goto errExit;
-    }
+	 nAddressLength = strlen(lpszAddress);
+	 lpDS = lpszDialableSubstring = (LPSTR) LocalAlloc(LPTR, nAddressLength + 1);
+	 if (lpszDialableSubstring == NULL)
+	 {
+		  log_file.log(LOG_ERROR,"LocalAlloc failed: %lx",(long)GetLastError());
+		  HandleNoMem();
+		  goto errExit;
+	 }
 
 //log_file.log("Dialing Call in parts");
-    // Lets start dialing substrings!
-    while (nCurrentAddress < nAddressLength)
-    {
+	 // Lets start dialing substrings!
+	 while (nCurrentAddress < nAddressLength)
+	 {
   retryAfterError:
 
-        // Find the next undialable character
-        i = strcspn(&lpszAddress[nCurrentAddress], szFilter);
+		  // Find the next undialable character
+		  i = strcspn(&lpszAddress[nCurrentAddress], szFilter);
 
-        // Was there one before the end of the Address string?
-        if (i + nCurrentAddress < nAddressLength)
-        {
-            // Make sure this device can handle partial dial.
-            if (! (lpAddressCaps -> dwAddrCapFlags &
-                   LINEADDRCAPFLAGS_PARTIALDIAL))
-            {
-                log_file.log(LOG_ERROR,"This line doesn't support partial dialing");
-                goto errExit;
-            }
-            // Remember what the unhandled character is so we can handle it.
-            chUnhandledCharacter = lpszAddress[nCurrentAddress+i];
+		  // Was there one before the end of the Address string?
+		  if (i + nCurrentAddress < nAddressLength)
+		  {
+				// Make sure this device can handle partial dial.
+				if (! (lpAddressCaps -> dwAddrCapFlags &
+						 LINEADDRCAPFLAGS_PARTIALDIAL))
+				{
+					 log_file.log(LOG_ERROR,"This line doesn't support partial dialing");
+					 goto errExit;
+				}
+				// Remember what the unhandled character is so we can handle it.
+				chUnhandledCharacter = lpszAddress[nCurrentAddress+i];
 
-            // Copy the dialable string to the Substring.
-            memcpy(lpszDialableSubstring, &lpszAddress[nCurrentAddress], i);
+				// Copy the dialable string to the Substring.
+				memcpy(lpszDialableSubstring, &lpszAddress[nCurrentAddress], i);
 
-            // Terminate the substring with a ';' to signify the partial dial.
-            lpszDialableSubstring[i] = ';';
-            lpszDialableSubstring[i+1] = '\0';
+				// Terminate the substring with a ';' to signify the partial dial.
+				lpszDialableSubstring[i] = ';';
+				lpszDialableSubstring[i+1] = '\0';
 
-            // Increment the address for next iteration.
-            nCurrentAddress += i + 1;
-        }
-        else // No more partial dials.  Dial the rest of the Address.
-        {
-            lpszDialableSubstring = (LPSTR) &lpszAddress[nCurrentAddress];
-            chUnhandledCharacter = 0;
-            nCurrentAddress = nAddressLength;
-        }
+				// Increment the address for next iteration.
+				nCurrentAddress += i + 1;
+		  }
+		  else // No more partial dials.  Dial the rest of the Address.
+		  {
+				lpszDialableSubstring = (LPSTR) &lpszAddress[nCurrentAddress];
+				chUnhandledCharacter = 0;
+				nCurrentAddress = nAddressLength;
+		  }
 
-        do
-        {
+		  do
+		  {
 //log_file.log(lpszDialableSubstring);
 				if (bFirstDial)
-            {
-               lReturn = WaitForReply( lineMakeCall(g_hLine, &g_hCall,
-                                       lpszDialableSubstring, 0, lpCallParams));
-            }
-            else
-                lReturn = WaitForReply(
-                    lineDial(g_hCall, lpszDialableSubstring, 0) );
+				{
+					lReturn = WaitForReply( lineMakeCall(g_hLine, &g_hCall,
+													lpszDialableSubstring, 0, lpCallParams));
+				}
+				else
+					 lReturn = WaitForReply(
+						  lineDial(g_hCall, lpszDialableSubstring, 0) );
 
-            switch(lReturn)
-            {
-                // We should not have received these errors because of the
-                // prefiltering strategy, but there may be some ill-behaved
-                // service providers which do not correctly set their
-                // devcapflags.  Add the character corresponding to the error
-                // to the filter set and retry dialing.
-                //
-                case LINEERR_DIALBILLING:
-                case LINEERR_DIALDIALTONE:
-                case LINEERR_DIALQUIET:
-                case LINEERR_DIALPROMPT:
-                {
-                    log_file.log(LOG_ERROR,"Service Provider incorrectly sets dwDevCapFlags");
+				switch(lReturn)
+				{
+					 // We should not have received these errors because of the
+					 // prefiltering strategy, but there may be some ill-behaved
+					 // service providers which do not correctly set their
+					 // devcapflags.  Add the character corresponding to the error
+					 // to the filter set and retry dialing.
+					 //
+					 case LINEERR_DIALBILLING:
+					 case LINEERR_DIALDIALTONE:
+					 case LINEERR_DIALQUIET:
+					 case LINEERR_DIALPROMPT:
+					 {
+						  log_file.log(LOG_ERROR,"Service Provider incorrectly sets dwDevCapFlags");
 
-                    for (i = 0; i < g_sizeofNonDialable; i++)
-                        if (lReturn == g_sNonDialable[i].lError)
-                        {
-                            strcat(szFilter, g_sNonDialable[i].szToken);
-                        }
+						  for (i = 0; i < g_sizeofNonDialable; i++)
+								if (lReturn == g_sNonDialable[i].lError)
+								{
+									 strcat(szFilter, g_sNonDialable[i].szToken);
+								}
 
-                    goto retryAfterError;
-                }
+						  goto retryAfterError;
+					 }
 
-                case WAITERR_WAITABORTED:
-                    log_file.log(LOG_ERROR,"While Dialing, WaitForReply aborted.");
-                    goto errExit;
+					 case WAITERR_WAITABORTED:
+						  log_file.log(LOG_ERROR,"While Dialing, WaitForReply aborted.");
+						  goto errExit;
 
-            }
+				}
 
-            if (!HandleLineErr(lReturn))
-            {
-                if (bFirstDial)
-                    log_file.log(LOG_ERROR,"lineMakeCall unhandled error: %lx",(long)lReturn);
-                else
-                    log_file.log(LOG_ERROR,"lineDial unhandled error: %lx",(long)lReturn);
+				if (!HandleLineErr(lReturn))
+				{
+					 if (bFirstDial)
+						  log_file.log(LOG_ERROR,"lineMakeCall unhandled error: %lx",(long)lReturn);
+					 else
+						  log_file.log(LOG_ERROR,"lineDial unhandled error: %lx",(long)lReturn);
 
-                goto errExit;
-            }
+					 goto errExit;
+				}
 
-        }
-        while (lReturn != SUCCESS);
+		  }
+		  while (lReturn != SUCCESS);
 
-        bFirstDial = FALSE;
+		  bFirstDial = FALSE;
 
-        // The dial was successful; now handle characters the service
-        // provider didn't (if any).
-        if (chUnhandledCharacter)
-        {
-            LPSTR lpMsg = "";
+		  // The dial was successful; now handle characters the service
+		  // provider didn't (if any).
+		  if (chUnhandledCharacter)
+		  {
+				LPSTR lpMsg = "";
 
-            // First, wait until we know we can continue dialing.  While the
-            // last string is still pending to be dialed, we can't dial another.
+				// First, wait until we know we can continue dialing.  While the
+				// last string is still pending to be dialed, we can't dial another.
 
-            while(TRUE)
-            {
+				while(TRUE)
+				{
 
-                lpLineCallStatus = I_lineGetCallStatus(lpLineCallStatus, g_hCall);
-                if (lpLineCallStatus == NULL)
-                    goto errExit;
+					 lpLineCallStatus = I_lineGetCallStatus(lpLineCallStatus, g_hCall);
+					 if (lpLineCallStatus == NULL)
+						  goto errExit;
 
-                // Does CallStatus say we can dial now?
-                if ((lpLineCallStatus->dwCallFeatures) & LINECALLFEATURE_DIAL)
-                {
-                    log_file.log("Ok to continue dialing.");
-                    break;
-                }
+					 // Does CallStatus say we can dial now?
+					 if ((lpLineCallStatus->dwCallFeatures) & LINECALLFEATURE_DIAL)
+					 {
+						  log_file.log("Ok to continue dialing.");
+						  break;
+					 }
 
-                // We can't dial yet, so wait for a CALLSTATE message
-                log_file.log("Waiting for dialing to be enabled.");
+					 // We can't dial yet, so wait for a CALLSTATE message
+					 log_file.log("Waiting for dialing to be enabled.");
 
-                if (WaitForCallState(I_LINECALLSTATE_ANY) != SUCCESS)
-                    goto errExit;
-            }
+					 if (WaitForCallState(I_LINECALLSTATE_ANY) != SUCCESS)
+						  goto errExit;
+				}
 
-            for (i = 0; i < g_sizeofNonDialable; i++)
-                if (chUnhandledCharacter == g_sNonDialable[i].szToken[0])
-                    lpMsg = g_sNonDialable[i].szMsg;
+				for (i = 0; i < g_sizeofNonDialable; i++)
+					 if (chUnhandledCharacter == g_sNonDialable[i].szToken[0])
+						  lpMsg = g_sNonDialable[i].szMsg;
 
-            log_file.log("Dialing Paused");
-        }
+				log_file.log("Dialing Paused");
+		  }
 
-    } // continue dialing until we dial all Dialable Substrings.
+	 } // continue dialing until we dial all Dialable Substrings.
 
-    LocalFree(lpCallParams);
-    LocalFree(lpDS);
-    LocalFree(lpAddressCaps);
-    if (lpLineCallStatus)
-        LocalFree(lpLineCallStatus);
+	 LocalFree(lpCallParams);
+	 LocalFree(lpDS);
+	 LocalFree(lpAddressCaps);
+	 if (lpLineCallStatus)
+		  LocalFree(lpLineCallStatus);
 
-    return TRUE;
+	 return TRUE;
 
   errExit:
-        // if lineMakeCall has already been successfully called, there's a call in progress.
-        // let the invoking routine shut down the call.
-        // if the invoker did not clean up the call, it should be done here.
+		  // if lineMakeCall has already been successfully called, there's a call in progress.
+		  // let the invoking routine shut down the call.
+		  // if the invoker did not clean up the call, it should be done here.
 
-    if (lpLineCallStatus)
-        LocalFree(lpLineCallStatus);
-    if (lpDS)
-        LocalFree(lpDS);
-    if (lpCallParams)
-        LocalFree(lpCallParams);
-    if (lpAddressCaps)
-        LocalFree(lpAddressCaps);
+	 if (lpLineCallStatus)
+		  LocalFree(lpLineCallStatus);
+	 if (lpDS)
+		  LocalFree(lpDS);
+	 if (lpCallParams)
+		  LocalFree(lpCallParams);
+	 if (lpAddressCaps)
+		  LocalFree(lpAddressCaps);
 
-    return FALSE;
+	 return FALSE;
 }
 
 
@@ -837,61 +837,61 @@ bool TAPITransport::DialCallInParts(LPLINEDEVCAPS lpLineDevCaps,
 //
 
 LPLINECALLPARAMS TAPITransport::CreateCallParams (
-    LPLINECALLPARAMS lpCallParams, LPCSTR lpszDisplayableAddress)
+	 LPLINECALLPARAMS lpCallParams, LPCSTR lpszDisplayableAddress)
 {
-    size_t sizeDisplayableAddress;
+	 size_t sizeDisplayableAddress;
 
-    if (lpszDisplayableAddress == NULL)
-        lpszDisplayableAddress = "";
+	 if (lpszDisplayableAddress == NULL)
+		  lpszDisplayableAddress = "";
 
-    sizeDisplayableAddress = strlen(lpszDisplayableAddress) + 1;
+	 sizeDisplayableAddress = strlen(lpszDisplayableAddress) + 1;
 
-    lpCallParams = (LPLINECALLPARAMS) CheckAndReAllocBuffer(
-        (LPVOID) lpCallParams,
-        sizeof(LINECALLPARAMS) + sizeDisplayableAddress,
-        "CreateCallParams: ");
+	 lpCallParams = (LPLINECALLPARAMS) CheckAndReAllocBuffer(
+		  (LPVOID) lpCallParams,
+		  sizeof(LINECALLPARAMS) + sizeDisplayableAddress,
+		  "CreateCallParams: ");
 
-    if (lpCallParams == NULL)
-        return NULL;
+	 if (lpCallParams == NULL)
+		  return NULL;
 
-    // This is where we configure the line for DATAMODEM usage.
-    lpCallParams -> dwBearerMode = LINEBEARERMODE_VOICE;
-    lpCallParams -> dwMediaMode  = LINEMEDIAMODE_DATAMODEM;
+	 // This is where we configure the line for DATAMODEM usage.
+	 lpCallParams -> dwBearerMode = LINEBEARERMODE_VOICE;
+	 lpCallParams -> dwMediaMode  = LINEMEDIAMODE_DATAMODEM;
 
-    // This specifies that we want to use only IDLE calls and
-    // don't want to cut into a call that might not be IDLE (ie, in use).
-    lpCallParams -> dwCallParamFlags = LINECALLPARAMFLAGS_IDLE;
+	 // This specifies that we want to use only IDLE calls and
+	 // don't want to cut into a call that might not be IDLE (ie, in use).
+	 lpCallParams -> dwCallParamFlags = LINECALLPARAMFLAGS_IDLE;
 
-    // if there are multiple addresses on line, use first anyway.
-    // It will take a more complex application than a simple tty app
-    // to use multiple addresses on a line anyway.
-    lpCallParams -> dwAddressMode = LINEADDRESSMODE_ADDRESSID;
-    lpCallParams -> dwAddressID = 0;
+	 // if there are multiple addresses on line, use first anyway.
+	 // It will take a more complex application than a simple tty app
+	 // to use multiple addresses on a line anyway.
+	 lpCallParams -> dwAddressMode = LINEADDRESSMODE_ADDRESSID;
+	 lpCallParams -> dwAddressID = 0;
 
-    // Since we don't know where we originated, leave these blank.
-    lpCallParams -> dwOrigAddressSize = 0;
-    lpCallParams -> dwOrigAddressOffset = 0;
+	 // Since we don't know where we originated, leave these blank.
+	 lpCallParams -> dwOrigAddressSize = 0;
+	 lpCallParams -> dwOrigAddressOffset = 0;
 
-    // Unimodem ignores these values.
-    (lpCallParams -> DialParams) . dwDialSpeed = 0;
-    (lpCallParams -> DialParams) . dwDigitDuration = 0;
-    (lpCallParams -> DialParams) . dwDialPause = 0;
-    (lpCallParams -> DialParams) . dwWaitForDialtone = 0;
+	 // Unimodem ignores these values.
+	 (lpCallParams -> DialParams) . dwDialSpeed = 0;
+	 (lpCallParams -> DialParams) . dwDigitDuration = 0;
+	 (lpCallParams -> DialParams) . dwDialPause = 0;
+	 (lpCallParams -> DialParams) . dwWaitForDialtone = 0;
 
-    // Address we are dialing.
-    lpCallParams -> dwDisplayableAddressOffset = sizeof(LINECALLPARAMS);
-    lpCallParams -> dwDisplayableAddressSize = sizeDisplayableAddress;
-    strcpy((LPSTR)lpCallParams + sizeof(LINECALLPARAMS),
-           lpszDisplayableAddress);
+	 // Address we are dialing.
+	 lpCallParams -> dwDisplayableAddressOffset = sizeof(LINECALLPARAMS);
+	 lpCallParams -> dwDisplayableAddressSize = sizeDisplayableAddress;
+	 strcpy((LPSTR)lpCallParams + sizeof(LINECALLPARAMS),
+			  lpszDisplayableAddress);
 
-    return lpCallParams;
+	 return lpCallParams;
 }
 
 
 //
 //  FUNCTION: long WaitForReply(long)
 //
-//  PURPOSE: Resynchronize by waiting for a LINE_REPLY 
+//  PURPOSE: Resynchronize by waiting for a LINE_REPLY
 //
 //  PARAMETERS:
 //    lRequestID - The asynchronous request ID that we're
@@ -933,54 +933,54 @@ LPLINECALLPARAMS TAPITransport::CreateCallParams (
 
 long TAPITransport::WaitForReply (long lRequestID)
 {
-    static bool bReentered;
-    bReentered = FALSE;
+	 static bool bReentered;
+	 bReentered = FALSE;
 
-    if (lRequestID > SUCCESS)
-    {
-        MSG msg;
-        DWORD dwTimeStarted;
+	 if (lRequestID > SUCCESS)
+	 {
+		  MSG msg;
+		  DWORD dwTimeStarted;
 
-        g_bReplyReceived = FALSE;
-        g_dwRequestedID = (DWORD) lRequestID;
+		  g_bReplyReceived = FALSE;
+		  g_dwRequestedID = (DWORD) lRequestID;
 
-        // Initializing this just in case there is a bug
-        // that sets g_bReplyReceived without setting the reply value.
-        g_lAsyncReply = LINEERR_OPERATIONFAILED;
+		  // Initializing this just in case there is a bug
+		  // that sets g_bReplyReceived without setting the reply value.
+		  g_lAsyncReply = LINEERR_OPERATIONFAILED;
 
-        dwTimeStarted = GetTickCount();
+		  dwTimeStarted = GetTickCount();
 
-        while(!g_bReplyReceived)
-        {
-            if (PeekMessage(&msg, 0, 0, 0, PM_REMOVE))
-            {
-                TranslateMessage(&msg);
-                DispatchMessage(&msg);
-            }
+		  while(!g_bReplyReceived)
+		  {
+				if (PeekMessage(&msg, 0, 0, 0, PM_REMOVE))
+				{
+					 TranslateMessage(&msg);
+					 DispatchMessage(&msg);
+				}
 
-            // This should only occur if the line is shut down while waiting.
-            if (!g_hLine || bReentered)
-            {
-                bReentered = TRUE;
-                return WAITERR_WAITABORTED;
-            }
+				// This should only occur if the line is shut down while waiting.
+				if (!g_hLine || bReentered)
+				{
+					 bReentered = TRUE;
+					 return WAITERR_WAITABORTED;
+				}
 
-            // Its a really bad idea to timeout a wait for a LINE_REPLY.
-            // If we are execting a LINE_REPLY, we should wait till we get
-            // it; it might take a long time to dial (for example).
+				// Its a really bad idea to timeout a wait for a LINE_REPLY.
+				// If we are execting a LINE_REPLY, we should wait till we get
+				// it; it might take a long time to dial (for example).
 
-            // If 5 seconds go by without a reply, it might be a good idea
-            // to display a dialog box to tell the user that a
-            // wait is in progress and to give the user the capability to
-            // abort the wait.
-        }
+				// If 5 seconds go by without a reply, it might be a good idea
+				// to display a dialog box to tell the user that a
+				// wait is in progress and to give the user the capability to
+				// abort the wait.
+		  }
 
-        bReentered = TRUE;
-        return g_lAsyncReply;
-    }
+		  bReentered = TRUE;
+		  return g_lAsyncReply;
+	 }
 
-    bReentered = TRUE;
-    return lRequestID;
+	 bReentered = TRUE;
+	 return lRequestID;
 }
 
 
@@ -1008,9 +1008,9 @@ long TAPITransport::WaitForReply (long lRequestID)
 //
 //    One more note.  This function can potentially be re-entered
 //    if the call is dropped for any reason while waiting.  If this
-//    happens, just drop out and assume the wait has been canceled.  
-//    This is signaled by setting bReentered to FALSE when the function 
-//    is entered and TRUE when it is left.  If bReentered is ever TRUE 
+//    happens, just drop out and assume the wait has been canceled.
+//    This is signaled by setting bReentered to FALSE when the function
+//    is entered and TRUE when it is left.  If bReentered is ever TRUE
 //    during the function, then the function was re-entered.
 //
 //    This function should to be called from the thread that did
@@ -1019,60 +1019,60 @@ long TAPITransport::WaitForReply (long lRequestID)
 //    that if another PeekMessage loop is entered while waiting,
 //    this could also cause synchronization problems.
 //
-//    If the constant value I_LINECALLSTATE_ANY is used for the 
+//    If the constant value I_LINECALLSTATE_ANY is used for the
 //    dwDesiredCallState, then WaitForCallState will return SUCCESS
 //    upon receiving any CALLSTATE messages.
-//    
+//
 //
 //
 
 long TAPITransport::WaitForCallState(DWORD dwDesiredCallState)
 {
-    MSG msg;
-    DWORD dwTimeStarted;
-    static bool bReentered;
+	 MSG msg;
+	 DWORD dwTimeStarted;
+	 static bool bReentered;
 
-    bReentered = FALSE;
+	 bReentered = FALSE;
 
-    dwTimeStarted = GetTickCount();
+	 dwTimeStarted = GetTickCount();
 
-    g_bCallStateReceived = FALSE;
+	 g_bCallStateReceived = FALSE;
 
-    while ((dwDesiredCallState == I_LINECALLSTATE_ANY) || 
-           (g_dwCallState != dwDesiredCallState))
-    {
-        if (PeekMessage(&msg, 0, 0, 0, PM_REMOVE))
-        {
-            TranslateMessage(&msg);
-            DispatchMessage(&msg);
-        }
+	 while ((dwDesiredCallState == I_LINECALLSTATE_ANY) ||
+			  (g_dwCallState != dwDesiredCallState))
+	 {
+		  if (PeekMessage(&msg, 0, 0, 0, PM_REMOVE))
+		  {
+				TranslateMessage(&msg);
+				DispatchMessage(&msg);
+		  }
 
-        // If we are waiting for any call state and get one, succeed.
-        if ((dwDesiredCallState == I_LINECALLSTATE_ANY) && g_bCallStateReceived)
-        {
-            break;
-        }
+		  // If we are waiting for any call state and get one, succeed.
+		  if ((dwDesiredCallState == I_LINECALLSTATE_ANY) && g_bCallStateReceived)
+		  {
+				break;
+		  }
 
-        // This should only occur if the line is shut down while waiting.
-        if (!g_hLine || bReentered)
-        {
-            bReentered = TRUE;
-            log_file.log(LOG_ERROR,"WAITABORTED");
-            return WAITERR_WAITABORTED;
-        }
+		  // This should only occur if the line is shut down while waiting.
+		  if (!g_hLine || bReentered)
+		  {
+				bReentered = TRUE;
+				log_file.log(LOG_ERROR,"WAITABORTED");
+				return WAITERR_WAITABORTED;
+		  }
 
-        // If we don't get the reply in a reasonable time, we time out.
-        if (GetTickCount() - dwTimeStarted > WAITTIMEOUT)
-        {
-            bReentered = TRUE;
-            log_file.log(LOG_ERROR,"WAITTIMEDOUT");
-            return WAITERR_WAITTIMEDOUT;
-        }
+		  // If we don't get the reply in a reasonable time, we time out.
+		  if (GetTickCount() - dwTimeStarted > WAITTIMEOUT)
+		  {
+				bReentered = TRUE;
+				log_file.log(LOG_ERROR,"WAITTIMEDOUT");
+				return WAITERR_WAITTIMEDOUT;
+		  }
 
-    }
+	 }
 
-    bReentered = TRUE;
-    return SUCCESS;
+	 bReentered = TRUE;
+	 return SUCCESS;
 }
 
 //**************************************************
@@ -1112,59 +1112,59 @@ long TAPITransport::WaitForCallState(DWORD dwDesiredCallState)
 
 
 void CALLBACK TAPITransport::lineCallbackFunc(
-    DWORD dwDevice, DWORD dwMsg, DWORD dwCallbackInstance,
-    DWORD dwParam1, DWORD dwParam2, DWORD dwParam3)
+	 DWORD dwDevice, DWORD dwMsg, DWORD dwCallbackInstance,
+	 DWORD dwParam1, DWORD dwParam2, DWORD dwParam3)
 {
 log_file.log("Callback %lx %lx %lx %lx %lx",(long)dwDevice,(long)dwCallbackInstance,(long)dwParam1,(long)dwParam2,(long)dwParam3);
 
 	TAPITransport *myThis = GetMyThis(dwCallbackInstance);
-   if( dwMsg != LINE_CREATE && myThis == NULL )
-   {
-   	log_file.log(LOG_ERROR,"lineCallbackFunc with NULL myThis");
-      return;
-   }
+	if( dwMsg != LINE_CREATE && myThis == NULL )
+	{
+		log_file.log(LOG_ERROR,"lineCallbackFunc with NULL myThis");
+		return;
+	}
 
 
-    // All we do is dispatch the dwMsg to the correct handler.
-    switch(dwMsg)
-    {
-        case LINE_CALLSTATE:
+	 // All we do is dispatch the dwMsg to the correct handler.
+	 switch(dwMsg)
+	 {
+		  case LINE_CALLSTATE:
 				AssertFatal(myThis != NULL,"lineCallbackFunc with NULL myThis");
-            myThis->DoLineCallState(dwDevice, dwMsg, dwCallbackInstance,
-                dwParam1, dwParam2, dwParam3);
-            break;
+				myThis->DoLineCallState(dwDevice, dwMsg, dwCallbackInstance,
+					 dwParam1, dwParam2, dwParam3);
+				break;
 
-        case LINE_CLOSE:
+		  case LINE_CLOSE:
 				AssertFatal(myThis != NULL,"lineCallbackFunc with NULL myThis");
-            myThis->DoLineClose(dwDevice, dwMsg, dwCallbackInstance,
-                dwParam1, dwParam2, dwParam3);
-            break;
+				myThis->DoLineClose(dwDevice, dwMsg, dwCallbackInstance,
+					 dwParam1, dwParam2, dwParam3);
+				break;
 
-        case LINE_LINEDEVSTATE:
+		  case LINE_LINEDEVSTATE:
 				AssertFatal(myThis != NULL,"lineCallbackFunc with NULL myThis");
-            myThis->DoLineDevState(dwDevice, dwMsg, dwCallbackInstance,
-                dwParam1, dwParam2, dwParam3);
-            break;
+				myThis->DoLineDevState(dwDevice, dwMsg, dwCallbackInstance,
+					 dwParam1, dwParam2, dwParam3);
+				break;
 
-        case LINE_REPLY:
+		  case LINE_REPLY:
 				AssertFatal(myThis != NULL,"lineCallbackFunc with NULL myThis");
-            myThis->DoLineReply(dwDevice, dwMsg, dwCallbackInstance,
-                dwParam1, dwParam2, dwParam3);
-            break;
+				myThis->DoLineReply(dwDevice, dwMsg, dwCallbackInstance,
+					 dwParam1, dwParam2, dwParam3);
+				break;
 
-        case LINE_CREATE:
+		  case LINE_CREATE:
 				log_file.log(LOG_ERROR,"A Line device has been created; no action taken.");
-            //DoLineCreate(dwDevice, dwMsg, dwCallbackInstance,
-            //    dwParam1, dwParam2, dwParam3);
-            break;
+				//DoLineCreate(dwDevice, dwMsg, dwCallbackInstance,
+				//    dwParam1, dwParam2, dwParam3);
+				break;
 
-        default:
-            log_file.log(LOG_ERROR,"lineCallbackFunc message ignored");
-            break;
+		  default:
+				log_file.log(LOG_ERROR,"lineCallbackFunc message ignored");
+				break;
 
-    }
+	 }
 
-    return;
+	 return;
 
 }
 
@@ -1199,21 +1199,21 @@ log_file.log("Callback %lx %lx %lx %lx %lx",(long)dwDevice,(long)dwCallbackInsta
 //
 
 void TAPITransport::DoLineReply(
-    DWORD dwDevice, DWORD dwMessage, DWORD dwCallbackInstance,
-    DWORD dwParam1, DWORD dwParam2, DWORD dwParam3)
+	 DWORD dwDevice, DWORD dwMessage, DWORD dwCallbackInstance,
+	 DWORD dwParam1, DWORD dwParam2, DWORD dwParam3)
 {
 	if ((long) dwParam2 != SUCCESS)
-    	log_file.log(LOG_ERROR,"LINE_REPLY error: %lx",(long)dwParam2);
+	 	log_file.log(LOG_ERROR,"LINE_REPLY error: %lx",(long)dwParam2);
 	else
 		log_file.log("LINE_REPLY: successfully replied.");
 
-    // If we are currently waiting for this async Request ID
-    // then set the global variables to acknowledge it.
-    if (g_dwRequestedID == dwParam1)
-    {
-        g_bReplyReceived = TRUE;
-        g_lAsyncReply = (long) dwParam2;
-    }
+	 // If we are currently waiting for this async Request ID
+	 // then set the global variables to acknowledge it.
+	 if (g_dwRequestedID == dwParam1)
+	 {
+		  g_bReplyReceived = TRUE;
+		  g_lAsyncReply = (long) dwParam2;
+	 }
 }
 
 
@@ -1243,14 +1243,14 @@ void TAPITransport::DoLineReply(
 //
 
 void TAPITransport::DoLineClose(
-    DWORD dwDevice, DWORD dwMessage, DWORD dwCallbackInstance,
-    DWORD dwParam1, DWORD dwParam2, DWORD dwParam3)
+	 DWORD dwDevice, DWORD dwMessage, DWORD dwCallbackInstance,
+	 DWORD dwParam1, DWORD dwParam2, DWORD dwParam3)
 {
-    // Line has been shut down.  Clean up our internal variables.
-    g_hLine = NULL;
-    g_hCall = NULL;
-    log_file.log("Call was shut down");
-    HangupCall();
+	 // Line has been shut down.  Clean up our internal variables.
+	 g_hLine = NULL;
+	 g_hCall = NULL;
+	 log_file.log("Call was shut down");
+	 HangupCall();
 }
 
 
@@ -1282,91 +1282,91 @@ void TAPITransport::DoLineClose(
 //
 
 void TAPITransport::DoLineDevState(
-    DWORD dwDevice, DWORD dwMessage, DWORD dwCallbackInstance,
-    DWORD dwParam1, DWORD dwParam2, DWORD dwParam3)
+	 DWORD dwDevice, DWORD dwMessage, DWORD dwCallbackInstance,
+	 DWORD dwParam1, DWORD dwParam2, DWORD dwParam3)
 {
-    switch(dwParam1)
-    {
-        case LINEDEVSTATE_RINGING:
-            log_file.log("Line Ringing.");
-            break;
+	 switch(dwParam1)
+	 {
+		  case LINEDEVSTATE_RINGING:
+				log_file.log("Line Ringing.");
+				break;
 
-        case LINEDEVSTATE_REINIT:
-        // This is an important case!  Usually means that a service provider
-        // has changed in such a way that requires TAPI to REINIT.  
-        // Note that there are both 'soft' REINITs and 'hard' REINITs.
-        // Soft REINITs don't actually require a full shutdown but is instead
-        // just an informational change that historically required a REINIT
-        // to force the application to deal with.  TAPI API Version 1.3 apps
-        // will still need to do a full REINIT for both hard and soft REINITs.
+		  case LINEDEVSTATE_REINIT:
+		  // This is an important case!  Usually means that a service provider
+		  // has changed in such a way that requires TAPI to REINIT.
+		  // Note that there are both 'soft' REINITs and 'hard' REINITs.
+		  // Soft REINITs don't actually require a full shutdown but is instead
+		  // just an informational change that historically required a REINIT
+		  // to force the application to deal with.  TAPI API Version 1.3 apps
+		  // will still need to do a full REINIT for both hard and soft REINITs.
 
-            switch(dwParam2)
-            {
-                // This is the hard REINIT.  No reason given, just REINIT.
-                // TAPI is waiting for everyone to shutdown.
-                // Our response is to immediately shutdown any calls,
-                // shutdown our use of TAPI and notify the user.
-                case 0:
-                    ShutdownTAPI();
-                    WarningBox("Tapi line configuration has changed.");
-                    break;
+				switch(dwParam2)
+				{
+					 // This is the hard REINIT.  No reason given, just REINIT.
+					 // TAPI is waiting for everyone to shutdown.
+					 // Our response is to immediately shutdown any calls,
+					 // shutdown our use of TAPI and notify the user.
+					 case 0:
+						  ShutdownTAPI();
+						  WarningBox("Tapi line configuration has changed.");
+						  break;
 
-                case LINE_CREATE:
-                    log_file.log(LOG_ERROR,"Soft REINIT: LINE_CREATE.");
-                    DoLineCreate(dwDevice, dwParam2, dwCallbackInstance,
-                        dwParam3, 0, 0);
-                    break;
+					 case LINE_CREATE:
+						  log_file.log(LOG_ERROR,"Soft REINIT: LINE_CREATE.");
+						  DoLineCreate(dwDevice, dwParam2, dwCallbackInstance,
+								dwParam3, 0, 0);
+						  break;
 
-                case LINE_LINEDEVSTATE:
-                    log_file.log(LOG_ERROR,"Soft REINIT: LINE_LINEDEVSTATE.");
-                    DoLineDevState(dwDevice, dwParam2, dwCallbackInstance,
-                        dwParam3, 0, 0);
-                    break;
+					 case LINE_LINEDEVSTATE:
+						  log_file.log(LOG_ERROR,"Soft REINIT: LINE_LINEDEVSTATE.");
+						  DoLineDevState(dwDevice, dwParam2, dwCallbackInstance,
+								dwParam3, 0, 0);
+						  break;
 
-                // There might be other reasons to send a soft reinit.
-                // No need to to shutdown for these.
-                default:
-                    log_file.log(LOG_ERROR,"Ignoring soft REINIT");
-                    break;
-            }
-            break;
+					 // There might be other reasons to send a soft reinit.
+					 // No need to to shutdown for these.
+					 default:
+						  log_file.log(LOG_ERROR,"Ignoring soft REINIT");
+						  break;
+				}
+				break;
 
-        case LINEDEVSTATE_OUTOFSERVICE:
-            WarningBox("Line selected is now Out of Service.");
-            HangupCall();
-            break;
+		  case LINEDEVSTATE_OUTOFSERVICE:
+				WarningBox("Line selected is now Out of Service.");
+				HangupCall();
+				break;
 
-        case LINEDEVSTATE_DISCONNECTED:
-            WarningBox("Line selected is now disconnected.");
-            HangupCall();
-            break;
+		  case LINEDEVSTATE_DISCONNECTED:
+				WarningBox("Line selected is now disconnected.");
+				HangupCall();
+				break;
 
-        case LINEDEVSTATE_MAINTENANCE:
-            WarningBox("Line selected is now out for maintenance.");
-            HangupCall();
-            break;
+		  case LINEDEVSTATE_MAINTENANCE:
+				WarningBox("Line selected is now out for maintenance.");
+				HangupCall();
+				break;
 
-        case LINEDEVSTATE_TRANSLATECHANGE:
+		  case LINEDEVSTATE_TRANSLATECHANGE:
 //            if (g_hDialog)
 //                PostMessage(g_hDialog, WM_COMMAND, IDC_CONFIGURATIONCHANGED, 0);
 /*
-                    FillLocationInfo(hwndDlg, NULL, NULL, NULL);
-                    DisplayPhoneNumber(hwndDlg);
+						  FillLocationInfo(hwndDlg, NULL, NULL, NULL);
+						  DisplayPhoneNumber(hwndDlg);
 
-                    MessageBox(hwndDlg,
-                        "Location Configuration has been changed.",
-                        "Warning",MB_OK);
+						  MessageBox(hwndDlg,
+								"Location Configuration has been changed.",
+								"Warning",MB_OK);
 */
-            break;
+				break;
 
-        case LINEDEVSTATE_REMOVED:
-            log_file.log(LOG_ERROR,"A Line device has been removed;"
-                " no action taken.");
-            break;
+		  case LINEDEVSTATE_REMOVED:
+				log_file.log(LOG_ERROR,"A Line device has been removed;"
+					 " no action taken.");
+				break;
 
-        default:
-            log_file.log(LOG_ERROR,"Unhandled LINEDEVSTATE message");
-    }
+		  default:
+				log_file.log(LOG_ERROR,"Unhandled LINEDEVSTATE message");
+	 }
 }
 
 
@@ -1398,18 +1398,18 @@ void TAPITransport::DoLineDevState(
 //
 
 void TAPITransport::DoLineCreate(
-    DWORD dwDevice, DWORD dwMessage, DWORD dwCallbackInstance,
-    DWORD dwParam1, DWORD dwParam2, DWORD dwParam3)
+	 DWORD dwDevice, DWORD dwMessage, DWORD dwCallbackInstance,
+	 DWORD dwParam1, DWORD dwParam2, DWORD dwParam3)
 {
-    // dwParam1 is the Device ID of the new line.
-    // Add one to get the number of total devices.
+	 // dwParam1 is the Device ID of the new line.
+	 // Add one to get the number of total devices.
 #if 0
-    if (g_dwNumDevs <= dwParam1)
-        g_dwNumDevs = dwParam1+1;
-    if (g_hDialog)
-        PostMessage(g_hDialog, WM_COMMAND, IDC_LINECREATE, 0);
+	 if (g_dwNumDevs <= dwParam1)
+		  g_dwNumDevs = dwParam1+1;
+	 if (g_hDialog)
+		  PostMessage(g_hDialog, WM_COMMAND, IDC_LINECREATE, 0);
 /*
-                    FillTAPILine(hwndDlg);
+						  FillTAPILine(hwndDlg);
 */
 #endif
 	log_file.log("A Line device has been created; no action taken.");
@@ -1424,7 +1424,7 @@ void TAPITransport::DoLineCreate(
 //  PARAMETERS:
 //    dwDevice  - Handle to Call who's state is changing.
 //    dwMsg     - Should always be LINE_CALLSTATE.
-//    dwCallbackInstance - Unused by this sample. 
+//    dwCallbackInstance - Unused by this sample.
 //    dwParam1  - LINECALLSTATE constant specifying state change.
 //    dwParam2  - Specific to dwParam1.
 //    dwParam3  - LINECALLPRIVILEGE change, if any.
@@ -1442,260 +1442,260 @@ void TAPITransport::DoLineCreate(
 //
 
 void TAPITransport::DoLineCallState(
-    DWORD dwDevice, DWORD dwMessage, DWORD dwCallbackInstance,
-    DWORD dwParam1, DWORD dwParam2, DWORD dwParam3)
+	 DWORD dwDevice, DWORD dwMessage, DWORD dwCallbackInstance,
+	 DWORD dwParam1, DWORD dwParam2, DWORD dwParam3)
 {
 	long lError;
 log_file.log("Call State %ld %ld %ld",(long)dwParam1,(long)dwParam2,(long)dwParam3);
-    // Error if this CALLSTATE doesn't apply to our call in progress.
+	 // Error if this CALLSTATE doesn't apply to our call in progress.
 	if ( g_bCalling && ((HCALL) dwDevice != g_hCall))
 	{
 		log_file.log(LOG_ERROR,"LINE_CALLSTATE: Unknown device ID: %lx",(long)dwDevice);
 		return;
 	}
 
-    // This sets the global g_dwCallState variable so if we are waiting
-    // for a specific call state change, we will know when it happens.
-    g_dwCallState = dwParam1;
-    g_bCallStateReceived = TRUE;
+	 // This sets the global g_dwCallState variable so if we are waiting
+	 // for a specific call state change, we will know when it happens.
+	 g_dwCallState = dwParam1;
+	 g_bCallStateReceived = TRUE;
 
-    // dwParam3 contains changes to LINECALLPRIVILEGE, if there are any.
-    switch (dwParam3)
-    {
-        case 0:
-            break; // no change to call state
+	 // dwParam3 contains changes to LINECALLPRIVILEGE, if there are any.
+	 switch (dwParam3)
+	 {
+		  case 0:
+				break; // no change to call state
 
-         // close line if we are made monitor.  Shouldn't happen!
-         case LINECALLPRIVILEGE_MONITOR:
-            log_file.log(LOG_ERROR,"line given monitor privilege");
+			// close line if we are made monitor.  Shouldn't happen!
+			case LINECALLPRIVILEGE_MONITOR:
+				log_file.log(LOG_ERROR,"line given monitor privilege");
 				break;
 
-         // close line if we are made owner.  Shouldn't happen!
-        case LINECALLPRIVILEGE_OWNER:
-            log_file.log(LOG_ERROR,"line given owner privilege");
-            break;
+			// close line if we are made owner.  Shouldn't happen!
+		  case LINECALLPRIVILEGE_OWNER:
+				log_file.log(LOG_ERROR,"line given owner privilege");
+				break;
 
-        default: // Shouldn't happen!  All cases handled.
-            log_file.log(LOG_ERROR,"Unknown LINECALLPRIVILEGE message: closing");
-            HangupCall();
-            return;
-    }
+		  default: // Shouldn't happen!  All cases handled.
+				log_file.log(LOG_ERROR,"Unknown LINECALLPRIVILEGE message: closing");
+				HangupCall();
+				return;
+	 }
 
-    // dwParam1 is the specific CALLSTATE change that is occurring.
+	 // dwParam1 is the specific CALLSTATE change that is occurring.
 	switch (dwParam1)
-   {
+	{
 		case LINECALLSTATE_OFFERING:
-      	log_file.log(LOG_ERROR,"Offering");
+			log_file.log(LOG_ERROR,"Offering");
 			log_file.log(LOG_ERROR,"Priviledge: %lx",(long)dwParam3);
-         // accept incoming call
-         if( (lError = lineAnswer((HCALL) dwDevice, NULL, 0)) < SUCCESS)
-         {
-         	log_file.log(LOG_ERROR,"lineAnswer error: %lx",(long)lError);
-         }
-        	break;
+			// accept incoming call
+			if( (lError = lineAnswer((HCALL) dwDevice, NULL, 0)) < SUCCESS)
+			{
+				log_file.log(LOG_ERROR,"lineAnswer error: %lx",(long)lError);
+			}
+		  	break;
 
-      case LINECALLSTATE_ACCEPTED:
-     		log_file.log("Accepted");
-     		break;
+		case LINECALLSTATE_ACCEPTED:
+	  		log_file.log("Accepted");
+	  		break;
 
-      case LINECALLSTATE_DIALTONE:
-         log_file.log("Dial Tone");
-         break;
+		case LINECALLSTATE_DIALTONE:
+			log_file.log("Dial Tone");
+			break;
 
-      case LINECALLSTATE_DIALING:
-         log_file.log("Dialing");
-         break;
+		case LINECALLSTATE_DIALING:
+			log_file.log("Dialing");
+			break;
 
-      case LINECALLSTATE_PROCEEDING:
-         log_file.log("Proceeding");
-         break;
+		case LINECALLSTATE_PROCEEDING:
+			log_file.log("Proceeding");
+			break;
 
-      case LINECALLSTATE_RINGBACK:
-         log_file.log("RingBack");
-         break;
+		case LINECALLSTATE_RINGBACK:
+			log_file.log("RingBack");
+			break;
 
-      case LINECALLSTATE_BUSY:
-         log_file.log("Line busy, shutting down");
-         HangupCall();
-         break;
+		case LINECALLSTATE_BUSY:
+			log_file.log("Line busy, shutting down");
+			HangupCall();
+			break;
 
-      case LINECALLSTATE_IDLE:
-         log_file.log("Line idle");
-         HangupCall();
-         break;
+		case LINECALLSTATE_IDLE:
+			log_file.log("Line idle");
+			HangupCall();
+			break;
 
-      case LINECALLSTATE_SPECIALINFO:
-         log_file.log(
-             "Special Info, probably couldn't dial number");
-         HangupCall();
-         break;
+		case LINECALLSTATE_SPECIALINFO:
+			log_file.log(
+				 "Special Info, probably couldn't dial number");
+			HangupCall();
+			break;
 
-      case LINECALLSTATE_DISCONNECTED:
-      {
-         LPSTR pszReasonDisconnected;
-         switch (dwParam2)
-         {
-            case LINEDISCONNECTMODE_NORMAL:
-                pszReasonDisconnected = "Remote Party Disconnected";
-                break;
+		case LINECALLSTATE_DISCONNECTED:
+		{
+			LPSTR pszReasonDisconnected;
+			switch (dwParam2)
+			{
+				case LINEDISCONNECTMODE_NORMAL:
+					 pszReasonDisconnected = "Remote Party Disconnected";
+					 break;
 
-            case LINEDISCONNECTMODE_UNKNOWN:
-                pszReasonDisconnected = "Disconnected: Unknown reason";
-                break;
+				case LINEDISCONNECTMODE_UNKNOWN:
+					 pszReasonDisconnected = "Disconnected: Unknown reason";
+					 break;
 
-            case LINEDISCONNECTMODE_REJECT:
-                pszReasonDisconnected = "Remote Party rejected call";
-                break;
+				case LINEDISCONNECTMODE_REJECT:
+					 pszReasonDisconnected = "Remote Party rejected call";
+					 break;
 
-            case LINEDISCONNECTMODE_PICKUP:
-                pszReasonDisconnected =
-                    "Disconnected: Local phone picked up";
-                break;
+				case LINEDISCONNECTMODE_PICKUP:
+					 pszReasonDisconnected =
+						  "Disconnected: Local phone picked up";
+					 break;
 
-            case LINEDISCONNECTMODE_FORWARDED:
-                pszReasonDisconnected = "Disconnected: Forwarded";
-                break;
+				case LINEDISCONNECTMODE_FORWARDED:
+					 pszReasonDisconnected = "Disconnected: Forwarded";
+					 break;
 
-            case LINEDISCONNECTMODE_BUSY:
-                pszReasonDisconnected = "Disconnected: Busy";
-                break;
+				case LINEDISCONNECTMODE_BUSY:
+					 pszReasonDisconnected = "Disconnected: Busy";
+					 break;
 
-            case LINEDISCONNECTMODE_NOANSWER:
-                pszReasonDisconnected = "Disconnected: No Answer";
-                break;
+				case LINEDISCONNECTMODE_NOANSWER:
+					 pszReasonDisconnected = "Disconnected: No Answer";
+					 break;
 
-            case LINEDISCONNECTMODE_BADADDRESS:
-                pszReasonDisconnected = "Disconnected: Bad Address";
-                break;
+				case LINEDISCONNECTMODE_BADADDRESS:
+					 pszReasonDisconnected = "Disconnected: Bad Address";
+					 break;
 
-            case LINEDISCONNECTMODE_UNREACHABLE:
-                pszReasonDisconnected = "Disconnected: Unreachable";
-                break;
+				case LINEDISCONNECTMODE_UNREACHABLE:
+					 pszReasonDisconnected = "Disconnected: Unreachable";
+					 break;
 
-            case LINEDISCONNECTMODE_CONGESTION:
-                pszReasonDisconnected = "Disconnected: Congestion";
-                break;
+				case LINEDISCONNECTMODE_CONGESTION:
+					 pszReasonDisconnected = "Disconnected: Congestion";
+					 break;
 
-            case LINEDISCONNECTMODE_INCOMPATIBLE:
-                pszReasonDisconnected = "Disconnected: Incompatible";
-                break;
+				case LINEDISCONNECTMODE_INCOMPATIBLE:
+					 pszReasonDisconnected = "Disconnected: Incompatible";
+					 break;
 
-            case LINEDISCONNECTMODE_UNAVAIL:
-                pszReasonDisconnected = "Disconnected: Unavail";
-                break;
+				case LINEDISCONNECTMODE_UNAVAIL:
+					 pszReasonDisconnected = "Disconnected: Unavail";
+					 break;
 
-            case LINEDISCONNECTMODE_NODIALTONE:
-                pszReasonDisconnected = "Disconnected: No Dial Tone";
-                break;
+				case LINEDISCONNECTMODE_NODIALTONE:
+					 pszReasonDisconnected = "Disconnected: No Dial Tone";
+					 break;
 
-            default:
-                pszReasonDisconnected =
-                    "Disconnected: LINECALLSTATE; Bad Reason";
-                break;
+				default:
+					 pszReasonDisconnected =
+						  "Disconnected: LINECALLSTATE; Bad Reason";
+					 break;
 
-         }
+			}
 
-         log_file.log(pszReasonDisconnected);
-         HangupCall();
-         break;
-      }
+			log_file.log(pszReasonDisconnected);
+			HangupCall();
+			break;
+		}
 
 
-      case LINECALLSTATE_CONNECTED:  // CONNECTED!!!
-      {
-         LPVARSTRING lpVarString = NULL;
-         DWORD dwSizeofVarString = sizeof(VARSTRING) + 1024;
-         long lReturn;
+		case LINECALLSTATE_CONNECTED:  // CONNECTED!!!
+		{
+			LPVARSTRING lpVarString = NULL;
+			DWORD dwSizeofVarString = sizeof(VARSTRING) + 1024;
+			long lReturn;
 
 	 		log_file.log("Connected");
-         // Very first, make sure this isn't a duplicated message.
-         // A CALLSTATE message can be sent whenever there is a
-         // change to the capabilities of a line, meaning that it is
-         // possible to receive multiple CONNECTED messages per call.
-         // The CONNECTED CALLSTATE message is the only one in TapiComm
-         // where it would cause problems if it where sent more
-         // than once.
+			// Very first, make sure this isn't a duplicated message.
+			// A CALLSTATE message can be sent whenever there is a
+			// change to the capabilities of a line, meaning that it is
+			// possible to receive multiple CONNECTED messages per call.
+			// The CONNECTED CALLSTATE message is the only one in TapiComm
+			// where it would cause problems if it where sent more
+			// than once.
 
-         if (g_bConnected)
-         {
+			if (g_bConnected)
+			{
 				log_file.log("   already connected, leaving...");
-            break;
-         }
-         g_bConnected = true;
+				break;
+			}
+			g_bConnected = true;
 
-         // Get the handle to the comm port from the driver so we can start
-         // communicating.  This is returned in a LPVARSTRING structure.
-         do
-         {
-            // Allocate the VARSTRING structure
-            lpVarString = (LPVARSTRING)CheckAndReAllocBuffer((LPVOID) lpVarString,
-                dwSizeofVarString,"lineGetID: ");
+			// Get the handle to the comm port from the driver so we can start
+			// communicating.  This is returned in a LPVARSTRING structure.
+			do
+			{
+				// Allocate the VARSTRING structure
+				lpVarString = (LPVARSTRING)CheckAndReAllocBuffer((LPVOID) lpVarString,
+					 dwSizeofVarString,"lineGetID: ");
 
-            if (lpVarString == NULL)
-            {
+				if (lpVarString == NULL)
+				{
 					log_file.log(LOG_ERROR,"   can't alloc lpVarString, leaving...");
-               goto ErrorConnecting;
-            }
+					goto ErrorConnecting;
+				}
 
-            // Fill the VARSTRING structure
-         	g_hCall = (HCALL) dwDevice;
-            lReturn = lineGetID(0, 0, g_hCall, LINECALLSELECT_CALL,
-                lpVarString, "comm/datamodem");
+				// Fill the VARSTRING structure
+				g_hCall = (HCALL) dwDevice;
+				lReturn = lineGetID(0, 0, g_hCall, LINECALLSELECT_CALL,
+					 lpVarString, "comm/datamodem");
 
-            if (!HandleLineErr(lReturn))
-            {
-            	log_file.log(LOG_ERROR,"lineGetID unhandled error: %lx",(long)lReturn);
-               goto ErrorConnecting;
-            }                                                                                             
+				if (!HandleLineErr(lReturn))
+				{
+					log_file.log(LOG_ERROR,"lineGetID unhandled error: %lx",(long)lReturn);
+					goto ErrorConnecting;
+				}
 
-            // If the VARSTRING wasn't big enough, loop again.
-            if ((lpVarString -> dwNeededSize) > (lpVarString -> dwTotalSize))
-            {
-               dwSizeofVarString = lpVarString -> dwNeededSize;
-               lReturn = -1; // Lets loop again.
-            }
-         }
-         while(lReturn != SUCCESS);
+				// If the VARSTRING wasn't big enough, loop again.
+				if ((lpVarString -> dwNeededSize) > (lpVarString -> dwTotalSize))
+				{
+					dwSizeofVarString = lpVarString -> dwNeededSize;
+					lReturn = -1; // Lets loop again.
+				}
+			}
+			while(lReturn != SUCCESS);
 
-         log_file.log("Connected!  Starting communications!");
+			log_file.log("Connected!  Starting communications!");
 
-         // Again, the handle to the comm port is contained in a
-         // LPVARSTRING structure.  Thus, the handle is the very first
-         // thing after the end of the structure.  Note that the name of
-         // the comm port is right after the handle, but I don't want it.
-         g_hCommFile = *((LPHANDLE)((LPBYTE)lpVarString + lpVarString -> dwStringOffset));
+			// Again, the handle to the comm port is contained in a
+			// LPVARSTRING structure.  Thus, the handle is the very first
+			// thing after the end of the structure.  Note that the name of
+			// the comm port is right after the handle, but I don't want it.
+			g_hCommFile = *((LPHANDLE)((LPBYTE)lpVarString + lpVarString -> dwStringOffset));
 //      	log_file.log("COM port handle %lx",g_hCommFile);
-         LocalFree(lpVarString);
-         break;
+			LocalFree(lpVarString);
+			break;
 
-         // Couldn't start communications.  Clean up instead.
+			// Couldn't start communications.  Clean up instead.
 ErrorConnecting:
 
-         // Its very important that we close all Win32 handles.
-         // The CommCode module is responsible for closing the commFile
-         // handle if it succeeds in starting communications.
+			// Its very important that we close all Win32 handles.
+			// The CommCode module is responsible for closing the commFile
+			// handle if it succeeds in starting communications.
 			if (g_hCommFile)
-         {
-         	CloseHandle(g_hCommFile);
-            g_hCommFile = NULL;
-         }
+			{
+				CloseHandle(g_hCommFile);
+				g_hCommFile = NULL;
+			}
 
-         HangupCall();
-         {
-            char szBuff[300];
-            wsprintf(szBuff,"Failed to Connect to '%s'", g_szDisplayableAddress);
-         }
+			HangupCall();
+			{
+				char szBuff[300];
+				wsprintf(szBuff,"Failed to Connect to '%s'", g_szDisplayableAddress);
+			}
 
-         if (lpVarString)
-            LocalFree(lpVarString);
+			if (lpVarString)
+				LocalFree(lpVarString);
 
-         break;
-      }
+			break;
+		}
 
-      default:
-         log_file.log(LOG_ERROR,"Unhandled LINECALLSTATE message");
-         break;
-   }
+		default:
+			log_file.log(LOG_ERROR,"Unhandled LINECALLSTATE message");
+			break;
+	}
 }
 
 //**************************************************
@@ -1720,7 +1720,7 @@ ErrorConnecting:
 //
 //  COMMENTS:
 //
-//    This function is a helper function intended to make all of the 
+//    This function is a helper function intended to make all of the
 //    line API Wrapper Functions much simplier.  It allocates (or
 //    reallocates) a buffer of the requested size.
 //
@@ -1744,46 +1744,46 @@ ErrorConnecting:
 //
 
 LPVOID TAPITransport::CheckAndReAllocBuffer(
-    LPVOID lpBuffer, size_t sizeBufferMinimum, LPCSTR szApiPhrase)
+	 LPVOID lpBuffer, size_t sizeBufferMinimum, LPCSTR szApiPhrase)
 {
-    size_t sizeBuffer;
+	 size_t sizeBuffer;
 
-    if (lpBuffer == NULL)  // Allocate the buffer if necessary.
-    {
-        sizeBuffer = sizeBufferMinimum;
-        lpBuffer = (LPVOID) LocalAlloc(LPTR, sizeBuffer);
+	 if (lpBuffer == NULL)  // Allocate the buffer if necessary.
+	 {
+		  sizeBuffer = sizeBufferMinimum;
+		  lpBuffer = (LPVOID) LocalAlloc(LPTR, sizeBuffer);
 
-        if (lpBuffer == NULL)
-        {
+		  if (lpBuffer == NULL)
+		  {
 				log_file.log(LOG_ERROR,"LocalAlloc: %lx",(long)GetLastError());
-            HandleNoMem();
-            return NULL;
-        }
-    }
-    else // If the structure already exists, make sure its good.
-    {
-        sizeBuffer = LocalSize((HLOCAL) lpBuffer);
+				HandleNoMem();
+				return NULL;
+		  }
+	 }
+	 else // If the structure already exists, make sure its good.
+	 {
+		  sizeBuffer = LocalSize((HLOCAL) lpBuffer);
 
-        if (sizeBuffer == 0) // Bad pointer?
-        {
+		  if (sizeBuffer == 0) // Bad pointer?
+		  {
 				log_file.log(LOG_ERROR,"LocalSize: %lx",(long)GetLastError());
-            return NULL;
-        }
+				return NULL;
+		  }
 
-        // Was the buffer big enough for the structure?
-        if (sizeBuffer < sizeBufferMinimum)
-        {
-            log_file.log(LOG_ERROR,"Reallocating structure");
-            LocalFree(lpBuffer);
-            return CheckAndReAllocBuffer(NULL, sizeBufferMinimum, szApiPhrase);
-        }
+		  // Was the buffer big enough for the structure?
+		  if (sizeBuffer < sizeBufferMinimum)
+		  {
+				log_file.log(LOG_ERROR,"Reallocating structure");
+				LocalFree(lpBuffer);
+				return CheckAndReAllocBuffer(NULL, sizeBufferMinimum, szApiPhrase);
+		  }
 
-        // Lets zero the buffer out.
-        memset(lpBuffer, 0, sizeBuffer);
-    }
+		  // Lets zero the buffer out.
+		  memset(lpBuffer, 0, sizeBuffer);
+	 }
 
-    ((LPVARSTRING) lpBuffer ) -> dwTotalSize = (DWORD) sizeBuffer;
-    return lpBuffer;
+	 ((LPVARSTRING) lpBuffer ) -> dwTotalSize = (DWORD) sizeBuffer;
+	 return lpBuffer;
 }
 
 
@@ -1809,31 +1809,31 @@ LPVOID TAPITransport::CheckAndReAllocBuffer(
 
 DWORD TAPITransport::I_lineNegotiateAPIVersion(DWORD dwDeviceID)
 {
-    LINEEXTENSIONID LineExtensionID;
-    long lReturn;
-    DWORD dwLocalAPIVersion;
+	 LINEEXTENSIONID LineExtensionID;
+	 long lReturn;
+	 DWORD dwLocalAPIVersion;
 
-    do
-    {
-        lReturn = lineNegotiateAPIVersion(g_hLineApp, dwDeviceID,
-            SAMPLE_TAPI_VERSION, SAMPLE_TAPI_VERSION,
-            &dwLocalAPIVersion, &LineExtensionID);
+	 do
+	 {
+		  lReturn = lineNegotiateAPIVersion(g_hLineApp, dwDeviceID,
+				SAMPLE_TAPI_VERSION, SAMPLE_TAPI_VERSION,
+				&dwLocalAPIVersion, &LineExtensionID);
 
-        if (lReturn == LINEERR_INCOMPATIBLEAPIVERSION)
-        {
-            log_file.log(LOG_ERROR,"lineNegotiateAPIVersion, INCOMPATIBLEAPIVERSION.");
-            return 0;
-        }
+		  if (lReturn == LINEERR_INCOMPATIBLEAPIVERSION)
+		  {
+				log_file.log(LOG_ERROR,"lineNegotiateAPIVersion, INCOMPATIBLEAPIVERSION.");
+				return 0;
+		  }
 
-        if (!HandleLineErr(lReturn))
-        {
+		  if (!HandleLineErr(lReturn))
+		  {
 				log_file.log(LOG_ERROR,"lineNegotiateAPIVersion unhandled error: %lx",(long)lReturn);
-            return 0;
-        }
-    }
-    while(lReturn != SUCCESS);
+				return 0;
+		  }
+	 }
+	 while(lReturn != SUCCESS);
 
-    return dwLocalAPIVersion;
+	 return dwLocalAPIVersion;
 }
 
 
@@ -1872,48 +1872,48 @@ DWORD TAPITransport::I_lineNegotiateAPIVersion(DWORD dwDeviceID)
 //
 
 LPLINEDEVCAPS TAPITransport::I_lineGetDevCaps(
-    LPLINEDEVCAPS lpLineDevCaps,
-    DWORD dwDeviceID, DWORD dwAPIVersion)
+	 LPLINEDEVCAPS lpLineDevCaps,
+	 DWORD dwDeviceID, DWORD dwAPIVersion)
 {
-    size_t sizeofLineDevCaps = sizeof(LINEDEVCAPS) + 1024;
-    long lReturn;
+	 size_t sizeofLineDevCaps = sizeof(LINEDEVCAPS) + 1024;
+	 long lReturn;
 
-    // Continue this loop until the structure is big enough.
-    while(TRUE)
-    {
-        // Make sure the buffer exists, is valid and big enough.
-        lpLineDevCaps =
-            (LPLINEDEVCAPS) CheckAndReAllocBuffer(
-                (LPVOID) lpLineDevCaps, // Pointer to existing buffer, if any
-                sizeofLineDevCaps,      // Minimum size the buffer should be
-                "lineGetDevCaps");      // Phrase to tag errors, if any.
+	 // Continue this loop until the structure is big enough.
+	 while(TRUE)
+	 {
+		  // Make sure the buffer exists, is valid and big enough.
+		  lpLineDevCaps =
+				(LPLINEDEVCAPS) CheckAndReAllocBuffer(
+					 (LPVOID) lpLineDevCaps, // Pointer to existing buffer, if any
+					 sizeofLineDevCaps,      // Minimum size the buffer should be
+					 "lineGetDevCaps");      // Phrase to tag errors, if any.
 
-        if (lpLineDevCaps == NULL)
-            return NULL;
+		  if (lpLineDevCaps == NULL)
+				return NULL;
 
-        // Make the call to fill the structure.
-        do
-        {
-            lReturn =
-                lineGetDevCaps(g_hLineApp,
-                    dwDeviceID, dwAPIVersion, 0, lpLineDevCaps);
+		  // Make the call to fill the structure.
+		  do
+		  {
+				lReturn =
+					 lineGetDevCaps(g_hLineApp,
+						  dwDeviceID, dwAPIVersion, 0, lpLineDevCaps);
 
-            if (!HandleLineErr(lReturn))
-            {
+				if (!HandleLineErr(lReturn))
+				{
 					log_file.log(LOG_ERROR,"lineGetDevCaps unhandled error: %lx",(long)lReturn);
-               LocalFree(lpLineDevCaps);
-               return NULL;
-            }
-        }
-        while (lReturn != SUCCESS);
+					LocalFree(lpLineDevCaps);
+					return NULL;
+				}
+		  }
+		  while (lReturn != SUCCESS);
 
-        // If the buffer was big enough, then succeed.
-        if ((lpLineDevCaps -> dwNeededSize) <= (lpLineDevCaps -> dwTotalSize))
-            return lpLineDevCaps;
+		  // If the buffer was big enough, then succeed.
+		  if ((lpLineDevCaps -> dwNeededSize) <= (lpLineDevCaps -> dwTotalSize))
+				return lpLineDevCaps;
 
-        // Buffer wasn't big enough.  Make it bigger and try again.
-        sizeofLineDevCaps = lpLineDevCaps -> dwNeededSize;
-    }
+		  // Buffer wasn't big enough.  Make it bigger and try again.
+		  sizeofLineDevCaps = lpLineDevCaps -> dwNeededSize;
+	 }
 }
 
 
@@ -1954,50 +1954,50 @@ LPLINEDEVCAPS TAPITransport::I_lineGetDevCaps(
 //
 
 LPLINEADDRESSSTATUS TAPITransport::I_lineGetAddressStatus(
-    LPLINEADDRESSSTATUS lpLineAddressStatus,
-    HLINE hLine, DWORD dwAddressID)
+	 LPLINEADDRESSSTATUS lpLineAddressStatus,
+	 HLINE hLine, DWORD dwAddressID)
 {
-    size_t sizeofLineAddressStatus = sizeof(LINEADDRESSSTATUS) + 1024;
-    long lReturn;
-    
-    // Continue this loop until the structure is big enough.
-    while(TRUE)
-    {
-        // Make sure the buffer exists, is valid and big enough.
-        lpLineAddressStatus = 
-            (LPLINEADDRESSSTATUS) CheckAndReAllocBuffer(
-                (LPVOID) lpLineAddressStatus,
-                sizeofLineAddressStatus,     
-                "lineGetAddressStatus");
+	 size_t sizeofLineAddressStatus = sizeof(LINEADDRESSSTATUS) + 1024;
+	 long lReturn;
 
-        if (lpLineAddressStatus == NULL)
-            return NULL;
+	 // Continue this loop until the structure is big enough.
+	 while(TRUE)
+	 {
+		  // Make sure the buffer exists, is valid and big enough.
+		  lpLineAddressStatus =
+				(LPLINEADDRESSSTATUS) CheckAndReAllocBuffer(
+					 (LPVOID) lpLineAddressStatus,
+					 sizeofLineAddressStatus,
+					 "lineGetAddressStatus");
 
-        // Make the call to fill the structure.
-        do
-        {            
-            lReturn = 
-                lineGetAddressStatus(hLine, dwAddressID, lpLineAddressStatus);
+		  if (lpLineAddressStatus == NULL)
+				return NULL;
 
-            if (!HandleLineErr(lReturn))
-            {
+		  // Make the call to fill the structure.
+		  do
+		  {
+				lReturn =
+					 lineGetAddressStatus(hLine, dwAddressID, lpLineAddressStatus);
+
+				if (!HandleLineErr(lReturn))
+				{
 					log_file.log(LOG_ERROR,"lineGetAddressStatus unhandled error: %lx",(long)lReturn);
-                LocalFree(lpLineAddressStatus);
-                return NULL;
-            }
-        }
-        while (lReturn != SUCCESS);
+					 LocalFree(lpLineAddressStatus);
+					 return NULL;
+				}
+		  }
+		  while (lReturn != SUCCESS);
 
-        // If the buffer was big enough, then succeed.
-        if ((lpLineAddressStatus -> dwNeededSize) <= 
-            (lpLineAddressStatus -> dwTotalSize))
-        {
-            return lpLineAddressStatus;
-        }
-        
-        // Buffer wasn't big enough.  Make it bigger and try again.
-        sizeofLineAddressStatus = lpLineAddressStatus -> dwNeededSize;
-    }
+		  // If the buffer was big enough, then succeed.
+		  if ((lpLineAddressStatus -> dwNeededSize) <=
+				(lpLineAddressStatus -> dwTotalSize))
+		  {
+				return lpLineAddressStatus;
+		  }
+
+		  // Buffer wasn't big enough.  Make it bigger and try again.
+		  sizeofLineAddressStatus = lpLineAddressStatus -> dwNeededSize;
+	 }
 }
 
 
@@ -2024,7 +2024,7 @@ LPLINEADDRESSSTATUS TAPITransport::I_lineGetAddressStatus(
 //    or there will be a memory leak.
 //
 //    Similarly, if a lpLineCallStatus structure is passed in, it *must*
-//    have been allocated with LocalAlloc and it could potentially be 
+//    have been allocated with LocalAlloc and it could potentially be
 //    LocalFree()d.
 //
 //    If lpLineCallStatus == NULL, then a new structure is allocated.  It
@@ -2035,50 +2035,50 @@ LPLINEADDRESSSTATUS TAPITransport::I_lineGetAddressStatus(
 //
 
 LPLINECALLSTATUS TAPITransport::I_lineGetCallStatus(
-    LPLINECALLSTATUS lpLineCallStatus,
-    HCALL hCall)
+	 LPLINECALLSTATUS lpLineCallStatus,
+	 HCALL hCall)
 {
-    size_t sizeofLineCallStatus = sizeof(LINECALLSTATUS) + 1024;
-    long lReturn;
-    
-    // Continue this loop until the structure is big enough.
-    while(TRUE)
-    {
-        // Make sure the buffer exists, is valid and big enough.
-        lpLineCallStatus = 
-            (LPLINECALLSTATUS) CheckAndReAllocBuffer(
-                (LPVOID) lpLineCallStatus,
-                sizeofLineCallStatus,     
-                "lineGetCallStatus");     
+	 size_t sizeofLineCallStatus = sizeof(LINECALLSTATUS) + 1024;
+	 long lReturn;
 
-        if (lpLineCallStatus == NULL)
-            return NULL;
-            
-        // Make the call to fill the structure.
-        do
-        {
-            lReturn = 
-                lineGetCallStatus(hCall, lpLineCallStatus);
+	 // Continue this loop until the structure is big enough.
+	 while(TRUE)
+	 {
+		  // Make sure the buffer exists, is valid and big enough.
+		  lpLineCallStatus =
+				(LPLINECALLSTATUS) CheckAndReAllocBuffer(
+					 (LPVOID) lpLineCallStatus,
+					 sizeofLineCallStatus,
+					 "lineGetCallStatus");
 
-            if (!HandleLineErr(lReturn))
-            {
+		  if (lpLineCallStatus == NULL)
+				return NULL;
+
+		  // Make the call to fill the structure.
+		  do
+		  {
+				lReturn =
+					 lineGetCallStatus(hCall, lpLineCallStatus);
+
+				if (!HandleLineErr(lReturn))
+				{
 					log_file.log(LOG_ERROR,"lineGetCallStatus unhandled error: %lx",(long)lReturn);
-                LocalFree(lpLineCallStatus);
-                return NULL;
-            }
-        }
-        while (lReturn != SUCCESS);
+					 LocalFree(lpLineCallStatus);
+					 return NULL;
+				}
+		  }
+		  while (lReturn != SUCCESS);
 
-        // If the buffer was big enough, then succeed.
-        if ((lpLineCallStatus -> dwNeededSize) <= 
-            (lpLineCallStatus -> dwTotalSize))
-        {
-            return lpLineCallStatus;
-        }
+		  // If the buffer was big enough, then succeed.
+		  if ((lpLineCallStatus -> dwNeededSize) <=
+				(lpLineCallStatus -> dwTotalSize))
+		  {
+				return lpLineCallStatus;
+		  }
 
-        // Buffer wasn't big enough.  Make it bigger and try again.
-        sizeofLineCallStatus = lpLineCallStatus -> dwNeededSize;
-    }
+		  // Buffer wasn't big enough.  Make it bigger and try again.
+		  sizeofLineCallStatus = lpLineCallStatus -> dwNeededSize;
+	 }
 }
 
 
@@ -2108,71 +2108,71 @@ LPLINECALLSTATUS TAPITransport::I_lineGetCallStatus(
 //    or there will be a memory leak.
 //
 //    Similarly, if a lpLineTranslateOutput structure is passed in, it
-//    *must* have been allocated with LocalAlloc and it could potentially be 
+//    *must* have been allocated with LocalAlloc and it could potentially be
 //    LocalFree()d.
 //
 //    If lpLineTranslateOutput == NULL, then a new structure is allocated.
 //    It is normal to pass in NULL for this parameter unless you want to use
-//    a lpLineTranslateOutput that has been returned by previous 
+//    a lpLineTranslateOutput that has been returned by previous
 //    I_lineTranslateOutput call.
 //
 //
 
 LPLINETRANSLATEOUTPUT TAPITransport::I_lineTranslateAddress(
-    LPLINETRANSLATEOUTPUT lpLineTranslateOutput,
-    DWORD dwDeviceID, DWORD dwAPIVersion,
-    LPCSTR lpszDialAddress)
+	 LPLINETRANSLATEOUTPUT lpLineTranslateOutput,
+	 DWORD dwDeviceID, DWORD dwAPIVersion,
+	 LPCSTR lpszDialAddress)
 {
-    size_t sizeofLineTranslateOutput = sizeof(LINETRANSLATEOUTPUT) + 1024;
-    long lReturn;
-    
-    // Continue this loop until the structure is big enough.
-    while(TRUE)
-    {
-        // Make sure the buffer exists, is valid and big enough.
-        lpLineTranslateOutput = 
-            (LPLINETRANSLATEOUTPUT) CheckAndReAllocBuffer(
-                (LPVOID) lpLineTranslateOutput,
-                sizeofLineTranslateOutput,
-                "lineTranslateOutput");
+	 size_t sizeofLineTranslateOutput = sizeof(LINETRANSLATEOUTPUT) + 1024;
+	 long lReturn;
 
-        if (lpLineTranslateOutput == NULL)
-            return NULL;
+	 // Continue this loop until the structure is big enough.
+	 while(TRUE)
+	 {
+		  // Make sure the buffer exists, is valid and big enough.
+		  lpLineTranslateOutput =
+				(LPLINETRANSLATEOUTPUT) CheckAndReAllocBuffer(
+					 (LPVOID) lpLineTranslateOutput,
+					 sizeofLineTranslateOutput,
+					 "lineTranslateOutput");
 
-        // Make the call to fill the structure.
-        do
-        {
-            // Note that CALLWAITING is disabled 
-            // (assuming the service provider can disable it)
-            lReturn = 
-                lineTranslateAddress(g_hLineApp, dwDeviceID, dwAPIVersion,
-                    lpszDialAddress, 0, 
-                    LINETRANSLATEOPTION_CANCELCALLWAITING,
-                    lpLineTranslateOutput);
+		  if (lpLineTranslateOutput == NULL)
+				return NULL;
 
-            // If the address isn't translatable, notify the user.
-            if (lReturn == LINEERR_INVALADDRESS)
-                log_file.log(LOG_ERROR,"Unable to translate phone number");
+		  // Make the call to fill the structure.
+		  do
+		  {
+				// Note that CALLWAITING is disabled
+				// (assuming the service provider can disable it)
+				lReturn =
+					 lineTranslateAddress(g_hLineApp, dwDeviceID, dwAPIVersion,
+						  lpszDialAddress, 0,
+						  LINETRANSLATEOPTION_CANCELCALLWAITING,
+						  lpLineTranslateOutput);
 
-            if (!HandleLineErr(lReturn))
-            {
+				// If the address isn't translatable, notify the user.
+				if (lReturn == LINEERR_INVALADDRESS)
+					 log_file.log(LOG_ERROR,"Unable to translate phone number");
+
+				if (!HandleLineErr(lReturn))
+				{
 					log_file.log(LOG_ERROR,"lineTranslateOutput unhandled error: %lx",(long)lReturn);
-                LocalFree(lpLineTranslateOutput);
-                return NULL;
-            }
-        }
-        while (lReturn != SUCCESS);
+					 LocalFree(lpLineTranslateOutput);
+					 return NULL;
+				}
+		  }
+		  while (lReturn != SUCCESS);
 
-        // If the buffer was big enough, then succeed.
-        if ((lpLineTranslateOutput -> dwNeededSize) <= 
-            (lpLineTranslateOutput -> dwTotalSize))
-        {
-            return lpLineTranslateOutput;
-        }
+		  // If the buffer was big enough, then succeed.
+		  if ((lpLineTranslateOutput -> dwNeededSize) <=
+				(lpLineTranslateOutput -> dwTotalSize))
+		  {
+				return lpLineTranslateOutput;
+		  }
 
-        // Buffer wasn't big enough.  Make it bigger and try again.
-        sizeofLineTranslateOutput = lpLineTranslateOutput -> dwNeededSize;
-    }
+		  // Buffer wasn't big enough.  Make it bigger and try again.
+		  sizeofLineTranslateOutput = lpLineTranslateOutput -> dwNeededSize;
+	 }
 }
 
 
@@ -2202,7 +2202,7 @@ LPLINETRANSLATEOUTPUT TAPITransport::I_lineTranslateAddress(
 //    or there will be a memory leak.
 //
 //    Similarly, if a lpLineAddressCaps structure is passed in, it *must*
-//    have been allocated with LocalAlloc and it could potentially be 
+//    have been allocated with LocalAlloc and it could potentially be
 //    LocalFree()d.  It also *must* have the dwTotalSize field set.
 //
 //    If lpLineAddressCaps == NULL, then a new structure is allocated.  It
@@ -2213,53 +2213,53 @@ LPLINETRANSLATEOUTPUT TAPITransport::I_lineTranslateAddress(
 //
 
 LPLINEADDRESSCAPS TAPITransport::I_lineGetAddressCaps (
-    LPLINEADDRESSCAPS lpLineAddressCaps,
-    DWORD dwDeviceID, DWORD dwAddressID,
-    DWORD dwAPIVersion, DWORD dwExtVersion)
+	 LPLINEADDRESSCAPS lpLineAddressCaps,
+	 DWORD dwDeviceID, DWORD dwAddressID,
+	 DWORD dwAPIVersion, DWORD dwExtVersion)
 {
-    size_t sizeofLineAddressCaps = sizeof(LINEADDRESSCAPS) + 1024;
-    long lReturn;
-    
-    // Continue this loop until the structure is big enough.
-    while(TRUE)
-    {
-        // Make sure the buffer exists, is valid and big enough.
-        lpLineAddressCaps = 
-            (LPLINEADDRESSCAPS) CheckAndReAllocBuffer(
-                (LPVOID) lpLineAddressCaps,
-                sizeofLineAddressCaps,
-                "lineGetAddressCaps");
+	 size_t sizeofLineAddressCaps = sizeof(LINEADDRESSCAPS) + 1024;
+	 long lReturn;
 
-        if (lpLineAddressCaps == NULL)
-            return NULL;
-            
-        // Make the call to fill the structure.
-        do
-        {
-            lReturn = 
-                lineGetAddressCaps(g_hLineApp,
-                    dwDeviceID, dwAddressID, dwAPIVersion, dwExtVersion,
-                    lpLineAddressCaps);
+	 // Continue this loop until the structure is big enough.
+	 while(TRUE)
+	 {
+		  // Make sure the buffer exists, is valid and big enough.
+		  lpLineAddressCaps =
+				(LPLINEADDRESSCAPS) CheckAndReAllocBuffer(
+					 (LPVOID) lpLineAddressCaps,
+					 sizeofLineAddressCaps,
+					 "lineGetAddressCaps");
 
-            if (!HandleLineErr(lReturn))
-            {
+		  if (lpLineAddressCaps == NULL)
+				return NULL;
+
+		  // Make the call to fill the structure.
+		  do
+		  {
+				lReturn =
+					 lineGetAddressCaps(g_hLineApp,
+						  dwDeviceID, dwAddressID, dwAPIVersion, dwExtVersion,
+						  lpLineAddressCaps);
+
+				if (!HandleLineErr(lReturn))
+				{
 					log_file.log(LOG_ERROR,"lineGetAddressCaps unhandled error: %lx",(long)lReturn);
-                LocalFree(lpLineAddressCaps);
-                return NULL;
-            }
-        }
-        while (lReturn != SUCCESS);
+					 LocalFree(lpLineAddressCaps);
+					 return NULL;
+				}
+		  }
+		  while (lReturn != SUCCESS);
 
-        // If the buffer was big enough, then succeed.
-        if ((lpLineAddressCaps -> dwNeededSize) <= 
-            (lpLineAddressCaps -> dwTotalSize))
-        {
-            return lpLineAddressCaps;
-        }
+		  // If the buffer was big enough, then succeed.
+		  if ((lpLineAddressCaps -> dwNeededSize) <=
+				(lpLineAddressCaps -> dwTotalSize))
+		  {
+				return lpLineAddressCaps;
+		  }
 
-        // Buffer wasn't big enough.  Make it bigger and try again.
-        sizeofLineAddressCaps = lpLineAddressCaps -> dwNeededSize;
-    }
+		  // Buffer wasn't big enough.  Make it bigger and try again.
+		  sizeofLineAddressCaps = lpLineAddressCaps -> dwNeededSize;
+	 }
 }
 
 
@@ -2291,58 +2291,58 @@ LPLINEADDRESSCAPS TAPITransport::I_lineGetAddressCaps (
 //    Note that many errors still return FALSE (unhandled) even
 //    if a dialog is displayed.  Often, the dialog is just notifying
 //    the user why the action was canceled.
-//    
+//
 //
 //
 
 bool TAPITransport::HandleLineErr(long lLineErr)
 {
-    // lLineErr is really an async request ID, not an error.
-    if (lLineErr > SUCCESS)
-        return FALSE;
+	 // lLineErr is really an async request ID, not an error.
+	 if (lLineErr > SUCCESS)
+		  return FALSE;
 
-    // All we do is dispatch the correct error handler.
-    switch(lLineErr)
-    {
-        case SUCCESS:
-            return TRUE;
+	 // All we do is dispatch the correct error handler.
+	 switch(lLineErr)
+	 {
+		  case SUCCESS:
+				return TRUE;
 
-        case LINEERR_INVALCARD:
-        case LINEERR_INVALLOCATION:
-        case LINEERR_INIFILECORRUPT:
+		  case LINEERR_INVALCARD:
+		  case LINEERR_INVALLOCATION:
+		  case LINEERR_INIFILECORRUPT:
 				log_file.log(LOG_ERROR,"HandleIniFileCorrupt error");
 				return FALSE;
 
-        case LINEERR_NODRIVER:
+		  case LINEERR_NODRIVER:
 				log_file.log(LOG_ERROR,"One of the components of the Telephony device driver is missing, Use the Control Panel to set up the driver properly.");
 				return FALSE;
 
-        case LINEERR_REINIT:
+		  case LINEERR_REINIT:
 				ShutdownTAPI();
 				return FALSE;
 
-        case LINEERR_NOMULTIPLEINSTANCE:
+		  case LINEERR_NOMULTIPLEINSTANCE:
 				log_file.log(LOG_ERROR,"You have two copies of the same Telephony driver installed, Use the Control Panel to remove one of the copies.");
 				return FALSE;
 
-        case LINEERR_NOMEM:
-            return HandleNoMem();
+		  case LINEERR_NOMEM:
+				return HandleNoMem();
 
-        case LINEERR_OPERATIONFAILED:
+		  case LINEERR_OPERATIONFAILED:
 				log_file.log(LOG_ERROR,"TAPI Operation Failed for unknown reasons.");
 				return FALSE;
 
-        case LINEERR_RESOURCEUNAVAIL:
+		  case LINEERR_RESOURCEUNAVAIL:
 				log_file.log(LOG_ERROR,	"A Telephony resource is temporarily unavaiable.  "
 									"This could mean a short wait is necessary or "
 									"that a non-TAPI application is using the line.");
 				return FALSE;
 
-        // Unhandled errors fail.
-        default:
+		  // Unhandled errors fail.
+		  default:
 				log_file.log(LOG_ERROR,"lineInitialize unhandled error: %lx",(long)lLineErr);
-            return FALSE;
-    }
+				return FALSE;
+	 }
 }
 
 
@@ -2368,8 +2368,8 @@ bool TAPITransport::HandleLineErr(long lLineErr)
 
 bool TAPITransport::HandleNoMem()
 {
-    log_file.log(LOG_ERROR,"Out of Memory error, canceling action., Error");
-    return FALSE;
+	 log_file.log(LOG_ERROR,"Out of Memory error, canceling action., Error");
+	 return FALSE;
 }
 
 
@@ -2395,19 +2395,19 @@ bool TAPITransport::HandleNoMem()
 
 void TAPITransport::WarningBox(LPCSTR lpszMessage)
 {
-    char szBuff[1024];
+	 char szBuff[1024];
 
-    strcpy(szBuff, lpszMessage);
+	 strcpy(szBuff, lpszMessage);
 
-    // If there is a call open, tell user we're going to close it.
-    if (g_hCall)
-        strcat(szBuff, "Closing existing call.");
+	 // If there is a call open, tell user we're going to close it.
+	 if (g_hCall)
+		  strcat(szBuff, "Closing existing call.");
 
-    log_file.log(LOG_ERROR,szBuff);
-    log_file.log(LOG_ERROR,"Warning");
+	 log_file.log(LOG_ERROR,szBuff);
+	 log_file.log(LOG_ERROR,"Warning");
 
-    strcat(szBuff, "\r");
-    log_file.log(LOG_ERROR,szBuff);
+	 strcat(szBuff, "\r");
+	 log_file.log(LOG_ERROR,szBuff);
 }
 
 
@@ -2436,7 +2436,7 @@ void TAPITransport::WarningBox(LPCSTR lpszMessage)
 //
 //    This wrapper is slightly different from the I_lineNegotiateAPIVersion.
 //    This wrapper allows TapiComm to negotiate an API version between
-//    1.3 and SAMPLE_TAPI_VERSION.  Normally, this sample is specific to 
+//    1.3 and SAMPLE_TAPI_VERSION.  Normally, this sample is specific to
 //    API Version SAMPLE_TAPI_VERSION.  However, there are a few times when
 //    TapiComm needs to get information from a service provider, but also knows
 //    that a lower API Version would be ok.  This allows TapiComm to recognize
@@ -2447,31 +2447,31 @@ void TAPITransport::WarningBox(LPCSTR lpszMessage)
 
 DWORD TAPITransport::I_lineNegotiateLegacyAPIVersion(DWORD dwDeviceID)
 {
-    LINEEXTENSIONID LineExtensionID;
-    long lReturn;
-    DWORD dwLocalAPIVersion;
+	 LINEEXTENSIONID LineExtensionID;
+	 long lReturn;
+	 DWORD dwLocalAPIVersion;
 
-    do
-    {
-        lReturn = lineNegotiateAPIVersion(g_hLineApp, dwDeviceID,
-            0x00010003, SAMPLE_TAPI_VERSION,
-            &dwLocalAPIVersion, &LineExtensionID);
+	 do
+	 {
+		  lReturn = lineNegotiateAPIVersion(g_hLineApp, dwDeviceID,
+				0x00010003, SAMPLE_TAPI_VERSION,
+				&dwLocalAPIVersion, &LineExtensionID);
 
-        if (lReturn == LINEERR_INCOMPATIBLEAPIVERSION)
-        {
-            log_file.log(LOG_ERROR,"INCOMPATIBLEAPIVERSION in Dial Dialog.");
-            return 0;
-        }
+		  if (lReturn == LINEERR_INCOMPATIBLEAPIVERSION)
+		  {
+				log_file.log(LOG_ERROR,"INCOMPATIBLEAPIVERSION in Dial Dialog.");
+				return 0;
+		  }
 
-        if (!HandleLineErr(lReturn))
-        {
-        		log_file.log(LOG_ERROR,"lineNegotiateAPIVersion unhandled error: %lx",(long)lReturn);
-            return 0;
-        }
-    }
-    while(lReturn != SUCCESS);
+		  if (!HandleLineErr(lReturn))
+		  {
+		  		log_file.log(LOG_ERROR,"lineNegotiateAPIVersion unhandled error: %lx",(long)lReturn);
+				return 0;
+		  }
+	 }
+	 while(lReturn != SUCCESS);
 
-    return dwLocalAPIVersion;
+	 return dwLocalAPIVersion;
 }
 
 
@@ -2497,176 +2497,176 @@ DWORD TAPITransport::I_lineNegotiateLegacyAPIVersion(DWORD dwDeviceID)
 
 long TAPITransport::VerifyUsableLine(DWORD dwDeviceID, LPSTR lpszLineName)
 {
-   char szLineUnnamed[] = "Line Unnamed";
-   char szLineNameEmpty[] = "Line Name is Empty";
-   LPLINEDEVCAPS lpLineDevCaps = NULL;
-   LPLINEADDRESSSTATUS lpLineAddressStatus = NULL;
-   LPVARSTRING lpVarString = NULL;
-   long lReturn;
-   long lUsableLine = SUCCESS;
-   HLINE hLine = 0;
+	char szLineUnnamed[] = "Line Unnamed";
+	char szLineNameEmpty[] = "Line Name is Empty";
+	LPLINEDEVCAPS lpLineDevCaps = NULL;
+	LPLINEADDRESSSTATUS lpLineAddressStatus = NULL;
+	LPVARSTRING lpVarString = NULL;
+	long lReturn;
+	long lUsableLine = SUCCESS;
+	HLINE hLine = 0;
 
 //	log_file.log("Testing Line ID: %lx",(long)dwDeviceID);
 
-   // The line device must support an API Version that TapiComm does.
-   g_dwAPIVersion = I_lineNegotiateAPIVersion(dwDeviceID);
-   if (g_dwAPIVersion == 0)
-   {
-      log_file.log(LOG_ERROR,"Line Version unsupported by this Sample, Unable to Use Line");
-      return LINENOTUSEABLE_ERROR;
-   }
+	// The line device must support an API Version that TapiComm does.
+	g_dwAPIVersion = I_lineNegotiateAPIVersion(dwDeviceID);
+	if (g_dwAPIVersion == 0)
+	{
+		log_file.log(LOG_ERROR,"Line Version unsupported by this Sample, Unable to Use Line");
+		return LINENOTUSEABLE_ERROR;
+	}
 
-   lpLineDevCaps = I_lineGetDevCaps(lpLineDevCaps, dwDeviceID, g_dwAPIVersion);
+	lpLineDevCaps = I_lineGetDevCaps(lpLineDevCaps, dwDeviceID, g_dwAPIVersion);
 
-   if (lpLineDevCaps == NULL)
-   {
-      log_file.log(LOG_ERROR,"Error on Requested line, Unable to Use Line");
-      return LINENOTUSEABLE_ERROR;
-   }
+	if (lpLineDevCaps == NULL)
+	{
+		log_file.log(LOG_ERROR,"Error on Requested line, Unable to Use Line");
+		return LINENOTUSEABLE_ERROR;
+	}
 
-   // Must support LINEBEARERMODE_VOICE
-   if (!(lpLineDevCaps->dwBearerModes & LINEBEARERMODE_VOICE ))
-   {
-      lUsableLine = LINENOTUSEABLE_NOVOICE;
-      log_file.log(LOG_ERROR,"LINEBEARERMODE_VOICE not supported");
-      goto DeleteBuffers;
-   }
+	// Must support LINEBEARERMODE_VOICE
+	if (!(lpLineDevCaps->dwBearerModes & LINEBEARERMODE_VOICE ))
+	{
+		lUsableLine = LINENOTUSEABLE_NOVOICE;
+		log_file.log(LOG_ERROR,"LINEBEARERMODE_VOICE not supported");
+		goto DeleteBuffers;
+	}
 
-   // Must support LINEMEDIAMODE_DATAMODEM
-   if (!(lpLineDevCaps->dwMediaModes & LINEMEDIAMODE_DATAMODEM))
-   {
-      lUsableLine = LINENOTUSEABLE_NODATAMODEM;
-      log_file.log(LOG_ERROR,"LINEMEDIAMODE_DATAMODEM not supported");
-      goto DeleteBuffers;
-   }
+	// Must support LINEMEDIAMODE_DATAMODEM
+	if (!(lpLineDevCaps->dwMediaModes & LINEMEDIAMODE_DATAMODEM))
+	{
+		lUsableLine = LINENOTUSEABLE_NODATAMODEM;
+		log_file.log(LOG_ERROR,"LINEMEDIAMODE_DATAMODEM not supported");
+		goto DeleteBuffers;
+	}
 
-   // Must be able to make calls
-   if (!(lpLineDevCaps->dwLineFeatures & LINEFEATURE_MAKECALL))
-   {
-      lUsableLine = LINENOTUSEABLE_NOMAKECALL;
-      log_file.log(LOG_ERROR,"LINEFEATURE_MAKECALL not supported");
-      goto DeleteBuffers;
-   }
+	// Must be able to make calls
+	if (!(lpLineDevCaps->dwLineFeatures & LINEFEATURE_MAKECALL))
+	{
+		lUsableLine = LINENOTUSEABLE_NOMAKECALL;
+		log_file.log(LOG_ERROR,"LINEFEATURE_MAKECALL not supported");
+		goto DeleteBuffers;
+	}
 
-   // It is necessary to open the line so we can check if
-   // there are any call appearances available.  Other TAPI
-   // applications could be using all call appearances.
-   // Opening the line also checks for other possible problems.
-   do
-   {
-      lReturn = lineOpen(g_hLineApp, dwDeviceID, &hLine,g_dwAPIVersion, 0, 0,
-                         LINECALLPRIVILEGE_NONE, LINEMEDIAMODE_DATAMODEM,0);
+	// It is necessary to open the line so we can check if
+	// there are any call appearances available.  Other TAPI
+	// applications could be using all call appearances.
+	// Opening the line also checks for other possible problems.
+	do
+	{
+		lReturn = lineOpen(g_hLineApp, dwDeviceID, &hLine,g_dwAPIVersion, 0, 0,
+								 LINECALLPRIVILEGE_NONE, LINEMEDIAMODE_DATAMODEM,0);
 
-      if(lReturn == LINEERR_ALLOCATED)
-      {
-         log_file.log(LOG_ERROR,"Line is already in use by a non-TAPI app or"
-                " another Service Provider.");
-         lUsableLine = LINENOTUSEABLE_ALLOCATED;
-         goto DeleteBuffers;
-      }
+		if(lReturn == LINEERR_ALLOCATED)
+		{
+			log_file.log(LOG_ERROR,"Line is already in use by a non-TAPI app or"
+					 " another Service Provider.");
+			lUsableLine = LINENOTUSEABLE_ALLOCATED;
+			goto DeleteBuffers;
+		}
 
-      if (!HandleLineErr(lReturn))
-      {
-      	log_file.log(LOG_ERROR,"lineOpen unhandled error: %lx",(long)lReturn);
-         lUsableLine = LINENOTUSEABLE_ERROR;
-         goto DeleteBuffers;
-      }
-   }
-   while(lReturn != SUCCESS);
+		if (!HandleLineErr(lReturn))
+		{
+			log_file.log(LOG_ERROR,"lineOpen unhandled error: %lx",(long)lReturn);
+			lUsableLine = LINENOTUSEABLE_ERROR;
+			goto DeleteBuffers;
+		}
+	}
+	while(lReturn != SUCCESS);
 
-   // Get LineAddressStatus to make sure the line isn't already in use.
-   lpLineAddressStatus = I_lineGetAddressStatus(lpLineAddressStatus, hLine, 0);
+	// Get LineAddressStatus to make sure the line isn't already in use.
+	lpLineAddressStatus = I_lineGetAddressStatus(lpLineAddressStatus, hLine, 0);
 
-   if (lpLineAddressStatus == NULL)
-   {
-      lUsableLine = LINENOTUSEABLE_ERROR;
-      log_file.log(LOG_ERROR,"Error on Requested line, Unable to Use Line");
-      goto DeleteBuffers;
-   }
+	if (lpLineAddressStatus == NULL)
+	{
+		lUsableLine = LINENOTUSEABLE_ERROR;
+		log_file.log(LOG_ERROR,"Error on Requested line, Unable to Use Line");
+		goto DeleteBuffers;
+	}
 
-   // Are there any available call appearances (ie: is it in use)?
-   if ( !((lpLineAddressStatus -> dwAddressFeatures) & LINEADDRFEATURE_MAKECALL) )
-   {
-      log_file.log(LOG_ERROR,"LINEADDRFEATURE_MAKECALL not available");
-      lUsableLine = LINENOTUSEABLE_INUSE;
-      goto DeleteBuffers;
-   }
+	// Are there any available call appearances (ie: is it in use)?
+	if ( !((lpLineAddressStatus -> dwAddressFeatures) & LINEADDRFEATURE_MAKECALL) )
+	{
+		log_file.log(LOG_ERROR,"LINEADDRFEATURE_MAKECALL not available");
+		lUsableLine = LINENOTUSEABLE_INUSE;
+		goto DeleteBuffers;
+	}
 
-   // Make sure the "comm/datamodem" device class is supported
-   // Note that we don't want any of the 'extra' information
-   // normally returned in the VARSTRING structure.  All we care
-   // about is if lineGetID succeeds.
-   do
-   {
-      lpVarString = (LPVARSTRING)CheckAndReAllocBuffer((LPVOID) lpVarString,
-                     sizeof(VARSTRING),"VerifyUsableLine:lineGetID: ");
+	// Make sure the "comm/datamodem" device class is supported
+	// Note that we don't want any of the 'extra' information
+	// normally returned in the VARSTRING structure.  All we care
+	// about is if lineGetID succeeds.
+	do
+	{
+		lpVarString = (LPVARSTRING)CheckAndReAllocBuffer((LPVOID) lpVarString,
+							sizeof(VARSTRING),"VerifyUsableLine:lineGetID: ");
 
-      if (lpVarString == NULL)
-      {
-         lUsableLine = LINENOTUSEABLE_ERROR;
-         goto DeleteBuffers;
-      }
+		if (lpVarString == NULL)
+		{
+			lUsableLine = LINENOTUSEABLE_ERROR;
+			goto DeleteBuffers;
+		}
 
-      lReturn = lineGetID(hLine, 0, 0, LINECALLSELECT_LINE, lpVarString, "comm/datamodem");
+		lReturn = lineGetID(hLine, 0, 0, LINECALLSELECT_LINE, lpVarString, "comm/datamodem");
 
-      if (!HandleLineErr(lReturn))
-      {
-      	log_file.log(LOG_ERROR,"lineGetID unhandled error: %lx",(long)lReturn);
-         lUsableLine = LINENOTUSEABLE_NOCOMMDATAMODEM;
-         goto DeleteBuffers;
-      }
-   }
-   while(lReturn != SUCCESS);
+		if (!HandleLineErr(lReturn))
+		{
+			log_file.log(LOG_ERROR,"lineGetID unhandled error: %lx",(long)lReturn);
+			lUsableLine = LINENOTUSEABLE_NOCOMMDATAMODEM;
+			goto DeleteBuffers;
+		}
+	}
+	while(lReturn != SUCCESS);
 
 // to get the portname here, change lineGetID string to "comm/datamodem/portname" and add '+100' to lpVarString size
 //portname = (char *)((char *)lpVarString + lpVarString->dwStringOffset);
 //log_file.log("portname %s",portname);
 
-   // get the name of the device
+	// get the name of the device
 	if( lpszLineName != NULL )
 	{
 		LPSTR lineName = szLineUnnamed;
 
-      if ((lpLineDevCaps -> dwLineNameSize) &&
-          (lpLineDevCaps -> dwLineNameOffset) &&
-     	    (lpLineDevCaps -> dwStringFormat == STRINGFORMAT_ASCII))
-     	{
-        	// This is the name of the device.
-         lineName = ((char *) lpLineDevCaps) + lpLineDevCaps -> dwLineNameOffset;
+		if ((lpLineDevCaps -> dwLineNameSize) &&
+			 (lpLineDevCaps -> dwLineNameOffset) &&
+	  	    (lpLineDevCaps -> dwStringFormat == STRINGFORMAT_ASCII))
+	  	{
+		  	// This is the name of the device.
+			lineName = ((char *) lpLineDevCaps) + lpLineDevCaps -> dwLineNameOffset;
 
 			if (lineName[0] != '\0')
-         {
+			{
   	  			// Make sure the device name is null terminated.
 				if (lineName[lpLineDevCaps->dwLineNameSize -1] != '\0')
 				{
-	            // If the device name is not null terminated, null
-     			   // terminate it.  Yes, this looses the end character.
-	          	// Its a bug in the service provider.
-        		   lineName[lpLineDevCaps->dwLineNameSize-1] = '\0';
+					// If the device name is not null terminated, null
+	  			   // terminate it.  Yes, this looses the end character.
+				 	// Its a bug in the service provider.
+		  		   lineName[lpLineDevCaps->dwLineNameSize-1] = '\0';
 					log_file.log(LOG_ERROR,"Device name for device is not null terminated.: %lx",(long)dwDeviceID);
-			   }
-     	   }
-        	else // Line name started with a NULL.
-           	lineName = szLineNameEmpty;
-      }
+				}
+	  	   }
+		  	else // Line name started with a NULL.
+			  	lineName = szLineNameEmpty;
+		}
 
-      strcpy( lpszLineName, lineName);
-   }
+		strcpy( lpszLineName, lineName);
+	}
 
 	log_file.log("Line is suitable and available for use.");
 
 DeleteBuffers:
 
-   if (hLine)
-      lineClose(hLine);
-   if (lpLineAddressStatus)
-      LocalFree(lpLineAddressStatus);
-   if (lpLineDevCaps)
-      LocalFree(lpLineDevCaps);
-   if (lpVarString)
-      LocalFree(lpVarString);
+	if (hLine)
+		lineClose(hLine);
+	if (lpLineAddressStatus)
+		LocalFree(lpLineAddressStatus);
+	if (lpLineDevCaps)
+		LocalFree(lpLineDevCaps);
+	if (lpVarString)
+		LocalFree(lpVarString);
 
-   return lUsableLine;
+	return lUsableLine;
 }
 
 
@@ -2691,47 +2691,47 @@ DeleteBuffers:
 
 DWORD TAPITransport::GetTAPIDevices( DWORD num_ids, DWORD device_ids[] )
 {
-   long lReturn;
+	long lReturn;
 	DWORD dwDeviceID;
-   bool  already_inited = (g_hLineApp != NULL); // if TAPI already inited, don't want to shutdown
+	bool  already_inited = (g_hLineApp != NULL); // if TAPI already inited, don't want to shutdown
 
-   // Initialize TAPI
-   if( !already_inited )
-   {
-      		lReturn = lineInitialize(&g_hLineApp, hInstance, lineCallbackFunc, NULL, &g_dwNumDevs);
+	// Initialize TAPI
+	if( !already_inited )
+	{
+				lReturn = lineInitialize(&g_hLineApp, hInstance, lineCallbackFunc, NULL, &g_dwNumDevs);
 		log_file.log(LOG_ERROR,"lineInitialize shows dwNumDevs: %lx",(long)g_dwNumDevs);
 
-	   if (!HandleLineErr(lReturn))
-   		return 0;
+		if (!HandleLineErr(lReturn))
+			return 0;
 
-	   if( g_dwNumDevs > num_ids )
-   	{
+		if( g_dwNumDevs > num_ids )
+		{
 			log_file.log(LOG_ERROR,"too many TAPI devices: %lx",(long)g_dwNumDevs);
-	      g_dwNumDevs = num_ids;
-   	}
-   }
+			g_dwNumDevs = num_ids;
+		}
+	}
 
 
 	// enumerate devices for availability
 
-   num_ids = 0;
-   for (dwDeviceID = 0; dwDeviceID < g_dwNumDevs; dwDeviceID++ )
-   {
+	num_ids = 0;
+	for (dwDeviceID = 0; dwDeviceID < g_dwNumDevs; dwDeviceID++ )
+	{
 	  	if ( VerifyUsableLine(dwDeviceID,NULL) == SUCCESS )
-     	{
-      	// if line is available and usable, add to list
-      	log_file.log("TAPI device is usable: %ld",dwDeviceID);
-         device_ids[num_ids++] = dwDeviceID;
-      }
-   }
+	  	{
+			// if line is available and usable, add to list
+			log_file.log("TAPI device is usable: %ld",dwDeviceID);
+			device_ids[num_ids++] = dwDeviceID;
+		}
+	}
 
-   if( !already_inited )
-   {
-	   lReturn = lineShutdown(g_hLineApp);
-      g_hLineApp = NULL;
-   }
+	if( !already_inited )
+	{
+		lReturn = lineShutdown(g_hLineApp);
+		g_hLineApp = NULL;
+	}
 
-   return num_ids;
+	return num_ids;
 }
 
 //
@@ -2758,48 +2758,48 @@ DWORD TAPITransport::GetTAPIDevices( DWORD num_ids, DWORD device_ids[] )
 
 bool TAPITransport::VerifyAndWarnUsableLine( void )
 {
-    DWORD dwDeviceID;
-    long lReturn;
+	 DWORD dwDeviceID;
+	 long lReturn;
 
-    // Get the selected line device.
-    dwDeviceID = g_dwDeviceID;
+	 // Get the selected line device.
+	 dwDeviceID = g_dwDeviceID;
 
-    // Verify if the device is usable by TapiComm.
-    lReturn = VerifyUsableLine(dwDeviceID,NULL);
+	 // Verify if the device is usable by TapiComm.
+	 lReturn = VerifyUsableLine(dwDeviceID,NULL);
 
-    switch(lReturn)
-    {
-        case SUCCESS:
-            g_dwDeviceID = dwDeviceID;
-            return TRUE;
+	 switch(lReturn)
+	 {
+		  case SUCCESS:
+				g_dwDeviceID = dwDeviceID;
+				return TRUE;
 
-        case LINENOTUSEABLE_ERROR:
-            log_file.log(LOG_ERROR,"The selected line is incompatible with the TapiComm sample");
-            break;
-        case LINENOTUSEABLE_NOVOICE:
-            log_file.log(LOG_ERROR,"The selected line doesn't support VOICE capabilities");
-            break;
-        case LINENOTUSEABLE_NODATAMODEM:
-            log_file.log(LOG_ERROR,"The selected line doesn't support DATAMODEM capabilities");
-            break;
-        case LINENOTUSEABLE_NOMAKECALL:
-            log_file.log(LOG_ERROR,"The selected line doesn't support MAKECALL capabilities");
-            break;
-        case LINENOTUSEABLE_ALLOCATED:
-            log_file.log(LOG_ERROR,"The selected line is already in use by a non-TAPI application");
-            break;
-        case LINENOTUSEABLE_INUSE:
-            log_file.log(LOG_ERROR,"The selected line is already in use by a TAPI application");
-            break;
+		  case LINENOTUSEABLE_ERROR:
+				log_file.log(LOG_ERROR,"The selected line is incompatible with the TapiComm sample");
+				break;
+		  case LINENOTUSEABLE_NOVOICE:
+				log_file.log(LOG_ERROR,"The selected line doesn't support VOICE capabilities");
+				break;
+		  case LINENOTUSEABLE_NODATAMODEM:
+				log_file.log(LOG_ERROR,"The selected line doesn't support DATAMODEM capabilities");
+				break;
+		  case LINENOTUSEABLE_NOMAKECALL:
+				log_file.log(LOG_ERROR,"The selected line doesn't support MAKECALL capabilities");
+				break;
+		  case LINENOTUSEABLE_ALLOCATED:
+				log_file.log(LOG_ERROR,"The selected line is already in use by a non-TAPI application");
+				break;
+		  case LINENOTUSEABLE_INUSE:
+				log_file.log(LOG_ERROR,"The selected line is already in use by a TAPI application");
+				break;
 
-        case LINENOTUSEABLE_NOCOMMDATAMODEM:
-            log_file.log(LOG_ERROR,"The selected line doesn't support the COMM/DATAMODEM device class");
-            break;
-    }
+		  case LINENOTUSEABLE_NOCOMMDATAMODEM:
+				log_file.log(LOG_ERROR,"The selected line doesn't support the COMM/DATAMODEM device class");
+				break;
+	 }
 
-    // g_dwDeviceID == MAXDWORD mean the selected device isn't usable.
-    g_dwDeviceID = MAXDWORD;
-    return FALSE;
+	 // g_dwDeviceID == MAXDWORD mean the selected device isn't usable.
+	 g_dwDeviceID = MAXDWORD;
+	 return FALSE;
 }
 
 
@@ -2819,30 +2819,30 @@ bool TAPITransport::VerifyAndWarnUsableLine( void )
 
 bool TAPITransport::TranslatePhoneNumber( char * phone_number )
 {
-    char szPreTranslatedNumber[1024] = "";
-    LPLINETRANSLATEOUTPUT lpLineTranslateOutput = NULL;
+	 char szPreTranslatedNumber[1024] = "";
+	 LPLINETRANSLATEOUTPUT lpLineTranslateOutput = NULL;
 
-    strcpy(szPreTranslatedNumber, phone_number);
+	 strcpy(szPreTranslatedNumber, phone_number);
 
-   // Translate the address!
-   lpLineTranslateOutput = I_lineTranslateAddress(
-       lpLineTranslateOutput, g_dwDeviceID, SAMPLE_TAPI_VERSION,
-       szPreTranslatedNumber);
+	// Translate the address!
+	lpLineTranslateOutput = I_lineTranslateAddress(
+		 lpLineTranslateOutput, g_dwDeviceID, SAMPLE_TAPI_VERSION,
+		 szPreTranslatedNumber);
 
-   // Unable to translate it?
-   if (lpLineTranslateOutput == NULL)
-   {
-		log_file.log(LOG_ERROR,"Invalid Phone Number or Area Code");
-   	return FALSE;
-   }
-   else
+	// Unable to translate it?
+	if (lpLineTranslateOutput == NULL)
 	{
-      strcpy(g_szDisplayableAddress, (LPSTR) lpLineTranslateOutput +
-            lpLineTranslateOutput -> dwDisplayableStringOffset);
-      strcpy(g_szDialableAddress,(LPSTR) lpLineTranslateOutput +
-            lpLineTranslateOutput -> dwDialableStringOffset);
+		log_file.log(LOG_ERROR,"Invalid Phone Number or Area Code");
+		return FALSE;
+	}
+	else
+	{
+		strcpy(g_szDisplayableAddress, (LPSTR) lpLineTranslateOutput +
+				lpLineTranslateOutput -> dwDisplayableStringOffset);
+		strcpy(g_szDialableAddress,(LPSTR) lpLineTranslateOutput +
+				lpLineTranslateOutput -> dwDialableStringOffset);
 		LocalFree(lpLineTranslateOutput);
-      return TRUE;
+		return TRUE;
 	}
 
 }

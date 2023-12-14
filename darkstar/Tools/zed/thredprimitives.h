@@ -71,76 +71,76 @@ struct ThredPoint {
 	ThredPoint operator+(ThredPoint& Other) { return ThredPoint(X + Other.X, Y + Other.Y, Z + Other.Z); }
 	ThredPoint operator-(ThredPoint& Other) { return ThredPoint(X - Other.X, Y - Other.Y, Z - Other.Z); }
 	ThredPoint operator/(ThredPoint& Other) { return ThredPoint(X / Other.X, Y / Other.Y, Z / Other.Z); }
-   void VectorSubtract(ThredPoint& a, ThredPoint& b)
-   {
-      X = a.X - b.X;
-      Y = a.Y - b.Y;
-      Z = a.Z - b.Z;
-   }
-   void VectorAdd(ThredPoint& a, ThredPoint& b)
-   {
-      X = a.X + b.X;
-      Y = a.Y + b.Y;
-      Z = a.Z + b.Z;
-   }
-   void MakeUnitVector(ThredPoint& Origin, ThredPoint &Offset) 
-   {
-      // calculate deltas
-      *this = Offset - Origin;
+	void VectorSubtract(ThredPoint& a, ThredPoint& b)
+	{
+		X = a.X - b.X;
+		Y = a.Y - b.Y;
+		Z = a.Z - b.Z;
+	}
+	void VectorAdd(ThredPoint& a, ThredPoint& b)
+	{
+		X = a.X + b.X;
+		Y = a.Y + b.Y;
+		Z = a.Z + b.Z;
+	}
+	void MakeUnitVector(ThredPoint& Origin, ThredPoint &Offset)
+	{
+		// calculate deltas
+		*this = Offset - Origin;
 
-      // get length
-      double Length = sqrt(X*X +Y*Y +Z*Z );
+		// get length
+		double Length = sqrt(X*X +Y*Y +Z*Z );
 
-      // divide
-      X /= Length;
-      Y /= Length;
-      Z /= Length;
-   }
-   void Normalize()
-   {
-      double Length = sqrt(X*X +Y*Y +Z*Z );
-      X /= Length;
-      Y /= Length;
-      Z /= Length;
-   }
-   double Length()
-   {
-      return( sqrt( X*X + Y*Y + Z*Z ) );
-   }
-   void Snap( const double val )
-   {
-      ( X < 0.f ) ? ( X -= val / 2 ) : ( X += val / 2 );
-      ( Y < 0.f ) ? ( Y -= val / 2 ) : ( Y += val / 2 );
-      ( Z < 0.f ) ? ( Z -= val / 2 ) : ( Z += val / 2 );
-      X -= fmod( X, val );
-      Y -= fmod( Y, val );
-      Z -= fmod( Z, val );
-   }
+		// divide
+		X /= Length;
+		Y /= Length;
+		Z /= Length;
+	}
+	void Normalize()
+	{
+		double Length = sqrt(X*X +Y*Y +Z*Z );
+		X /= Length;
+		Y /= Length;
+		Z /= Length;
+	}
+	double Length()
+	{
+		return( sqrt( X*X + Y*Y + Z*Z ) );
+	}
+	void Snap( const double val )
+	{
+		( X < 0.f ) ? ( X -= val / 2 ) : ( X += val / 2 );
+		( Y < 0.f ) ? ( Y -= val / 2 ) : ( Y += val / 2 );
+		( Z < 0.f ) ? ( Z -= val / 2 ) : ( Z += val / 2 );
+		X -= fmod( X, val );
+		Y -= fmod( Y, val );
+		Z -= fmod( Z, val );
+	}
 };
 
 
 struct ThredPolygon
 {
-    ThredPolygon() {lm = NULL; volumestate = 0; mTextureScaleShift = 0; mApplyAmbient = true; };
+	 ThredPolygon() {lm = NULL; volumestate = 0; mTextureScaleShift = 0; mApplyAmbient = true; };
 
 	int Colour;
 	int material_index;
 	int NumberOfPoints;
 
-    // DPW - Added for lighting
-    //Point3F Normal;
+	 // DPW - Added for lighting
+	 //Point3F Normal;
 
 	ThredPoint Points[MAX_POLYGON_VERTS];
-    
-    // DPW - On set of texture UVs per vertex
-    Point2I           mTextureSize;
-    Point2F           mTextureUV[MAX_POLYGON_VERTS];
-    Point2I           mTextureOffset;
-    GFXTextureHandle  texture_handle;
-    GFXLightMap*      lm;
-    UInt32            volumestate;
-    UInt8             mTextureScaleShift;
-    bool              mApplyAmbient;
+
+	 // DPW - On set of texture UVs per vertex
+	 Point2I           mTextureSize;
+	 Point2F           mTextureUV[MAX_POLYGON_VERTS];
+	 Point2I           mTextureOffset;
+	 GFXTextureHandle  texture_handle;
+	 GFXLightMap*      lm;
+	 UInt32            volumestate;
+	 UInt8             mTextureScaleShift;
+	 bool              mApplyAmbient;
 };
 
 // Standard bounding box
@@ -148,20 +148,20 @@ class ThredBox {
 public:
 	ThredPoint mSmallest;
 	ThredPoint mLargest;
-    ThredPoint mCenter;
-    ThredPoint mSize;
+	 ThredPoint mCenter;
+	 ThredPoint mSize;
 
-    // Top, Front & Side Polygon used to render box in ortho view
-    ThredPolygon  TopPolygon;
-    ThredPolygon  FrontPolygon;
-    ThredPolygon  SidePolygon;
+	 // Top, Front & Side Polygon used to render box in ortho view
+	 ThredPolygon  TopPolygon;
+	 ThredPolygon  FrontPolygon;
+	 ThredPolygon  SidePolygon;
 
 	ThredBox() { ClearBox(); }
 void ClearBox() { mSmallest.X = mSmallest.Y = mSmallest.Z = 5555555;
 				  mLargest.X = mLargest.Y = mLargest.Z = -5555555;
-                  mCenter.X = mCenter.Y = mCenter.Z = 0;
-                  mSize.X = mSize.Y = mSize.Z = 0;
-                }
+						mCenter.X = mCenter.Y = mCenter.Z = 0;
+						mSize.X = mSize.Y = mSize.Z = 0;
+					 }
 // This function checks if there is a "special" point in
 // our bounding box
 double GetVolume()
@@ -171,8 +171,8 @@ double GetVolume()
 	return Volume;
 }
 
-void AddPoint(ThredPoint Point) 
-	{ 
+void AddPoint(ThredPoint Point)
+	{
 		if(Point.X < mSmallest.X )
 			mSmallest.X = Point.X;
 		if(Point.Y < mSmallest.Y )
@@ -186,9 +186,9 @@ void AddPoint(ThredPoint Point)
 		if(Point.Z > mLargest.Z )
 			mLargest.Z = Point.Z;
 
-        mSize.X = (mLargest.X - mSmallest.X);
-        mSize.Y = (mLargest.Y - mSmallest.Y);
-        mSize.Z = (mLargest.Z - mSmallest.Z);
+		  mSize.X = (mLargest.X - mSmallest.X);
+		  mSize.Y = (mLargest.Y - mSmallest.Y);
+		  mSize.Z = (mLargest.Z - mSmallest.Z);
 
 //        mCenter.X = (mSmallest.X + mLargest.X) / 2.0;
 //        mCenter.Y = (mSmallest.Y + mLargest.Y) / 2.0;
@@ -196,37 +196,37 @@ void AddPoint(ThredPoint Point)
 	}
 int CheckIntersection(ThredBox OtherBox )
 	{
-        double  dist;
+		  double  dist;
 
-        dist = OtherBox.mSmallest.X - mLargest.X;
-        if (dist <= 0.01)
-        {
-          dist = OtherBox.mLargest.X - mSmallest.X;
-          if (dist >= -0.01)
-          {
-            dist = OtherBox.mSmallest.Y - mLargest.Y;
-            if (dist <= 0.01)
-            {
-              dist = OtherBox.mLargest.Y - mSmallest.Y;
-              if (dist >= -0.01)
-              {
-                dist = OtherBox.mSmallest.Z - mLargest.Z;
-                if (dist <= 0.01)
-                {
-                  dist = OtherBox.mLargest.Z - mSmallest.Z;
-                  if (dist >= -0.01)
-                  {
-                    return 1;
-                  }
-                }
-              }
-            }
-          }
-        }
+		  dist = OtherBox.mSmallest.X - mLargest.X;
+		  if (dist <= 0.01)
+		  {
+			 dist = OtherBox.mLargest.X - mSmallest.X;
+			 if (dist >= -0.01)
+			 {
+				dist = OtherBox.mSmallest.Y - mLargest.Y;
+				if (dist <= 0.01)
+				{
+				  dist = OtherBox.mLargest.Y - mSmallest.Y;
+				  if (dist >= -0.01)
+				  {
+					 dist = OtherBox.mSmallest.Z - mLargest.Z;
+					 if (dist <= 0.01)
+					 {
+						dist = OtherBox.mLargest.Z - mSmallest.Z;
+						if (dist >= -0.01)
+						{
+						  return 1;
+						}
+					 }
+				  }
+				}
+			 }
+		  }
 
 #if 0
 		if(OtherBox.mSmallest.X <= mLargest.X )
-			if(OtherBox.mLargest.X >= mSmallest.X ) 
+			if(OtherBox.mLargest.X >= mSmallest.X )
 				if(OtherBox.mSmallest.Y <= mLargest.Y )
 					if(OtherBox.mLargest.Y >= mSmallest.Y )
 						if(OtherBox.mSmallest.Z <= mLargest.Z )

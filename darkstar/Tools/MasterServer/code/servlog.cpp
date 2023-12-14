@@ -11,25 +11,25 @@ void LogFile::init_log( bool active, bool echo, int file_id, char * header )
 	FILE *fp;
 
 	log_echo = echo;
-   log_active = active;
+	log_active = active;
 
 	// create log filename
-   strcpy(log_filename,"log");
+	strcpy(log_filename,"log");
 	itoa((int)file_id, &log_filename[3], 10);
-   strcat(log_filename,".txt");
+	strcat(log_filename,".txt");
 
-   if( log_active )
-   {
+	if( log_active )
+	{
 		if ((fp=fopen(log_filename,"wt")) == 0)
 		{
 			printf("FATAL ERROR: failed to open %s",log_filename);
-         log_active = 0;
+			log_active = 0;
 		}
 		fclose(fp);
-   }
+	}
 
-   if(header)
-	   log(header);
+	if(header)
+		log(header);
 }
 
 void LogFile::log( char *message, ...)
@@ -55,26 +55,26 @@ void LogFile::log( char *message, ...)
 	gettime(&time);
 	sprintf(time_str,"%02ld:%02ld:%02ld ",(long)time.ti_hour,(long)time.ti_min,(long)time.ti_sec);
 
-   if( log_active )
-   {
+	if( log_active )
+	{
 		if ((fp=fopen(log_filename,"at")) == 0)
 		{
 			printf(0,"ERROR: failed to open log file '%s'.",log_filename);
-         return;
+			return;
 		}
 
-	   fwrite(time_str,strlen(time_str), 1, fp);
+		fwrite(time_str,strlen(time_str), 1, fp);
 		fwrite(assert_message, length, 1, fp );
 		fflush(fp);
 		fclose(fp);
-   }
+	}
 
-   if( log_echo )
-   {
-   	printf( time_str );
-      printf( assert_message );
-      if( echo_func )
-      	echo_func();
-   }
+	if( log_echo )
+	{
+		printf( time_str );
+		printf( assert_message );
+		if( echo_func )
+			echo_func();
+	}
 }
 

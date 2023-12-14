@@ -5,17 +5,17 @@ class ServCmd
 {
  private:
 
-   PROCESS process_func;
-   int input_count;
+	PROCESS process_func;
+	int input_count;
 
  public:
 
 	char    input[128];
-   ServCmd( PROCESS process_func_ptr );
-   ~ServCmd() {};
+	ServCmd( PROCESS process_func_ptr );
+	~ServCmd() {};
 
-   void list_commands( void );
-   void get_input( void );
-   bool check_input( void );
-   void prompt( const char *prompt );
+	void list_commands( void );
+	void get_input( void );
+	bool check_input( void );
+	void prompt( const char *prompt );
 };

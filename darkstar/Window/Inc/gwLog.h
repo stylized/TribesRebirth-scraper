@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -18,23 +18,23 @@
 class GWLog: public GWWindow
 {
 	typedef GWWindow Parent;
-   HWND hLogWnd;
+	HWND hLogWnd;
 public:
 	GWLog(LPCSTR name);
-   GWLog(HWND _hWnd, LPRECT _r);
+	GWLog(HWND _hWnd, LPRECT _r);
 	~GWLog();
 
-   // override from gwBase
+	// override from gwBase
 	void destroyWindow();
 
-   // onWindows Members
+	// onWindows Members
 	void onSize(UINT state, int cx, int cy);
 	void onSysCommand(UINT cmd, int x, int y);
 
-   //gwLog Members
-   int   getCurSel();
-   void  clear();
-   void  __cdecl printf(char *_format, ...);
+	//gwLog Members
+	int   getCurSel();
+	void  clear();
+	void  __cdecl printf(char *_format, ...);
 };
 
 

@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -15,15 +15,15 @@
 class PreferencePlugin : public SimConsolePlugin
 {
 	enum CallbackID {
-      NewPrefObject,
-      Notify,
-      Close,
-      Save,
-      Restore,
-      SetInt,
-      SetFloat,
-      SetString,
-   };
+		NewPrefObject,
+		Notify,
+		Close,
+		Save,
+		Restore,
+		SetInt,
+		SetFloat,
+		SetString,
+	};
 
 public:
 	void init();

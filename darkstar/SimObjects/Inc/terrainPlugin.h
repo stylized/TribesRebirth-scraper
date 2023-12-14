@@ -13,15 +13,15 @@
 class TerrainPlugin: public SimConsolePlugin
 {
 	enum CallbackID {
-      NewTerrain,
-      NewTerrainParam,
-      LoadTerrain,
-      SaveTerrain,
-      SetTerrainDetail,
+		NewTerrain,
+		NewTerrainParam,
+		LoadTerrain,
+		SaveTerrain,
+		SetTerrainDetail,
 		SetTerrainVisibility,
 		SetTerrainContainer,
 		LightTerrain,
-      ShowTerrain,
+		ShowTerrain,
 	};
 
 public:

@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -60,57 +60,57 @@ namespace {
 //
 inline UInt32
 FLTOC(const float in_red,
-      const float in_green,
-      const float in_blue)
+		const float in_green,
+		const float in_blue)
 {
-   DWORD red   = UInt8(in_red   * 255.0f);
-   DWORD green = UInt8(in_green * 255.0f);
-   DWORD blue  = UInt8(in_blue  * 255.0f);
-   
-   return ((red << 16) | (green << 8) | blue);
+	DWORD red   = UInt8(in_red   * 255.0f);
+	DWORD green = UInt8(in_green * 255.0f);
+	DWORD blue  = UInt8(in_blue  * 255.0f);
+
+	return ((red << 16) | (green << 8) | blue);
 }
 
 inline UInt32
 FLTOAC(const float in_red,
-       const float in_green,
-       const float in_blue,
-       const float in_alpha)
+		 const float in_green,
+		 const float in_blue,
+		 const float in_alpha)
 {
-   DWORD red   = UInt8(in_red   * 255.0f);
-   DWORD green = UInt8(in_green * 255.0f);
-   DWORD blue  = UInt8(in_blue  * 255.0f);
-   DWORD alpha = UInt8(in_alpha * 255.0f);
-   
-   return ((alpha << 24) | (red << 16) | (green << 8) | blue);
+	DWORD red   = UInt8(in_red   * 255.0f);
+	DWORD green = UInt8(in_green * 255.0f);
+	DWORD blue  = UInt8(in_blue  * 255.0f);
+	DWORD alpha = UInt8(in_alpha * 255.0f);
+
+	return ((alpha << 24) | (red << 16) | (green << 8) | blue);
 }
 
 inline Int32
 FLTOIFIX(const float in_val)
 {
-   return Int32(in_val * (1 << 16));
+	return Int32(in_val * (1 << 16));
 }
 
 inline Int32
 ITOIFIX(const Int32 in_val)
 {
-   return (in_val << 16);
+	return (in_val << 16);
 }
 
 inline Int32
 FLTOQFIX(const float in_val)
 {
-   return Int32(in_val * (1 << 24) - 1);
+	return Int32(in_val * (1 << 24) - 1);
 }
 
 // For converting RGB vals into dword suitable for BITBLTing...
 //
 inline v_u32
 getRedlineColor(const UInt8 in_red,
-                const UInt8 in_green,
-                const UInt8 in_blue)
+					 const UInt8 in_green,
+					 const UInt8 in_blue)
 {
-   UInt32 temp = (in_red << 11) | (in_green << 5) | in_blue;
-   return v_u32(temp | (temp << 16));
+	UInt32 temp = (in_red << 11) | (in_green << 5) | in_blue;
+	return v_u32(temp | (temp << 16));
 }
 
 }; // namespace {}

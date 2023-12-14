@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -28,17 +28,17 @@
 class Timer
 {
 private:
-   bool useQPC;         // use query performance counter?
+	bool useQPC;         // use query performance counter?
 
-   LONGLONG qpcStart;   // query performance counter
-   double   qpcFreq;
+	LONGLONG qpcStart;   // query performance counter
+	double   qpcFreq;
 
-   ULONG    gtcStart;   // get tick count
+	ULONG    gtcStart;   // get tick count
 
 public:
-   Timer();
-   void   reset();
-   double getElapsed() const;
+	Timer();
+	void   reset();
+	double getElapsed() const;
 };
 
 
@@ -46,19 +46,19 @@ public:
 class DeltaTimer
 {
 private:
-   float elapsed;
-   float period;
-   bool  repeat;
-   Int32 tripped;
+	float elapsed;
+	float period;
+	bool  repeat;
+	Int32 tripped;
 
 public:
-   DeltaTimer();
+	DeltaTimer();
 
-   void set(float period, bool repeat, float startScale = 0.0f);
-   void reset();
-   bool update(float dt);
-   float getElapsed() const;
-   operator bool() {int tmp = tripped; tripped >>= 1; return (tmp&1);}   
+	void set(float period, bool repeat, float startScale = 0.0f);
+	void reset();
+	bool update(float dt);
+	float getElapsed() const;
+	operator bool() {int tmp = tripped; tripped >>= 1; return (tmp&1);}
 };
 
 

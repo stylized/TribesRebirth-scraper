@@ -4,7 +4,7 @@
  *
  *    AUTHOR:
  *
- *    HISTORY:    
+ *    HISTORY:
  *
  *******************************************************************/
 
@@ -60,13 +60,13 @@ typedef struct {
 #define CUBMAP_READY 1
 
 typedef struct cubmap	{
-    //	Bitmap *mapptr[6];
+	 //	Bitmap *mapptr[6];
 	char mapname[6][13];
 	short flags;
 	short objnum;	/* for auto-cubic= point-of-view object: -1 for user defined*/
 	short mtlobj; /* object referred to to find which face is mapped (morphing)*/
 	struct cubmap *next;
-	// Bitmap *blurmap;  
+	// Bitmap *blurmap;
 	int x,y;  /* location for mirrors */
 	} Cubmap;
 
@@ -144,7 +144,7 @@ typedef struct {
 
 
 typedef struct {
-	uchar ok; 
+	uchar ok;
 	uchar kind;		/* Texture(0) or Reflection map (1)*/
 	char name[13];
 	union {

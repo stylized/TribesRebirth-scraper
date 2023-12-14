@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -20,7 +20,7 @@
 
 SimExplosionTable::SimExplosionTable()
 {
-   id = SimDefaultExplosionTableId;
+	id = SimDefaultExplosionTableId;
 }
 
 SimExplosionTable::~SimExplosionTable()
@@ -29,19 +29,19 @@ SimExplosionTable::~SimExplosionTable()
 
 bool SimExplosionTable::processEvent(const SimEvent *)
 {
-   return ( false );
+	return ( false );
 }
 
 bool SimExplosionTable::processQuery(SimQuery *)
 {
-   return ( false );
+	return ( false );
 }
 
 SimExplosionTable* SimExplosionTable::find(SimManager* io_pManager)
 {
-   AssertFatal(io_pManager != NULL, "No manager to find table!");
+	AssertFatal(io_pManager != NULL, "No manager to find table!");
 
-   return (SimExplosionTable*)io_pManager->findObject(SimDefaultExplosionTableId);
+	return (SimExplosionTable*)io_pManager->findObject(SimDefaultExplosionTableId);
 }
 
 const SimExplosionRecord* SimExplosionTable::lookup(Int32 id, SimManager* io_pManager)
@@ -129,7 +129,7 @@ bool SimExplosionTable::load(const char * fileName,SimManager *mgr)
 		et = new SimExplosionTable();
 		mgr->addObject(et);
 	}
-		
+
 	return et->load(fileName);
 }
 
@@ -140,7 +140,7 @@ bool SimExplosionTable::load(const char * fileName)
 	if (!(bool)rawData)
 		return false;
 
-   SimExplosionRecord *data = (SimExplosionRecord *) (*rawData).data;
+	SimExplosionRecord *data = (SimExplosionRecord *) (*rawData).data;
 	int sz = (*rawData).size / sizeof(SimExplosionRecord);
 	SimExplosionRecord *end  = data + sz;
 
@@ -156,37 +156,37 @@ bool SimExplosionTable::load(const char * fileName)
 }
 
 bool SimExplosionTable::processArguments(int          io_argc,
-                                         const char** in_argv)
+													  const char** in_argv)
 {
-   if(io_argc != 1) {
-      Console->printf("SimExplosionTable: <explosionTableName>.dat");
-      return false;
-   }
+	if(io_argc != 1) {
+		Console->printf("SimExplosionTable: <explosionTableName>.dat");
+		return false;
+	}
 
-   if(load(in_argv[0]) == false) {
-      Console->printf("SimExplosionTable: unable to load table %s", in_argv[0]);
-      return false;
-   }
+	if(load(in_argv[0]) == false) {
+		Console->printf("SimExplosionTable: unable to load table %s", in_argv[0]);
+		return false;
+	}
 
-   return true;
+	return true;
 }
 
 void SimExplosionTable::onPreLoad(SimPreLoadManager *splm)
 {
-   const char *name;
+	const char *name;
 
-   for (int i =0; i < table.size(); i++)
-   {
-      SimExplosionRecord &entry = table[i].entry;
-      if (entry.shapeTag)
-      {
-         name = SimTagDictionary::getString(entry.shapeTag);
-         if (name) splm->preLoadTSShape(name);
-      }
-      if (entry.translucentShapeTag)
-      {
-         name = SimTagDictionary::getString(entry.translucentShapeTag);
-         if (name) splm->preLoadTSShape(name);
-      }
-   }
-}   
+	for (int i =0; i < table.size(); i++)
+	{
+		SimExplosionRecord &entry = table[i].entry;
+		if (entry.shapeTag)
+		{
+			name = SimTagDictionary::getString(entry.shapeTag);
+			if (name) splm->preLoadTSShape(name);
+		}
+		if (entry.translucentShapeTag)
+		{
+			name = SimTagDictionary::getString(entry.translucentShapeTag);
+			if (name) splm->preLoadTSShape(name);
+		}
+	}
+}

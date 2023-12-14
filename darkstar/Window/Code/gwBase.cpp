@@ -17,23 +17,23 @@
 //  set the class message mapping variables by hand here, so we can set the
 //  base message pointer to NULL
 //
-const gwMsgMap* 
+const gwMsgMap*
 GWWindow::getMsgMap() const
 {
-   return &GWWindow::_messageMap;
+	return &GWWindow::_messageMap;
 }
 
 const gwMsgMap GWWindow::_messageMap =
 {
-   NULL,
-   &GWWindow::_msgMapEntries[0]
+	NULL,
+	&GWWindow::_msgMapEntries[0]
 };
-   
+
 // GWWindow handles no messages by default, and passes them on to the default
 //  window procedure...
 const gwMsgMapEntry GWWindow::_msgMapEntries[] =
 {
-   {0, 0, 0, 0, GWParamSig_End, (GWMsgMapFn)0 }
+	{0, 0, 0, 0, GWParamSig_End, (GWMsgMapFn)0 }
 };
 
 //----------------------------------------------------------------------------
@@ -48,7 +48,7 @@ void GWMap::add(GWWindow* win)
 	AssertFatal(windowTail < MaxWindows,
 		"GWMap::add: Ran out of table space");
 	windowList[windowTail].window = win;
-	windowList[windowTail].handle = win->getHandle(); 
+	windowList[windowTail].handle = win->getHandle();
 	windowTail++;
 }
 
@@ -71,8 +71,8 @@ GWWindow* GWMap::getWindow(HANDLE handle)
 
 int GWMap::getWindowCount()
 {
-   return (windowTail);
-}   
+	return (windowTail);
+}
 
 
 
@@ -94,27 +94,27 @@ void GWWindowClass::createName()
 //----------------------------------------------------------------------------
 
 void GWWindowClass::registerClass(UINT    style,
-                                          HICON   icon,
-	                                       HCURSOR cursor,
-                                          HBRUSH  brush,
-                                          WNDPROC wndProc)
+														HICON   icon,
+														HCURSOR cursor,
+														HBRUSH  brush,
+														WNDPROC wndProc)
 {
-   WNDCLASSEX wndclass;
-   wndclass.cbSize        = sizeof(WNDCLASSEX);
-   wndclass.style         = style;
-   wndclass.lpfnWndProc   = wndProc;
-   wndclass.cbClsExtra    = 0;
-   wndclass.cbWndExtra    = 0;
-   wndclass.hInstance     = GWWindow::getHInstance();
-   wndclass.hIcon         = icon ? icon : LoadIcon(GWWindow::getHInstance(), MAKEINTRESOURCE(1));
+	WNDCLASSEX wndclass;
+	wndclass.cbSize        = sizeof(WNDCLASSEX);
+	wndclass.style         = style;
+	wndclass.lpfnWndProc   = wndProc;
+	wndclass.cbClsExtra    = 0;
+	wndclass.cbWndExtra    = 0;
+	wndclass.hInstance     = GWWindow::getHInstance();
+	wndclass.hIcon         = icon ? icon : LoadIcon(GWWindow::getHInstance(), MAKEINTRESOURCE(1));
 //    wndclass.hCursor       = cursor? cursor: LoadCursor(NULL,IDC_ARROW);
-   wndclass.hCursor       = cursor;   // must be able to set a NULL cursor
-   wndclass.hbrBackground = brush? brush: (HBRUSH)GetStockObject(BLACK_BRUSH);
-   wndclass.lpszMenuName  = NULL;
-   wndclass.lpszClassName = className;
-   wndclass.hIconSm       = LoadIcon(GWWindow::getHInstance(), MAKEINTRESOURCE(2));
-   if ( ! RegisterClassEx( &wndclass ) )
-       exit( FALSE );
+	wndclass.hCursor       = cursor;   // must be able to set a NULL cursor
+	wndclass.hbrBackground = brush? brush: (HBRUSH)GetStockObject(BLACK_BRUSH);
+	wndclass.lpszMenuName  = NULL;
+	wndclass.lpszClassName = className;
+	wndclass.hIconSm       = LoadIcon(GWWindow::getHInstance(), MAKEINTRESOURCE(2));
+	if ( ! RegisterClassEx( &wndclass ) )
+		 exit( FALSE );
 }
 
 GWWindowClass* GWWindowClass::defaultClass()
@@ -123,7 +123,7 @@ GWWindowClass* GWWindowClass::defaultClass()
 //	if (!defClass)
 //		defClass = new GWWindowClass(CS_HREDRAW | CS_VREDRAW);
 //	return defClass;
-   return ( new GWWindowClass(CS_HREDRAW | CS_VREDRAW) );
+	return ( new GWWindowClass(CS_HREDRAW | CS_VREDRAW) );
 }
 
 GWWindowClass* GWWindowClass::defaultMDIChildClass()
@@ -137,8 +137,8 @@ GWWindowClass* GWWindowClass::defaultMDIChildClass()
 //	return defMDIChildClass;
 
 	GWWindowClass* defMDIChildClass = new GWWindowClass();
-   defMDIChildClass->registerClass(CS_HREDRAW | CS_VREDRAW, 0, 0, 0, DefMDIChildProc);
-   return defMDIChildClass;
+	defMDIChildClass->registerClass(CS_HREDRAW | CS_VREDRAW, 0, 0, 0, DefMDIChildProc);
+	return defMDIChildClass;
 }
 
 
@@ -146,7 +146,7 @@ GWWindowClass* GWWindowClass::defaultMDIChildClass()
 //----------------------------------------------------------------------------
 
 LRESULT PASCAL WndProc(HWND hWnd, UINT message, WPARAM wParam,
-                                 LPARAM lParam)
+											LPARAM lParam)
 {
 	GWWindow* window = GWMap::getWindow(hWnd);
 	if (window) {
@@ -154,10 +154,10 @@ LRESULT PASCAL WndProc(HWND hWnd, UINT message, WPARAM wParam,
 			// These two are deliverd through the dlgproc function.
 			// We want to let the default handler deal with it's
 			// own resource initialization before we get to ours.
-			// Actually, we should probably make sure this is a 
+			// Actually, we should probably make sure this is a
 			// dialog window before doing this.
 			return window->GWWindow::windowProc(message,wParam,lParam);
-       return window->windowProc(message,wParam,lParam);
+		 return window->windowProc(message,wParam,lParam);
 	}
 	return DefWindowProc(hWnd,message,wParam,lParam);
 }
@@ -169,19 +169,19 @@ GWWindow::GWWindow()
 {
 	baseProc = NULL;
 	hWnd = 0;
-   hWndClient = 0;
+	hWndClient = 0;
 	wid = 0;
-   postQuit = false;
-   guaranteeRequestedClientSize = false;
-   centerBloatedWindow = false;
-   minSize.set(20, 20);
-   maxSize.set(1024, 768); // coincides with the enums of the gfx software canvas max size (gsdevice.h)
+	postQuit = false;
+	guaranteeRequestedClientSize = false;
+	centerBloatedWindow = false;
+	minSize.set(20, 20);
+	maxSize.set(1024, 768); // coincides with the enums of the gfx software canvas max size (gsdevice.h)
 }
 
 GWWindow::~GWWindow()
 {
-   if ( IsWindow(hWnd) )
-   	destroyWindow();
+	if ( IsWindow(hWnd) )
+		destroyWindow();
 }
 
 bool GWWindow::attach(HWND handle)
@@ -252,46 +252,46 @@ void GWWindow::unhookCreate()
 
 bool GWWindow::getPrefPosition(LPCSTR wname, RECT *rect)
 {
-   if(!wname)
-   {
-      prefName[0] = 0;
-      return false;
-   }
+	if(!wname)
+	{
+		prefName[0] = 0;
+		return false;
+	}
 
-   Registry reg;
+	Registry reg;
 
-   strcpy(prefName, wname);
-   char posStr[255];
+	strcpy(prefName, wname);
+	char posStr[255];
 
-   if (reg.open("/HKEY_CURRENT_USER/Software/Dynamix/SimEngine/GWPrefs"))
-      if(reg.readString(wname, posStr, 255))
-      {
-         sscanf(posStr, "%d, %d, %d, %d", &rect->left, &rect->top, 
-               &rect->right, &rect->bottom);
-         return true;
-      }
-   return false;
+	if (reg.open("/HKEY_CURRENT_USER/Software/Dynamix/SimEngine/GWPrefs"))
+		if(reg.readString(wname, posStr, 255))
+		{
+			sscanf(posStr, "%d, %d, %d, %d", &rect->left, &rect->top,
+					&rect->right, &rect->bottom);
+			return true;
+		}
+	return false;
 }
 
 void GWWindow::setPrefPosition()
 {
-   if(!prefName[0])
-      return;
-   Registry reg;
-   char posStr[255];
+	if(!prefName[0])
+		return;
+	Registry reg;
+	char posStr[255];
 
-   // don't save off position if the window is minimized
-   if (IsIconic(hWnd))
-      return;
+	// don't save off position if the window is minimized
+	if (IsIconic(hWnd))
+		return;
 
-   RECT rect;
-   if(!GetWindowRect(hWnd, &rect))
-      return;
+	RECT rect;
+	if(!GetWindowRect(hWnd, &rect))
+		return;
 
-   sprintf(posStr, "%d, %d, %d, %d", rect.left, rect.top, rect.right, rect.bottom);
+	sprintf(posStr, "%d, %d, %d, %d", rect.left, rect.top, rect.right, rect.bottom);
 
-   if (reg.open("/HKEY_CURRENT_USER/Software/Dynamix/SimEngine/GWPrefs"))
-      reg.writeString(prefName, posStr);
+	if (reg.open("/HKEY_CURRENT_USER/Software/Dynamix/SimEngine/GWPrefs"))
+		reg.writeString(prefName, posStr);
 }
 
 //----------------------------------------------------------------------------
@@ -302,49 +302,49 @@ bool GWWindow::create(GWWindowClass* wclass,LPCSTR wname, DWORD style,
 	if (hWnd)
 		detach();
 
-   GWWindowClass *wClass=NULL;
-   if (!wclass)
-      wclass = wClass = GWWindowClass::defaultClass();
+	GWWindowClass *wClass=NULL;
+	if (!wclass)
+		wclass = wClass = GWWindowClass::defaultClass();
 	wid = id;
 	hookCreate(this);
-   RECT rect, prefRect;
-   SetRect(&rect, pos.x, pos.y, pos.x + size.x, pos.y + size.y);
-   AdjustWindowRect(&rect, style, NULL);
+	RECT rect, prefRect;
+	SetRect(&rect, pos.x, pos.y, pos.x + size.x, pos.y + size.y);
+	AdjustWindowRect(&rect, style, NULL);
 
-   if(!(usePrefPos || usePrefSize) || !getPrefPosition(wname, &prefRect))
-   {
-    hWnd = CreateWindow(wclass->getName(),wname,style,
-        pos.x,pos.y,
-        rect.right-rect.left,rect.bottom-rect.top,
-        parent? parent->getHandle(): NULL,
-        NULL,
-        hInstance,
-        (LPSTR) this );
-   }
-   else
-   {
-      Point2I sz, ps;
-      if(usePrefSize)
-         sz = Point2I(prefRect.right - prefRect.left, prefRect.bottom-prefRect.top);
-      else
-         sz = Point2I(rect.right - rect.left, rect.bottom - rect.top);
-      if(usePrefPos)
-         ps = Point2I(prefRect.left, prefRect.top);
-      else
-         ps = Point2I(rect.left, rect.top);
+	if(!(usePrefPos || usePrefSize) || !getPrefPosition(wname, &prefRect))
+	{
+	 hWnd = CreateWindow(wclass->getName(),wname,style,
+		  pos.x,pos.y,
+		  rect.right-rect.left,rect.bottom-rect.top,
+		  parent? parent->getHandle(): NULL,
+		  NULL,
+		  hInstance,
+		  (LPSTR) this );
+	}
+	else
+	{
+		Point2I sz, ps;
+		if(usePrefSize)
+			sz = Point2I(prefRect.right - prefRect.left, prefRect.bottom-prefRect.top);
+		else
+			sz = Point2I(rect.right - rect.left, rect.bottom - rect.top);
+		if(usePrefPos)
+			ps = Point2I(prefRect.left, prefRect.top);
+		else
+			ps = Point2I(rect.left, rect.top);
 
-      if (ps.x < 0) ps.x = 0;
-      if (ps.y < 0) ps.y = 0;
+		if (ps.x < 0) ps.x = 0;
+		if (ps.y < 0) ps.y = 0;
 
-   hWnd = CreateWindow(wclass->getName(),wname,style,
-        ps.x, ps.y, sz.x, sz.y,
-        parent? parent->getHandle(): NULL,
-        NULL,
-        hInstance,
-        (LPSTR) this );
-   }      
+	hWnd = CreateWindow(wclass->getName(),wname,style,
+		  ps.x, ps.y, sz.x, sz.y,
+		  parent? parent->getHandle(): NULL,
+		  NULL,
+		  hInstance,
+		  (LPSTR) this );
+	}
 	unhookCreate();
-   delete wClass;
+	delete wClass;
 	return hWnd != 0;
 }
 
@@ -357,37 +357,37 @@ bool GWWindow::createEx(DWORD exstyle, GWWindowClass* wclass,LPCSTR wname, DWORD
 	if (hWnd)
 		detach();
 
-   GWWindowClass *wClass=NULL;
+	GWWindowClass *wClass=NULL;
 	if (!wclass)
-      wclass = wClass = GWWindowClass::defaultClass();
+		wclass = wClass = GWWindowClass::defaultClass();
 	wid = id;
-   RECT rect;
-   Point2I rpos = pos, rsize = size;
-   if(getPrefPosition(wname, &rect))
-   {
-      if(usePrefPos)
-      {
-         rpos.x = rect.left;
-         rpos.y = rect.top;
-         if (rpos.x < 0) rpos.x = 0;
-         if (rpos.y < 0) rpos.y = 0;
-      }
-      if(usePrefSize)
-      {
-         rsize.x = rect.right - rect.left;
-         rsize.y = rect.bottom - rect.top;
-      }
-   }
+	RECT rect;
+	Point2I rpos = pos, rsize = size;
+	if(getPrefPosition(wname, &rect))
+	{
+		if(usePrefPos)
+		{
+			rpos.x = rect.left;
+			rpos.y = rect.top;
+			if (rpos.x < 0) rpos.x = 0;
+			if (rpos.y < 0) rpos.y = 0;
+		}
+		if(usePrefSize)
+		{
+			rsize.x = rect.right - rect.left;
+			rsize.y = rect.bottom - rect.top;
+		}
+	}
 	hookCreate(this);
-    hWnd = CreateWindowEx(exstyle, wclass->getName(),wname,style,
-        rpos.x,rpos.y,
-        rsize.x,rsize.y,
-        parent? parent->getHandle(): NULL,
-        hMenu,
-        hInstance,
-        (LPSTR) this );
+	 hWnd = CreateWindowEx(exstyle, wclass->getName(),wname,style,
+		  rpos.x,rpos.y,
+		  rsize.x,rsize.y,
+		  parent? parent->getHandle(): NULL,
+		  hMenu,
+		  hInstance,
+		  (LPSTR) this );
 	unhookCreate();
-   delete wClass;
+	delete wClass;
 	return hWnd != 0;
 }
 
@@ -401,15 +401,15 @@ bool GWWindow::createMDIClient(LPCSTR wname, DWORD style,
 		detach();
 	wid = id;
 	hookCreate(this);
-    hWnd = CreateWindow("MDICLIENT",
-    	                wname,
-    	                style,
-                        pos.x,pos.y,
-                        size.x,size.y,
-                        parent ? parent->getHandle(): NULL,
-                        0,
-                        hInstance,
-                        &ccs);
+	 hWnd = CreateWindow("MDICLIENT",
+	 	                wname,
+	 	                style,
+								pos.x,pos.y,
+								size.x,size.y,
+								parent ? parent->getHandle(): NULL,
+								0,
+								hInstance,
+								&ccs);
 	unhookCreate();
 	return hWnd != 0;
 }
@@ -422,9 +422,9 @@ bool GWWindow::createMDIChild(GWWindowClass* wclass,LPCSTR wname, DWORD style,
 	if (hWnd)
 		detach();
 
-   GWWindowClass *wClass=NULL;
+	GWWindowClass *wClass=NULL;
 	if (!wclass)
-      wclass = wClass = GWWindowClass::defaultMDIChildClass();
+		wclass = wClass = GWWindowClass::defaultMDIChildClass();
 	wid = id;
 	hookCreate(this);
 
@@ -432,18 +432,18 @@ bool GWWindow::createMDIChild(GWWindowClass* wclass,LPCSTR wname, DWORD style,
 	strcpy(wclass_, wclass->getName());
 	strcpy(wname_, wname);
 
-    hWnd = CreateMDIWindow(wclass_,
-                           wname_,
-                           style,
-                           pos.x,
-                           pos.y,
-                           size.x,
-                           size.y,
-                           parent?parent->getClientHandle(): NULL,
-                           hInstance,
-                           (LPARAM) this );
+	 hWnd = CreateMDIWindow(wclass_,
+									wname_,
+									style,
+									pos.x,
+									pos.y,
+									size.x,
+									size.y,
+									parent?parent->getClientHandle(): NULL,
+									hInstance,
+									(LPARAM) this );
 	unhookCreate();
-   delete wClass;
+	delete wClass;
 	return hWnd != 0;
 }
 
@@ -464,7 +464,7 @@ GWWindow* GWWindow::getParent()
 HWND GWWindow::getAppHandle()
 {
 	GWWindow *p = this;
-	while( p->getParent() ) 
+	while( p->getParent() )
 		p = p->getParent();
 	return p->getHandle();
 }
@@ -472,12 +472,12 @@ HWND GWWindow::getAppHandle()
 
 HINSTANCE GWWindow::getHInstance()
 {
-   return (hInstance);
-}     
+	return (hInstance);
+}
 
 void GWWindow::setHInstance(HINSTANCE _hInstance)
 {
-   hInstance =  _hInstance;   
+	hInstance =  _hInstance;
 }
 
 void GWWindow::setSize(Point2I size)
@@ -490,40 +490,40 @@ void GWWindow::setClientSize(Point2I size)
 	RECT newWinRect;
 	RECT curWinRect;
 
-   // get current window pos and dim
-   GetWindowRect( hWnd, &curWinRect );
+	// get current window pos and dim
+	GetWindowRect( hWnd, &curWinRect );
 
-   // determine new window dimensions for requested client size
+	// determine new window dimensions for requested client size
 	SetRect(&newWinRect,0,0,size.x, size.y);
 	AdjustWindowRectEx(&newWinRect,
 		GetWindowStyle(hWnd),
 		GetMenu(hWnd) != NULL,
 		GetWindowExStyle(hWnd));
-   newWinRect.right  -= newWinRect.left;   // get abs width and height
-   newWinRect.bottom -= newWinRect.top;
+	newWinRect.right  -= newWinRect.left;   // get abs width and height
+	newWinRect.bottom -= newWinRect.top;
 
-   if (guaranteeRequestedClientSize)
-   {
-      int style = GetWindowLong(hWnd,GWL_STYLE);
+	if (guaranteeRequestedClientSize)
+	{
+		int style = GetWindowLong(hWnd,GWL_STYLE);
 		int hBorderMargin;
-      int vBorderMargin;
+		int vBorderMargin;
 		if (style & WS_THICKFRAME)
 		{
-		   hBorderMargin = (GetSystemMetrics(SM_CXSIZEFRAME) << 1);
-		   vBorderMargin = (GetSystemMetrics(SM_CYSIZEFRAME) << 1) + GetSystemMetrics(SM_CYCAPTION);   
+			hBorderMargin = (GetSystemMetrics(SM_CXSIZEFRAME) << 1);
+			vBorderMargin = (GetSystemMetrics(SM_CYSIZEFRAME) << 1) + GetSystemMetrics(SM_CYCAPTION);
 		}
-      else
-      {
-		   hBorderMargin = (GetSystemMetrics(SM_CXFIXEDFRAME) << 1);
-		   vBorderMargin = (GetSystemMetrics(SM_CYFIXEDFRAME) << 1) + GetSystemMetrics(SM_CYCAPTION);   
-      }
-      
-      newWinRect.right = hBorderMargin + size.x;
-      newWinRect.bottom = vBorderMargin + size.y;
-   }
+		else
+		{
+			hBorderMargin = (GetSystemMetrics(SM_CXFIXEDFRAME) << 1);
+			vBorderMargin = (GetSystemMetrics(SM_CYFIXEDFRAME) << 1) + GetSystemMetrics(SM_CYCAPTION);
+		}
 
-	SetWindowPos(hWnd, NULL, curWinRect.left, curWinRect.top, newWinRect.right, newWinRect.bottom, 
-	   SWP_NOMOVE | SWP_NOZORDER | SWP_NOACTIVATE);
+		newWinRect.right = hBorderMargin + size.x;
+		newWinRect.bottom = vBorderMargin + size.y;
+	}
+
+	SetWindowPos(hWnd, NULL, curWinRect.left, curWinRect.top, newWinRect.right, newWinRect.bottom,
+		SWP_NOMOVE | SWP_NOZORDER | SWP_NOACTIVATE);
 }
 
 void GWWindow::setPosition(Point2I pos)
@@ -554,13 +554,13 @@ Point2I GWWindow::getPosition()
 
 void GWWindow::setMinSize(Point2I size)
 {
-   minSize = size;   
-}   
+	minSize = size;
+}
 
 void GWWindow::setMaxSize(Point2I size)
 {
-   maxSize = size;
-}   
+	maxSize = size;
+}
 
 //----------------------------------------------------------------------------
 
@@ -596,56 +596,56 @@ LRESULT GWWindow::defWindowProc(UINT message,WPARAM wParam,LPARAM lParam)
 
 LRESULT GWWindow::windowProc(UINT message,WPARAM wParam,LPARAM lParam)
 {
-   // Only enable message map searching if the user has requested it...
-   //
-   if (useMessageMap == true) {
-      const gwMsgMap* pMsgMap     = getMsgMap();
-      const gwMsgMapEntry* pEntry = NULL;
+	// Only enable message map searching if the user has requested it...
+	//
+	if (useMessageMap == true) {
+		const gwMsgMap* pMsgMap     = getMsgMap();
+		const gwMsgMapEntry* pEntry = NULL;
 
-      UInt32 codeNotify = 0;
-      UInt32 id         = 0;
-      switch (message) {
-        case WM_COMMAND:
-         codeNotify = HIWORD(wParam);
-         id         = LOWORD(wParam);
-         break;
-         // nothing more, for now...
-      }
+		UInt32 codeNotify = 0;
+		UInt32 id         = 0;
+		switch (message) {
+		  case WM_COMMAND:
+			codeNotify = HIWORD(wParam);
+			id         = LOWORD(wParam);
+			break;
+			// nothing more, for now...
+		}
 
-      while (pMsgMap != NULL) {
-         pEntry = GWFindMsgMapEntry(pMsgMap->pMapEntries,
-                                    message, codeNotify, id);
-         if (pEntry != NULL) {
-            // Found a class to handle this...
-            break;
-         } else {
-            // Pass to base class
-            pMsgMap = pMsgMap->pBaseClassMap;
-         }
-      }
-      if (pEntry != NULL) {
-         // We found a function to handle this...
-         DispatchMsg(pEntry, message, wParam, lParam);
-         return 0L;
-      }
-   }
+		while (pMsgMap != NULL) {
+			pEntry = GWFindMsgMapEntry(pMsgMap->pMapEntries,
+												message, codeNotify, id);
+			if (pEntry != NULL) {
+				// Found a class to handle this...
+				break;
+			} else {
+				// Pass to base class
+				pMsgMap = pMsgMap->pBaseClassMap;
+			}
+		}
+		if (pEntry != NULL) {
+			// We found a function to handle this...
+			DispatchMsg(pEntry, message, wParam, lParam);
+			return 0L;
+		}
+	}
 
-   // Nothing found in the messagemap, forward to the default
-   //  window Procedure...
+	// Nothing found in the messagemap, forward to the default
+	//  window Procedure...
 
-   if ( message == WM_SETFOCUS )
-      hasFocus = true;
-   else if ( message == WM_KILLFOCUS )
-      hasFocus = false;
+	if ( message == WM_SETFOCUS )
+		hasFocus = true;
+	else if ( message == WM_KILLFOCUS )
+		hasFocus = false;
 
 	// Convert events to virtual methods
 	switch (message) {
-      case WM_POWERBROADCAST:
-      {
-         if(wParam == PBT_APMQUERYSUSPEND)
-            return BROADCAST_QUERY_DENY;
-         return true;
-      }
+		case WM_POWERBROADCAST:
+		{
+			if(wParam == PBT_APMQUERYSUSPEND)
+				return BROADCAST_QUERY_DENY;
+			return true;
+		}
 		HANDLE_MSG(WM_CONTEXTMENU, onContextMenu);
 		HANDLE_MSG(WM_COMPACTING, onCompacting);
 		HANDLE_MSG(WM_WININICHANGE, onWinIniChange);
@@ -726,7 +726,7 @@ LRESULT GWWindow::windowProc(UINT message,WPARAM wParam,LPARAM lParam)
 		HANDLE_MSG(WM_INITMENU, onInitMenu);
 		HANDLE_MSG(WM_INITMENUPOPUP, onInitMenuPopup);
 		HANDLE_MSG(WM_MENUSELECT, onMenuSelect);
-      HANDLE_MSG(WM_ENTERMENULOOP, onEnterMenuLoop);
+		HANDLE_MSG(WM_ENTERMENULOOP, onEnterMenuLoop);
 		HANDLE_MSG(WM_MENUCHAR, onMenuChar);
 		HANDLE_MSG(WM_COMMAND, onCommand);
 		HANDLE_MSG(WM_HSCROLL, onHScroll);
@@ -749,7 +749,7 @@ LRESULT GWWindow::windowProc(UINT message,WPARAM wParam,LPARAM lParam)
 		HANDLE_MSG(WM_SETCURSOR, onSetCursor);
 		HANDLE_MSG(WM_SYSCOMMAND, onSysCommand);
 		HANDLE_MSG(WM_MDICREATE, onMDICreate);
-      HANDLE_MSG(WM_MDIDESTROY, onMDIDestroy);
+		HANDLE_MSG(WM_MDIDESTROY, onMDIDestroy);
 		HANDLE_MSG(WM_MDIACTIVATE, onMDIActivate);
 		HANDLE_MSG(WM_MDIRESTORE, onMDIRestore);
 		HANDLE_MSG(WM_MDINEXT, onMDINext);
@@ -782,13 +782,13 @@ LRESULT GWWindow::windowProc(UINT message,WPARAM wParam,LPARAM lParam)
 		HANDLE_MSG(WM_CHARTOITEM, onCharToItem);
 		HANDLE_MSG(WM_QUEUESYNC, onQueueSync);
 		HANDLE_MSG(WM_COMMNOTIFY, onCommNotify);
-      HANDLE_MSG(WM_DEVICECHANGE, onDeviceChange);
+		HANDLE_MSG(WM_DEVICECHANGE, onDeviceChange);
 		HANDLE_MSG(MM_MCINOTIFY, onMM_MCINotify);
 		HANDLE_MSG(MM_MIXM_CONTROL_CHANGE, onMM_MIXMControlChange);
 		HANDLE_MSG(MM_MIXM_LINE_CHANGE, onMM_MIXMLineChange);
 
-      case WM_NOTIFY:               //HANDLE_MSG macro gives problems with WM_NOTIFY
-         return ( onNotify( (int) wParam, (LPNMHDR) lParam) );
+		case WM_NOTIFY:               //HANDLE_MSG macro gives problems with WM_NOTIFY
+			return ( onNotify( (int) wParam, (LPNMHDR) lParam) );
 	}
 	return defWindowProc(message,wParam,lParam);
 }
@@ -893,9 +893,9 @@ BOOL GWWindow::onNCCreate(LPCREATESTRUCT lpCreateStruct)
 
 void GWWindow::onDestroy()
 {
-   setPrefPosition();
-   if (postQuit) 
-      PostQuitMessage(0);
+	setPrefPosition();
+	if (postQuit)
+		PostQuitMessage(0);
 	FORWARD_WM_DESTROY( defWindowProc);
 }
 
@@ -931,93 +931,93 @@ INT GWWindow::onGetTextLength()
 
 BOOL GWWindow::onWindowPosChanging(LPWINDOWPOS lpwpos)
 {
-   // get curSize and curPosition
-   RECT winRect;
-   GetWindowRect(hWnd, &winRect);
-   Point2I willPosTo(winRect.left, winRect.top);
-   Point2I willSizeTo(winRect.right - winRect.left, winRect.bottom - winRect.top);  
-   
-   // constrain the size of the window
-   if ( !(lpwpos->flags & SWP_NOSIZE) )
-   {
-      // our window is being resized
-      // If the window is being minimized,
-      // the size will be zero.
-      // Otherwise, it should be within the
-      // bounds of minSize and maxSize
-      if ((lpwpos->cx != 0) || (lpwpos->cy != 0))
-      {
-         if (lpwpos->cx < minSize.x)
-            lpwpos->cx = minSize.x;
-         if (lpwpos->cx > maxSize.x)
-            lpwpos->cx = maxSize.x;
-         if (lpwpos->cy < minSize.y)
-            lpwpos->cy = minSize.y;
-         if (lpwpos->cy > maxSize.y)
-            lpwpos->cy = maxSize.y;
-      }
-      willSizeTo.set(lpwpos->cx, lpwpos->cy);
-   }
-  
-   // if our window is being positioned, or sized, we should validate 
-   // it's position.
-   if ( !(lpwpos->flags & SWP_NOMOVE) || !(lpwpos->flags & SWP_NOSIZE) )
-   {
-      // Our window is being positioned.
-      // If our window is being minimized, then the
-      // position of the windoow can be Outside the 
-      // screen dimensions.
-      // If our window is not being miniminzed, 
-      // make sure that the title bar lies within the screen
-      // unless centerBloatedWindow is set
-      if ((willSizeTo.x != 0) || (willSizeTo.y != 0))
-      {
-         Point2I screenDim;
-         screenDim.x = GetSystemMetrics(SM_CXSCREEN);
-         screenDim.y = GetSystemMetrics(SM_CYSCREEN);
-         
-         if ( !(lpwpos->flags & SWP_NOMOVE) )   
-            willPosTo.set(lpwpos->x, lpwpos->y);
+	// get curSize and curPosition
+	RECT winRect;
+	GetWindowRect(hWnd, &winRect);
+	Point2I willPosTo(winRect.left, winRect.top);
+	Point2I willSizeTo(winRect.right - winRect.left, winRect.bottom - winRect.top);
 
-         // allow the window to be placed off the screen, but
-         // make sure that part of the title bar is showing.
-         int titleBarHeight = 20;
-         if (willPosTo.x > (screenDim.x - titleBarHeight))
-            willPosTo.x = screenDim.x - titleBarHeight;
-         if (willPosTo.y > (screenDim.y - titleBarHeight))
-            willPosTo.y = screenDim.y - titleBarHeight;
-         
-         if ((willPosTo.x + willSizeTo.x - titleBarHeight) < 0)
-            willPosTo.x = -willSizeTo.x + titleBarHeight;
-         if (willPosTo.y < 0)
-            willPosTo.y = 0;
-         
-         if (centerBloatedWindow)
-         {
-            if ((screenDim.x < willSizeTo.x) || (screenDim.y < willSizeTo.y))
-            {
-               // center window if bigger then the screen
-               Int32 borderMargin = (willSizeTo.x - screenDim.x) >> 1;
-               willPosTo.x = -borderMargin;
-               willPosTo.y = -(willSizeTo.y - screenDim.y - borderMargin);
-            }
-         }
-         lpwpos->x = willPosTo.x;
-         lpwpos->y = willPosTo.y;
-         lpwpos->flags &= (~SWP_NOMOVE);
-      }
-   }
-   return FORWARD_WM_WINDOWPOSCHANGING( lpwpos, defWindowProc);
+	// constrain the size of the window
+	if ( !(lpwpos->flags & SWP_NOSIZE) )
+	{
+		// our window is being resized
+		// If the window is being minimized,
+		// the size will be zero.
+		// Otherwise, it should be within the
+		// bounds of minSize and maxSize
+		if ((lpwpos->cx != 0) || (lpwpos->cy != 0))
+		{
+			if (lpwpos->cx < minSize.x)
+				lpwpos->cx = minSize.x;
+			if (lpwpos->cx > maxSize.x)
+				lpwpos->cx = maxSize.x;
+			if (lpwpos->cy < minSize.y)
+				lpwpos->cy = minSize.y;
+			if (lpwpos->cy > maxSize.y)
+				lpwpos->cy = maxSize.y;
+		}
+		willSizeTo.set(lpwpos->cx, lpwpos->cy);
+	}
+
+	// if our window is being positioned, or sized, we should validate
+	// it's position.
+	if ( !(lpwpos->flags & SWP_NOMOVE) || !(lpwpos->flags & SWP_NOSIZE) )
+	{
+		// Our window is being positioned.
+		// If our window is being minimized, then the
+		// position of the windoow can be Outside the
+		// screen dimensions.
+		// If our window is not being miniminzed,
+		// make sure that the title bar lies within the screen
+		// unless centerBloatedWindow is set
+		if ((willSizeTo.x != 0) || (willSizeTo.y != 0))
+		{
+			Point2I screenDim;
+			screenDim.x = GetSystemMetrics(SM_CXSCREEN);
+			screenDim.y = GetSystemMetrics(SM_CYSCREEN);
+
+			if ( !(lpwpos->flags & SWP_NOMOVE) )
+				willPosTo.set(lpwpos->x, lpwpos->y);
+
+			// allow the window to be placed off the screen, but
+			// make sure that part of the title bar is showing.
+			int titleBarHeight = 20;
+			if (willPosTo.x > (screenDim.x - titleBarHeight))
+				willPosTo.x = screenDim.x - titleBarHeight;
+			if (willPosTo.y > (screenDim.y - titleBarHeight))
+				willPosTo.y = screenDim.y - titleBarHeight;
+
+			if ((willPosTo.x + willSizeTo.x - titleBarHeight) < 0)
+				willPosTo.x = -willSizeTo.x + titleBarHeight;
+			if (willPosTo.y < 0)
+				willPosTo.y = 0;
+
+			if (centerBloatedWindow)
+			{
+				if ((screenDim.x < willSizeTo.x) || (screenDim.y < willSizeTo.y))
+				{
+					// center window if bigger then the screen
+					Int32 borderMargin = (willSizeTo.x - screenDim.x) >> 1;
+					willPosTo.x = -borderMargin;
+					willPosTo.y = -(willSizeTo.y - screenDim.y - borderMargin);
+				}
+			}
+			lpwpos->x = willPosTo.x;
+			lpwpos->y = willPosTo.y;
+			lpwpos->flags &= (~SWP_NOMOVE);
+		}
+	}
+	return FORWARD_WM_WINDOWPOSCHANGING( lpwpos, defWindowProc);
 }
 
 void GWWindow::onWindowPosChanged(const LPWINDOWPOS lpwpos)
 {
-   FORWARD_WM_WINDOWPOSCHANGED( lpwpos, defWindowProc);
+	FORWARD_WM_WINDOWPOSCHANGED( lpwpos, defWindowProc);
 }
 
 void GWWindow::onMove(int x, int y)
 {
-    FORWARD_WM_MOVE( x, y, defWindowProc);
+	 FORWARD_WM_MOVE( x, y, defWindowProc);
 }
 
 void GWWindow::onDisplayChange(UINT cBitsPerPixel, int cx, int cy)
@@ -1042,8 +1042,8 @@ BOOL GWWindow::onQueryOpen()
 
 void GWWindow::onGetMinMaxInfo(LPMINMAXINFO lpMinMaxInfo)
 {
-   lpMinMaxInfo->ptMaxSize.y += 15; // account for the title bar
-   lpMinMaxInfo->ptMaxTrackSize.y += 15;
+	lpMinMaxInfo->ptMaxSize.y += 15; // account for the title bar
+	lpMinMaxInfo->ptMaxTrackSize.y += 15;
 	FORWARD_WM_GETMINMAXINFO( lpMinMaxInfo, defWindowProc);
 }
 
@@ -1246,8 +1246,8 @@ void GWWindow::onMenuSelect(HMENU hmenu, int item, HMENU hmenuPopup, UINT flags)
 
 void GWWindow::onEnterMenuLoop( bool trackPopupMenu )
 {
-   FORWARD_WM_ENTERMENULOOP( trackPopupMenu, defWindowProc );
-}   
+	FORWARD_WM_ENTERMENULOOP( trackPopupMenu, defWindowProc );
+}
 
 DWORD GWWindow::onMenuChar(UINT ch, UINT flags, HMENU hmenu)
 {
@@ -1437,7 +1437,7 @@ UINT GWWindow::onGetDlgCode(LPMSG lpmsg)
 HBRUSH GWWindow::onCtlColor(HDC hdc, HWND hWndChild, int type)
 {
 	switch (type) {
-    	case CTLCOLOR_MSGBOX:
+	 	case CTLCOLOR_MSGBOX:
 			return FORWARD_WM_CTLCOLORMSGBOX( hdc, hWndChild, defWindowProc);
 		case CTLCOLOR_EDIT:
 			return FORWARD_WM_CTLCOLOREDIT( hdc, hWndChild, defWindowProc);
@@ -1532,39 +1532,39 @@ void GWWindow::onCommand(int id, HWND hWndCtl, UINT codeNotify)
 
 int GWWindow::onNotify(int id, LPNMHDR pnmhdr)
 {
-   return ( defWindowProc( WM_NOTIFY, (WPARAM)id, (LPARAM)pnmhdr ) );
-}   
+	return ( defWindowProc( WM_NOTIFY, (WPARAM)id, (LPARAM)pnmhdr ) );
+}
 
 
-LRESULT 
+LRESULT
 GWWindow::DispatchMsg(const gwMsgMapEntry* in_pEntry,
-                      const UInt32         in_messageId,
-                      const UInt32         in_wParam,
-                      const UInt32         in_lParam)
+							 const UInt32         in_messageId,
+							 const UInt32         in_wParam,
+							 const UInt32         in_lParam)
 {
-   union GWMsgFn gwMsgFn;
-   gwMsgFn.pFn = in_pEntry->pMsgFn;
+	union GWMsgFn gwMsgFn;
+	gwMsgFn.pFn = in_pEntry->pMsgFn;
 
-   switch (in_pEntry->paramSig) {
-      // WM_COMMAND MESSAGES
-     case GWParamSig_v_v:
-      (this->*(gwMsgFn.GWMsgFn_v_v))();
-      return 0L;
-   
-     case GWParamSig_v_w:
-      // Pass the ID of the contol that received the message
-      // (For ON_CONTROL_RANGE mappings...
-      (this->*(gwMsgFn.GWMsgFn_v_w))(LOWORD(in_wParam));
-      return 0L;
-   
-      // WM_SYSCOMMAND
-     case GWParamSig_v_wl:
-      (this->*(gwMsgFn.GWMsgFn_v_wl))(in_wParam, in_lParam);
-      return 0L;
-   
-     default:
-      AssertFatal(0, "Error, unknown parameter signature in GWDispatchMsg");
-   }
-   
-   return 0;
+	switch (in_pEntry->paramSig) {
+		// WM_COMMAND MESSAGES
+	  case GWParamSig_v_v:
+		(this->*(gwMsgFn.GWMsgFn_v_v))();
+		return 0L;
+
+	  case GWParamSig_v_w:
+		// Pass the ID of the contol that received the message
+		// (For ON_CONTROL_RANGE mappings...
+		(this->*(gwMsgFn.GWMsgFn_v_w))(LOWORD(in_wParam));
+		return 0L;
+
+		// WM_SYSCOMMAND
+	  case GWParamSig_v_wl:
+		(this->*(gwMsgFn.GWMsgFn_v_wl))(in_wParam, in_lParam);
+		return 0L;
+
+	  default:
+		AssertFatal(0, "Error, unknown parameter signature in GWDispatchMsg");
+	}
+
+	return 0;
 }

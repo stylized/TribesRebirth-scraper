@@ -2,7 +2,7 @@
 //        FILENAME: sVector.h
 //
 //  INITIAL AUTHOR: Dave Moore
-//           NOTES: 
+//           NOTES:
 //
 //  AUTOMATICALLY UPDATED SOURCESAFE INFORMATION
 //  --------------------------------------------
@@ -12,8 +12,8 @@
 //       $Revision: 4 $
 //        $Archive: /Niqolas/inc/svector.h $
 //
-//  
-//  
+//
+//
 //-===================================================================
 
 #ifndef __SVECTOR_H__
@@ -34,11 +34,11 @@
 //  after...
 //
 struct quantVector {
-   Int32   numDim;
-   double *pElem;
-   double  weight;
+	Int32   numDim;
+	double *pElem;
+	double  weight;
 };
- 
+
 // Attempts to quantize to the (io_pNumOutputVectors) "best"
 //  vectors given the input data set.  For a more
 //  detailed description of the inputs, see the function
@@ -46,9 +46,9 @@ struct quantVector {
 //
 int
 quantizeVectors(const quantVector*  in_pVectors,
-                const Int32         in_numInputVectors,
-                quantVector*        out_pOutputVectors,
-                Int32&              io_pNumOutputVectors);
+					 const Int32         in_numInputVectors,
+					 quantVector*        out_pOutputVectors,
+					 Int32&              io_pNumOutputVectors);
 
 // Finds the closest vector in a set to the input target
 //  vector.  Returns the value in the out_pClosestIndex
@@ -56,10 +56,10 @@ quantizeVectors(const quantVector*  in_pVectors,
 //
 int
 findClosestVector(const quantVector& in_pTargetVector,
-                  const quantVector* in_pSourceVectors,
-                  const Int32        in_numSourceVectors,
-                  Int32&             out_pClosestIndex,
-                  const Bool*        in_pExcludedVectors = NULL);
+						const quantVector* in_pSourceVectors,
+						const Int32        in_numSourceVectors,
+						Int32&             out_pClosestIndex,
+						const Bool*        in_pExcludedVectors = NULL);
 
 #endif // __SVECTOR_H__
 

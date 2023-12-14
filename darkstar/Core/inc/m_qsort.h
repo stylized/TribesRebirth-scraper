@@ -9,7 +9,7 @@
 
 // extern AngleF DLLAPI m_reduce( const AngleF a );
 
-extern void __cdecl m_qsort(void *base, size_t nelem, size_t width, 
-   int (_USERENTRY *fcmp)(const void *, const void *));
+extern void __cdecl m_qsort(void *base, size_t nelem, size_t width,
+	int (_USERENTRY *fcmp)(const void *, const void *));
 
 #endif

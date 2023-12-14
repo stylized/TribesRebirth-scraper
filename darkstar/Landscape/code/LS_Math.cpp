@@ -1,129 +1,129 @@
-//±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
-//±±   
-//±±  $Workfile:   LS_Math.cpp  $
-//±±  $Version$
-//±±  $Revision:   1.00  $
-//±±    
-//±±  DESCRIPTION:
-//±±        LandScape Arithmetic Methods
-//±±        
-//±±  (c) Copyright 1996, Dynamix Inc.   All rights reserved.
-//±± 
-//±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+//ï¿½ï¿½
+//ï¿½ï¿½  $Workfile:   LS_Math.cpp  $
+//ï¿½ï¿½  $Version$
+//ï¿½ï¿½  $Revision:   1.00  $
+//ï¿½ï¿½
+//ï¿½ï¿½  DESCRIPTION:
+//ï¿½ï¿½        LandScape Arithmetic Methods
+//ï¿½ï¿½
+//ï¿½ï¿½  (c) Copyright 1996, Dynamix Inc.   All rights reserved.
+//ï¿½ï¿½
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
 #include "ls.h"      // base class defined
 
-//±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
 void  LandScape::add( float _n )
 {
-    if (stack.size() < 1)
-    {
-         sprintf( mExecString, "ADD: nothing on stack to add" );
-         mExecStatus = EXEC_FAILURE;
-        return;
-    }
-    int length = sq(stack[0]->size);
+	 if (stack.size() < 1)
+	 {
+			sprintf( mExecString, "ADD: nothing on stack to add" );
+			mExecStatus = EXEC_FAILURE;
+		  return;
+	 }
+	 int length = sq(stack[0]->size);
 
-    for (int i = 0; i < length; i++)
-        stack[0]->real[i] += _n;   
+	 for (int i = 0; i < length; i++)
+		  stack[0]->real[i] += _n;
 }
 
-//±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
 void  LandScape::sub( float _n )
 {
-    if (stack.size() < 1)
-    {
-         sprintf( mExecString, "SUB: nothing on stack to subtract" );
-         mExecStatus = EXEC_FAILURE;
-        return;
-    }
-    int length = sq(stack[0]->size);
+	 if (stack.size() < 1)
+	 {
+			sprintf( mExecString, "SUB: nothing on stack to subtract" );
+			mExecStatus = EXEC_FAILURE;
+		  return;
+	 }
+	 int length = sq(stack[0]->size);
 
-    for (int i = 0; i < length; i++ )
-        stack[0]->real[i] -= _n;   
+	 for (int i = 0; i < length; i++ )
+		  stack[0]->real[i] -= _n;
 }
 
-//±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
 void  LandScape::mul( float _n )
 {
-    if (stack.size() < 1)
-    {
-         sprintf( mExecString, "MUL: nothing on stack to multiply" );
-         mExecStatus = EXEC_FAILURE;
-        return;
-    }
-    int length = sq(stack[0]->size);
+	 if (stack.size() < 1)
+	 {
+			sprintf( mExecString, "MUL: nothing on stack to multiply" );
+			mExecStatus = EXEC_FAILURE;
+		  return;
+	 }
+	 int length = sq(stack[0]->size);
 
-    for (int i = 0; i < length; i++ )
-        stack[0]->real[i] *= _n;   
+	 for (int i = 0; i < length; i++ )
+		  stack[0]->real[i] *= _n;
 }
 
-//±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
 void  LandScape::div( float _n )
 {
-    if (stack.size() < 1)
-    {
-         sprintf( mExecString, "DIV: nothing on stack to divide" );
-         mExecStatus = EXEC_FAILURE;
-        return;
-    }
-    int length = sq(stack[0]->size);
+	 if (stack.size() < 1)
+	 {
+			sprintf( mExecString, "DIV: nothing on stack to divide" );
+			mExecStatus = EXEC_FAILURE;
+		  return;
+	 }
+	 int length = sq(stack[0]->size);
 
-    for (int i = 0; i < length; i++ )
-        stack[0]->real[i] /= _n;   
+	 for (int i = 0; i < length; i++ )
+		  stack[0]->real[i] /= _n;
 }
 
-//±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
 void  LandScape::exp( float _n )
 {
-    if (stack.size() < 1)
-    {
-         sprintf( mExecString, "EXP: nothing on stack to exp" );
-         mExecStatus = EXEC_FAILURE;
-        return;
-    }
-    int length = sq(stack[0]->size);
+	 if (stack.size() < 1)
+	 {
+			sprintf( mExecString, "EXP: nothing on stack to exp" );
+			mExecStatus = EXEC_FAILURE;
+		  return;
+	 }
+	 int length = sq(stack[0]->size);
 
-    for (int i = 0; i < length; i++ )
-        stack[0]->real[i] = pow(stack[0]->real[i], _n);   
+	 for (int i = 0; i < length; i++ )
+		  stack[0]->real[i] = pow(stack[0]->real[i], _n);
 }
 
-//±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
 void  LandScape::neg()
 {
-    if (stack.size() < 1)
-    {
-         sprintf( mExecString, "NEG: nothing on stack to neg" );
-         mExecStatus = EXEC_FAILURE;
-        return;
-    }
-    int length = sq(stack[0]->size);
-    for (int i = 0; i < length; i++ )
-        stack[0]->real[i] = -stack[0]->real[i];   
+	 if (stack.size() < 1)
+	 {
+			sprintf( mExecString, "NEG: nothing on stack to neg" );
+			mExecStatus = EXEC_FAILURE;
+		  return;
+	 }
+	 int length = sq(stack[0]->size);
+	 for (int i = 0; i < length; i++ )
+		  stack[0]->real[i] = -stack[0]->real[i];
 }
 
-//±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
 void  LandScape::clr( float _n )
 {
-    if (stack.size() < 1)
-    {
-         sprintf( mExecString, "NEG: nothing on stack to clear" );
-         mExecStatus = EXEC_FAILURE;
-        return;
-    }
-    int length = sq(stack[0]->size);
+	 if (stack.size() < 1)
+	 {
+			sprintf( mExecString, "NEG: nothing on stack to clear" );
+			mExecStatus = EXEC_FAILURE;
+		  return;
+	 }
+	 int length = sq(stack[0]->size);
 
-    memset(stack[0]->real, _n, length*sizeof(float));
+	 memset(stack[0]->real, _n, length*sizeof(float));
 }
 
-//±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
 #include <float.h>  // to get float min/max limits
 
@@ -132,89 +132,89 @@ inline float fmax( float x, float y ) { return ( x>y? x:y ); }
 
 void  LandScape::normalize( float _min, float _max )
 {
-   int i;
-   if (stack.size() < 1)
-   {
-      sprintf( mExecString, "NORMALIZE: nothing on stack to normalize" );
-      mExecStatus = EXEC_FAILURE;
-      return;
-   }
+	int i;
+	if (stack.size() < 1)
+	{
+		sprintf( mExecString, "NORMALIZE: nothing on stack to normalize" );
+		mExecStatus = EXEC_FAILURE;
+		return;
+	}
 
 	float * realPtr = stack[0]->real;
 
-   int   length =  sq(stack[0]->size);
-   float min    =  FLT_MAX;
-   float max    = -FLT_MAX;
+	int   length =  sq(stack[0]->size);
+	float min    =  FLT_MAX;
+	float max    = -FLT_MAX;
 
-   for ( i = 0; i < length; i++)
-   {
-      min = fmin( min, realPtr[i] );
-      max = fmax( max, realPtr[i] );
-   }
+	for ( i = 0; i < length; i++)
+	{
+		min = fmin( min, realPtr[i] );
+		max = fmax( max, realPtr[i] );
+	}
 
-   if ( !(max-min) )
-      return;
+	if ( !(max-min) )
+		return;
 
-   float ratio = ( _max - _min ) / ( max - min );
+	float ratio = ( _max - _min ) / ( max - min );
 
-   for ( i = 0; i < length; i++ )
-      realPtr[i] = ratio*(realPtr[i] - min) + _min;
+	for ( i = 0; i < length; i++ )
+		realPtr[i] = ratio*(realPtr[i] - min) + _min;
 }
 
-//±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
-void LandScape::addStack( int _n ) 
+void LandScape::addStack( int _n )
 {
-    if ( stack.size() < _n+1 )
-    {
-        sprintf( mExecString, "ADD_STACK: stack too small for operation" );
-        mExecStatus = EXEC_FAILURE;
-        return;
-    }
+	 if ( stack.size() < _n+1 )
+	 {
+		  sprintf( mExecString, "ADD_STACK: stack too small for operation" );
+		  mExecStatus = EXEC_FAILURE;
+		  return;
+	 }
 
-    if (stack[0]->size != stack[_n]->size)
-    {
-        sprintf( mExecString, "ADD_STACK: can't add different sized matrices");
-        mExecStatus = EXEC_FAILURE;
-        return;
-    }
+	 if (stack[0]->size != stack[_n]->size)
+	 {
+		  sprintf( mExecString, "ADD_STACK: can't add different sized matrices");
+		  mExecStatus = EXEC_FAILURE;
+		  return;
+	 }
 
-    int size = stack[0]->size;
+	 int size = stack[0]->size;
 
-    for ( int y=0; y < size; y++ )
-        for ( int x=0; x < size; x++ )
-            stack[0]->real[y*size + x] += stack[_n]->real[y*size + x];
+	 for ( int y=0; y < size; y++ )
+		  for ( int x=0; x < size; x++ )
+				stack[0]->real[y*size + x] += stack[_n]->real[y*size + x];
 
-    delete stack[_n];
-    stack.erase( stack.begin()+_n );
+	 delete stack[_n];
+	 stack.erase( stack.begin()+_n );
 }
 
-//±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±±
+//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 
-void LandScape::subStack( int _n ) 
+void LandScape::subStack( int _n )
 {
-   if ( stack.size() < _n+1 )
-   {
-      sprintf( mExecString, "SUB_STACK: stack too small for operation" );
-      mExecStatus = EXEC_FAILURE;
-      return;
-   }
- 
-    if (stack[0]->size != stack[_n]->size)
-    {
-        sprintf( mExecString, "SUB_STACK: can't subtract different sized matrices");
-        mExecStatus = EXEC_FAILURE;
-        return;
-    }
+	if ( stack.size() < _n+1 )
+	{
+		sprintf( mExecString, "SUB_STACK: stack too small for operation" );
+		mExecStatus = EXEC_FAILURE;
+		return;
+	}
 
-    int size = stack[0]->size;
+	 if (stack[0]->size != stack[_n]->size)
+	 {
+		  sprintf( mExecString, "SUB_STACK: can't subtract different sized matrices");
+		  mExecStatus = EXEC_FAILURE;
+		  return;
+	 }
 
-    for ( int y=0; y < size; y++ )
-        for ( int x=0; x < size; x++ )
-         stack[0]->real[y*size + x] = stack[_n]->real[y*size + x] - stack[0]->real[y*size + x];
+	 int size = stack[0]->size;
 
-   delete stack[_n];
-   stack.erase( stack.begin()+_n );
+	 for ( int y=0; y < size; y++ )
+		  for ( int x=0; x < size; x++ )
+			stack[0]->real[y*size + x] = stack[_n]->real[y*size + x] - stack[0]->real[y*size + x];
+
+	delete stack[_n];
+	stack.erase( stack.begin()+_n );
 }
 
 
@@ -234,12 +234,12 @@ void LandScape::subStack( int _n )
 
 float normalProbability( float _mean, float _sdev, float _val )
 {
-   _val = (_val-_mean)/_sdev;
-   if ( _val<0.0 )
-      _val = -_val;
-   float t = 1/( 1 + 0.3326*_val );
-   float r = ( exp( -_val*_val*0.5f ) ) * ( 0.398942280 );
-   return( 0.5 - r*t*( 0.4361836 - 0.1201676*t + 0.937298*t*t ) );
+	_val = (_val-_mean)/_sdev;
+	if ( _val<0.0 )
+		_val = -_val;
+	float t = 1/( 1 + 0.3326*_val );
+	float r = ( exp( -_val*_val*0.5f ) ) * ( 0.398942280 );
+	return( 0.5 - r*t*( 0.4361836 - 0.1201676*t + 0.937298*t*t ) );
 }
 
 //---------------------------------------------------------------------------------
@@ -252,21 +252,21 @@ float normalProbability( float _mean, float _sdev, float _val )
 
 float normalProbability( float _min, float _max, float _mean, float _dev, float _val )
 {
-   float x;
-   
-   // first normalize value -1.0 -mean- 1.0
-   if ( _val == _mean )
-      return( 0.0 );
-   else if ( _val < _min )
-      return( 0.5 );
-   else if ( _val > _max )
-      return( 0.5 );
-   else if ( _val <_mean )
-      x = (_val-_mean)/(_mean-_min);
-   else if ( _val > _mean )
-      x = (_val-_mean)/(_max-_mean);
-   else
-      return (0.5);
+	float x;
 
-    return( normalProbability( 0.0, _dev, x ) );
-}   
+	// first normalize value -1.0 -mean- 1.0
+	if ( _val == _mean )
+		return( 0.0 );
+	else if ( _val < _min )
+		return( 0.5 );
+	else if ( _val > _max )
+		return( 0.5 );
+	else if ( _val <_mean )
+		x = (_val-_mean)/(_mean-_min);
+	else if ( _val > _mean )
+		x = (_val-_mean)/(_max-_mean);
+	else
+		return (0.5);
+
+	 return( normalProbability( 0.0, _dev, x ) );
+}

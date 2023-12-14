@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -33,51 +33,51 @@ namespace PowerSGL {
 //
 class Surface : public GFXSurface {
   private:
-   // dGFX renderstate information
-   //
-   ColorF m_fillColor;
+	// dGFX renderstate information
+	//
+	ColorF m_fillColor;
 
-   ColorF m_constantShadeColor;
-   float  m_constantHaze;
-   float  m_constantAlpha;
+	ColorF m_constantShadeColor;
+	float  m_constantHaze;
+	float  m_constantAlpha;
 
-   bool   m_transparencyEnabled;
-   bool   m_perspectiveCorrect;
+	bool   m_transparencyEnabled;
+	bool   m_perspectiveCorrect;
 
-   GFXFillMode    m_fillMode;
-   GFXShadeSource m_shadeSource;
-   GFXHazeSource  m_hazeSource;
-   GFXAlphaSource m_alphaSource;
+	GFXFillMode    m_fillMode;
+	GFXShadeSource m_shadeSource;
+	GFXHazeSource  m_hazeSource;
+	GFXAlphaSource m_alphaSource;
 
-   // Protected pure virtuals from GFXSurface
-   //
+	// Protected pure virtuals from GFXSurface
+	//
   protected:
-   Bool _setPalette(GFXPalette *lpPalette, Int32 in_start, Int32 in_count,
-                            Bool in_rsvPal);
-   void _setGamma();
+	Bool _setPalette(GFXPalette *lpPalette, Int32 in_start, Int32 in_count,
+									 Bool in_rsvPal);
+	void _setGamma();
 	void _lock(const GFXLockMode in_lockMode);
 	void _unlock();
 
-   // Prevent direct creation of a Surface
+	// Prevent direct creation of a Surface
   protected:
-   Surface();
+	Surface();
   public:
-   ~Surface();
-   
-   // Public pure virtuals from GFXSurface
+	~Surface();
+
+	// Public pure virtuals from GFXSurface
   public:
  	void flip();
 	void drawSurface(GFXSurface *lpSourceSurface, const RectI *in_subRegion,
-	                         const Point2I *in_at);
+									 const Point2I *in_at);
 
-   // Surface Creation functions
+	// Surface Creation functions
   public:
-   static Surface* create(HWND        io_clientWnd,
-                                  const Int32 in_width,
-                                  const Int32 in_height);
-   // misc
+	static Surface* create(HWND        io_clientWnd,
+											 const Int32 in_width,
+											 const Int32 in_height);
+	// misc
   public:
-   void processMessage(int argc, const char* argv[]);
+	void processMessage(int argc, const char* argv[]);
 };
 
 //------------------------------------------------------------------------------

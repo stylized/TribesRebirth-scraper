@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -22,14 +22,14 @@ About::About()
 
 void About::open(HWND hWnd, Paltool *_paltool)
 {
-   paltool = _paltool;
-   create(IDD_ABOUT, hWnd);
-}   
+	paltool = _paltool;
+	create(IDD_ABOUT, hWnd);
+}
 
 
 
 //------------------------------------------------------------------------------
 void About::onCommand(int id, HWND hwndCtl, UINT codeNotify)
 {
-   id, hwndCtl, codeNotify;   
+	id, hwndCtl, codeNotify;
 }

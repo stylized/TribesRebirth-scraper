@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -48,51 +48,51 @@ int  SimExplosion::defaultFxObjectType = SimDefaultObjectType;
 
 #define maxShiftRadius 3.0f     // never shift pos of explosion more than 3x radius
 #define maxShiftCamAxis 0.3f    // never shift pos of explosion more than 30% of
-                                // distance from camera
+										  // distance from camera
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 SimExplosion::SimExplosion( int _id, int _index)
 {
-   type |= defaultFxObjectType;
+	type |= defaultFxObjectType;
 
-   info = NULL;
-   explosionID = _id;
+	info = NULL;
+	explosionID = _id;
 	index = _index;
 	AssertFatal(explosionID==-1 || index==-1,"SimExplosion::SimExplosion:  either id or index must be -1");
 
-   pos.set(0, 0, 0);
-   onObj = 0;
+	pos.set(0, 0, 0);
+	onObj = 0;
 	backface=false;
 	shiftPos = false;
 	yaxis.set(0,1,0);
 
-   detonateTime = 0;
-   detonating = false;
+	detonateTime = 0;
+	detonating = false;
 	renderedYet = false;
 	updateBox = false; // set to true when shape first loaded because we can't update
-                     // bbox size in container db while in render query
+							// bbox size in container db while in render query
 
 	soundOn = true;
 	m_disableLight = false;
 }
 
 void SimExplosion::setPosition(const Point3F & _pos)
-{ 
-	onObj=0; 
+{
+	onObj=0;
 	pos=_pos;
-   lightPos = pos;
+	lightPos = pos;
 }
 
 void SimExplosion::setObject(SimObject *obj,const Point3F & _offset)
 {
-	onObj=obj; 
+	onObj=obj;
 	pos=_offset;
-   lightPos = pos;
+	lightPos = pos;
 }
 
 void SimExplosion::setAxis(const Point3F & _axis, bool _backface)
-{ 
+{
 	if (m_dot(_axis,_axis)>.1f) // if shorter than this, we assume 0 vector
 	{
 		yaxis=_axis;
@@ -103,7 +103,7 @@ void SimExplosion::setAxis(const Point3F & _axis, bool _backface)
 }
 
 void SimExplosion::setDetonationTime(float _time)
-{ 
+{
 	detonateTime=_time;
 	if (manager)
 		detonateTime += manager->getCurrentTime();
@@ -113,16 +113,16 @@ void SimExplosion::setSound(bool s)
 {
 	soundOn = s;
 }
-   
-  
-//--------------------------------------------------------------------------- 
+
+
+//---------------------------------------------------------------------------
 bool SimExplosion::processEvent(const SimEvent *event)
 {
-   switch (event->type)
-   {
-      onEvent(SimTimerEvent);
-   }
-   return false;
+	switch (event->type)
+	{
+		onEvent(SimTimerEvent);
+	}
+	return false;
 }
 
 //------------------------------------------------------------------------------
@@ -135,23 +135,23 @@ bool SimExplosion::onAdd()
 	// in which case our packet may not have arrived yet -- test for that here
 	if (explosionID!=-1 || index!=-1)
 		if (finishAddToManager() == false)
-         return false;
+			return false;
 
-   if (info->spin)
-      image.setAxisSpin(g_expRand.getFloat(float(M_2PI)));  // rotate randomly
+	if (info->spin)
+		image.setAxisSpin(g_expRand.getFloat(float(M_2PI)));  // rotate randomly
 
   if (info->hasLight != 0 && !m_disableLight && SimExplosion::DynamicLighting) {
-      m_light.setType ( TS::Light::LightPoint );
-      m_dynamicLightColor0.set(info->r0, info->g0, info->b0);
-      m_dynamicLightColor1.set(info->r1, info->g1, info->b1);
-      m_dynamicLightColor2.set(info->r2, info->g2, info->b2);
-      m_radFactor0 = info->radFactor0;
-      m_radFactor1 = info->radFactor1;
-      m_radFactor2 = info->radFactor2;
-      m_dynamicLightRange = info->range;
-      addToSet(SimLightSetId);
-   }
-	
+		m_light.setType ( TS::Light::LightPoint );
+		m_dynamicLightColor0.set(info->r0, info->g0, info->b0);
+		m_dynamicLightColor1.set(info->r1, info->g1, info->b1);
+		m_dynamicLightColor2.set(info->r2, info->g2, info->b2);
+		m_radFactor0 = info->radFactor0;
+		m_radFactor1 = info->radFactor1;
+		m_radFactor2 = info->radFactor2;
+		m_dynamicLightRange = info->range;
+		addToSet(SimLightSetId);
+	}
+
 	return true;
 }
 
@@ -168,16 +168,16 @@ bool SimExplosion::finishAddToManager()
 		explosionID = info->id;
 	}
 
-   if (info == NULL) {
-      AssertWarn(0, "SimExplosion::onSimAddNotifyEvent: invalid id");
-      return false;
-   }
+	if (info == NULL) {
+		AssertWarn(0, "SimExplosion::onSimAddNotifyEvent: invalid id");
+		return false;
+	}
 
 	if (!info->faceCam) // if faceCam, set rmat during first render
 		image.faceDirection(yaxis);
 
-   if (onObj)
-      deleteNotify(onObj);
+	if (onObj)
+		deleteNotify(onObj);
 
 	// add to timer Set -- unless we are already in a container
 	// if we are, then we are in an explosion cloud, and will
@@ -195,7 +195,7 @@ bool SimExplosion::finishAddToManager()
 
 	getPosition(image.transform.p);
 
-   return true;
+	return true;
 }
 
 bool SimExplosion::onSimTimerEvent(const SimTimerEvent *)
@@ -228,7 +228,7 @@ bool SimExplosion::onSimTimerEvent(const SimTimerEvent *)
 
 	return true;
 }
- 
+
 //------------------------------------------------------------------------------
 void SimExplosion::onRemove()
 {
@@ -236,181 +236,181 @@ void SimExplosion::onRemove()
 	if (getContainer())
 		getContainer()->removeObject(this);
 
-   if (image.translucentShape)
-      delete image.translucentShape;
+	if (image.translucentShape)
+		delete image.translucentShape;
 
-   if (image.nonTranslucentShape)
-      delete image.nonTranslucentShape;
+	if (image.nonTranslucentShape)
+		delete image.nonTranslucentShape;
 
-   Parent::onRemove();
+	Parent::onRemove();
 }
 
 //------------------------------------------------------------------------------
 void SimExplosion::onDeleteNotify(SimObject* /*object*/)
 {
-      onObj = NULL;
+		onObj = NULL;
 }
 
 bool
 SimExplosion::onSimRenderQueryImage(SimRenderQueryImage* query)
 {
-   if ((float)manager->getCurrentTime() > expireTime)
-   	return false;
+	if ((float)manager->getCurrentTime() > expireTime)
+		return false;
 
-   SimRenderQueryImage* qp = query;
-   TSRenderContext & rc = *qp->renderContext;
-   GFXSurface *srf = rc.getSurface();
+	SimRenderQueryImage* qp = query;
+	TSRenderContext & rc = *qp->renderContext;
+	GFXSurface *srf = rc.getSurface();
 
-   // shall we draw translucent?
-   bool translucent = (srf->getCaps()&GFX_DEVCAP_SUPPORTS_CONST_ALPHA || 
-                       SoftwareTranslucency ||
-   	                 info->shapeTag==-1)
-   	                && info->translucentShapeTag!=-1;
+	// shall we draw translucent?
+	bool translucent = (srf->getCaps()&GFX_DEVCAP_SUPPORTS_CONST_ALPHA ||
+							  SoftwareTranslucency ||
+							  info->shapeTag==-1)
+							 && info->translucentShapeTag!=-1;
 
-   // if no explosion to display, then don't display it                      
-   if( translucent && info->translucentShapeTag == -1 )
-      return false;
-      
-   if( !translucent && info->shapeTag == -1)
-      return false;                      
+	// if no explosion to display, then don't display it
+	if( translucent && info->translucentShapeTag == -1 )
+		return false;
+
+	if( !translucent && info->shapeTag == -1)
+		return false;
 
 
-   if (!renderedYet || translucent!=image.drawTranslucent)
-   {
-   	// need to switch modes
-   	if (translucent && !image.translucentShape)
-   		// need to load translucent shape
-   		getShape(info->translucentShapeTag,
-   		         &image.translucentShape,
-   		         &image.translucentThread);
-   	else if (!translucent && !image.nonTranslucentShape)
-   		// need to load non-translucent shape
-   		getShape(info->shapeTag,
-   		         &image.nonTranslucentShape,
-   		         &image.nonTranslucentThread);
+	if (!renderedYet || translucent!=image.drawTranslucent)
+	{
+		// need to switch modes
+		if (translucent && !image.translucentShape)
+			// need to load translucent shape
+			getShape(info->translucentShapeTag,
+						&image.translucentShape,
+						&image.translucentThread);
+		else if (!translucent && !image.nonTranslucentShape)
+			// need to load non-translucent shape
+			getShape(info->shapeTag,
+						&image.nonTranslucentShape,
+						&image.nonTranslucentThread);
 
-   	image.setTranslucent(translucent);
+		image.setTranslucent(translucent);
 
-   	if (!renderedYet)
-   	{
-   		// got right radius (above)
-   		// update bounding box in container db next timer update
-   		updateBox = true;
-   		// set start of animation based on detonation time
-   		prevAnimTime = detonateTime;
-   		// got right duration (above)
-   		// set expireTime based on this
-   		expireTime = detonateTime +
-   		             info->timeScale * image.thread->getSequence().fDuration;
+		if (!renderedYet)
+		{
+			// got right radius (above)
+			// update bounding box in container db next timer update
+			updateBox = true;
+			// set start of animation based on detonation time
+			prevAnimTime = detonateTime;
+			// got right duration (above)
+			// set expireTime based on this
+			expireTime = detonateTime +
+							 info->timeScale * image.thread->getSequence().fDuration;
 
-         // Set up the light switch points...
-         //
-         if (info->hasLight != 0 && !m_disableLight && SimExplosion::DynamicLighting) {
-            m_lightTime0 = detonateTime + info->t0 * (expireTime - detonateTime);
-            m_lightTime1 = detonateTime + info->t1 * (expireTime - detonateTime);
-         }
-         
-   		if ((float)manager->getCurrentTime() > expireTime)
-   			return false; // oops, we should be gone already...
-   	}
-   }
+			// Set up the light switch points...
+			//
+			if (info->hasLight != 0 && !m_disableLight && SimExplosion::DynamicLighting) {
+				m_lightTime0 = detonateTime + info->t0 * (expireTime - detonateTime);
+				m_lightTime1 = detonateTime + info->t1 * (expireTime - detonateTime);
+			}
 
-   if (!renderedYet)
-   {
-   	renderedYet=true;
+			if ((float)manager->getCurrentTime() > expireTime)
+				return false; // oops, we should be gone already...
+		}
+	}
 
-   	// find line from camera to object
-   	image.findCameraAxis(rc);
+	if (!renderedYet)
+	{
+		renderedYet=true;
 
-   	// shift object along camera axis to be away from surface
-   	if (shiftPos && !info->preventShiftPos)
-   	{
-   		float dot = m_dot(image.getCameraAxis(),yaxis);
-   		if (dot < 0 ) // don't shift if exp. on other side of surface
-   		{
-   			if (dot > -1/maxShiftRadius)
-   				dot = -maxShiftRadius;
-   			else
-   				dot = 1/dot;
-   			// don't let shape move more than
-   			// some % of distance from camera 
-   			float shiftDist = image.shape->getShape().fRadius * dot;
-   			if (-shiftDist > image.getCameraDistance() * maxShiftCamAxis) 
-   				shiftDist = -image.getCameraDistance() * maxShiftCamAxis;
-   		                                                 
-   			Point3F getAway = image.getCameraAxis();
-   			getAway *= shiftDist;
-   			pos += getAway;
-   			getPosition(image.transform.p);
-   		}
-   	}
+		// find line from camera to object
+		image.findCameraAxis(rc);
 
-   	if (backface && image.testBackfacing(yaxis))
-   	{
-   		manager->deleteObject( this );
-   		return false;
-   	}
+		// shift object along camera axis to be away from surface
+		if (shiftPos && !info->preventShiftPos)
+		{
+			float dot = m_dot(image.getCameraAxis(),yaxis);
+			if (dot < 0 ) // don't shift if exp. on other side of surface
+			{
+				if (dot > -1/maxShiftRadius)
+					dot = -maxShiftRadius;
+				else
+					dot = 1/dot;
+				// don't let shape move more than
+				// some % of distance from camera
+				float shiftDist = image.shape->getShape().fRadius * dot;
+				if (-shiftDist > image.getCameraDistance() * maxShiftCamAxis)
+					shiftDist = -image.getCameraDistance() * maxShiftCamAxis;
 
-   	if (info->faceCam)
-   	{
-   		image.faceCamera(rc,false); // face camera -- don't need to get axis again
-   	}      
-   }
+				Point3F getAway = image.getCameraAxis();
+				getAway *= shiftDist;
+				pos += getAway;
+				getPosition(image.transform.p);
+			}
+		}
 
-   // if playing a recording, keep facing camera every render
-   if (SimGame::isPlayback && renderedYet && info->faceCam)
-      image.faceCamera(rc,true);
+		if (backface && image.testBackfacing(yaxis))
+		{
+			manager->deleteObject( this );
+			return false;
+		}
 
-   // advance the animation (based on last render, not last update)
-   float dTime = (float) manager->getCurrentTime() - prevAnimTime;
-   prevAnimTime = manager->getCurrentTime();
-   image.thread->AdvanceTime(dTime);
+		if (info->faceCam)
+		{
+			image.faceCamera(rc,false); // face camera -- don't need to get axis again
+		}
+	}
 
-   // get haze value from container
+	// if playing a recording, keep facing camera every render
+	if (SimGame::isPlayback && renderedYet && info->faceCam)
+		image.faceCamera(rc,true);
+
+	// advance the animation (based on last render, not last update)
+	float dTime = (float) manager->getCurrentTime() - prevAnimTime;
+	prevAnimTime = manager->getCurrentTime();
+	image.thread->AdvanceTime(dTime);
+
+	// get haze value from container
 	SimContainer * cnt = getContainer();
-   AssertFatal(cnt, "SimExplosion::onSimRenderQueryImage: somehow no container");
+	AssertFatal(cnt, "SimExplosion::onSimRenderQueryImage: somehow no container");
 	if (cnt)
 		image.hazeValue = cnt->getHazeValue(rc, image.transform.p);
 
-   // set image
-   image.setSortValue(qp->renderContext->getCamera());
-   qp->count = 1;
-   qp->image[0] = &image;
+	// set image
+	image.setSortValue(qp->renderContext->getCamera());
+	qp->count = 1;
+	qp->image[0] = &image;
 
-   return true;
+	return true;
 }
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 bool SimExplosion::processQuery(SimQuery *query)
 {
-   switch (query->type) {
-      onQuery(SimRenderQueryImage);
-      onQuery(SimLightQuery);
+	switch (query->type) {
+		onQuery(SimRenderQueryImage);
+		onQuery(SimLightQuery);
 
-     default:
-      return Parent::processQuery(query);
-   }
+	  default:
+		return Parent::processQuery(query);
+	}
 }
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 void SimExplosion::getShape(int shapeTag,
-                                    TSShapeInstance **ppShape,
-                                    TSShapeInstance::Thread **ppThread)
+												TSShapeInstance **ppShape,
+												TSShapeInstance::Thread **ppThread)
 {
-   // Read shape, initialize thread
-   ResourceManager *rm = SimResource::get(manager);
+	// Read shape, initialize thread
+	ResourceManager *rm = SimResource::get(manager);
 	const char* shapeName = SimTagDictionary::getString(manager,shapeTag);
-   hShape = rm->load(shapeName);
-   AssertFatal((bool)hShape,"Unable to load explosion shape");
-   
-   *ppShape = new TS::ShapeInstance(hShape, *rm);
-   AssertFatal((bool)*ppShape,"Could not create explosion shape instance");
+	hShape = rm->load(shapeName);
+	AssertFatal((bool)hShape,"Unable to load explosion shape");
 
-   *ppThread = (*ppShape)->CreateThread();
+	*ppShape = new TS::ShapeInstance(hShape, *rm);
+	AssertFatal((bool)*ppShape,"Could not create explosion shape instance");
+
+	*ppThread = (*ppShape)->CreateThread();
 //   (*ppThread)->setTimeScale((*ppThread)->getSequence().fDuration/info->duration);
-   (*ppThread)->setTimeScale(info->timeScale);
-   (*ppThread)->SetPosition(0);
+	(*ppThread)->setTimeScale(info->timeScale);
+	(*ppThread)->SetPosition(0);
 	(*ppShape)->animateRoot();
 
 	// set-up shape space bounding box -- real size
@@ -439,17 +439,17 @@ void SimExplosion::detonate()
 	if (!getContainer())
 	{
 		SimContainer *root = NULL;
-      
-      root = findObject(manager, SimRootContainerId,root);
+
+		root = findObject(manager, SimRootContainerId,root);
 		root->addObject(this);
 	}
 
-   if (soundOn && info->soundID != EXP_nosound)
-   {
-      Point3F p;
-      getPosition(p);
-      Sfx::Manager::PlayAt( manager, info->soundID, TMat3F(EulerF(0, 0, 0), p), Point3F(0, 0, 0));
-   }
+	if (soundOn && info->soundID != EXP_nosound)
+	{
+		Point3F p;
+		getPosition(p);
+		Sfx::Manager::PlayAt( manager, info->soundID, TMat3F(EulerF(0, 0, 0), p), Point3F(0, 0, 0));
+	}
 }
 
 void SimExplosion::updateBBox(const Point3F & p)
@@ -463,59 +463,59 @@ void SimExplosion::updateBBox(const Point3F & p)
 
 void SimExplosion::getPosition(Point3F &position)
 {
-   position = pos;
-   if (onObj)
-   {
-      SimObjectTransformQuery query;
-      if ( onObj->processQuery( &query ) )
+	position = pos;
+	if (onObj)
+	{
+		SimObjectTransformQuery query;
+		if ( onObj->processQuery( &query ) )
 		{
 			// if matrix has rotation, better multiply through...
 			// assume no scale even if flag set...
 			if ( query.tmat.flags & TMat3F::Matrix_HasRotation )
 				m_mul(pos,query.tmat,&position);
 			else
-	         position += query.tmat.p;
+				position += query.tmat.p;
 		}
-   }
+	}
 }
 
 void SimExplosion::getLightPosition(Point3F &position)
 {
-   position = lightPos;
-   if (onObj)
-   {
-      SimObjectTransformQuery query;
-      if ( onObj->processQuery( &query ) )
+	position = lightPos;
+	if (onObj)
+	{
+		SimObjectTransformQuery query;
+		if ( onObj->processQuery( &query ) )
 		{
 			// if matrix has rotation, better multiply through...
 			// assume no scale even if flag set...
 			if ( query.tmat.flags & TMat3F::Matrix_HasRotation )
 				m_mul(pos,query.tmat,&position);
 			else
-	         position += query.tmat.p;
+				position += query.tmat.p;
 		}
-   }
+	}
 }
 
 SimExplosion::SimExplosion(const SimExplosion &explosion)
 {
-   info = NULL;
-   explosionID = explosion.explosionID;
+	info = NULL;
+	explosionID = explosion.explosionID;
 	index = explosion.index;
-   pos = explosion.pos;
-   onObj = 0;
+	pos = explosion.pos;
+	onObj = 0;
 	backface = explosion.backface;
 	shiftPos = explosion.shiftPos;
 	yaxis = explosion.yaxis;
 
-   detonateTime = explosion.detonateTime;
+	detonateTime = explosion.detonateTime;
 	if (explosion.manager)
 		detonateTime -= explosion.manager->getCurrentTime();
 
-   detonating = false;
+	detonating = false;
 	renderedYet = false;
 	updateBox = false; // set to true when shape first loaded because we can't update
-	                   // bbox size in container db while in render query
+							 // bbox size in container db while in render query
 
 	soundOn = explosion.soundOn;
 	m_disableLight = explosion.m_disableLight;
@@ -523,53 +523,53 @@ SimExplosion::SimExplosion(const SimExplosion &explosion)
 
 void SimExplosion::createOnClients(SimExplosion* explosion, SimManager* mgr, float scopeDist)
 {
-   SimSet * packetStreams = static_cast<SimSet*>(mgr->findObject(PacketStreamSetId));
-   if (packetStreams)
-   {
-      for (SimSet::iterator itr = packetStreams->begin(); itr != packetStreams->end(); itr++)
-      {
-         Net::PacketStream * pStream = dynamic_cast<Net::PacketStream *>(*itr);
-         if (!pStream)
-            break;
-         Net::GhostManager * gm = pStream->getGhostManager();
-         if (gm->getCurrentMode() == Net::GhostManager::GhostNormalMode)
-         {
-            #ifdef debug
-            SimMovement * scope = dynamic_cast<SimMovement*>(gm->getScopeObject());
-            AssertFatal(scope,
-               "SimDebrisCloud::createOnClients:  scope object not SimMovement...better change this then.");
-            #else
-            SimMovement * scope = static_cast<SimMovement*>(gm->getScopeObject());
-            #endif
-            Point3F offset = scope->getTransform().p - explosion->pos;
-            if (m_dot(offset,offset) > scopeDist * scopeDist)
-               break;
-            Net::RemoteCreateEvent * addEvent = new Net::RemoteCreateEvent;
-            SimExplosion *explosionCopy = new SimExplosion(*explosion);
-            addEvent->newRemoteObject = explosionCopy;
-            // if attached to an object, see if it is in scope...
-            if (explosion->onObj)
-            {
-               int gidx = pStream->getGhostManager()->
-                           getGhostIndex(static_cast<SimNetObject*>(explosion->onObj));
-               if (gidx==-1)
-                  continue; // object must be out of scope
-            }
-            pStream->getEventManager()->postRemoteEvent(addEvent);
-         }            
-      }
-   }
-   if (!explosion->manager)
-      // this was a temporary object
-      delete explosion;
+	SimSet * packetStreams = static_cast<SimSet*>(mgr->findObject(PacketStreamSetId));
+	if (packetStreams)
+	{
+		for (SimSet::iterator itr = packetStreams->begin(); itr != packetStreams->end(); itr++)
+		{
+			Net::PacketStream * pStream = dynamic_cast<Net::PacketStream *>(*itr);
+			if (!pStream)
+				break;
+			Net::GhostManager * gm = pStream->getGhostManager();
+			if (gm->getCurrentMode() == Net::GhostManager::GhostNormalMode)
+			{
+				#ifdef debug
+				SimMovement * scope = dynamic_cast<SimMovement*>(gm->getScopeObject());
+				AssertFatal(scope,
+					"SimDebrisCloud::createOnClients:  scope object not SimMovement...better change this then.");
+				#else
+				SimMovement * scope = static_cast<SimMovement*>(gm->getScopeObject());
+				#endif
+				Point3F offset = scope->getTransform().p - explosion->pos;
+				if (m_dot(offset,offset) > scopeDist * scopeDist)
+					break;
+				Net::RemoteCreateEvent * addEvent = new Net::RemoteCreateEvent;
+				SimExplosion *explosionCopy = new SimExplosion(*explosion);
+				addEvent->newRemoteObject = explosionCopy;
+				// if attached to an object, see if it is in scope...
+				if (explosion->onObj)
+				{
+					int gidx = pStream->getGhostManager()->
+									getGhostIndex(static_cast<SimNetObject*>(explosion->onObj));
+					if (gidx==-1)
+						continue; // object must be out of scope
+				}
+				pStream->getEventManager()->postRemoteEvent(addEvent);
+			}
+		}
+	}
+	if (!explosion->manager)
+		// this was a temporary object
+		delete explosion;
 }
 
-//--------------------------------------------------------------------------- 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
+//---------------------------------------------------------------------------
 // Standard Persistent IO stuff
 //
-//--------------------------------------------------------------------------- 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
+//---------------------------------------------------------------------------
 
 
 IMPLEMENT_PERSISTENT_TAG( SimExplosion, SimExplosionPersTag );
@@ -579,18 +579,18 @@ void SimExplosion::unpackUpdate(Net::GhostManager *gm, BitStream *stream)
 	explosionID = stream->readInt( 20 );
 	index=-1;
 
-   if (stream->readFlag())
-   {
-   	UInt8 dtime;
-	   stream->read( sizeof(dtime), (void *) &dtime);
-	   detonateTime = ((float) dtime) / 10.0f;
-   }
-   else
-      detonateTime = 0.0f;
+	if (stream->readFlag())
+	{
+		UInt8 dtime;
+		stream->read( sizeof(dtime), (void *) &dtime);
+		detonateTime = ((float) dtime) / 10.0f;
+	}
+	else
+		detonateTime = 0.0f;
 
 	stream->read( sizeof(pos), (void *) &pos );
 
-   stream->readNormalVector(&yaxis, 4);
+	stream->readNormalVector(&yaxis, 4);
 
 	backface     = stream->readFlag();
 	bool remoteObject = stream->readFlag();
@@ -605,7 +605,7 @@ void SimExplosion::unpackUpdate(Net::GhostManager *gm, BitStream *stream)
 
 	// initialize a few variables
 	detonating=renderedYet=false;
-   lightPos = pos;   // ensure lights are in a sane place on client
+	lightPos = pos;   // ensure lights are in a sane place on client
 
 	if (manager)
 		finishAddToManager();
@@ -613,20 +613,20 @@ void SimExplosion::unpackUpdate(Net::GhostManager *gm, BitStream *stream)
 
 DWORD SimExplosion::packUpdate(Net::GhostManager *gm, DWORD, BitStream *stream)
 {
-   stream->writeInt( explosionID,20); // limits range a bit but saves 12 bits
+	stream->writeInt( explosionID,20); // limits range a bit but saves 12 bits
 
 	UInt8 dtime;
 	if (manager)
 		dtime = (detonateTime-manager->getCurrentTime()) * 10;
 	else
 		dtime = detonateTime * 10;
-   stream->writeFlag(dtime);
-   if (dtime)
-   	stream->write( sizeof(dtime), (void *) &dtime);
+	stream->writeFlag(dtime);
+	if (dtime)
+		stream->write( sizeof(dtime), (void *) &dtime);
 
 	stream->write( sizeof(pos), (void *) &pos );
 
-   stream->writeNormalVector(&yaxis, 4);
+	stream->writeNormalVector(&yaxis, 4);
 
 	stream->writeFlag(backface);
 	stream->writeFlag(onObj);
@@ -638,65 +638,65 @@ DWORD SimExplosion::packUpdate(Net::GhostManager *gm, DWORD, BitStream *stream)
 		int remoteID = gm->getGhostIndex(static_cast<SimNetObject*>(onObj));
 		stream->writeInt(remoteID,10);
 	}
-   return 0;
+	return 0;
 }
 
 
 bool
 SimExplosion::onSimLightQuery ( SimLightQuery * query )
 {
-   query->ambientIntensity.set();
-   
-   if (!renderedYet ||
-       info->hasLight == 0 ||
-       m_disableLight ||
-       manager->getCurrentTime() > expireTime ||
-       !SimExplosion::DynamicLighting)
-   {
-      query->count = 0;
-      query->light[0] = NULL;
-   } else {
-	   query->count = 1;
-      query->light[0] = &m_light;
-      
-      if (onObj != NULL) {
-         AssertWarn(0, "Not yet done...");
-      }
+	query->ambientIntensity.set();
 
-      Point3F tempPos;
-      getLightPosition(tempPos);
-      m_light.setPosition( tempPos );
-      
-      // Determine the multiplying factor for intensity and range...
-      //
-      ColorF color;
-      float factor;
-      float currTime = manager->getCurrentTime();
+	if (!renderedYet ||
+		 info->hasLight == 0 ||
+		 m_disableLight ||
+		 manager->getCurrentTime() > expireTime ||
+		 !SimExplosion::DynamicLighting)
+	{
+		query->count = 0;
+		query->light[0] = NULL;
+	} else {
+		query->count = 1;
+		query->light[0] = &m_light;
 
-      if (currTime < m_lightTime0) {
-         float factor2 = (m_lightTime0 - currTime) / (m_lightTime0 - detonateTime);
+		if (onObj != NULL) {
+			AssertWarn(0, "Not yet done...");
+		}
 
-         factor = m_radFactor1 + factor2 * (m_radFactor0 - m_radFactor1);
-         color.interpolate(m_dynamicLightColor1, m_dynamicLightColor0, factor2);
+		Point3F tempPos;
+		getLightPosition(tempPos);
+		m_light.setPosition( tempPos );
 
-      } else if (currTime <= m_lightTime1 &&
-                 m_lightTime1 != m_lightTime0) {
+		// Determine the multiplying factor for intensity and range...
+		//
+		ColorF color;
+		float factor;
+		float currTime = manager->getCurrentTime();
 
-         float factor2 = (m_lightTime1 - currTime) / (m_lightTime1 - m_lightTime0);
+		if (currTime < m_lightTime0) {
+			float factor2 = (m_lightTime0 - currTime) / (m_lightTime0 - detonateTime);
 
-         factor = m_radFactor1 + factor2 * (m_radFactor2 - m_radFactor1);
-         color.interpolate(m_dynamicLightColor2, m_dynamicLightColor1, factor2);
-      } else {
-         AssertFatal(m_lightTime1 != expireTime, "Should be in the case before this.");
+			factor = m_radFactor1 + factor2 * (m_radFactor0 - m_radFactor1);
+			color.interpolate(m_dynamicLightColor1, m_dynamicLightColor0, factor2);
 
-         factor = (expireTime - currTime) / (expireTime - m_lightTime1);
-         color = m_dynamicLightColor2 * factor;
-         factor *= m_radFactor2;
-      }
+		} else if (currTime <= m_lightTime1 &&
+					  m_lightTime1 != m_lightTime0) {
 
-      m_light.setIntensity(color);
-      m_light.setRange(m_dynamicLightRange * factor);
-   }
+			float factor2 = (m_lightTime1 - currTime) / (m_lightTime1 - m_lightTime0);
+
+			factor = m_radFactor1 + factor2 * (m_radFactor2 - m_radFactor1);
+			color.interpolate(m_dynamicLightColor2, m_dynamicLightColor1, factor2);
+		} else {
+			AssertFatal(m_lightTime1 != expireTime, "Should be in the case before this.");
+
+			factor = (expireTime - currTime) / (expireTime - m_lightTime1);
+			color = m_dynamicLightColor2 * factor;
+			factor *= m_radFactor2;
+		}
+
+		m_light.setIntensity(color);
+		m_light.setRange(m_dynamicLightRange * factor);
+	}
 
 	return true;
 }

@@ -1,9 +1,9 @@
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 //  Done:
 //		Contact mask
 //		Forward on contact
-//		Contact start Delay 
+//		Contact start Delay
 //		Timeout on for AutoBackward
 //		Time scale for motion
 //		Sound { start, moving, stop }
@@ -22,7 +22,7 @@
 //		Currently does no collision on movment
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 #ifdef __BORLANDC__
 #pragma warn -inl
@@ -42,7 +42,7 @@
 static char ShapeInspectString[] = "IDMITR_*";
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 SimMovingShape::SimMovingShape()
 {
@@ -66,7 +66,7 @@ SimMovingShape::~SimMovingShape()
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 bool SimMovingShape::setMoveState(SimMovingShape::State newState)
 {
@@ -181,11 +181,11 @@ bool SimMovingShape::updateMovement()
 
 	set(angle, lPosition);
 	if (!displaceObjects(omat)) {
-      set(omat, true);
+		set(omat, true);
 		return false;
 	}
 
-   setMaskBits(PosRotMask);
+	setMaskBits(PosRotMask);
 	return true;
 }
 
@@ -222,7 +222,7 @@ bool SimMovingShape::buildMovementVector(int index)
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 bool SimMovingShape::processEvent(const SimEvent* event)
 {
@@ -230,10 +230,10 @@ bool SimMovingShape::processEvent(const SimEvent* event)
 		onEvent(SimMovementCollisionEvent);
 		onEvent(SimMessageEvent);
 		onEvent(SimTimerEvent);
-      onEvent(SimTriggerEvent);
+		onEvent(SimTriggerEvent);
 		//
 		case SimActionEventType: {
-			const SimActionEvent* ep = 
+			const SimActionEvent* ep =
 				static_cast<const SimActionEvent*>(event);
 			switch(ep->action) {
 				case MoveForward:
@@ -249,7 +249,7 @@ bool SimMovingShape::processEvent(const SimEvent* event)
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 bool SimMovingShape::onAdd()
 {
@@ -298,7 +298,7 @@ bool SimMovingShape::onSimMovementCollisionEvent(const SimMovementCollisionEvent
 		}
 	}
 	return true;
-}	
+}
 
 
 //----------------------------------------------------------------------------
@@ -329,20 +329,20 @@ bool SimMovingShape::onSimTimerEvent(const SimTimerEvent* event)
 bool SimMovingShape::onSimTriggerEvent(const SimTriggerEvent* event)
 {
 	switch(event->action) {
-      case SimTriggerEvent::Activate:
-         setMoveState(Forward);
-         break;
-      case SimTriggerEvent::Deactivate:
-         setMoveState(Backward);
-         break;
-      default:
-         return false;
-   }
+		case SimTriggerEvent::Activate:
+			setMoveState(Forward);
+			break;
+		case SimTriggerEvent::Deactivate:
+			setMoveState(Backward);
+			break;
+		default:
+			return false;
+	}
 	return true;
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 void SimMovingShape::inspectRead(Inspect *sd)
 {
@@ -357,9 +357,9 @@ void SimMovingShape::inspectRead(Inspect *sd)
 	record.flags.set(Record::AutoForward,f2);
 	record.flags.set(Record::AutoBackward,f3);
 
-   sd->read(IDITG_MITR_TIMESCALE, record.timeScale);
-   sd->read(IDITG_MITR_FORWARDDELAY, record.forwardDelay);
-   sd->read(IDITG_MITR_BACKWARDDELAY, record.backwardDelay);
+	sd->read(IDITG_MITR_TIMESCALE, record.timeScale);
+	sd->read(IDITG_MITR_FORWARDDELAY, record.forwardDelay);
+	sd->read(IDITG_MITR_BACKWARDDELAY, record.backwardDelay);
 
 	// See if we need to kickstart
 	switch (state)	{
@@ -376,7 +376,7 @@ void SimMovingShape::inspectRead(Inspect *sd)
 					Backward);
 			break;
 	}
-}   
+}
 
 void SimMovingShape::inspectWrite(Inspect *sd)
 {
@@ -390,9 +390,9 @@ void SimMovingShape::inspectWrite(Inspect *sd)
 	sd->write(IDITG_MITR_AUTOBACKWARD,
 		bool(record.flags.test(Record::AutoBackward)));
 
-   sd->write(IDITG_MITR_TIMESCALE, record.timeScale);
-   sd->write(IDITG_MITR_FORWARDDELAY, record.forwardDelay);
-   sd->write(IDITG_MITR_BACKWARDDELAY, record.backwardDelay);
+	sd->write(IDITG_MITR_TIMESCALE, record.timeScale);
+	sd->write(IDITG_MITR_FORWARDDELAY, record.forwardDelay);
+	sd->write(IDITG_MITR_BACKWARDDELAY, record.backwardDelay);
 }
 
 

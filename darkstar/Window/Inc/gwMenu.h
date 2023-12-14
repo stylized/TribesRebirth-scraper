@@ -7,10 +7,10 @@
 //----------------------------------------------------------------------------
 class GWMenu
 {
-   
-   HMENU menu;
 
-   public:
+	HMENU menu;
+
+	public:
 	  //constructor, destructor
 	  GWMenu();
 	  GWMenu(LPCSTR name);
@@ -18,18 +18,18 @@ class GWMenu
 	  ~GWMenu();
 
 	  //creation, destruction
-     bool create(LPCSTR name);
-     bool create(int id);
+	  bool create(LPCSTR name);
+	  bool create(int id);
 	  bool destroy();
 
 	  //data
 	  HMENU getMenuHandle();
-      
-     //menu functions
-     bool setMainMenu(HWND hWnd);
-     bool popupMenu(HWND hWnd, int submenu, int clientx, int clienty); 
 
-}; 
+	  //menu functions
+	  bool setMainMenu(HWND hWnd);
+	  bool popupMenu(HWND hWnd, int submenu, int clientx, int clienty);
+
+};
 
 
 

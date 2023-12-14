@@ -72,8 +72,8 @@ TEXEditDlg::DoModal(CString &io_fileName, TS::Material::ShadingType *io_lighting
 	m_lightingType = *io_lightingType;
 	m_fileName     =  io_fileName;
 	m_texType      = *io_flags;
-	
-	// set members... 
+
+	// set members...
 	m_tempMaterial.fParams.fFlags = m_tempMaterial.fParams.fFlags & ~(TS::Material::MatFlags)
 		|TS::Material::MatTexture;
 
@@ -92,7 +92,7 @@ TEXEditDlg::DoModal(CString &io_fileName, TS::Material::ShadingType *io_lighting
 	} else {
 		m_previewIsValid = false;
 	}
-		
+
 		/*GFXBitmap* bitmap = GFXBitmap::load(m_tempMaterial.fParams.fMapFile,0);
 		if(!bitmap) {
 			m_previewIsValid = false;
@@ -107,7 +107,7 @@ TEXEditDlg::DoModal(CString &io_fileName, TS::Material::ShadingType *io_lighting
 	 io_fileName     = m_fileName;
 	*io_lightingType = m_lightingType;
 	*io_flags        = m_texType;
-	
+
 	return returnVal;
 }
 
@@ -115,7 +115,7 @@ TEXEditDlg::DoModal(CString &io_fileName, TS::Material::ShadingType *io_lighting
 /////////////////////////////////////////////////////////////////////////////
 // TEXEditDlg message handlers
 
-void TEXEditDlg::OnTexRadiosmooth() 
+void TEXEditDlg::OnTexRadiosmooth()
 {
 	m_lightingFlat.SetCheck(0);
 	m_lightingUnlit.SetCheck(0);
@@ -129,12 +129,12 @@ void TEXEditDlg::OnTexRadiosmooth()
 	}
 }
 
-void TEXEditDlg::OnTexRadioflat() 
+void TEXEditDlg::OnTexRadioflat()
 {
 	m_lightingSmooth.SetCheck(0);
 	m_lightingUnlit.SetCheck(0);
 	m_lightingType = TS::Material::ShadingFlat;
-	
+
 	m_tempMaterial.fParams.fFlags = m_tempMaterial.fParams.fFlags & (TS::Material::ShadingFlags ^ 0xffff)
 		|m_lightingType;
 	if (m_previewIsValid == true) {
@@ -143,7 +143,7 @@ void TEXEditDlg::OnTexRadioflat()
 	}
 }
 
-void TEXEditDlg::OnTexRadiounlit() 
+void TEXEditDlg::OnTexRadiounlit()
 {
 	m_lightingSmooth.SetCheck(0);
 	m_lightingFlat.SetCheck(0);
@@ -158,11 +158,11 @@ void TEXEditDlg::OnTexRadiounlit()
 }
 
 
-BOOL TEXEditDlg::OnInitDialog() 
+BOOL TEXEditDlg::OnInitDialog()
 {
 	CDialog::OnInitDialog();
-	
-   InitCommonProps();
+
+	InitCommonProps();
 
 	switch (m_lightingType) {
 	case TS::Material::ShadingSmooth:
@@ -172,15 +172,15 @@ BOOL TEXEditDlg::OnInitDialog()
 	case TS::Material::ShadingFlat:
 		m_lightingFlat.SetCheck(1);
 		break;
-	
+
 	case TS::Material::ShadingNone:
 		m_lightingUnlit.SetCheck(1);
 		break;
 	}
-	
+
 	if (m_texType & TS::Material::TextureTransparent)
 		m_transparent.SetCheck(1);
-	
+
 	if (m_texType & TS::Material::TextureTranslucent)
 		m_translucent.SetCheck(1);
 
@@ -213,10 +213,10 @@ BOOL TEXEditDlg::OnInitDialog()
 
 
 	return TRUE;  // return TRUE unless you set the focus to a control
-	              // EXCEPTION: OCX Property Pages should return FALSE
+					  // EXCEPTION: OCX Property Pages should return FALSE
 }
 
-void TEXEditDlg::OnTexSelectfile() 
+void TEXEditDlg::OnTexSelectfile()
 {
 	char filterBuffer[] = "Windows BMPs\0*.BMP;*.DIB\0All Files\0*.*\0";
 	char fileNameBuffer[512] = {'\0'};
@@ -226,7 +226,7 @@ void TEXEditDlg::OnTexSelectfile()
 	fileDlg.m_ofn.lpstrFilter = filterBuffer;
 	fileDlg.m_ofn.lpstrFile   = fileNameBuffer;
 	fileDlg.m_ofn.nMaxFile    = 512;
-	
+
 	int result = fileDlg.DoModal();
 
 	if ((result == IDOK) && (fileNameBuffer != "")) {
@@ -241,9 +241,9 @@ void TEXEditDlg::OnTexSelectfile()
 
 
 		m_tempMaterial.unload();
-    	strncpy(m_tempMaterial.fParams.fMapFile, m_fileName, TS::Material::MapFilenameMax);
+	 	strncpy(m_tempMaterial.fParams.fMapFile, m_fileName, TS::Material::MapFilenameMax);
 		if (m_tempMaterial.fParams.fMapFile[0] != '\0') m_tempMaterial.load(rm,1);
-		
+
 		if (strlen(m_tempMaterial.fParams.fMapFile) != 0) {
 			m_previewIsValid = true;
 			m_preview.installMaterial(&m_tempMaterial, true);
@@ -253,7 +253,7 @@ void TEXEditDlg::OnTexSelectfile()
 	}
 }
 
-void TEXEditDlg::OnTexFlipx() 
+void TEXEditDlg::OnTexFlipx()
 {
 /* //z no flipped textures
 	if (m_flipX.GetCheck() == 1) {
@@ -272,7 +272,7 @@ void TEXEditDlg::OnTexFlipx()
 */
 }
 
-void TEXEditDlg::OnTexFlipy() 
+void TEXEditDlg::OnTexFlipy()
 {
 /* //z no flipped textures
 	if (m_flipY.GetCheck() == 1) {
@@ -291,7 +291,7 @@ void TEXEditDlg::OnTexFlipy()
 */
 }
 
-void TEXEditDlg::OnTexPerspective() 
+void TEXEditDlg::OnTexPerspective()
 {
 /* //z no perspective texture
 	if (m_perspective.GetCheck() == 1) {
@@ -306,7 +306,7 @@ void TEXEditDlg::OnTexPerspective()
 */
 }
 
-void TEXEditDlg::OnTexRotate() 
+void TEXEditDlg::OnTexRotate()
 {
 /* //z no rotated textures
 	if (m_rotate.GetCheck() == 1) {
@@ -325,7 +325,7 @@ void TEXEditDlg::OnTexRotate()
 */
 }
 
-void TEXEditDlg::OnTexTranslucent() 
+void TEXEditDlg::OnTexTranslucent()
 {
 	if (m_translucent.GetCheck() == 1) {
 		m_texType |= TS::Material::TextureTranslucent;
@@ -342,7 +342,7 @@ void TEXEditDlg::OnTexTranslucent()
 	}
 }
 
-void TEXEditDlg::OnTexTransparent() 
+void TEXEditDlg::OnTexTransparent()
 {
 	if (m_transparent.GetCheck() == 1) {
 		m_texType |= TS::Material::TextureTransparent;
@@ -358,13 +358,13 @@ void TEXEditDlg::OnTexTransparent()
 	}
 }
 
-BOOL TEXEditDlg::OnQueryNewPalette() 
+BOOL TEXEditDlg::OnQueryNewPalette()
 {
-//	CClientDC dc(this);	
+//	CClientDC dc(this);
 	return FALSE;
 }
 
-void TEXEditDlg::OnPaletteChanged(CWnd* pFocusWnd) 
+void TEXEditDlg::OnPaletteChanged(CWnd* pFocusWnd)
 {
 	if (pFocusWnd == this || IsChild(pFocusWnd))
 		return;

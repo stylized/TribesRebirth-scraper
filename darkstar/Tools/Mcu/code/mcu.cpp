@@ -53,7 +53,7 @@ END_MESSAGE_MAP()
 
 CMcuApp::CMcuApp()
 {
-   DLInit();
+	DLInit();
 }
 
 /////////////////////////////////////////////////////////////////////////////
@@ -71,7 +71,7 @@ BOOL CMcuApp::InitInstance()
 	//  of your final executable, you should remove from the following
 	//  the specific initialization routines you do not need.
 
-   //m_pszHelpFilePath = "MCU.HLP";
+	//m_pszHelpFilePath = "MCU.HLP";
 
 	Enable3dControls();
 
@@ -156,25 +156,25 @@ void CMcuApp::OnAppAbout()
 /////////////////////////////////////////////////////////////////////////////
 // CMcuApp commands
 
-void CMcuApp::WinHelp(DWORD dwData, UINT nCmd) 
+void CMcuApp::WinHelp(DWORD dwData, UINT nCmd)
 {
 	// TODO: Add your specialized code here and/or call the base class
-	
+
 	CWinApp::WinHelp(dwData, nCmd);
 }
 
-void CMcuApp::OnFileUse3dspaths() 
+void CMcuApp::OnFileUse3dspaths()
 {
 	fUsePaths = !fUsePaths;
 	WriteProfileInt( "MCU", "UsePaths", fUsePaths );
 }
 
-void CMcuApp::OnUpdateFileUse3dspaths(CCmdUI* pCmdUI) 
+void CMcuApp::OnUpdateFileUse3dspaths(CCmdUI* pCmdUI)
 {
-	pCmdUI->SetCheck( fUsePaths );	
+	pCmdUI->SetCheck( fUsePaths );
 }
 
-BOOL CMcuApp::OnIdle(LONG lCount) 
+BOOL CMcuApp::OnIdle(LONG lCount)
 {
 	if( fBatch == 1 )
 		{
@@ -183,6 +183,6 @@ BOOL CMcuApp::OnIdle(LONG lCount)
 		}
 	else if( fBatch == 3 )
 		m_pMainWnd->DestroyWindow();
-	
+
 	return CWinApp::OnIdle(lCount);
 }

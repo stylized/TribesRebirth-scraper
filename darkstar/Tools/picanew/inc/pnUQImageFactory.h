@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -23,17 +23,17 @@
 #endif
 
 class PNUQImageFactory {
-   static PNUQImageFactory sm_theUQImageFactory;
+	static PNUQImageFactory sm_theUQImageFactory;
 
-   // Class is singleton
-   //
-   PNUQImageFactory();
+	// Class is singleton
+	//
+	PNUQImageFactory();
   public:
-   ~PNUQImageFactory();
+	~PNUQImageFactory();
 
-   static PNUQImageFactory& getInstance();
+	static PNUQImageFactory& getInstance();
 
-   PNUnquantizedImage* createUQImage(const char* in_pFileName);
+	PNUnquantizedImage* createUQImage(const char* in_pFileName);
 };
 
 

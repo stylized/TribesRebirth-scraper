@@ -1,7 +1,7 @@
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 
 #include <sim.h>
@@ -34,10 +34,10 @@
 #include "planet.h"
 
 
-//--------------------------------------------------------------------------- 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
+//---------------------------------------------------------------------------
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 IMPLEMENT_PERSISTENT(ShapeBase);
 
@@ -52,46 +52,46 @@ const DWORD ShapeBase::csm_fadeLength = 2500;
 bool g_lowDetailObjectLighting = true;
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 ShapeBase::DamageSkinData::DamageSkinData()
 {
-   int i;
-   for(i = 0; i < BmpCount; i ++)
-      bmpName[i] = NULL;
+	int i;
+	for(i = 0; i < BmpCount; i ++)
+		bmpName[i] = NULL;
 }
 
 void ShapeBase::DamageSkinData::pack(BitStream *stream)
 {
-   int i;
-   for(i = 0; i < BmpCount; i++)
-      stream->writeString(bmpName[i]);
+	int i;
+	for(i = 0; i < BmpCount; i++)
+		stream->writeString(bmpName[i]);
 }
 
 void ShapeBase::DamageSkinData::unpack(BitStream *stream)
 {
-   int i;
-   for(i = 0; i < BmpCount; i++)
-   {
-      bmpName[i] = stream->readSTString();
-      if(bmpName[i][0])
-      {
-         char buf[256];
-         sprintf(buf, "%s.bmp", bmpName[i]);
-         bmps[i] = SimResource::get(cg.manager)->load(buf);
-      }
-   }
-   for(i = 0; i < BmpCount; i++)
-      if(!bool(bmps[i]))
-         break;
-   numBmps = i;
+	int i;
+	for(i = 0; i < BmpCount; i++)
+	{
+		bmpName[i] = stream->readSTString();
+		if(bmpName[i][0])
+		{
+			char buf[256];
+			sprintf(buf, "%s.bmp", bmpName[i]);
+			bmps[i] = SimResource::get(cg.manager)->load(buf);
+		}
+	}
+	for(i = 0; i < BmpCount; i++)
+		if(!bool(bmps[i]))
+			break;
+	numBmps = i;
 }
 
 ShapeBase::ShapeBaseData::ShapeBaseData()
 {
 	fileName = 0;
 	shieldShapeName = 0;
-   damageSkinId = -1;
+	damageSkinId = -1;
 	sfxShield = -1;
 	shadowDetailMask = 0;
 	explosionId = -1;
@@ -110,43 +110,43 @@ ShapeBase::ShapeBaseData::ShapeBaseData()
 
 bool ShapeBase::ShapeBaseData::preload(ResourceManager *rm, bool server, char errorBuffer[256])
 {
-   server;
-   char name[256];
+	server;
+	char name[256];
 	if (shieldShapeName && shieldShapeName[0]) {
 		strcpy(name, shieldShapeName);
 		strcat(name, ".dts");
 		shieldShape = rm->load(name, true);
-      if(!bool(shieldShape))
-      {
-         sprintf(errorBuffer, "Unable to model: %s.  The server has new art data you are missing.  Check server info for possible download locations.", name);
-         return false;
-      }
-   }
-   if(fileName && fileName[0])
-   {
-	   strcpy (name, fileName);
-	   strcat (name, ".dts");
-      shape = rm->load(name, true);
-      if(!bool(shape))
-      {
-         sprintf(errorBuffer, "Unable to model: %s.  The server has new art data you are missing.  Check server info for possible download locations.", name);
-         return false;
-      }
-   }
-   return GameBase::GameBaseData::preload(rm, server, errorBuffer);
+		if(!bool(shieldShape))
+		{
+			sprintf(errorBuffer, "Unable to model: %s.  The server has new art data you are missing.  Check server info for possible download locations.", name);
+			return false;
+		}
+	}
+	if(fileName && fileName[0])
+	{
+		strcpy (name, fileName);
+		strcat (name, ".dts");
+		shape = rm->load(name, true);
+		if(!bool(shape))
+		{
+			sprintf(errorBuffer, "Unable to model: %s.  The server has new art data you are missing.  Check server info for possible download locations.", name);
+			return false;
+		}
+	}
+	return GameBase::GameBaseData::preload(rm, server, errorBuffer);
 }
 
 void ShapeBase::ShapeBaseData::pack(BitStream *stream)
 {
 	Parent::pack(stream);
-   stream->writeString(fileName);
-   stream->writeString(shieldShapeName);
+	stream->writeString(fileName);
+	stream->writeString(shieldShapeName);
 	sg.dbm->writeBlockId(stream, DataBlockManager::SoundDataType,sfxShield);
-   stream->writeInt(shadowDetailMask, 8);
+	stream->writeInt(shadowDetailMask, 8);
 	sg.dbm->writeBlockId(stream, DataBlockManager::ExplosionDataType,explosionId);
 	sg.dbm->writeBlockId(stream, DataBlockManager::DamageSkinDataType,damageSkinId);
-   stream->writeInt(debrisId, 32);
-   stream->write(maxEnergy);
+	stream->writeInt(debrisId, 32);
+	stream->write(maxEnergy);
 
 	for (int j = 0; j < MaxSequenceIndex; j++) {
 		SequenceSound as = sequenceSound[j];
@@ -155,52 +155,52 @@ void ShapeBase::ShapeBaseData::pack(BitStream *stream)
 			sg.dbm->writeBlockId(stream, DataBlockManager::SoundDataType,as.sound);
 		}
 	}
-   stream->writeFlag(isPerspective);
+	stream->writeFlag(isPerspective);
 }
 
 void ShapeBase::ShapeBaseData::unpack(BitStream *stream)
 {
 	Parent::unpack(stream);
-   char buf[256];
-   stream->readString(buf);
-   fileName = stringTable.insert(buf);
-   stream->readString(buf);
-   shieldShapeName = stringTable.insert(buf);
+	char buf[256];
+	stream->readString(buf);
+	fileName = stringTable.insert(buf);
+	stream->readString(buf);
+	shieldShapeName = stringTable.insert(buf);
 	sfxShield = cg.dbm->readBlockId(stream, DataBlockManager::SoundDataType);
-   shadowDetailMask = stream->readInt(8);
-   explosionId = cg.dbm->readBlockId(stream, DataBlockManager::ExplosionDataType);
-   damageSkinId = cg.dbm->readBlockId(stream, DataBlockManager::DamageSkinDataType);
-   debrisId = stream->readInt(32);
-   stream->read(&maxEnergy);
+	shadowDetailMask = stream->readInt(8);
+	explosionId = cg.dbm->readBlockId(stream, DataBlockManager::ExplosionDataType);
+	damageSkinId = cg.dbm->readBlockId(stream, DataBlockManager::DamageSkinDataType);
+	debrisId = stream->readInt(32);
+	stream->read(&maxEnergy);
 
 	for (int j = 0; j < MaxSequenceIndex; j++) {
 		if (stream->readFlag()) {
-		   stream->readString(buf);
+			stream->readString(buf);
 			sequenceSound[j].sequence = stringTable.insert(buf);
 			sequenceSound[j].sound= cg.dbm->readBlockId(stream, DataBlockManager::SoundDataType);
 		}
-   }
+	}
 
-   isPerspective = stream->readFlag();
+	isPerspective = stream->readFlag();
 }
 
 
-//--------------------------------------------------------------------------- 
+//---------------------------------------------------------------------------
 
 ShapeBase::ShapeBase()
  : m_fading(NotFading),
-   m_fadeStarted(0),
-   m_lastSunUpdated(0)
+	m_fadeStarted(0),
+	m_lastSunUpdated(0)
 {
-   m_attenuateSun      = false;
-   m_attenuationColor  = ColorF(1, 1, 1);
-   m_attenuationFactor = 0.0f;
-   m_ticks             = 0;
-   m_rollColor         = ColorF(1, 1, 1);
-   m_rollFactor        = 0.0f;
+	m_attenuateSun      = false;
+	m_attenuationColor  = ColorF(1, 1, 1);
+	m_attenuationFactor = 0.0f;
+	m_ticks             = 0;
+	m_rollColor         = ColorF(1, 1, 1);
+	m_rollFactor        = 0.0f;
 
-   curSkin = "base";
-   curSkinDamage = 0;
+	curSkin = "base";
+	curSkinDamage = 0;
 
 	image.shape = 0;
 	image.itype = SimRenderImage::Normal;
@@ -214,7 +214,7 @@ ShapeBase::ShapeBase()
 	shieldThread = NULL;
 	shieldVec.set (1, 0, 0);
 
-   int i;
+	int i;
 	for (i = 0; i < MaxScriptThreads; i++) {
 		scriptThread[i].sequence = -1;
 		scriptThread[i].thread = 0;
@@ -223,8 +223,8 @@ ShapeBase::ShapeBase()
 		scriptThread[i].atEnd = false;
 		scriptThread[i].forward = true;
 	}
-   for (i = 0; i < MaxSoundChannels; i++)
-      soundChannel[i] = 0;
+	for (i = 0; i < MaxSoundChannels; i++)
+		soundChannel[i] = 0;
 
 	collisionMask = 0;
 	rotation.set(0,0,0);
@@ -254,186 +254,186 @@ ShapeBase::~ShapeBase()
 
 void ShapeBase::setTeam(int teamId)
 {
-   Parent::setTeam(teamId);
-   if(manager && bool(image.shape) && isGhost())
-      reSkin();
+	Parent::setTeam(teamId);
+	if(manager && bool(image.shape) && isGhost())
+		reSkin();
 }
 
 
 const char *ShapeBase::getSkinBase()
 {
-   // default is to use the team's skin
-   // player overrides with its own skin (if it's enabled on the server)
+	// default is to use the team's skin
+	// player overrides with its own skin (if it's enabled on the server)
 
-   PlayerManager::BaseRep *owner = cg.playerManager->findBaseRep(getLastOwnerClient());
-   if(owner)
-      return owner->skinBase;
-   return cg.playerManager->getTeamSkinBase(getTeam());
+	PlayerManager::BaseRep *owner = cg.playerManager->findBaseRep(getLastOwnerClient());
+	if(owner)
+		return owner->skinBase;
+	return cg.playerManager->getTeamSkinBase(getTeam());
 }
 
 void ShapeBase::damageBitmap(GFXBitmap *bmp)
 {
 
-   DWORD xPoint = 30149123, yPoint = 3419238501;
-   DamageSkinData *dskin = (DamageSkinData *) cg.dbm->lookupDataBlock(data->damageSkinId, DataBlockManager::DamageSkinDataType);
-   
-   if(dskin && dskin->numBmps)
-   {
-      GFXSurface *mem = deviceManager.getGFXDeviceManager()->createMemSurface(bmp);
-      mem->lock();
-      int coverage = 0;
-      int area = bmp->getWidth() * bmp->getHeight();
-      int targetCoverage = (area * curSkinDamage) >> 2;
-      int index = 0;
-      int numskipped = 0;
-      int i = 1;
+	DWORD xPoint = 30149123, yPoint = 3419238501;
+	DamageSkinData *dskin = (DamageSkinData *) cg.dbm->lookupDataBlock(data->damageSkinId, DataBlockManager::DamageSkinDataType);
 
-      while(coverage < targetCoverage && numskipped < dskin->numBmps)
-      {
-         GFXBitmap *dbmp = dskin->bmps[index];
-         int bmparea = dbmp->getWidth() * dbmp->getHeight();
-         dbmp->attribute |= BMA_TRANSPARENT;
-         if(dbmp->getWidth() >= bmp->getWidth() || dbmp->getHeight() >= bmp->getHeight())
-            numskipped++;
-         else
-         {
-            Point2I drawPoint((xPoint * i) % (bmp->getWidth() - dbmp->getWidth()),
-                              (yPoint * i) % (bmp->getHeight() - dbmp->getHeight()));
-            mem->drawBitmap2d(dbmp, &drawPoint);
-            i++;
-            coverage += bmparea;
-         }
-         index++;
-         if(index >= dskin->numBmps)
-            index = 0;
-      }
-      deviceManager.getGFXDeviceManager()->freeMemSurface(mem);
-   }
+	if(dskin && dskin->numBmps)
+	{
+		GFXSurface *mem = deviceManager.getGFXDeviceManager()->createMemSurface(bmp);
+		mem->lock();
+		int coverage = 0;
+		int area = bmp->getWidth() * bmp->getHeight();
+		int targetCoverage = (area * curSkinDamage) >> 2;
+		int index = 0;
+		int numskipped = 0;
+		int i = 1;
+
+		while(coverage < targetCoverage && numskipped < dskin->numBmps)
+		{
+			GFXBitmap *dbmp = dskin->bmps[index];
+			int bmparea = dbmp->getWidth() * dbmp->getHeight();
+			dbmp->attribute |= BMA_TRANSPARENT;
+			if(dbmp->getWidth() >= bmp->getWidth() || dbmp->getHeight() >= bmp->getHeight())
+				numskipped++;
+			else
+			{
+				Point2I drawPoint((xPoint * i) % (bmp->getWidth() - dbmp->getWidth()),
+										(yPoint * i) % (bmp->getHeight() - dbmp->getHeight()));
+				mem->drawBitmap2d(dbmp, &drawPoint);
+				i++;
+				coverage += bmparea;
+			}
+			index++;
+			if(index >= dskin->numBmps)
+				index = 0;
+		}
+		deviceManager.getGFXDeviceManager()->freeMemSurface(mem);
+	}
 }
 
 void ShapeBase::buildMaterialList()
 {
-   static char fileName[256];
+	static char fileName[256];
 
-   sprintf(fileName, "%s_%d_%s.dml", data->fileName, curSkinDamage, prefUseCustomSkins ? curSkin : "base");
-   ResourceManager *rm = SimResource::get(manager);
-   ResourceObject *ro = rm->find(fileName);
+	sprintf(fileName, "%s_%d_%s.dml", data->fileName, curSkinDamage, prefUseCustomSkins ? curSkin : "base");
+	ResourceManager *rm = SimResource::get(manager);
+	ResourceObject *ro = rm->find(fileName);
 
-   if(!ro || !ro->resource)
-   {
-      // construct the material list from curSkin and curDamageLevel
-      TS::MaterialList *newML = new TS::MaterialList();
-      *newML = *(image.shape->getShape().getMaterialList());
-      int cnt = newML->getMaterialsCount();
-      for(int i = 0; i < cnt; i++)
-      {
-         TS::Material *material = &newML->getMaterial(i);
-         if ((material->fParams.fFlags & TS::Material::MatFlags) == TS::Material::MatTexture)
-         {
-            static char baseName[64];
-            if(!strncmp("base.", material->fParams.fMapFile, 5) && prefUseCustomSkins)
-            {
-               // test if we have the base material at all
-               sprintf(baseName, "%s.%s", curSkin, material->fParams.fMapFile + 5);
-               if(!rm->findFile(baseName))
-                  strcpy(baseName, material->fParams.fMapFile);
-            }
-            else
-               strcpy(baseName, material->fParams.fMapFile);
+	if(!ro || !ro->resource)
+	{
+		// construct the material list from curSkin and curDamageLevel
+		TS::MaterialList *newML = new TS::MaterialList();
+		*newML = *(image.shape->getShape().getMaterialList());
+		int cnt = newML->getMaterialsCount();
+		for(int i = 0; i < cnt; i++)
+		{
+			TS::Material *material = &newML->getMaterial(i);
+			if ((material->fParams.fFlags & TS::Material::MatFlags) == TS::Material::MatTexture)
+			{
+				static char baseName[64];
+				if(!strncmp("base.", material->fParams.fMapFile, 5) && prefUseCustomSkins)
+				{
+					// test if we have the base material at all
+					sprintf(baseName, "%s.%s", curSkin, material->fParams.fMapFile + 5);
+					if(!rm->findFile(baseName))
+						strcpy(baseName, material->fParams.fMapFile);
+				}
+				else
+					strcpy(baseName, material->fParams.fMapFile);
 
-            if(curSkinDamage == 0 || (material->fParams.fFlags & TS::Material::TextureFlags) != 0)
-               strcpy(material->fParams.fMapFile, baseName);
-            else
-            {
-               // check if we have a damage texture
-               sprintf(material->fParams.fMapFile, "_d%d_%s", curSkinDamage, baseName);
-               ro = rm->find(material->fParams.fMapFile);
-               if(!ro || !ro->resource)
-               {
-                  Resource<GFXBitmap> baseTexture = rm->load(baseName, true);
-                  // build the damage texture
+				if(curSkinDamage == 0 || (material->fParams.fFlags & TS::Material::TextureFlags) != 0)
+					strcpy(material->fParams.fMapFile, baseName);
+				else
+				{
+					// check if we have a damage texture
+					sprintf(material->fParams.fMapFile, "_d%d_%s", curSkinDamage, baseName);
+					ro = rm->find(material->fParams.fMapFile);
+					if(!ro || !ro->resource)
+					{
+						Resource<GFXBitmap> baseTexture = rm->load(baseName, true);
+						// build the damage texture
 
-                  GFXBitmap *bmp = new GFXBitmap();
-                  bmp->width = baseTexture->width;
-                  bmp->height = baseTexture->height;
-                  bmp->stride = baseTexture->stride;
-                  bmp->bitDepth = baseTexture->bitDepth;
-                  bmp->imageSize = baseTexture->imageSize;
-                  bmp->pBitsBase = new BYTE[bmp->imageSize];
-                  bmp->pBits = bmp->pBitsBase;
-                  bmp->paletteIndex = baseTexture->paletteIndex;
-                  bmp->pPalette = NULL;
-                  bmp->attribute = baseTexture->attribute;
-                  bmp->detailLevels = baseTexture->detailLevels;
-                  memcpy(bmp->pBits, baseTexture->pBits, bmp->imageSize);
-                  int i;
-                  for(i = 0; i < BMA_MAX_MIPMAPS; i++)
-                  {
-                     if(!baseTexture->pMipBits[i])
-                        bmp->pMipBits[i] = NULL;
-                     else
-                        bmp->pMipBits[i] = baseTexture->pMipBits[i] - baseTexture->pBits + bmp->pBits;
-                  }
-                  damageBitmap(bmp);
+						GFXBitmap *bmp = new GFXBitmap();
+						bmp->width = baseTexture->width;
+						bmp->height = baseTexture->height;
+						bmp->stride = baseTexture->stride;
+						bmp->bitDepth = baseTexture->bitDepth;
+						bmp->imageSize = baseTexture->imageSize;
+						bmp->pBitsBase = new BYTE[bmp->imageSize];
+						bmp->pBits = bmp->pBitsBase;
+						bmp->paletteIndex = baseTexture->paletteIndex;
+						bmp->pPalette = NULL;
+						bmp->attribute = baseTexture->attribute;
+						bmp->detailLevels = baseTexture->detailLevels;
+						memcpy(bmp->pBits, baseTexture->pBits, bmp->imageSize);
+						int i;
+						for(i = 0; i < BMA_MAX_MIPMAPS; i++)
+						{
+							if(!baseTexture->pMipBits[i])
+								bmp->pMipBits[i] = NULL;
+							else
+								bmp->pMipBits[i] = baseTexture->pMipBits[i] - baseTexture->pBits + bmp->pBits;
+						}
+						damageBitmap(bmp);
 
-                  rm->add(ResourceType::typeof(material->fParams.fMapFile), material->fParams.fMapFile, (void *) bmp);
-               }
+						rm->add(ResourceType::typeof(material->fParams.fMapFile), material->fParams.fMapFile, (void *) bmp);
+					}
 
-            }
-         }
-      }
-      rm->add(ResourceType::typeof(fileName), fileName, (void *) newML);
-   }
-   materialList = rm->load(fileName, true);
-   materialList->load(*rm, true);
+				}
+			}
+		}
+		rm->add(ResourceType::typeof(fileName), fileName, (void *) newML);
+	}
+	materialList = rm->load(fileName, true);
+	materialList->load(*rm, true);
 }
 
 int ShapeBase::getDamageSkinLevel(int detailLevel)
 {
-   if(detailLevel == 1 && getDamageLevel() > 0.40)
-      return 2;
-   else if(detailLevel == 2)
-   {
-      if(getDamageLevel() > 0.75)
-         return 3;
-      else if(getDamageLevel() > 0.50)
-         return 2;
-      else if(getDamageLevel() > 0.25)
-         return 1;
-   }
-   return 0;
+	if(detailLevel == 1 && getDamageLevel() > 0.40)
+		return 2;
+	else if(detailLevel == 2)
+	{
+		if(getDamageLevel() > 0.75)
+			return 3;
+		else if(getDamageLevel() > 0.50)
+			return 2;
+		else if(getDamageLevel() > 0.25)
+			return 1;
+	}
+	return 0;
 }
 
 void ShapeBase::reSkin(bool force)
 {
-   if(!manager || !image.shape)
-      return;
+	if(!manager || !image.shape)
+		return;
 
-   const char *newSkinBase = getSkinBase();
+	const char *newSkinBase = getSkinBase();
 
-   int dlevel = getDamageSkinLevel(prefDamageSkinDetail);
-   if(!force && dlevel == curSkinDamage && !stricmp(curSkin, newSkinBase))
-      return;
-   
-   curSkinDamage = dlevel;
-   curSkin = newSkinBase;
-   curSkinDamage  = dlevel;
+	int dlevel = getDamageSkinLevel(prefDamageSkinDetail);
+	if(!force && dlevel == curSkinDamage && !stricmp(curSkin, newSkinBase))
+		return;
 
-   if(curSkinDamage == 0 && !stricmp(curSkin, "base"))
-   {
-      image.shape->setMaterialList((TS::MaterialList *) image.shape->getShape().getMaterialList());
-      materialList = 0;
-      return;
-   }
+	curSkinDamage = dlevel;
+	curSkin = newSkinBase;
+	curSkinDamage  = dlevel;
 
-   buildMaterialList();
-   image.shape->setMaterialList(materialList);
+	if(curSkinDamage == 0 && !stricmp(curSkin, "base"))
+	{
+		image.shape->setMaterialList((TS::MaterialList *) image.shape->getShape().getMaterialList());
+		materialList = 0;
+		return;
+	}
+
+	buildMaterialList();
+	image.shape->setMaterialList(materialList);
 }
 
 bool ShapeBase::initResources(GameBase::GameBaseData* dat)
 {
-   if(!Parent::initResources(dat))
-      return false;
+	if(!Parent::initResources(dat))
+		return false;
 
 	setRot(rotation);
 	setPos(lPosition);
@@ -441,12 +441,12 @@ bool ShapeBase::initResources(GameBase::GameBaseData* dat)
 	ResourceManager *rm = SimResource::get(manager);
 	data = dynamic_cast<ShapeBaseData *>(dat);
 
-   delete shieldImage.shape;
-   shieldImage.shape = NULL;
+	delete shieldImage.shape;
+	shieldImage.shape = NULL;
 	energy = data->maxEnergy;
-	
+
 	if (isGhost() && bool(data->shieldShape)) {
-	   shieldImage.shape = new TSShapeInstance(data->shieldShape, *rm);
+		shieldImage.shape = new TSShapeInstance(data->shieldShape, *rm);
 		if (shieldImage.shape->getShape().lookupName ("Sequence01") != -1)
 		{
 			shieldThread = shieldImage.shape->CreateThread();
@@ -457,11 +457,11 @@ bool ShapeBase::initResources(GameBase::GameBaseData* dat)
 	}
 
 	delete image.shape;
-   image.shape = new TSShapeInstance( data->shape, *rm );
+	image.shape = new TSShapeInstance( data->shape, *rm );
 
-   // only skin on the client:
-   if(isGhost())
-      reSkin();
+	// only skin on the client:
+	if(isGhost())
+		reSkin();
 
 	image.shape->UpdateSequenceSubscriberLists();
 
@@ -481,7 +481,7 @@ bool ShapeBase::initResources(GameBase::GameBaseData* dat)
 
 void ShapeBase::onRemove()
 {
-   Parent::onRemove();
+	Parent::onRemove();
 	for (int i = 0; i < MaxScriptThreads; i++)
 		stopSound(scriptThread[i]);
 }
@@ -522,11 +522,11 @@ void ShapeBase::animateRoot()
 
 void ShapeBase::updateEnergy(SimTime t)
 {
-   energy += rechargeRate * t;
-   if (energy > data->maxEnergy)
-      energy = data->maxEnergy;
-   else if (energy < 0)
-      energy = 0;
+	energy += rechargeRate * t;
+	if (energy > data->maxEnergy)
+		energy = data->maxEnergy;
+	else if (energy < 0)
+		energy = 0;
 }
 
 void ShapeBase::updateDamage(SimTime t)
@@ -556,11 +556,11 @@ void ShapeBase::updateDamage(SimTime t)
 
 float ShapeBase::getEnergyLevel (void)
 {
-   float returnVal =1.0 - (energy / data->maxEnergy);
-   if(returnVal > 1)
-      returnVal = 1;
-   if(returnVal < 0)
-      returnVal = 0;
+	float returnVal =1.0 - (energy / data->maxEnergy);
+	if(returnVal > 1)
+		returnVal = 1;
+	if(returnVal < 0)
+		returnVal = 0;
 	return returnVal;
 }
 
@@ -585,7 +585,7 @@ void ShapeBase::setShieldThread (float p)
 {
 	if (shieldThread)
 		shieldThread->SetPosition (p);
-		
+
 	Point3F up,r0,r2;
 	shieldVec.normalize();
 	(shieldVec.x == 0 && shieldVec.y == 0)? up.set (1, 0, 0) : up.set (0, 0, 1);	// "up.set"? hahaha...
@@ -738,7 +738,7 @@ bool ShapeBase::aimedTransform (TMat3F *eyeMat, Point3F startPoint)
 					eyeMat->setRow (2, up);
 					return true;
 				}
-	   }
+		}
 
 	return false;
 }
@@ -791,9 +791,9 @@ bool ShapeBase::setSequence(int slot, int seq,bool reset)
 
 void ShapeBase::updateSequence(SThread& st)
 {
-   static Random s_randGen;
+	static Random s_randGen;
 
-   float randScale = 1.0f + (2.0f * s_randGen.getFloat() * 0.1f) - 0.1f;
+	float randScale = 1.0f + (2.0f * s_randGen.getFloat() * 0.1f) - 0.1f;
 
 	switch (st.state) {
 		case SThread::Stop:
@@ -818,7 +818,7 @@ void ShapeBase::updateSequence(SThread& st)
 			}
 			break;
 	}
-}	
+}
 
 bool ShapeBase::stopSequence(int slot)
 {
@@ -869,7 +869,7 @@ bool ShapeBase::setSequenceDir(int slot,bool forward)
 		return true;
 	}
 	return false;
-}	
+}
 
 
 //----------------------------------------------------------------------------
@@ -889,7 +889,7 @@ void ShapeBase::startSound(SThread& thread)
 	stopSound(thread);
 
 	// Find the sound in the data file.
-	const char* sname = 
+	const char* sname =
 		getTSShape().fNames[thread.thread->getSequence().fName];
 	int sfxTag = -1;
 	for (int i = 0; i < MaxSequenceIndex; i++)
@@ -997,26 +997,26 @@ bool ShapeBase::processEvent(const SimEvent* event)
 {
 	switch (event->type) {
 		onEvent (SimObjectTransformEvent);
-      case SoundEventType:
-      {
-         SoundEvent *evt = (SoundEvent *) event;
-         Sfx::Manager *man = Sfx::Manager::find(manager);
-         if(man)
-         {
-            if(soundChannel[evt->channel])
-            {
-               if(man->selectHandle(soundChannel[evt->channel]))
-               {
-                  man->stop();
-                  man->release();
-               }
-            }
-            soundChannel[evt->channel] = TSFX::PlayAt(evt->id, getTransform(), getLinearVelocity());
-         }
-         return true;
-      }
-     default:
-      return Parent::processEvent(event);
+		case SoundEventType:
+		{
+			SoundEvent *evt = (SoundEvent *) event;
+			Sfx::Manager *man = Sfx::Manager::find(manager);
+			if(man)
+			{
+				if(soundChannel[evt->channel])
+				{
+					if(man->selectHandle(soundChannel[evt->channel]))
+					{
+						man->stop();
+						man->release();
+					}
+				}
+				soundChannel[evt->channel] = TSFX::PlayAt(evt->id, getTransform(), getLinearVelocity());
+			}
+			return true;
+		}
+	  default:
+		return Parent::processEvent(event);
 	}
 }
 
@@ -1024,10 +1024,10 @@ bool ShapeBase::onSimObjectTransformEvent(const SimObjectTransformEvent *event)
 {
 	EulerF rot;
 	event->tmat.angles (&rot);
-	
+
 	setRot (Point3F (rot.x, rot.y, rot.z));
 	setPos (event->tmat.p);
-   return true;
+	return true;
 }
 
 
@@ -1040,20 +1040,20 @@ bool ShapeBase::processQuery(SimQuery* query)
 		onQuery (SimRenderQueryImage);
 		onQuery (SimImageTransformQuery);
 
-     default:
-      return Parent::processQuery(query);
+	  default:
+		return Parent::processQuery(query);
 	}
 }
 
 bool ShapeBase::onSimObjectTransformQuery (SimObjectTransformQuery* query)
 {
-   query->tmat = getTransform();
+	query->tmat = getTransform();
 	return true;
 }
 
 bool ShapeBase::onSimImageTransformQuery (SimImageTransformQuery* query)
 {
-   query->transform = getTransform();
+	query->transform = getTransform();
 	return true;
 }
 
@@ -1071,8 +1071,8 @@ bool ShapeBase::onSimRenderQueryImage (SimRenderQueryImage* query)
 #endif
 
 	//
-   image.setContainerBox(getBoundingBox());
-	image.castShadow = Planet::shadows && 
+	image.setContainerBox(getBoundingBox());
+	image.castShadow = Planet::shadows &&
 		prefShadowDetailMask & data->shadowDetailMask;
 	image.lightDirection = Planet::shadowDirection;
 	image.shadowDetailScale = prefShadowDetailScale;
@@ -1081,68 +1081,68 @@ bool ShapeBase::onSimRenderQueryImage (SimRenderQueryImage* query)
 	// Old shadow detailing which should now be handled by the
 	// new shadow code.
 	if (image.castShadow) {
-	   camera->pushTransform( getTransform() );
+		camera->pushTransform( getTransform() );
 		float adjustedSize = image.shape->getDetailScale() * camera->getPixelScale() *
 			camera->transformProjectRadius(image.shape->getShape().fCenter,
 				image.shape->getShape().fRadius );
-	   camera->popTransform();
+		camera->popTransform();
 		image.castShadow = adjustedSize > prefDefaultShadowSize;
 	}
 #endif
 
-   if (m_fading != NotFading &&
-       (query->renderContext->getSurface()->getCaps() & GFX_DEVCAP_SUPPORTS_CONST_ALPHA) != 0) {
-      float factor;
-      if (m_fading == FadingOut) {
-         factor = float(wg->currentTime - m_fadeStarted) / float(csm_fadeLength);
-         // Bail if we're _really faded...
-         if (factor > 1.0)
-            factor = 1.0;
-      } else {
-         factor = 1.0f - float(wg->currentTime - m_fadeStarted) / float(csm_fadeLength);
-         // Bail if we're _really faded...
-         if (factor < 0.0) {
-            factor = 0.0;
-            m_fading = NotFading;
-         }
-      }
+	if (m_fading != NotFading &&
+		 (query->renderContext->getSurface()->getCaps() & GFX_DEVCAP_SUPPORTS_CONST_ALPHA) != 0) {
+		float factor;
+		if (m_fading == FadingOut) {
+			factor = float(wg->currentTime - m_fadeStarted) / float(csm_fadeLength);
+			// Bail if we're _really faded...
+			if (factor > 1.0)
+				factor = 1.0;
+		} else {
+			factor = 1.0f - float(wg->currentTime - m_fadeStarted) / float(csm_fadeLength);
+			// Bail if we're _really faded...
+			if (factor < 0.0) {
+				factor = 0.0;
+				m_fading = NotFading;
+			}
+		}
 
-      if (factor != 0.0) {
-         image.shape->setAlphaAlways(true, 1.0f - factor);
-         image.alphaLevel = 1.0 * (1.0f - factor);
-         image.itype = SimRenderImage::Translucent;
-		   image.setSortValue(camera);
-      } else {
-		   image.setImageType();
-		   image.setSortValue(camera);
-	   }
-   } else {
-      image.shape->setAlphaAlways(false);
+		if (factor != 0.0) {
+			image.shape->setAlphaAlways(true, 1.0f - factor);
+			image.alphaLevel = 1.0 * (1.0f - factor);
+			image.itype = SimRenderImage::Translucent;
+			image.setSortValue(camera);
+		} else {
+			image.setImageType();
+			image.setSortValue(camera);
+		}
+	} else {
+		image.shape->setAlphaAlways(false);
 		image.setImageType();
 		image.setSortValue(camera);
 	}
 
-   // update sun _once_ for shapebase.  If derived classes, i.e., vehicles, players,
-   //  etc. want to do this more frequently, they have to do it themselves...
-   //
-   if (m_lastSunUpdated == 0) {
-      float sunAttenuation;
-      ColorF positionalColor;
-      bool overrideSun = getPositionalColor(positionalColor, sunAttenuation);
-      image.updateSunOverride(overrideSun, sunAttenuation, positionalColor);
-      m_lastSunUpdated = wg->currentTime;
-   }
+	// update sun _once_ for shapebase.  If derived classes, i.e., vehicles, players,
+	//  etc. want to do this more frequently, they have to do it themselves...
+	//
+	if (m_lastSunUpdated == 0) {
+		float sunAttenuation;
+		ColorF positionalColor;
+		bool overrideSun = getPositionalColor(positionalColor, sunAttenuation);
+		image.updateSunOverride(overrideSun, sunAttenuation, positionalColor);
+		m_lastSunUpdated = wg->currentTime;
+	}
 
 	// Update shape & image data
-   image.transform = getTransform();
+	image.transform = getTransform();
 
-   // Set our haze value...
-   SimContainer* cnt = getContainer();
-   if (cnt)
-      image.hazeValue = cnt->getHazeValue(*query->renderContext,
-                                          image.transform.p);
-   if(image.hazeValue > 0.2)
-      image.castShadow = false;
+	// Set our haze value...
+	SimContainer* cnt = getContainer();
+	if (cnt)
+		image.hazeValue = cnt->getHazeValue(*query->renderContext,
+														image.transform.p);
+	if(image.hazeValue > 0.2)
+		image.castShadow = false;
 
 	// Return the image
 	if (!blowedUpGood) {
@@ -1150,20 +1150,20 @@ bool ShapeBase::onSimRenderQueryImage (SimRenderQueryImage* query)
 //	   image.setSortValue(camera); // does nothing if not translucent
 		query->count = 1;
 		query->image[0] = &image;
-      image.pOwner = this;
+		image.pOwner = this;
 	}
 	else
 		query->count = 0;
-	
+
 	// Return shield if it's active
 	if (shieldThread && shieldThread->getPosition() < 1.0) {
-	   const TMat3F & twc = camera->getTWC();
-		float cd = twc.p.y + 
+		const TMat3F & twc = camera->getTWC();
+		float cd = twc.p.y +
 			shieldImage.transform.p.x * twc.m[0][1] +
 			shieldImage.transform.p.y * twc.m[1][1] +
 			shieldImage.transform.p.z * twc.m[2][1];
-	   float nd = camera->getNearDist();
-	   shieldImage.sortValue = (cd<=nd) ? 0.99f : nd/cd;
+		float nd = camera->getNearDist();
+		shieldImage.sortValue = (cd<=nd) ? 0.99f : nd/cd;
 		query->image[query->count] = &shieldImage;
 		query->count++;
 	}
@@ -1179,12 +1179,12 @@ bool ShapeBase::onSimRenderQueryImage (SimRenderQueryImage* query)
 
 DebrisPartInfo BuildingDebrisChooser [] =
 {
-   {
-      1,		   // debris id
-      150.0f,  // est. mass for this type
-      25.0f,   // max radius for this type
-      1.0f     // probability of selection
-   },
+	{
+		1,		   // debris id
+		150.0f,  // est. mass for this type
+		25.0f,   // max radius for this type
+		1.0f     // probability of selection
+	},
 };
 
 void ShapeBase::blowUp()
@@ -1192,34 +1192,34 @@ void ShapeBase::blowUp()
 	if (data->explosionId != -1) {
 		Explosion* explosion = new Explosion(data->explosionId);
 		explosion->setPosition(getBoxCenter());
-      Point3F myAxis;
-      getTransform().getRow(2, &myAxis);
-      explosion->setAxis(myAxis);
+		Point3F myAxis;
+		getTransform().getRow(2, &myAxis);
+		explosion->setAxis(myAxis);
 		manager->addObject(explosion);
 	}
 	// Assumes that if there is hulk shape only if there
 	// is a debris data block and a debris detail level.
 	if (data->debrisId != -1) {
-	   // select detail level -- always detail 0 for now
-	   TSShapeInstance * shape = (TSShapeInstance *)image.shape;
-	   int dl = shape->getShape().findDetail("debris0");
+		// select detail level -- always detail 0 for now
+		TSShapeInstance * shape = (TSShapeInstance *)image.shape;
+		int dl = shape->getShape().findDetail("debris0");
 		if (dl != -1)
-		   shape->setDetailLevel(dl);
+			shape->setDetailLevel(dl);
 		else {
-		   shape->setDetailLevel(0);
+			shape->setDetailLevel(0);
 			blowedUpGood = true;
 		}
-	   shape->animate();
+		shape->animate();
 
-	   // find center of shape
-	   Point3F tcenter,center;
-	   m_mul(shape->getShape().fCenter,shape->fRootDeltaTransform,&tcenter);
-	   m_mul(tcenter,getTransform(),&center);
+		// find center of shape
+		Point3F tcenter,center;
+		m_mul(shape->getShape().fCenter,shape->fRootDeltaTransform,&tcenter);
+		m_mul(tcenter,getTransform(),&center);
 
 		PartDebrisCloud * cloud = new PartDebrisCloud
 			(shape, getTransform(), center, data->debrisId,
 		  getLinearVelocity(), 2000, Point3F(0,0,0), 10000);
-	   manager->addObject(cloud);
+		manager->addObject(cloud);
 	}
 	else
 		blowedUpGood = true;
@@ -1231,12 +1231,12 @@ void ShapeBase::unBlowUp()
 	image.shape->resetActiveFlag();
 }
 
-	
+
 //----------------------------------------------------------------------------
 
 DWORD ShapeBase::packUpdate(Net::GhostManager *gm, DWORD mask, BitStream *stream)
 {
-   Parent::packUpdate(gm, mask, stream);
+	Parent::packUpdate(gm, mask, stream);
 
 	if (mask & InitialUpdate) {
 		// No Shield on intial update
@@ -1250,7 +1250,7 @@ DWORD ShapeBase::packUpdate(Net::GhostManager *gm, DWORD mask, BitStream *stream
 			}
 	}
 
-   if (stream->writeFlag(mask & ShieldMask))
+	if (stream->writeFlag(mask & ShieldMask))
 		{
 			stream->writeNormalVector(&shieldVec, 7);
 			float zOff = zOffset;
@@ -1274,23 +1274,23 @@ DWORD ShapeBase::packUpdate(Net::GhostManager *gm, DWORD mask, BitStream *stream
 		}
 	}
 
-   if (m_fading == FadingIn) {
-      // Before we write this bit to the net work, we need to decide if we should stop fading in.
-      if (m_fadeStarted + csm_fadeLength <= wg->currentTime)
-         m_fading = NotFading;
-   }
-   if (stream->writeFlag(m_fading != NotFading) != false) {
-      stream->writeFlag(m_fading == FadingIn);
-   }
+	if (m_fading == FadingIn) {
+		// Before we write this bit to the net work, we need to decide if we should stop fading in.
+		if (m_fadeStarted + csm_fadeLength <= wg->currentTime)
+			m_fading = NotFading;
+	}
+	if (stream->writeFlag(m_fading != NotFading) != false) {
+		stream->writeFlag(m_fading == FadingIn);
+	}
 
-   return 0;
+	return 0;
 }
 
 void ShapeBase::unpackUpdate(Net::GhostManager *gm, BitStream *stream)
 {
-   Parent::unpackUpdate(gm, stream);
+	Parent::unpackUpdate(gm, stream);
 
-   if (stream->readFlag()) {
+	if (stream->readFlag()) {
 		stream->readNormalVector (&shieldVec, 7);
 		zOffset = (stream->readFloat (8) * 10) - 5;
 		setShieldThread (0);
@@ -1309,40 +1309,40 @@ void ShapeBase::unpackUpdate(Net::GhostManager *gm, BitStream *stream)
 					updateSequence(st);
 			}
 
-   if (stream->readFlag() == true) {
-      if (stream->readFlag() == false)
-         startFadeOut();
-      else
-         startFadeIn();
-   } else {
-      m_fading = NotFading;
-   }
+	if (stream->readFlag() == true) {
+		if (stream->readFlag() == false)
+			startFadeOut();
+		else
+			startFadeIn();
+	} else {
+		m_fading = NotFading;
+	}
 }
 
 //----------------------------------------------------------------------------
 
 void ShapeBase::inspectWrite(Inspect* inspector)
 {
-   Parent::inspectWrite(inspector);
+	Parent::inspectWrite(inspector);
 
 	inspector->write(IDITG_SSP_INDESTRUCTIBLE, !destroyable);
-   inspector->write(IDITG_POSITION, getPos() );
-   inspector->write(IDITG_ROTATION, getRot() );
+	inspector->write(IDITG_POSITION, getPos() );
+	inspector->write(IDITG_ROTATION, getRot() );
 }
 
 void ShapeBase::inspectRead(Inspect* inspector)
 {
-   Parent::inspectRead(inspector);
+	Parent::inspectRead(inspector);
 
-   Point3F pos;
-   Point3F rot;
+	Point3F pos;
+	Point3F rot;
 	bool indestructible;
 	inspector->read(IDITG_SSP_INDESTRUCTIBLE, indestructible);
-   inspector->read(IDITG_POSITION, pos);
-   inspector->read(IDITG_ROTATION, rot);
+	inspector->read(IDITG_POSITION, pos);
+	inspector->read(IDITG_ROTATION, rot);
 	destroyable = !indestructible;
 	setRot (rot);
-   setPos (pos);
+	setPos (pos);
 }
 
 
@@ -1350,10 +1350,10 @@ void ShapeBase::inspectRead(Inspect* inspector)
 
 void ShapeBase::initPersistFields()
 {
-   Parent::initPersistFields();
-   addField("position", TypePoint3F, Offset(lPosition, ShapeBase));
-   addField("rotation", TypePoint3F, Offset(rotation, ShapeBase));
-   addField("destroyable", TypeBool, Offset(destroyable, ShapeBase));
+	Parent::initPersistFields();
+	addField("position", TypePoint3F, Offset(lPosition, ShapeBase));
+	addField("rotation", TypePoint3F, Offset(rotation, ShapeBase));
+	addField("destroyable", TypeBool, Offset(destroyable, ShapeBase));
 }
 
 //---------------------------------------------------------------------------
@@ -1402,59 +1402,59 @@ Persistent::Base::Error ShapeBase::write(StreamIO &sio, int, int)
 
 void ShapeBase::RenderImage::renderBoundingBox(TSRenderContext& rc)
 {
-   TS::PointArray* pArray = rc.getPointArray();
-   Point3F bboxPts[8];
-   
-   // Draw container bbox
-   bboxPts[0].set(m_containerBox.fMin.x, m_containerBox.fMin.y, m_containerBox.fMin.z);
-   bboxPts[1].set(m_containerBox.fMin.x, m_containerBox.fMax.y, m_containerBox.fMin.z);
-   bboxPts[2].set(m_containerBox.fMin.x, m_containerBox.fMax.y, m_containerBox.fMax.z);
-   bboxPts[3].set(m_containerBox.fMin.x, m_containerBox.fMin.y, m_containerBox.fMax.z);
-   bboxPts[4].set(m_containerBox.fMax.x, m_containerBox.fMin.y, m_containerBox.fMin.z);
-   bboxPts[5].set(m_containerBox.fMax.x, m_containerBox.fMax.y, m_containerBox.fMin.z);
-   bboxPts[6].set(m_containerBox.fMax.x, m_containerBox.fMax.y, m_containerBox.fMax.z);
-   bboxPts[7].set(m_containerBox.fMax.x, m_containerBox.fMin.y, m_containerBox.fMax.z);
-   
-   pArray->reset();
-   int start = pArray->addPoints(8, bboxPts);
-   
-   const int color = 253;
-   pArray->drawLine(start + 0, start + 1, color);
-   pArray->drawLine(start + 1, start + 2, color);
-   pArray->drawLine(start + 2, start + 3, color);
-   pArray->drawLine(start + 3, start + 0, color);
-   pArray->drawLine(start + 4, start + 5, color);
-   pArray->drawLine(start + 5, start + 6, color);
-   pArray->drawLine(start + 6, start + 7, color);
-   pArray->drawLine(start + 7, start + 4, color);
-   pArray->drawLine(start + 0, start + 4, color);
-   pArray->drawLine(start + 1, start + 5, color);
-   pArray->drawLine(start + 2, start + 6, color);
-   pArray->drawLine(start + 3, start + 7, color);
+	TS::PointArray* pArray = rc.getPointArray();
+	Point3F bboxPts[8];
 
-   if (renderLightRays == true) {
-      Point3F pPosition = pOwner->getBoxCenter();
-      Point3F vector;
-      pOwner->getTransform().getRow(2, &vector);
-      vector.neg();
+	// Draw container bbox
+	bboxPts[0].set(m_containerBox.fMin.x, m_containerBox.fMin.y, m_containerBox.fMin.z);
+	bboxPts[1].set(m_containerBox.fMin.x, m_containerBox.fMax.y, m_containerBox.fMin.z);
+	bboxPts[2].set(m_containerBox.fMin.x, m_containerBox.fMax.y, m_containerBox.fMax.z);
+	bboxPts[3].set(m_containerBox.fMin.x, m_containerBox.fMin.y, m_containerBox.fMax.z);
+	bboxPts[4].set(m_containerBox.fMax.x, m_containerBox.fMin.y, m_containerBox.fMin.z);
+	bboxPts[5].set(m_containerBox.fMax.x, m_containerBox.fMax.y, m_containerBox.fMin.z);
+	bboxPts[6].set(m_containerBox.fMax.x, m_containerBox.fMax.y, m_containerBox.fMax.z);
+	bboxPts[7].set(m_containerBox.fMax.x, m_containerBox.fMin.y, m_containerBox.fMax.z);
 
-      float dotX = m_dot(Point3F(pOwner->getBoundingBox().len_x() * 0.5f, 0, 0), vector);
-      float dotY = m_dot(Point3F(0, pOwner->getBoundingBox().len_y() * 0.5f, 0), vector);
-      float dotZ = m_dot(Point3F(0, 0, pOwner->getBoundingBox().len_z() * 0.5f), vector);
+	pArray->reset();
+	int start = pArray->addPoints(8, bboxPts);
 
-      float useDot = dotX;
-      if (fabs(dotY) > fabs(useDot))
-         useDot = dotY;
-      if (fabs(dotZ) > fabs(useDot))
-         useDot = dotZ;
+	const int color = 253;
+	pArray->drawLine(start + 0, start + 1, color);
+	pArray->drawLine(start + 1, start + 2, color);
+	pArray->drawLine(start + 2, start + 3, color);
+	pArray->drawLine(start + 3, start + 0, color);
+	pArray->drawLine(start + 4, start + 5, color);
+	pArray->drawLine(start + 5, start + 6, color);
+	pArray->drawLine(start + 6, start + 7, color);
+	pArray->drawLine(start + 7, start + 4, color);
+	pArray->drawLine(start + 0, start + 4, color);
+	pArray->drawLine(start + 1, start + 5, color);
+	pArray->drawLine(start + 2, start + 6, color);
+	pArray->drawLine(start + 3, start + 7, color);
 
-      pPosition -= vector * fabs(useDot);
-      Point3F end = pPosition + (vector * (20.0f + fabs(useDot)));
+	if (renderLightRays == true) {
+		Point3F pPosition = pOwner->getBoxCenter();
+		Point3F vector;
+		pOwner->getTransform().getRow(2, &vector);
+		vector.neg();
 
-      start = pArray->addPoint(pPosition);
-      pArray->addPoint(end);
-      pArray->drawLine(start + 0, start + 1, 255);
-   }
+		float dotX = m_dot(Point3F(pOwner->getBoundingBox().len_x() * 0.5f, 0, 0), vector);
+		float dotY = m_dot(Point3F(0, pOwner->getBoundingBox().len_y() * 0.5f, 0), vector);
+		float dotZ = m_dot(Point3F(0, 0, pOwner->getBoundingBox().len_z() * 0.5f), vector);
+
+		float useDot = dotX;
+		if (fabs(dotY) > fabs(useDot))
+			useDot = dotY;
+		if (fabs(dotZ) > fabs(useDot))
+			useDot = dotZ;
+
+		pPosition -= vector * fabs(useDot);
+		Point3F end = pPosition + (vector * (20.0f + fabs(useDot)));
+
+		start = pArray->addPoint(pPosition);
+		pArray->addPoint(end);
+		pArray->drawLine(start + 0, start + 1, 255);
+	}
 }
 
 
@@ -1462,67 +1462,67 @@ void ShapeBase::RenderImage::renderBoundingBox(TSRenderContext& rc)
 
 void ShapeBase::RenderImage::render(TSRenderContext& rc)
 {
-   ColorF oldColor;
-   ColorF oldAmbientColor;
-   int    sunIndex = -1;
+	ColorF oldColor;
+	ColorF oldAmbientColor;
+	int    sunIndex = -1;
 
-   TS::SceneLighting* pLighting = rc.getLights();
-   if (m_attenuateSun == true) {
-      // Note that this assumes that the sunlight is the only directional light...
-      for (int i = 0; i < pLighting->size(); i++) {
-         TS::Light* rLight = (*pLighting)[i];
+	TS::SceneLighting* pLighting = rc.getLights();
+	if (m_attenuateSun == true) {
+		// Note that this assumes that the sunlight is the only directional light...
+		for (int i = 0; i < pLighting->size(); i++) {
+			TS::Light* rLight = (*pLighting)[i];
 
-         if ((rLight->fLight.fType == TS::Light::LightDirectional ||
-              rLight->fLight.fType == TS::Light::LightDirectionalWrap) &&
-             (rLight->fLight.fRed   != 0.0 ||
-              rLight->fLight.fGreen != 0.0 ||
-              rLight->fLight.fBlue  != 0.0)) {
-            oldColor.set(rLight->fLight.fRed,
-                         rLight->fLight.fGreen,
-                         rLight->fLight.fBlue);
+			if ((rLight->fLight.fType == TS::Light::LightDirectional ||
+				  rLight->fLight.fType == TS::Light::LightDirectionalWrap) &&
+				 (rLight->fLight.fRed   != 0.0 ||
+				  rLight->fLight.fGreen != 0.0 ||
+				  rLight->fLight.fBlue  != 0.0)) {
+				oldColor.set(rLight->fLight.fRed,
+								 rLight->fLight.fGreen,
+								 rLight->fLight.fBlue);
 
-            ColorF newColor;
-            newColor.interpolate(oldColor, m_attenuationColor, m_attenuationFactor);
+				ColorF newColor;
+				newColor.interpolate(oldColor, m_attenuationColor, m_attenuationFactor);
 
-            rLight->fLight.fRed   = newColor.red;
-            rLight->fLight.fGreen = newColor.green;
-            rLight->fLight.fBlue  = newColor.blue;
+				rLight->fLight.fRed   = newColor.red;
+				rLight->fLight.fGreen = newColor.green;
+				rLight->fLight.fBlue  = newColor.blue;
 
-            sunIndex = i;
-            break;
-         }
-      }
+				sunIndex = i;
+				break;
+			}
+		}
 
-      // HACK for ambient light
-      //
-      float attenIntensity = 0.3 * m_attenuationColor.red   +
-                             0.5 * m_attenuationColor.green +
-                             0.2 * m_attenuationColor.blue;
-      attenIntensity *= m_attenuationFactor;
-      oldAmbientColor = pLighting->getAmbientIntensity();
-      float newAtten = attenIntensity * 2.0f;
-      if (newAtten > 1.0f)
-         newAtten = 1.0f;
-      ColorF newAmb = oldAmbientColor * newAtten;
-      pLighting->setAmbientIntensity(newAmb);
-   }
+		// HACK for ambient light
+		//
+		float attenIntensity = 0.3 * m_attenuationColor.red   +
+									  0.5 * m_attenuationColor.green +
+									  0.2 * m_attenuationColor.blue;
+		attenIntensity *= m_attenuationFactor;
+		oldAmbientColor = pLighting->getAmbientIntensity();
+		float newAtten = attenIntensity * 2.0f;
+		if (newAtten > 1.0f)
+			newAtten = 1.0f;
+		ColorF newAmb = oldAmbientColor * newAtten;
+		pLighting->setAmbientIntensity(newAmb);
+	}
 
-   shape->setPerspectiveScale(pOwner->data->isPerspective ? 1.0 : 0.0);
+	shape->setPerspectiveScale(pOwner->data->isPerspective ? 1.0 : 0.0);
 
-   TribesShadowRenderImage::render(rc);
+	TribesShadowRenderImage::render(rc);
 
-   if (m_attenuateSun == true) {
-      if (sunIndex != -1) {
-         TS::Light* rLight = (*pLighting)[sunIndex];
+	if (m_attenuateSun == true) {
+		if (sunIndex != -1) {
+			TS::Light* rLight = (*pLighting)[sunIndex];
 
-         rLight->fLight.fRed   = oldColor.red;
-         rLight->fLight.fGreen = oldColor.green;
-         rLight->fLight.fBlue  = oldColor.blue;
-      }
-      pLighting->setAmbientIntensity(oldAmbientColor);
-   }
+			rLight->fLight.fRed   = oldColor.red;
+			rLight->fLight.fGreen = oldColor.green;
+			rLight->fLight.fBlue  = oldColor.blue;
+		}
+		pLighting->setAmbientIntensity(oldAmbientColor);
+	}
 
-   if (ShapeBase::renderBoundingBox)
+	if (ShapeBase::renderBoundingBox)
 		renderBoundingBox(rc);
 }
 
@@ -1530,211 +1530,211 @@ void ShapeBase::RenderImage::render(TSRenderContext& rc)
 //----------------------------------------------------------------------------
 
 void ShapeBase::RenderImage::updateSunOverride(const bool    in_attenuate,
-                                   const float   in_factor,
-                                   const ColorF& in_color)
+											  const float   in_factor,
+											  const ColorF& in_color)
 {
-   m_attenuateSun      = in_attenuate;
-   m_attenuationFactor = in_factor;
-   m_attenuationColor  = in_color;
+	m_attenuateSun      = in_attenuate;
+	m_attenuationFactor = in_factor;
+	m_attenuationColor  = in_color;
 }
 
 float
 ShapeBase::coverage(Point3F eye)
 {
-   SimCollisionInfo  collisionInfo;
-   SimContainerQuery query;
-   query.id     = getId();
+	SimCollisionInfo  collisionInfo;
+	SimContainerQuery query;
+	query.id     = getId();
 	query.type   = -1;
 	query.mask   = -1;
 	query.detail = SimContainerQuery::DefaultDetail;
-   query.box.fMin = eye;
-   query.box.fMax = getBoxCenter();
-   
-   if (!manager)
-      return 1.0f;
+	query.box.fMin = eye;
+	query.box.fMax = getBoxCenter();
 
-   SimContainer* pRoot = (SimContainer*)manager->findObject(SimRootContainerId);
-   AssertFatal(pRoot != NULL, "No root container found...");
+	if (!manager)
+		return 1.0f;
 
-   if (pRoot->findLOS(query, &collisionInfo))
-      return 0.0f;
-   else
-      return 1.0f;
+	SimContainer* pRoot = (SimContainer*)manager->findObject(SimRootContainerId);
+	AssertFatal(pRoot != NULL, "No root container found...");
+
+	if (pRoot->findLOS(query, &collisionInfo))
+		return 0.0f;
+	else
+		return 1.0f;
 }
 
 void
 ShapeBase::updateSunRollAv()
 {
-   if (m_attenuateSun == true || m_ticks != 0) {
-      m_attenuationColor  *= 0.5;
-      m_attenuationColor  += m_rollColor * 0.5;
-      m_attenuationFactor *= 0.5;
-      m_attenuationFactor += m_rollFactor * 0.5;
-      if (m_ticks != 0)
-         m_ticks--;
-   }
+	if (m_attenuateSun == true || m_ticks != 0) {
+		m_attenuationColor  *= 0.5;
+		m_attenuationColor  += m_rollColor * 0.5;
+		m_attenuationFactor *= 0.5;
+		m_attenuationFactor += m_rollFactor * 0.5;
+		if (m_ticks != 0)
+			m_ticks--;
+	}
 }
 
 void
 ShapeBase::updateSunOverride(const bool    in_overrideSun,
-                             const float   in_sunAttenuation,
-                             const ColorF& in_positionalColor)
+									  const float   in_sunAttenuation,
+									  const ColorF& in_positionalColor)
 {
-   if (in_overrideSun == true) {
-      if (m_attenuateSun == false && m_ticks == 0)
-         m_attenuationColor = in_positionalColor;
+	if (in_overrideSun == true) {
+		if (m_attenuateSun == false && m_ticks == 0)
+			m_attenuationColor = in_positionalColor;
 
-      m_ticks = 0;
+		m_ticks = 0;
 
-      m_rollFactor = in_sunAttenuation;
-      m_rollColor  = in_positionalColor;
-   } else {
-      if (m_attenuateSun == true) {
-         m_ticks = 9;
-         m_rollFactor = 0;
-      } else {
-         if (m_ticks > 0)
-            m_ticks--;
-      }
-   }
-   m_attenuateSun = in_overrideSun;
-   updateSunRollAv();
+		m_rollFactor = in_sunAttenuation;
+		m_rollColor  = in_positionalColor;
+	} else {
+		if (m_attenuateSun == true) {
+			m_ticks = 9;
+			m_rollFactor = 0;
+		} else {
+			if (m_ticks > 0)
+				m_ticks--;
+		}
+	}
+	m_attenuateSun = in_overrideSun;
+	updateSunRollAv();
 
-   if (m_attenuateSun || m_ticks > 0)
-      image.updateSunOverride(m_attenuateSun, m_attenuationFactor, m_attenuationColor);
+	if (m_attenuateSun || m_ticks > 0)
+		image.updateSunOverride(m_attenuateSun, m_attenuationFactor, m_attenuationColor);
 	else
-      image.updateSunOverride(false, 0.0, ColorF(0, 0, 0));
+		image.updateSunOverride(false, 0.0, ColorF(0, 0, 0));
 }
 
 bool
 ShapeBase::getLOSColor(const Point3F& in_rShootPoint,
-                       const Point3F& in_rVec,
-                       float          in_dist,
-                       ColorF&        out_rColor,
-                       float&         out_rFactor,
-                       SimContainer*& out_rpContainer)
+							  const Point3F& in_rVec,
+							  float          in_dist,
+							  ColorF&        out_rColor,
+							  float&         out_rFactor,
+							  SimContainer*& out_rpContainer)
 {
-   SimContainerQuery query;
-   query.id        = getId();
-   query.mask      = SimInteriorObjectType | SimTerrainObjectType;
-   query.detail    = SimContainerQuery::DefaultDetail;
-   query.box.fMin  = in_rShootPoint;
-   query.box.fMax  = in_rShootPoint;
-   query.box.fMax += in_rVec * in_dist;
+	SimContainerQuery query;
+	query.id        = getId();
+	query.mask      = SimInteriorObjectType | SimTerrainObjectType;
+	query.detail    = SimContainerQuery::DefaultDetail;
+	query.box.fMin  = in_rShootPoint;
+	query.box.fMax  = in_rShootPoint;
+	query.box.fMax += in_rVec * in_dist;
 
-   SimContainer* pRoot = findObject(manager, SimRootContainerId, pRoot);
-   AssertFatal(pRoot != NULL, "No root container...");
+	SimContainer* pRoot = findObject(manager, SimRootContainerId, pRoot);
+	AssertFatal(pRoot != NULL, "No root container...");
 
-   SimCollisionInfo cInfo;
+	SimCollisionInfo cInfo;
 
-   if (pRoot->findLOS(query, &cInfo, SimCollisionImageQuery::High)) {
-      SimObject* collObject = cInfo.object;
-      AssertFatal(collObject != NULL, "Collision wo/ object?  That doesn't make sense...");
+	if (pRoot->findLOS(query, &cInfo, SimCollisionImageQuery::High)) {
+		SimObject* collObject = cInfo.object;
+		AssertFatal(collObject != NULL, "Collision wo/ object?  That doesn't make sense...");
 
-      Point3F worldPos;
-      m_mul(cInfo.surfaces[0].position, cInfo.surfaces.tWorld, &worldPos);
+		Point3F worldPos;
+		m_mul(cInfo.surfaces[0].position, cInfo.surfaces.tWorld, &worldPos);
 
-      float dist = fabs(m_dot((in_rShootPoint - worldPos), in_rVec));
-      if (dist >= in_dist) {
-         out_rFactor = 0.0f;
-         return false;
-      } else if (dist < 0.0f) {
-         out_rFactor = 1.0f;
-      } else {
-         out_rFactor = (in_dist - dist) / in_dist;
-      }
+		float dist = fabs(m_dot((in_rShootPoint - worldPos), in_rVec));
+		if (dist >= in_dist) {
+			out_rFactor = 0.0f;
+			return false;
+		} else if (dist < 0.0f) {
+			out_rFactor = 1.0f;
+		} else {
+			out_rFactor = (in_dist - dist) / in_dist;
+		}
 
-      if ((collObject->getType() & SimInteriorObjectType) != 0) {
-         InteriorShape* pItrShape = dynamic_cast<InteriorShape*>(collObject);
+		if ((collObject->getType() & SimInteriorObjectType) != 0) {
+			InteriorShape* pItrShape = dynamic_cast<InteriorShape*>(collObject);
 
-         if (pItrShape != NULL) {
-            if (pItrShape->isMissionLit() == true) {
-               out_rpContainer = pItrShape;
+			if (pItrShape != NULL) {
+				if (pItrShape->isMissionLit() == true) {
+					out_rpContainer = pItrShape;
 
-               UInt16 lighting;
-               if (out_rFactor != 0.0f &&
-                   pItrShape->getInstance()->getSurfaceInfo(cInfo.surfaces[0], &lighting) == true) {
+					UInt16 lighting;
+					if (out_rFactor != 0.0f &&
+						 pItrShape->getInstance()->getSurfaceInfo(cInfo.surfaces[0], &lighting) == true) {
 
-                  float red   = float((lighting >> 8) & 0xf) / 15.0f;
-                  float green = float((lighting >> 4) & 0xf) / 15.0f;
-                  float blue  = float((lighting >> 0) & 0xf) / 15.0f;
+						float red   = float((lighting >> 8) & 0xf) / 15.0f;
+						float green = float((lighting >> 4) & 0xf) / 15.0f;
+						float blue  = float((lighting >> 0) & 0xf) / 15.0f;
 
-                  out_rColor.set(red, green, blue);
-                  return true;
-               } else {
-                  out_rpContainer = NULL;
-                  out_rFactor     = 0.0f;
-                  return false;
-               }
-            }
-         }
-      } else if ((collObject->getType() & SimTerrainObjectType) != 0) {
-         SimTerrain* pTerrain = dynamic_cast<SimTerrain*>(collObject);
-         AssertFatal(pTerrain != NULL, "Terrain type returned for non-SimTerrain object?");
-         out_rpContainer = pTerrain;
+						out_rColor.set(red, green, blue);
+						return true;
+					} else {
+						out_rpContainer = NULL;
+						out_rFactor     = 0.0f;
+						return false;
+					}
+				}
+			}
+		} else if ((collObject->getType() & SimTerrainObjectType) != 0) {
+			SimTerrain* pTerrain = dynamic_cast<SimTerrain*>(collObject);
+			AssertFatal(pTerrain != NULL, "Terrain type returned for non-SimTerrain object?");
+			out_rpContainer = pTerrain;
 
-         if (out_rFactor != 0.0f) {
-            UInt16 lighting;
-            Point2F gridPos(cInfo.surfaces[0].position.x, cInfo.surfaces[0].position.y);
-            GridFile* pGFile = pTerrain->getGridFile();
-            pGFile->getLighting(gridPos, lighting);
+			if (out_rFactor != 0.0f) {
+				UInt16 lighting;
+				Point2F gridPos(cInfo.surfaces[0].position.x, cInfo.surfaces[0].position.y);
+				GridFile* pGFile = pTerrain->getGridFile();
+				pGFile->getLighting(gridPos, lighting);
 
-            UInt8 r, g, b;
-            b = (lighting >> 0) & 0xf;
-            g = (lighting >> 4) & 0xf;
-            r = (lighting >> 8) & 0xf;
+				UInt8 r, g, b;
+				b = (lighting >> 0) & 0xf;
+				g = (lighting >> 4) & 0xf;
+				r = (lighting >> 8) & 0xf;
 
-            out_rColor.set(float(r) / 15.0f,
-                           float(g) / 15.0f,
-                           float(b) / 15.0f);
+				out_rColor.set(float(r) / 15.0f,
+									float(g) / 15.0f,
+									float(b) / 15.0f);
 
-            return true;
-         } else {
-            return false;
-         }
-      } else {
-         AssertFatal(0, "Invalid object type returned...");
-      }
+				return true;
+			} else {
+				return false;
+			}
+		} else {
+			AssertFatal(0, "Invalid object type returned...");
+		}
 
-      out_rpContainer = NULL;
-      out_rFactor = 0.0f;
-      return false;
-   }
+		out_rpContainer = NULL;
+		out_rFactor = 0.0f;
+		return false;
+	}
 
-   out_rpContainer = NULL;
-   out_rFactor = 0.0f;
-   return false;
+	out_rpContainer = NULL;
+	out_rFactor = 0.0f;
+	return false;
 }
 
 bool
 ShapeBase::getPositionalColor(ColorF& out_rColor,
-                              float&  out_rSunAttenuation)
+										float&  out_rSunAttenuation)
 {
 //   Point3F pPosition = getBoxCenter();
 
-   if (g_lowDetailObjectLighting == true) {
-      Point3F pPosition = getBoxCenter();
-      Point3F vector;
-      getTransform().getRow(2, &vector);
-      vector.neg();
+	if (g_lowDetailObjectLighting == true) {
+		Point3F pPosition = getBoxCenter();
+		Point3F vector;
+		getTransform().getRow(2, &vector);
+		vector.neg();
 
-      float dotX = m_dot(Point3F(getBoundingBox().len_x() * 0.5f, 0, 0), vector);
-      float dotY = m_dot(Point3F(0, getBoundingBox().len_y() * 0.5f, 0), vector);
-      float dotZ = m_dot(Point3F(0, 0, getBoundingBox().len_z() * 0.5f), vector);
+		float dotX = m_dot(Point3F(getBoundingBox().len_x() * 0.5f, 0, 0), vector);
+		float dotY = m_dot(Point3F(0, getBoundingBox().len_y() * 0.5f, 0), vector);
+		float dotZ = m_dot(Point3F(0, 0, getBoundingBox().len_z() * 0.5f), vector);
 
-      float useDot = dotX;
-      if (fabs(dotY) > fabs(useDot))
-         useDot = dotY;
-      if (fabs(dotZ) > fabs(useDot))
-         useDot = dotZ;
+		float useDot = dotX;
+		if (fabs(dotY) > fabs(useDot))
+			useDot = dotY;
+		if (fabs(dotZ) > fabs(useDot))
+			useDot = dotZ;
 
-      pPosition -= vector * fabs(useDot);
+		pPosition -= vector * fabs(useDot);
 
-      SimContainer* pContainer;
-      return getLOSColor(pPosition, vector,
-                         20.0f + fabs(useDot), out_rColor, out_rSunAttenuation,
-                         pContainer);
-   } else {
+		SimContainer* pContainer;
+		return getLOSColor(pPosition, vector,
+								 20.0f + fabs(useDot), out_rColor, out_rSunAttenuation,
+								 pContainer);
+	} else {
 //      struct Result {
 //         enum Type {
 //            Interior = 0,
@@ -1831,62 +1831,62 @@ ShapeBase::getPositionalColor(ColorF& out_rColor,
 //      out_rSunAttenuation = shotResults[max0Index].factor +
 //                            ((1.0f - shotResults[max0Index].factor) *
 //                             shotResults[max1Index].factor);
-      return true;
-   }
+		return true;
+	}
 }
 
 bool
 ShapeBase::onAdd()
 {
-   if (Parent::onAdd() == false)
-      return false;
+	if (Parent::onAdd() == false)
+		return false;
 
-   return true;
+	return true;
 }
 
 void
 ShapeBase::startFadeOut()
 {
-   if (isGhost() == false) {
-      m_fading = FadingOut;
-      m_fadeStarted = wg->currentTime;
-      setMaskBits(SBFadeMask);
-   } else {
-      if (m_fading == NotFading) {
-         m_fadeStarted = wg->currentTime;
-      } else if (m_fading == FadingIn) {
-         DWORD timeDiff = wg->currentTime - m_fadeStarted;
-         if (timeDiff > csm_fadeLength) {
-            m_fadeStarted = wg->currentTime;
-         } else {
-            timeDiff = csm_fadeLength - timeDiff;
-            m_fadeStarted = wg->currentTime - timeDiff;
-         }
-      }
-      m_fading = FadingOut;
-   }
+	if (isGhost() == false) {
+		m_fading = FadingOut;
+		m_fadeStarted = wg->currentTime;
+		setMaskBits(SBFadeMask);
+	} else {
+		if (m_fading == NotFading) {
+			m_fadeStarted = wg->currentTime;
+		} else if (m_fading == FadingIn) {
+			DWORD timeDiff = wg->currentTime - m_fadeStarted;
+			if (timeDiff > csm_fadeLength) {
+				m_fadeStarted = wg->currentTime;
+			} else {
+				timeDiff = csm_fadeLength - timeDiff;
+				m_fadeStarted = wg->currentTime - timeDiff;
+			}
+		}
+		m_fading = FadingOut;
+	}
 }
 
 void
 ShapeBase::startFadeIn()
 {
-   if (isGhost() == false) {
-      m_fading      = FadingIn;
-      m_fadeStarted = wg->currentTime;
-      setMaskBits(SBFadeMask);
-   } else {
-      if (m_fading == FadingOut) {
-         DWORD timeDiff = wg->currentTime - m_fadeStarted;
-         if (timeDiff > csm_fadeLength) {
-            m_fadeStarted = wg->currentTime;
-         } else {
-            timeDiff = csm_fadeLength - timeDiff;
-            m_fadeStarted = wg->currentTime - timeDiff;
-         }
-      } else if (m_fading == NotFading) {
-         m_fadeStarted = wg->currentTime;
-      }
-      m_fading = FadingIn;
-   }
+	if (isGhost() == false) {
+		m_fading      = FadingIn;
+		m_fadeStarted = wg->currentTime;
+		setMaskBits(SBFadeMask);
+	} else {
+		if (m_fading == FadingOut) {
+			DWORD timeDiff = wg->currentTime - m_fadeStarted;
+			if (timeDiff > csm_fadeLength) {
+				m_fadeStarted = wg->currentTime;
+			} else {
+				timeDiff = csm_fadeLength - timeDiff;
+				m_fadeStarted = wg->currentTime - timeDiff;
+			}
+		} else if (m_fading == NotFading) {
+			m_fadeStarted = wg->currentTime;
+		}
+		m_fading = FadingIn;
+	}
 }
 

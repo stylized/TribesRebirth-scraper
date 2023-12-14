@@ -41,7 +41,7 @@ protected:
 	//}}AFX_MSG
 	DECLARE_MESSAGE_MAP()
 
-    void  FillInNames() ;
+	 void  FillInNames() ;
 
 public:
   CTHREDDoc*  pDoc;

@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -26,44 +26,44 @@ class MPMOptions;
 class RGBBVColorMatcher;
 
 class MPMMerger {
-   ColorF m_shadeColor;
-   float  m_shadePercentage;
-   ColorF m_hazeColor;
-   float  m_hazePercentage;
+	ColorF m_shadeColor;
+	float  m_shadePercentage;
+	ColorF m_hazeColor;
+	float  m_hazePercentage;
 
-   UInt32 m_numShadeLevels;
-   UInt32 m_numHazeLevels;
+	UInt32 m_numShadeLevels;
+	UInt32 m_numHazeLevels;
 
-   void createCommonTables(RGBBVColorMatcher&        in_rRGBMatcher,
-                           GFXPalette::MultiPalette& out_rMPalette);
-   void calcShadeHazeTable(RGBBVColorMatcher&        in_rRGBMatcher,
-                           UInt8*                    out_pTable,
-                           GFXPalette::MultiPalette& out_rMPalette,
-                           const UInt32              in_shade,
-                           const UInt32              in_haze);
-   void calcHazeTable(RGBBVColorMatcher&        in_rRGBMatcher,
-                      UInt8*                    out_pTable,
-                      GFXPalette::MultiPalette& out_rMPalette,
-                      const int                 in_haze);
-   void createAlphaTable(RGBBVColorMatcher&        in_rRGBMatcher,
-                         GFXPalette::MultiPalette& out_rMPalette,
-                         const GFXPalette*         in_pMasterPalette);
-   void createAdditiveTable(RGBBVColorMatcher&        in_rRGBMatcher,
-                            GFXPalette::MultiPalette& out_rMPalette,
-                            const GFXPalette*         in_pMasterPalette);
-   void createSubtractiveTable(RGBBVColorMatcher&        in_rRGBMatcher,
-                               GFXPalette::MultiPalette& out_rMPalette,
-                               const GFXPalette*         in_pMasterPalette);
-   void createShadeHazeTable(RGBBVColorMatcher&        in_rRGBMatcher,
-                             GFXPalette::MultiPalette& out_rMPalette,
-                             const GFXPalette*         in_pMasterPalette);
+	void createCommonTables(RGBBVColorMatcher&        in_rRGBMatcher,
+									GFXPalette::MultiPalette& out_rMPalette);
+	void calcShadeHazeTable(RGBBVColorMatcher&        in_rRGBMatcher,
+									UInt8*                    out_pTable,
+									GFXPalette::MultiPalette& out_rMPalette,
+									const UInt32              in_shade,
+									const UInt32              in_haze);
+	void calcHazeTable(RGBBVColorMatcher&        in_rRGBMatcher,
+							 UInt8*                    out_pTable,
+							 GFXPalette::MultiPalette& out_rMPalette,
+							 const int                 in_haze);
+	void createAlphaTable(RGBBVColorMatcher&        in_rRGBMatcher,
+								 GFXPalette::MultiPalette& out_rMPalette,
+								 const GFXPalette*         in_pMasterPalette);
+	void createAdditiveTable(RGBBVColorMatcher&        in_rRGBMatcher,
+									 GFXPalette::MultiPalette& out_rMPalette,
+									 const GFXPalette*         in_pMasterPalette);
+	void createSubtractiveTable(RGBBVColorMatcher&        in_rRGBMatcher,
+										 GFXPalette::MultiPalette& out_rMPalette,
+										 const GFXPalette*         in_pMasterPalette);
+	void createShadeHazeTable(RGBBVColorMatcher&        in_rRGBMatcher,
+									  GFXPalette::MultiPalette& out_rMPalette,
+									  const GFXPalette*         in_pMasterPalette);
   public:
-   MPMMerger(const MPMOptions& in_rOptions);
+	MPMMerger(const MPMOptions& in_rOptions);
 
-   void insertPalette(GFXPalette*       out_pMasterPalette,
-                      const GFXPalette* in_pMergePalette);
+	void insertPalette(GFXPalette*       out_pMasterPalette,
+							 const GFXPalette* in_pMergePalette);
 
-   void createRemapTables(GFXPalette* out_pMasterPalette);
+	void createRemapTables(GFXPalette* out_pMasterPalette);
 };
 
 

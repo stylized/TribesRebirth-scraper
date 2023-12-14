@@ -63,8 +63,8 @@ protected:
 public:
 	CMatCanvas*	    m_pFrame;
 	GFXPalette*     palette;
-    int             current_selection;
-    int             selectedcolor[TOTAL_COLORS];
+	 int             current_selection;
+	 int             selectedcolor[TOTAL_COLORS];
 
 protected:
   void DrawOutlineRect();

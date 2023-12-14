@@ -1,11 +1,11 @@
 //================================================================
-//   
+//
 // $Workfile:   rlewstrm.cpp  $
 // $Version$
 // $Revision:   1.2  $
-//   
+//
 // DESCRIPTION:
-//   
+//
 // (c) Copyright Dynamix Inc.   All rights reserved.
 //================================================================
 
@@ -17,8 +17,8 @@
 
 RLEWStream::RLEWStream()
 {
-   initialize();
-   strm_status = STRM_CLOSED;
+	initialize();
+	strm_status = STRM_CLOSED;
 }
 
 
@@ -26,8 +26,8 @@ RLEWStream::RLEWStream()
 
 RLEWStream::RLEWStream(StreamIO& stream)
 {
-   initialize();
-   attach(stream);
+	initialize();
+	attach(stream);
 }
 
 
@@ -43,8 +43,8 @@ RLEWStream::~RLEWStream()
 
 void RLEWStream::initialize()
 {
-   ts = NULL;
-   goalByte = byteCount = buffLen = 0;
+	ts = NULL;
+	goalByte = byteCount = buffLen = 0;
 	curPos  = 0;
 }
 
@@ -53,11 +53,11 @@ void RLEWStream::initialize()
 
 void RLEWStream::attach(StreamIO &s)
 {
-   detach();
-   ts = &s;
-   goalByte = byteCount = buffLen = 0;
+	detach();
+	ts = &s;
+	goalByte = byteCount = buffLen = 0;
 	curPos  = 0;
-   strm_status = s.getStatus();
+	strm_status = s.getStatus();
 }
 
 
@@ -65,16 +65,16 @@ void RLEWStream::attach(StreamIO &s)
 
 void RLEWStream::detach()
 {
-   if (!ts) return;
-   flush();
-   ts = NULL;
-   strm_status = STRM_CLOSED;
+	if (!ts) return;
+	flush();
+	ts = NULL;
+	strm_status = STRM_CLOSED;
 }
 
 
 void RLEWStream::close()
 {
-   detach();
+	detach();
 }
 
 //----------------------------------------------------------------------------
@@ -98,10 +98,10 @@ Int32 RLEWStream::getCapabilities(StreamCap cap) const
 
 Int32 RLEWStream::getPosition() const
 {
-   if (strm_status != STRM_FLTR_DETACHED)
-      return curPos;
-   else
-      return 0;
+	if (strm_status != STRM_FLTR_DETACHED)
+		return curPos;
+	else
+		return 0;
 }
 
 
@@ -112,7 +112,7 @@ Bool RLEWStream::setPosition(Int32 pos)
 	if (pos != curPos)
 	{
 		AssertFatal(0,"RLEWStream::setPosition: Cannot reposition RLEWStream.");
-	   strm_status = STRM_ILLEGAL_CALL;
+		strm_status = STRM_ILLEGAL_CALL;
 		return FALSE;
 	}
 	return TRUE;
@@ -123,43 +123,43 @@ Bool RLEWStream::setPosition(Int32 pos)
 
 Bool RLEWStream::flush()
 {
-   if (strm_status != STRM_OK)
-      return 0;
+	if (strm_status != STRM_OK)
+		return 0;
 
-   // Bytes in byte count aren't worth compressing, so buffer them before
-   // flushing everything.
+	// Bytes in byte count aren't worth compressing, so buffer them before
+	// flushing everything.
 
-   if (byteCount < 3)
-   {
+	if (byteCount < 3)
+	{
 		// Make sure buffer isn't full yet!
 
-      if (buffLen >= 126)
-      {
-         if (!ts->write(buffLen) || !ts->write(buffLen,buffer))
+		if (buffLen >= 126)
+		{
+			if (!ts->write(buffLen) || !ts->write(buffLen,buffer))
 			{
 				strm_status = ts->getStatus();
 				return 0;
 			}
 
-         buffLen = 0;
-      }
-      
+			buffLen = 0;
+		}
+
 		// Buffer byte
 
-      buffer[buffLen++] = goalByte;
-      byteCount--;
+		buffer[buffLen++] = goalByte;
+		byteCount--;
 
-      if (byteCount)
-      {
-         buffer[buffLen++] = goalByte;
-         byteCount--;
-      }
-   }
+		if (byteCount)
+		{
+			buffer[buffLen++] = goalByte;
+			byteCount--;
+		}
+	}
 
 	// Flush the buffer to disk.
 
-   if (buffLen)
-      if (!ts->write(buffLen) || ! ts->write(buffLen,buffer))
+	if (buffLen)
+		if (!ts->write(buffLen) || ! ts->write(buffLen,buffer))
 		{
 			strm_status = ts->getStatus();
 			return 0;
@@ -167,18 +167,18 @@ Bool RLEWStream::flush()
 
 	// Flush the compressed data to disk.
 
-   if (byteCount)
-      if (!ts->write((Int8)(byteCount | 128)) || !ts->write(goalByte))
+	if (byteCount)
+		if (!ts->write((Int8)(byteCount | 128)) || !ts->write(goalByte))
 		{
 			strm_status = ts->getStatus();
 			return 0;
 		}
 
 
-   byteCount = 0;
-   buffLen = 0;
+	byteCount = 0;
+	buffLen = 0;
 
-   return 1;
+	return 1;
 }
 
 
@@ -194,9 +194,9 @@ Bool RLEWStream::flush()
 
 Bool RLEWStream::write(int size,const void* d)
 {
-   const Int8* posnPtr = (const Int8*)d;
+	const Int8* posnPtr = (const Int8*)d;
 
-   if (strm_status != STRM_OK) return FALSE;
+	if (strm_status != STRM_OK) return FALSE;
 
 	// Check for zero length first.
 
@@ -205,84 +205,84 @@ Bool RLEWStream::write(int size,const void* d)
 
 	//
 
-   if (!byteCount)
-   {
-      goalByte = *posnPtr;
-      posnPtr++;
-      byteCount++;
-      size--;
+	if (!byteCount)
+	{
+		goalByte = *posnPtr;
+		posnPtr++;
+		byteCount++;
+		size--;
 		curPos++;
-   }
+	}
 
-   while(size)
-   {
-	   // The bytes are the same, keep reading them in and incrementing
-	   // the counter.
+	while(size)
+	{
+		// The bytes are the same, keep reading them in and incrementing
+		// the counter.
 
-      if ((goalByte == *posnPtr) && (byteCount < 127))
-      {
-         byteCount++;
-         posnPtr++;
-         size--;
+		if ((goalByte == *posnPtr) && (byteCount < 127))
+		{
+			byteCount++;
+			posnPtr++;
+			size--;
 			curPos++;
-      }  
-      else
-      {
-         // The byteCount is less than three, not enough bytes worth
-         // compressing, so buffer the bytes and continue the search.
+		}
+		else
+		{
+			// The byteCount is less than three, not enough bytes worth
+			// compressing, so buffer the bytes and continue the search.
 
-         if (byteCount < 3)
-         {
-            if (buffLen >= 126) // make sure buffer isn't full yet!
-            {
-		         if (!ts->write(buffLen) || !ts->write(buffLen,buffer))
+			if (byteCount < 3)
+			{
+				if (buffLen >= 126) // make sure buffer isn't full yet!
+				{
+					if (!ts->write(buffLen) || !ts->write(buffLen,buffer))
 					{
 						strm_status = ts->getStatus();
 						return FALSE;
 					}
 
-		         buffLen = 0;
-            }
-          
+					buffLen = 0;
+				}
+
 				// Buffer byte
 
-            buffer[buffLen++] = goalByte;
+				buffer[buffLen++] = goalByte;
 
-            if ((--byteCount) != 0)
-               buffer[buffLen++] = goalByte;
-         }
+				if ((--byteCount) != 0)
+					buffer[buffLen++] = goalByte;
+			}
 
-         else
-         {   
-	         // Byte count is greater than 3, so write out the buffer if there is
-	         // one, and then write out the byte count and byte.  Reset the
-	         // buffer. 
+			else
+			{
+				// Byte count is greater than 3, so write out the buffer if there is
+				// one, and then write out the byte count and byte.  Reset the
+				// buffer.
 
-            if (buffLen)
-            {
-               if (!ts->write(buffLen) || !ts->write(buffLen,buffer))
+				if (buffLen)
+				{
+					if (!ts->write(buffLen) || !ts->write(buffLen,buffer))
 					{
 						strm_status = ts->getStatus();
 						return FALSE;
 					}
 
-               buffLen = 0;
-            }
-   
-            if (!ts->write((Int8)(byteCount | 128)) || !ts->write(goalByte))
+					buffLen = 0;
+				}
+
+				if (!ts->write((Int8)(byteCount | 128)) || !ts->write(goalByte))
 				{
 					strm_status = ts->getStatus();
 					return FALSE;
 				}
-         }
+			}
 
-         goalByte  = *posnPtr;
-         posnPtr++;
-         byteCount = 1;
-         size--;
+			goalByte  = *posnPtr;
+			posnPtr++;
+			byteCount = 1;
+			size--;
 			curPos++;
-      }
-   }
+		}
+	}
 
 	return TRUE;
 }
@@ -292,7 +292,7 @@ Bool RLEWStream::write(int size,const void* d)
 Bool RLEWStream::read(int, void*)
 {
 	AssertFatal(0,"RLEWStream::read: Cannot read from RLEWStream.");
-   strm_status = STRM_ILLEGAL_CALL;
+	strm_status = STRM_ILLEGAL_CALL;
 	return FALSE;
 }
 

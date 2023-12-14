@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -23,7 +23,7 @@
 class SimShapePlugin: public SimConsolePlugin
 {
 	enum CallbackID {
-      ToggleBoundingBox
+		ToggleBoundingBox
 	};
 
 public:

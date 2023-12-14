@@ -41,12 +41,12 @@ void fxRenderImage::faceDirection(Point3F & dirY)
 	transform.flags |=  TMat3F::Matrix_HasRotation;
 	transform.flags &= ~TMat3F::Matrix_HasScale;
 
-   if (useAxisSpin == true) {
-      RMat3F tempRot(EulerF(0, axisSpin, 0));
-      TMat3F tempOutput;
-      m_mul(tempRot, transform, &tempOutput);
-      transform = tempOutput;
-   }
+	if (useAxisSpin == true) {
+		RMat3F tempRot(EulerF(0, axisSpin, 0));
+		TMat3F tempOutput;
+		m_mul(tempRot, transform, &tempOutput);
+		transform = tempOutput;
+	}
 }
 
 // assumes dirY and dirZ are normalized
@@ -90,14 +90,14 @@ void fxRenderImage::faceDirection(Point3F & _dirY, Point3F & dirZ)
 void
 fxRenderImage::setAxisSpin(const float in_spin)
 {
-   axisSpin    = in_spin;
-   useAxisSpin = true;
+	axisSpin    = in_spin;
+	useAxisSpin = true;
 }
 
 void
 fxRenderImage::clearAxisSpin()
 {
-   useAxisSpin = false;
+	useAxisSpin = false;
 }
 
 void fxRenderImage::findCameraAxis(TSRenderContext &rc)
@@ -127,8 +127,8 @@ void fxRenderImage::faceAwayCamera(TSRenderContext & rc, bool _findCamAxis)
 {
 	if (_findCamAxis)
 		findCameraAxis(rc);
-        Point3F awayAxis = camAxis;
-        awayAxis *= -1.0f;
+		  Point3F awayAxis = camAxis;
+		  awayAxis *= -1.0f;
 	faceDirection(awayAxis);
 }
 
@@ -178,11 +178,11 @@ void fxRenderImage::setTranslucent(bool nv)
 //------------------------------------------------------------------------------
 float fxRenderImage::findCameraDistance(TSCamera * camera)
 {
-   const TMat3F & twc = camera->getTWC();
-   // don't need x & y, so skip the extra work...
-   return twc.p.y + transform.p.x * twc.m[0][1] +
-                    transform.p.y * twc.m[1][1] +
-                    transform.p.z * twc.m[2][1];
+	const TMat3F & twc = camera->getTWC();
+	// don't need x & y, so skip the extra work...
+	return twc.p.y + transform.p.x * twc.m[0][1] +
+						  transform.p.y * twc.m[1][1] +
+						  transform.p.z * twc.m[2][1];
 }
 
 void fxRenderImage::setSortValue(TSCamera * camera)
@@ -192,12 +192,12 @@ void fxRenderImage::setSortValue(TSCamera * camera)
 		sortValue = 0;
 		return;
 	}
-   
-   float cd = findCameraDistance(camera)-0.1f; // pretend we're a touch closer
-                                               // to the camera in case it's an
-                                               // explosion "on" a shape
-   float nd = camera->getNearDist();
-   sortValue = (cd<=nd) ? 0.99f : nd/cd;
+
+	float cd = findCameraDistance(camera)-0.1f; // pretend we're a touch closer
+															  // to the camera in case it's an
+															  // explosion "on" a shape
+	float nd = camera->getNearDist();
+	sortValue = (cd<=nd) ? 0.99f : nd/cd;
 }
 
 //------------------------------------------------------------------------------
@@ -205,14 +205,14 @@ void fxRenderImage::setSortValue(TSCamera * camera)
 void fxRenderImage::render(TSRenderContext &rc)
 {
 	if (itype == SimRenderImage::Translucent)
-	   rc.getSurface()->setZTest(GFX_ZTEST);
+		rc.getSurface()->setZTest(GFX_ZTEST);
 
   	rc.getCamera()->pushTransform(transform);
-   shape->selectDetail(rc);
-   shape->animate();
-   shape->render(rc);
-   rc.getCamera()->popTransform();
+	shape->selectDetail(rc);
+	shape->animate();
+	shape->render(rc);
+	rc.getCamera()->popTransform();
 
 	if (itype == SimRenderImage::Translucent)
-	   rc.getSurface()->setZTest(GFX_ZTEST_AND_WRITE);
+		rc.getSurface()->setZTest(GFX_ZTEST_AND_WRITE);
 }

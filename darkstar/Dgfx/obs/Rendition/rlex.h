@@ -1,4 +1,4 @@
-;/****************************************************************************\ 
+;/****************************************************************************\
 ;* Copyright 1997 by Rendition, Inc., Mountain View, California
 ;*
 ;*      THIS IS UNPUBLISHED PROPRIETARY SOURCE CODE OF RENDITION, INC.
@@ -24,7 +24,7 @@
 ;* CONTRACT, NEGLIGENCE OR OTHER TORTUOUS ACTION, ARISING OUT OF OR IN
 ;* CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 ;****************************************************************************/
-#ifndef RLEX_H	
+#ifndef RLEX_H
 #define RLEX_H
 
 #include "redline.h"
@@ -42,8 +42,8 @@ extern "C" {
 /* Extension constants */
 
 typedef enum {
-    V_SPECULAR_ENABLE=1,
-    V_SPECULAR_DISABLE=0
+	 V_SPECULAR_ENABLE=1,
+	 V_SPECULAR_DISABLE=0
 } v_SpecularEnable;
 
 

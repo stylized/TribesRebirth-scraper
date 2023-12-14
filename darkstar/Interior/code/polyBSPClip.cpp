@@ -42,7 +42,7 @@ void PolyBSPClip::box(const TMat3F transform,const Box3F& box)
 	vertexList[5].point = vertexList[1].point + zvec;
 	vertexList[6].point = vertexList[2].point + zvec;
 	vertexList[7].point = vertexList[3].point + zvec;
-   int i;
+	int i;
 	for (i = 0; i < 8; i++) {
 		vertexList[i].side = 0;
 		vertexList[i].step = false;

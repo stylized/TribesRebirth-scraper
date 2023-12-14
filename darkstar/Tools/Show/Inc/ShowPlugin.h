@@ -61,7 +61,7 @@ class showPlugin: public SimConsolePlugin
 	  ShowToolShadowLight,
 	  ShowToolShadows,
 	  GameEndFrame,
-     LoadMainMenu
+	  LoadMainMenu
 	};
 
 	int numShapes;
@@ -73,9 +73,9 @@ class showPlugin: public SimConsolePlugin
 	ShapeDialog *shapeDBox;
 	CamDialog *camDBox;
 
-   float    xrotIncrement;   
-   float    zrotIncrement;   
-   float    distanceIncrement;
+	float    xrotIncrement;
+	float    zrotIncrement;
+	float    distanceIncrement;
 
 	// for collision checking
 	bool checkingCollision; // if true, check for collisions

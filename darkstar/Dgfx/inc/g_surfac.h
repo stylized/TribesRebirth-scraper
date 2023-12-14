@@ -1,9 +1,9 @@
 //================================================================
-//	
-// Initial Author: Rick Overman 
-//	
-// Description 
-//	
+//
+// Initial Author: Rick Overman
+//
+// Description
+//
 // $Workfile:   g_surfac.h  $
 // $Revision:   1.6  $
 // $Author  $
@@ -41,13 +41,13 @@ struct   GFXLightMap;
 class GFXSurface
 {
 public:
-   static GFXRasterList  rasterList;      //rasterization buffer
+	static GFXRasterList  rasterList;      //rasterization buffer
 
 	FunctionTable* functionTable;
-   DWORD          flags;         //clipping, expansion, etc
-   RectI          clipRect;      //clipping region for rect clip fn's
-   RectI          lastRect;      //
-   float          gamma;         // gamma correction value
+	DWORD          flags;         //clipping, expansion, etc
+	RectI          clipRect;      //clipping region for rect clip fn's
+	RectI          lastRect;      //
+	float          gamma;         // gamma correction value
 	GFXPalette 		*pPalette;
 	BYTE	         *pSurfaceBits;	//ONLY valid when locked
 	Int32			   surfaceStride;	//ONLY valid when locked
@@ -58,21 +58,21 @@ public:
 	Int32          pages;			//number of flipping surfaces
 	BOOL   			isPrimary;
 	GFX_SURFACE_TYPE surfaceType;
-   Int32          popCount;      // number of times to populate this
-                                 // front page to the back surfaces
-   Int32          lockCount;
-   Int32          dcLockCount;
-   HDC            hDC;
+	Int32          popCount;      // number of times to populate this
+											// front page to the back surfaces
+	Int32          lockCount;
+	Int32          dcLockCount;
+	HDC            hDC;
 
-   bool           m_draw3DBegun;
-   
+	bool           m_draw3DBegun;
+
   protected:
 	GFXSurface* findPrimary();
-   virtual Bool _setPalette(GFXPalette *lpPalette, Int32 in_start, Int32 in_count, Bool in_rsvPal = true) = 0;
-   virtual void _setGamma()=0;
+	virtual Bool _setPalette(GFXPalette *lpPalette, Int32 in_start, Int32 in_count, Bool in_rsvPal = true) = 0;
+	virtual void _setGamma()=0;
 	virtual void _lock(const GFXLockMode in_lockMode)=0;
 	virtual void _unlock()=0;
-   
+
 public:
 	static Bool createRasterList(Int32 lEntries);
 	static void disposeRasterList();
@@ -81,33 +81,33 @@ public:
 	GFXSurface();
 	virtual ~GFXSurface();
 
-   virtual bool supportsDoubleLock() const;
-   void lock(const GFXLockMode in_lockMode = GFX_NORMALLOCK);
-   void unlock();
+	virtual bool supportsDoubleLock() const;
+	void lock(const GFXLockMode in_lockMode = GFX_NORMALLOCK);
+	void unlock();
 	inline FunctionTable* getFunctionTable() { return functionTable; }
 	inline void setFunctionTable(FunctionTable *ft) { functionTable = ft; }
 	virtual Bool getRGBFormat(RGBFormat *rgb) { return FALSE; }
 	virtual void setHWND( HWND hWnd ) {};
  	virtual void flip() = 0;
 	virtual void update(const RectI *rect = NULL);
-   virtual void easyFlip();
-   
+	virtual void easyFlip();
+
 	virtual void drawSurface(GFXSurface *lpSourceSurface, const RectI *in_subRegion, const Point2I *in_at) = 0;
-   virtual DWORD getCaps();
-   virtual void drawSurfaceToBitmap(GFXBitmap *bmp);
+	virtual DWORD getCaps();
+	virtual void drawSurfaceToBitmap(GFXBitmap *bmp);
 
-   bool testCap(int cap);
-   void setPopulateBackBuffers(BOOL popFlag);
+	bool testCap(int cap);
+	void setPopulateBackBuffers(BOOL popFlag);
 
-   float getGamma();
-   void  animateGamma( float in_gamma );
-   void  setGamma( float in_gamma );
-   Bool  setPalette(GFXPalette *lpPalette, Int32 in_start, Int32 in_count, Bool in_rsvPal = true);
+	float getGamma();
+	void  animateGamma( float in_gamma );
+	void  setGamma( float in_gamma );
+	Bool  setPalette(GFXPalette *lpPalette, Int32 in_start, Int32 in_count, Bool in_rsvPal = true);
 	Bool  setPalette(GFXPalette *lpPalette, Bool in_rsvPal = true);
 	BOOL  isLocked();
-   BOOL  isDCLocked();
+	BOOL  isDCLocked();
 
-   //------------------------------ Data Access Members
+	//------------------------------ Data Access Members
 	GFX_SURFACE_TYPE getType();
 	BYTE* getAddress();
 	BYTE* getAddress(const Point2I &in_pt);
@@ -115,77 +115,77 @@ public:
 	Int32 getStride();
 	Int32 getWidth();
 	Int32 getHeight();
-   Int32 getBitDepth();
-   Int32 getPageCount() { return pages; }
-	
+	Int32 getBitDepth();
+	Int32 getPageCount() { return pages; }
+
 	HDC    getDC();
 	RectI* getClipRect();
-   void   setClipRect( const RectI *in_rect );
+	void   setClipRect( const RectI *in_rect );
 	RectI* getLastRect();
-   void   setLastRect( const RectI *in_rect );
+	void   setLastRect( const RectI *in_rect );
 
 	GFXPalette* getPalette();
 
-   DWORD getFlags();
-   void  setFlags(DWORD in_flags);
-   GFX_DMFlag getFlag(GFX_DMFlag in_flag);
-   void setFlag(GFX_DMFlag in_flag);
-   void clearFlag(GFX_DMFlag in_flag);
-   void toggleFlag(GFX_DMFlag in_flag);
-   virtual void getBitmap(GFXBitmap *bmp);
-   virtual void setSurfaceAlphaBlend(ColorF *color, float alpha);
-   
-   void getClientRect(RectI *io_rect);
+	DWORD getFlags();
+	void  setFlags(DWORD in_flags);
+	GFX_DMFlag getFlag(GFX_DMFlag in_flag);
+	void setFlag(GFX_DMFlag in_flag);
+	void clearFlag(GFX_DMFlag in_flag);
+	void toggleFlag(GFX_DMFlag in_flag);
+	virtual void getBitmap(GFXBitmap *bmp);
+	virtual void setSurfaceAlphaBlend(ColorF *color, float alpha);
+
+	void getClientRect(RectI *io_rect);
 
 
-   //------------------------------ Drawing Members
-   void clear(DWORD in_color);
+	//------------------------------ Drawing Members
+	void clear(DWORD in_color);
 
-   void drawPoint2d  (const Point2I *in_pt, DWORD in_color);
-   void drawPoint3d  (const Point2I *in_pt, float in_w, DWORD in_color);
+	void drawPoint2d  (const Point2I *in_pt, DWORD in_color);
+	void drawPoint3d  (const Point2I *in_pt, float in_w, DWORD in_color);
 
-   void drawLine2d   (const Point2I *in_st, const Point2I *in_en, DWORD in_color);
+	void drawLine2d   (const Point2I *in_st, const Point2I *in_en, DWORD in_color);
 
-   void drawRect2d   (const RectI *in_rect, DWORD in_color);
-   void drawRect2d_f (const RectI *in_rect, DWORD in_color);
-   void drawRect3d_f (const RectI *in_rect, float in_w, DWORD in_color);
+	void drawRect2d   (const RectI *in_rect, DWORD in_color);
+	void drawRect2d_f (const RectI *in_rect, DWORD in_color);
+	void drawRect3d_f (const RectI *in_rect, float in_w, DWORD in_color);
 
-   void drawBitmap2d (const GFXBitmap *in_pBM, const Point2I *in_at, GFXFlipFlag in_flip=GFX_FLIP_NONE);
-   void drawBitmap2d (const GFXBitmap *in_pBM, const RectI *in_subRegion, const Point2I *in_at, GFXFlipFlag in_flip=GFX_FLIP_NONE);
-   void drawBitmap2d (const GFXBitmap *in_pBM, const Point2I *in_at, const Point2I *in_stretch, GFXFlipFlag in_flip=GFX_FLIP_NONE);
-   void drawBitmap2d (const GFXBitmap *in_pBM, const Point2I *in_at, const Point2I *in_stretch, Int32 in_angle);
-   
-   Int32 drawText_p(GFXFont *in_font, const Point2I *in_atPt, const void *in_string);
-   Int32 drawText_r(GFXFont *io_font, const RectI *in_atRec,  const void *in_string);
+	void drawBitmap2d (const GFXBitmap *in_pBM, const Point2I *in_at, GFXFlipFlag in_flip=GFX_FLIP_NONE);
+	void drawBitmap2d (const GFXBitmap *in_pBM, const RectI *in_subRegion, const Point2I *in_at, GFXFlipFlag in_flip=GFX_FLIP_NONE);
+	void drawBitmap2d (const GFXBitmap *in_pBM, const Point2I *in_at, const Point2I *in_stretch, GFXFlipFlag in_flip=GFX_FLIP_NONE);
+	void drawBitmap2d (const GFXBitmap *in_pBM, const Point2I *in_at, const Point2I *in_stretch, Int32 in_angle);
 
-   void addVertex(const Point3F *, DWORD);
-   void addVertex(const Point3F *, const Point2F *, DWORD);
-   void addVertex(const Point3F *, const GFXColorInfoF *, DWORD);
-   void addVertex(const Point3F *, const Point2F *, const GFXColorInfoF *, DWORD);
-   void emitPoly();
-   void draw3DBegin();
-   void draw3DEnd();
+	Int32 drawText_p(GFXFont *in_font, const Point2I *in_atPt, const void *in_string);
+	Int32 drawText_r(GFXFont *io_font, const RectI *in_atRec,  const void *in_string);
 
-   void setShadeSource(GFXShadeSource ss);
-   void setHazeSource(GFXHazeSource hs);
-   GFXHazeSource getHazeSource();
-   void setAlphaSource(GFXAlphaSource as);
-   void setFillColor(const ColorF *c);
-   void setFillColor(Int32 index, DWORD paletteIndex = 0xFFFFFFFF);
-   void setHazeColor(const ColorF *c);
-   void setHazeColor(Int32 index);
-   void setConstantShade(const ColorF *c);
-   void setConstantShade(float c);
-   void setConstantHaze(float h);
-   float getConstantHaze();
-   void setConstantAlpha(float h);
-   void setTransparency(Bool transFlag);
-   void setTextureMap(const GFXBitmap *pTextureMap);
-   void setTextureWrap(Bool wrapEnable);
-   void setFillMode(GFXFillMode fm);
-   void setTexturePerspective(Bool perspTex);
+	void addVertex(const Point3F *, DWORD);
+	void addVertex(const Point3F *, const Point2F *, DWORD);
+	void addVertex(const Point3F *, const GFXColorInfoF *, DWORD);
+	void addVertex(const Point3F *, const Point2F *, const GFXColorInfoF *, DWORD);
+	void emitPoly();
+	void draw3DBegin();
+	void draw3DEnd();
+
+	void setShadeSource(GFXShadeSource ss);
+	void setHazeSource(GFXHazeSource hs);
+	GFXHazeSource getHazeSource();
+	void setAlphaSource(GFXAlphaSource as);
+	void setFillColor(const ColorF *c);
+	void setFillColor(Int32 index, DWORD paletteIndex = 0xFFFFFFFF);
+	void setHazeColor(const ColorF *c);
+	void setHazeColor(Int32 index);
+	void setConstantShade(const ColorF *c);
+	void setConstantShade(float c);
+	void setConstantHaze(float h);
+	float getConstantHaze();
+	void setConstantAlpha(float h);
+	void setTransparency(Bool transFlag);
+	void setTextureMap(const GFXBitmap *pTextureMap);
+	void setTextureWrap(Bool wrapEnable);
+	void setFillMode(GFXFillMode fm);
+	void setTexturePerspective(Bool perspTex);
 	void setZTest(int zTestEnable);
-   void setZMode(bool wBuffer); // true by default (false means zbuffer for ortho cam)
+	void setZMode(bool wBuffer); // true by default (false means zbuffer for ortho cam)
 	void clearZBuffer();
 
 	void registerTexture(GFXTextureHandle,
@@ -193,7 +193,7 @@ public:
 		GFXLightMap *map, const GFXBitmap *tex, int mipLevel);
 	void registerTexture(GFXTextureHandle,
 		GFXCacheCallback cb, int csizeX, int csizeY,
-      int lightScale, GFXLightMap *map);
+		int lightScale, GFXLightMap *map);
 	Bool setTextureHandle(GFXTextureHandle);
 	GFXLightMap * allocateLightMap(int pixelSize);
 	GFXLightMap * handleGetLightMap();
@@ -202,9 +202,9 @@ public:
 	void handleSetMipLevel(int mipLevel);
 	void handleSetTextureSize(int newSize);
 	void flushTextureCache();
-   void flushTexture(const GFXBitmap* in_pTexture, const bool in_reload = false);
+	void flushTexture(const GFXBitmap* in_pTexture, const bool in_reload = false);
 
-   void setClipPlanes(const float in_nearDist, const float in_farDist);
+	void setClipPlanes(const float in_nearDist, const float in_farDist);
 };
 
 
@@ -217,60 +217,60 @@ inline void GFXSurface::toggleFlag(GFX_DMFlag in_flag) { flags ^= in_flag; }
 
 inline bool GFXSurface::testCap(int cap)
 {
-   return ((1 << cap) & getCaps()) != 0;
+	return ((1 << cap) & getCaps()) != 0;
 }
 
 inline HDC GFXSurface::getDC()
 {
-   return hDC;
+	return hDC;
 }
 
 inline float GFXSurface::getGamma()
 {
-   return gamma;
-}   
+	return gamma;
+}
 
 inline void GFXSurface::lock(const GFXLockMode in_lockMode)
 {
-   if(!(lockCount++)) {
-      _lock(in_lockMode);
-   }
+	if(!(lockCount++)) {
+		_lock(in_lockMode);
+	}
 }
 
 inline void GFXSurface::unlock()
 {
-   AssertWarn(lockCount, "GFXSurface::unlock: cannot unlock an unlocked surface.");
-   if(!(--lockCount))
-      _unlock();
+	AssertWarn(lockCount, "GFXSurface::unlock: cannot unlock an unlocked surface.");
+	if(!(--lockCount))
+		_unlock();
 }
 
 inline void GFXSurface::setPopulateBackBuffers(BOOL popFlag)
 {
-   if(popFlag)
-      popCount = pages - 1;
-   else
-      popCount = 0;
+	if(popFlag)
+		popCount = pages - 1;
+	else
+		popCount = 0;
 }
 
 inline BOOL GFXSurface::isDCLocked()
 {
-   return dcLockCount != 0;
+	return dcLockCount != 0;
 }
 
-inline BOOL GFXSurface::isLocked() 
-{ 
-	return lockCount != 0; 
+inline BOOL GFXSurface::isLocked()
+{
+	return lockCount != 0;
 }
 
 inline BYTE* GFXSurface::getAddress()
 {
-	AssertFatal(pSurfaceBits, "GFXSurface::getAddress: Surface must be locked first.");	
+	AssertFatal(pSurfaceBits, "GFXSurface::getAddress: Surface must be locked first.");
 	return ( pSurfaceBits );
 }
 
 inline BYTE* GFXSurface::getAddress(Int32 x, Int32 y)
 {
-	AssertFatal(pSurfaceBits, "GFXSurface::getAddress: Surface must be locked first.");	
+	AssertFatal(pSurfaceBits, "GFXSurface::getAddress: Surface must be locked first.");
 	return ( pSurfaceBits + (y*surfaceStride) + x * (surfaceBitDepth >> 3) );
 }
 
@@ -281,13 +281,13 @@ inline BYTE* GFXSurface::getAddress(const Point2I &in_pt)
 
 inline Int32 GFXSurface::getStride()
 {
-	AssertFatal(isLocked(), "GFXSurface::getStride: Surface must be locked first.");	
+	AssertFatal(isLocked(), "GFXSurface::getStride: Surface must be locked first.");
 	return ( surfaceStride );
 }
 
 inline Int32 GFXSurface::getBitDepth()
 {
-   return ( surfaceBitDepth );
+	return ( surfaceBitDepth );
 }
 
 inline Int32 GFXSurface::getWidth()
@@ -311,21 +311,21 @@ inline Bool GFXSurface::setPalette(GFXPalette *lpPalette, Bool in_rsvPal)
 
 inline void GFXSurface::animateGamma(float in_gamma)
 {
-   float save_gamma = gamma;
-   gamma = in_gamma;
-   _setGamma();
-   gamma = save_gamma;
+	float save_gamma = gamma;
+	gamma = in_gamma;
+	_setGamma();
+	gamma = save_gamma;
 }
 
 inline void GFXSurface::setGamma( float in_gamma )
 {
-   gamma = in_gamma;
-   _setGamma();
-}   
+	gamma = in_gamma;
+	_setGamma();
+}
 
-inline GFXPalette* GFXSurface::getPalette() 
-{ 
-	return pPalette; 
+inline GFXPalette* GFXSurface::getPalette()
+{
+	return pPalette;
 }
 
 inline GFXRasterList* GFXSurface::getRasterList()
@@ -345,13 +345,13 @@ inline GFX_SURFACE_TYPE GFXSurface::getType()
 
 inline void GFXSurface::getClientRect(RectI *io_rect)
 {
-    io_rect->upperL(0,0);
-    io_rect->lowerR(surfaceWidth-1, surfaceHeight-1);
+	 io_rect->upperL(0,0);
+	 io_rect->lowerR(surfaceWidth-1, surfaceHeight-1);
 }
 
 inline RectI* GFXSurface::getLastRect( )
 {
-   return ( &lastRect );
+	return ( &lastRect );
 }
 
 inline void GFXSurface::setLastRect( const RectI *in_rect )
@@ -362,7 +362,7 @@ inline void GFXSurface::setLastRect( const RectI *in_rect )
 
 inline RectI* GFXSurface::getClipRect( )
 {
-   return ( &clipRect );
+	return ( &clipRect );
 }
 
 inline void GFXSurface::setClipRect( const RectI *in_rect )
@@ -376,20 +376,20 @@ inline void GFXSurface::setClipRect( const RectI *in_rect )
 //
 inline void GFXSurface::clear( DWORD in_color )
 {
-   getFunctionTable()->fnClear(this, in_color);
+	getFunctionTable()->fnClear(this, in_color);
 }
 
 inline void GFXSurface::draw3DBegin()
 {
-   AssertFatal(m_draw3DBegun == false, "Error, already drawing 3d");
-   m_draw3DBegun = true;
+	AssertFatal(m_draw3DBegun == false, "Error, already drawing 3d");
+	m_draw3DBegun = true;
 	getFunctionTable()->fnDraw3DBegin(this);
 }
 
 inline void GFXSurface::draw3DEnd()
 {
-   AssertFatal(m_draw3DBegun == true, "Error, not drawing 3d");
-   m_draw3DBegun = false;
+	AssertFatal(m_draw3DBegun == true, "Error, not drawing 3d");
+	m_draw3DBegun = false;
 	getFunctionTable()->fnDraw3DEnd(this);
 }
 
@@ -398,12 +398,12 @@ inline void GFXSurface::draw3DEnd()
 //
 inline void GFXSurface::drawPoint2d( const Point2I *in_pt, DWORD in_color )
 {
-   getFunctionTable()->fnDrawPoint(this, in_pt, 0, in_color);
+	getFunctionTable()->fnDrawPoint(this, in_pt, 0, in_color);
 }
 
 inline void GFXSurface::drawPoint3d( const Point2I *in_pt, float in_w, DWORD in_color )
 {
-   getFunctionTable()->fnDrawPoint(this, in_pt, in_w, in_color);
+	getFunctionTable()->fnDrawPoint(this, in_pt, in_w, in_color);
 }
 
 
@@ -412,7 +412,7 @@ inline void GFXSurface::drawPoint3d( const Point2I *in_pt, float in_w, DWORD in_
 //
 inline void GFXSurface::drawLine2d( const Point2I *in_st, const Point2I *in_en, DWORD in_color )
 {
-   getFunctionTable()->fnDrawLine2d( this, in_st, in_en, in_color );
+	getFunctionTable()->fnDrawLine2d( this, in_st, in_en, in_color );
 }
 
 
@@ -425,16 +425,16 @@ inline void GFXSurface::drawLine2d( const Point2I *in_st, const Point2I *in_en, 
 //
 inline void GFXSurface::drawRect2d(const RectI *in_rect, DWORD in_color)
 {
-   getFunctionTable()->fnDrawRect2d(this, in_rect, in_color);
+	getFunctionTable()->fnDrawRect2d(this, in_rect, in_color);
 }
 inline void GFXSurface::drawRect2d_f(const RectI *in_rect, DWORD in_color)
 {
-   getFunctionTable()->fnDrawRect_f(this, in_rect, 1.0, in_color);
+	getFunctionTable()->fnDrawRect_f(this, in_rect, 1.0, in_color);
 }
 
 inline void GFXSurface::drawRect3d_f(const RectI *in_rect, float in_w, DWORD in_color)
 {
-   getFunctionTable()->fnDrawRect_f(this, in_rect, in_w, in_color);
+	getFunctionTable()->fnDrawRect_f(this, in_rect, in_w, in_color);
 }
 
 //------------------------------------------------------------------------
@@ -442,22 +442,22 @@ inline void GFXSurface::drawRect3d_f(const RectI *in_rect, float in_w, DWORD in_
 //
 inline void GFXSurface::drawBitmap2d(const GFXBitmap *in_pBM, const Point2I *in_at, GFXFlipFlag in_flip)
 {
-   getFunctionTable()->fnDrawBitmap2d_f(this, in_pBM, in_at, in_flip );
+	getFunctionTable()->fnDrawBitmap2d_f(this, in_pBM, in_at, in_flip );
 }
 
 inline void GFXSurface::drawBitmap2d(const GFXBitmap *in_pBM, const RectI *in_subRegion, const Point2I *in_at, GFXFlipFlag in_flip)
 {
-   getFunctionTable()->fnDrawBitmap2d_rf(this, in_pBM, in_subRegion, in_at, in_flip );
+	getFunctionTable()->fnDrawBitmap2d_rf(this, in_pBM, in_subRegion, in_at, in_flip );
 }
 
 inline void GFXSurface::drawBitmap2d(const GFXBitmap *in_pBM, const Point2I *in_at, const Point2I *in_stretch, GFXFlipFlag in_flip)
 {
-   getFunctionTable()->fnDrawBitmap2d_sf(this, in_pBM, in_at, in_stretch, in_flip );
+	getFunctionTable()->fnDrawBitmap2d_sf(this, in_pBM, in_at, in_stretch, in_flip );
 }
 
 inline void GFXSurface::drawBitmap2d(const GFXBitmap *in_pBM, const Point2I *in_at, const Point2I *in_stretch, Int32 in_angle)
 {
-   getFunctionTable()->fnDrawBitmap2d_af(this, in_pBM, in_at, in_stretch, in_angle);
+	getFunctionTable()->fnDrawBitmap2d_af(this, in_pBM, in_at, in_stretch, in_angle);
 }
 
 
@@ -466,12 +466,12 @@ inline void GFXSurface::drawBitmap2d(const GFXBitmap *in_pBM, const Point2I *in_
 //
 inline Int32 GFXSurface::drawText_p( GFXFont *in_font, const Point2I *in_atPt, const void *in_string )
 {
-   return getFunctionTable()->fnDrawText_p( this, in_font, in_atPt, in_string );
+	return getFunctionTable()->fnDrawText_p( this, in_font, in_atPt, in_string );
 }
 
 inline Int32 GFXSurface::drawText_r( GFXFont *io_font, const RectI *in_atRec, const void *in_string )
 {
-   return getFunctionTable()->fnDrawText_r( this, io_font, in_atRec, in_string );
+	return getFunctionTable()->fnDrawText_r( this, io_font, in_atRec, in_string );
 }
 
 //------------------------------------------------------------------------
@@ -497,7 +497,7 @@ inline void GFXSurface::addVertex(const Point3F *v, DWORD key=0)
 {
 	getFunctionTable()->fnAddVertexV(this, v, key);
 }
-                                                     
+
 inline void GFXSurface::addVertex(const Point3F *v, const Point2F *t, DWORD key=0)
 {
 	getFunctionTable()->fnAddVertexVT(this, v, t, key);
@@ -530,12 +530,12 @@ inline void GFXSurface::setHazeSource(GFXHazeSource hs)
 
 inline GFXHazeSource GFXSurface::getHazeSource()
 {
-   return getFunctionTable()->fnGetHazeSource(this);
+	return getFunctionTable()->fnGetHazeSource(this);
 }
 
 inline float GFXSurface::getConstantHaze()
 {
-   return getFunctionTable()->fnGetConstantHaze(this);
+	return getFunctionTable()->fnGetConstantHaze(this);
 }
 
 inline void GFXSurface::setAlphaSource(GFXAlphaSource as)
@@ -612,12 +612,12 @@ inline void GFXSurface::registerTexture(GFXTextureHandle th,
 		int sizeX, int sizeY, int offsetX, int offsetY, int lightScale,
 		GFXLightMap *map, const GFXBitmap *tex, int mipLevel)
 {
-	getFunctionTable()->fnRegisterTexture(this, th, sizeX, sizeY, 
+	getFunctionTable()->fnRegisterTexture(this, th, sizeX, sizeY,
 		offsetX, offsetY, lightScale, map, tex, mipLevel);
 }
 
 inline void GFXSurface::registerTexture(GFXTextureHandle tex,
-		GFXCacheCallback cb, int csizeX, 
+		GFXCacheCallback cb, int csizeX,
 		int csizeY, int lightScale, GFXLightMap *map)
 {
 	getFunctionTable()->fnRegisterTextureCB(this, tex, cb, csizeX,
@@ -664,17 +664,17 @@ inline void GFXSurface::flushTextureCache()
 	getFunctionTable()->fnFlushTextureCache(this);
 }
 
-inline void 
+inline void
 GFXSurface::flushTexture(const GFXBitmap* in_pTexture, const bool in_reload)
 {
-   getFunctionTable()->fnFlushTexture(this, in_pTexture, in_reload);
+	getFunctionTable()->fnFlushTexture(this, in_pTexture, in_reload);
 }
 
 inline void
 GFXSurface::setClipPlanes(const float in_nearDist,
-                          const float in_farDist)
+								  const float in_farDist)
 {
-   getFunctionTable()->fnSetClipPlanes(this, in_nearDist, in_farDist);
+	getFunctionTable()->fnSetClipPlanes(this, in_nearDist, in_farDist);
 }
 
 #ifdef __BORLANDC__

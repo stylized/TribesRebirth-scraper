@@ -37,6 +37,6 @@ protected:
 
 
 public:
-    double   tscale;
+	 double   tscale;
 
 };

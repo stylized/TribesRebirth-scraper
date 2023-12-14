@@ -7,26 +7,26 @@
 
 class ObjNameList {
 	public:
-      class Name 
-         {
-	      public:
-		      TSTR name;
-		      Name *next;
-		      Name(TSTR n) 
-               { 
-               name = n; 
-               next = NULL; 
-               }
-	      };
+		class Name
+			{
+			public:
+				TSTR name;
+				Name *next;
+				Name(TSTR n)
+					{
+					name = n;
+					next = NULL;
+					}
+			};
 
 		Name *head;
 		Name *tail;
 		int			count;
-					ObjNameList() 
-                  { 
-                  head = tail = NULL; 
-                  count = 0; 
-                  }
+					ObjNameList()
+						{
+						head = tail = NULL;
+						count = 0;
+						}
 					~ObjNameList();
 		int		Count() { return count; }
 		int		Contains(TSTR &n);

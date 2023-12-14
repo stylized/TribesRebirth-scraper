@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -18,37 +18,37 @@
 class PaltoolMain: public GWMain
 {
 private:
-   Paltool *dialog;
+	Paltool *dialog;
 
 public:
-   PaltoolMain();
-   ~PaltoolMain();
-   bool initInstance();   
-   void onIdle();
-}Main;   
+	PaltoolMain();
+	~PaltoolMain();
+	bool initInstance();
+	void onIdle();
+}Main;
 
 
 
 //------------------------------------------------------------------------------
 PaltoolMain::PaltoolMain()
 {
-   AssertSetFlags(ASSERT_NO_DIALOG);
-   dialog = NULL;
+	AssertSetFlags(ASSERT_NO_DIALOG);
+	dialog = NULL;
 }
 
 //------------------------------------------------------------------------------
 PaltoolMain::~PaltoolMain()
 {
-   delete dialog;
+	delete dialog;
 }
 
 //------------------------------------------------------------------------------
 bool PaltoolMain::initInstance()
 {
-   InitCommonControls();
-   dialog = new Paltool;
-   if (dialog) dialog->init();
-   return (dialog != NULL);
+	InitCommonControls();
+	dialog = new Paltool;
+	if (dialog) dialog->init();
+	return (dialog != NULL);
 }
 
 
@@ -56,5 +56,5 @@ bool PaltoolMain::initInstance()
 //------------------------------------------------------------------------------
 void PaltoolMain::onIdle()
 {
-   if (dialog) dialog->render(); 
+	if (dialog) dialog->render();
 }

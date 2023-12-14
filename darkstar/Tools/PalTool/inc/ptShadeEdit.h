@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-// Description 
-//    
+// Description
+//
 // $Workfile$
 // $Revision$
 // $Author  $
@@ -23,18 +23,18 @@ class ShadeEdit: public GWDialog
 {
 private:
 	typedef GWDialog Parent;
-   Paltool *paltool;
+	Paltool *paltool;
 
-public:   
-   ShadeEdit();
-   void open(HWND hWnd, Paltool *_paltool);
+public:
+	ShadeEdit();
+	void open(HWND hWnd, Paltool *_paltool);
 
 
-   //--------------------------------------
-   BOOL onInitDialog(HWND hwndFocus, LPARAM lParam);
+	//--------------------------------------
+	BOOL onInitDialog(HWND hwndFocus, LPARAM lParam);
 	void onCommand(int id, HWND hwndCtl, UINT codeNotify);
 	void onKey(UINT vk, BOOL fDown, int cRepeat, UINT flags);
-};   
+};
 
 
 #endif //_PTSHADEEDIT_H_

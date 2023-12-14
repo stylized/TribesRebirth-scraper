@@ -9,7 +9,7 @@ namespace {
 float
 fabs(float in_abs)
 {
-   return float(::fabs(double(in_abs)));
+	return float(::fabs(double(in_abs)));
 }
 
 };
@@ -28,33 +28,33 @@ fabs(float in_abs)
 // vector (V3,P) . normal to vector (V3,V1)
 // P is inside triangle if the dot products all have the same sign
 inline void doDot(float v1x, float v1y, float v2x, float v2y, float v3x, float v3y,
-                            float px, float py, float & dot1, float & dot2, float & dot3)
+									 float px, float py, float & dot1, float & dot2, float & dot3)
 {
-   dot1 = (v1x-px) * (v1y-v2y) +
-          (v1y-py) * (v2x-v1x);
+	dot1 = (v1x-px) * (v1y-v2y) +
+			 (v1y-py) * (v2x-v1x);
 
-   dot2 = (v2x-px) * (v2y-v3y) +
-          (v2y-py) * (v3x-v2x);
+	dot2 = (v2x-px) * (v2y-v3y) +
+			 (v2y-py) * (v3x-v2x);
 
-   dot3 = (v3x-px) * (v3y-v1y) +
-          (v3y-py) * (v1x-v3x);
+	dot3 = (v3x-px) * (v3y-v1y) +
+			 (v3y-py) * (v1x-v3x);
 }
 
 // this version of doDot used by m_pointInPoly
 inline float doDot(float v1x, float v1y, float v2x, float v2y, float px, float py)
 {
-   return (v1x-px) * (v1y-v2y) +
-          (v1y-py) * (v2x-v1x);
+	return (v1x-px) * (v1y-v2y) +
+			 (v1y-py) * (v2x-v1x);
 }
 
 // used by m_lineAABox
 // assumes tdenom>=0
-inline bool checkSide( float tnum, float tdenom, 
-                               float a1, float a2,
-                               float b1, float b2, 
-                               float min1, float min2,
-                               float max1, float max2,
-                               float & hitTime )
+inline bool checkSide( float tnum, float tdenom,
+										 float a1, float a2,
+										 float b1, float b2,
+										 float min1, float min2,
+										 float max1, float max2,
+										 float & hitTime )
 {
 	if ( tnum * (b1-a1) < tdenom * (max1-a1) &&
 		  tnum * (b1-a1) > tdenom * (min1-a1) &&
@@ -72,9 +72,9 @@ inline bool checkSide( float tnum, float tdenom,
 // projects to 2 dimensions to do the job (drops coord with largest abs value in normal)
 //------------------------------------------------------------------------------------
 bool m_pointInTriangle(const Point3F & point, const Point3F & normal,
-                               const Point3F &vert1,
-                               const Point3F &vert2,
-                               const Point3F &vert3)
+										 const Point3F &vert1,
+										 const Point3F &vert2,
+										 const Point3F &vert3)
 {
 	float dot1,dot2,dot3;
 
@@ -93,13 +93,13 @@ bool m_pointInTriangle(const Point3F & point, const Point3F & normal,
 }
 
 //------------------------------------------------------------------------------------
-// m_pointInPoly returns true if point is inside poly defined by verts on plane w/ 
+// m_pointInPoly returns true if point is inside poly defined by verts on plane w/
 // normal "normal" -- based on m_pointInTriangle.
 //------------------------------------------------------------------------------------
-bool m_pointInPoly(const Point3F & point, 
-                           const Point3F & normal,
-                           const Point3F * verts,
-                           int n)
+bool m_pointInPoly(const Point3F & point,
+									const Point3F & normal,
+									const Point3F * verts,
+									int n)
 {
 	float thisDot, lastDot=0;
 	int i;
@@ -165,8 +165,8 @@ bool m_pointInPoly(const Point3F & point,
 // if a is inside of box returns true w/ time 0.0f
 //------------------------------------------------------------------------------------
 bool m_lineAABox(const Point3F & a, const Point3F & b,
-                         const Point3F & minCorner, const Point3F & maxCorner, 
-                         float & hitTime)
+								 const Point3F & minCorner, const Point3F & maxCorner,
+								 float & hitTime)
 {
 	bool aoutLeft;
 	bool aoutRight;
@@ -179,9 +179,9 @@ bool m_lineAABox(const Point3F & a, const Point3F & b,
 	if (aoutLeft)
 	{
 		if ( b.x>=minCorner.x &&
-		     checkSide( (minCorner.x-a.x), (b.x-a.x), a.y, a.z, b.y, b.z, 
-		                minCorner.y, minCorner.z, maxCorner.y, maxCorner.z, hitTime )
-		   )
+			  checkSide( (minCorner.x-a.x), (b.x-a.x), a.y, a.z, b.y, b.z,
+							 minCorner.y, minCorner.z, maxCorner.y, maxCorner.z, hitTime )
+			)
 			return true;
 		aoutRight = false;
 	}
@@ -189,29 +189,29 @@ bool m_lineAABox(const Point3F & a, const Point3F & b,
 	{
 		aoutRight = a.x>maxCorner.x;
 		if ( aoutRight && b.x<=maxCorner.x &&
-		     checkSide( (a.x-maxCorner.x), (a.x-b.x), a.y, a.z, b.y, b.z,
-		                minCorner.y, minCorner.z, maxCorner.y, maxCorner.z, hitTime )
-		   )
+			  checkSide( (a.x-maxCorner.x), (a.x-b.x), a.y, a.z, b.y, b.z,
+							 minCorner.y, minCorner.z, maxCorner.y, maxCorner.z, hitTime )
+			)
 			return true;
 	}
-	
+
 	aoutBack	= a.y>maxCorner.y;
 	if (aoutBack)
 	{
 		if ( b.y<=maxCorner.y &&
-		     checkSide( (a.y-maxCorner.y), (a.y-b.y), a.x, a.z, b.x, b.z,
-		                minCorner.x, minCorner.z, maxCorner.x, maxCorner.z, hitTime )
-		   )
-		    return true;
+			  checkSide( (a.y-maxCorner.y), (a.y-b.y), a.x, a.z, b.x, b.z,
+							 minCorner.x, minCorner.z, maxCorner.x, maxCorner.z, hitTime )
+			)
+			 return true;
 		aoutFront=false;
 	}
 	else
 	{
 		aoutFront = a.y<minCorner.y;
 		if ( aoutFront && b.y>=minCorner.y &&
-		     checkSide( (minCorner.y-a.y), (b.y-a.y), a.x, a.z, b.x, b.z,
-		                minCorner.x, minCorner.z, maxCorner.x, maxCorner.z, hitTime )
-		   )
+			  checkSide( (minCorner.y-a.y), (b.y-a.y), a.x, a.z, b.x, b.z,
+							 minCorner.x, minCorner.z, maxCorner.x, maxCorner.z, hitTime )
+			)
 			return true;
 	}
 
@@ -219,29 +219,29 @@ bool m_lineAABox(const Point3F & a, const Point3F & b,
 	if (aoutTop)
 	{
 		if ( b.z<=maxCorner.z &&
-		      checkSide( (a.z-maxCorner.z), (a.z-b.z), a.x, a.y, b.x, b.y,
-		                 minCorner.x, minCorner.y, maxCorner.x, maxCorner.y, hitTime )
-		   )
-			return true;	
+				checkSide( (a.z-maxCorner.z), (a.z-b.z), a.x, a.y, b.x, b.y,
+							  minCorner.x, minCorner.y, maxCorner.x, maxCorner.y, hitTime )
+			)
+			return true;
 		aoutBottom=false;
 	}
 	else
 	{
 		aoutBottom = a.z<minCorner.z;
 		if ( aoutBottom && b.z>=minCorner.z &&
-		     checkSide( (minCorner.z-a.z), (b.z-a.z), a.x, a.y, b.x, b.y,
-		                minCorner.x, minCorner.y, maxCorner.x, maxCorner.y, hitTime )
-		   )
+			  checkSide( (minCorner.z-a.z), (b.z-a.z), a.x, a.y, b.x, b.y,
+							 minCorner.x, minCorner.y, maxCorner.x, maxCorner.y, hitTime )
+			)
 			return true;
 	}
-	
+
 	// check to see if a is inside
 	if (!(aoutLeft | aoutRight | aoutBack | aoutFront | aoutTop | aoutBottom))
 	{
 		hitTime=0.0f;
 		return true;
 	}
-	
+
 	return false;
 }
 
@@ -253,8 +253,8 @@ bool m_lineAABox(const Point3F & a, const Point3F & b,
 // m_tubeAABox uses m_lineAABox by first adjusting box width depending on radius of tube
 //------------------------------------------------------------------------------------
 bool m_tubeAABox(const Point3F & a, const Point3F & b, float radius,
-                       const Point3F & minCorner, const Point3F & maxCorner, 
-                       float & hitTime)
+							  const Point3F & minCorner, const Point3F & maxCorner,
+							  float & hitTime)
 {
 
 	Point3F adjMin, adjMax;
@@ -273,11 +273,11 @@ bool m_tubeAABox(const Point3F & a, const Point3F & b, float radius,
 // m_sphereAABox returns true if sphere collides with axis aligned box
 // on exit minDist2 will hold square of min distance from sphere center to box
 //------------------------------------------------------------------------------------
-bool m_sphereAABox(const Point3F & center, float radius2, 
-                           const Point3F & minCorner, const Point3F & maxCorner,
-						   float & minDist2)
+bool m_sphereAABox(const Point3F & center, float radius2,
+									const Point3F & minCorner, const Point3F & maxCorner,
+							float & minDist2)
 {
-	minDist2 = 0.0f; 
+	minDist2 = 0.0f;
 
 	if (center.x<minCorner.x)
 		minDist2 += (center.x-minCorner.x)*(center.x-minCorner.x);
@@ -307,20 +307,20 @@ bool m_sphereAABox(const Point3F & center, float radius2,
 // between the boxes along each axis of a (b)
 // the meaning of these vectors is depicted below:
 
-/*					
-               ----------
-			   |        |
-			   |        |
-			   |        |
-			   |   A    |
-			   |        |
-			   |        |
-               |        |
-             ..|.. .....|...   -
-             . |   /^\  |  .   | aOverlap.y
-             . _________   .   -
-             .  /  		\  .
-             ./           \.
+/*
+					----------
+				|        |
+				|        |
+				|        |
+				|   A    |
+				|        |
+				|        |
+					|        |
+				 ..|.. .....|...   -
+				 . |   /^\  |  .   | aOverlap.y
+				 . _________   .   -
+				 .  /  		\  .
+				 ./           \.
 			 .\    B     / .
 			 . \        /  .
 			 .   \    /	   .
@@ -334,14 +334,14 @@ bool m_sphereAABox(const Point3F & center, float radius2,
 //------------------------------------------------------------------------------------
 
 bool m_OBoxOBox(const Point3F & aRadii, const Point3F & bRadii, const TMat3F & trans,
-                        Point3F & aOverlap, Point3F & bOverlap)
+								Point3F & aOverlap, Point3F & bOverlap)
 {
 	const Point3F & T = trans.p;
 
 	float absTrans00,absTrans01,absTrans02;
 	float absTrans10,absTrans11,absTrans12;
 	float absTrans20,absTrans21,absTrans22;
-	
+
 	absTrans00 = fabs(trans.m[0][0]);
 	absTrans10 = fabs(trans.m[1][0]);
 	absTrans20 = fabs(trans.m[2][0]);
@@ -356,7 +356,7 @@ bool m_OBoxOBox(const Point3F & aRadii, const Point3F & bRadii, const TMat3F & t
 	aOverlap.y = aRadii.y + bRadii.x * absTrans01 +	bRadii.y * absTrans11 +	bRadii.z * absTrans21 - fabs(T.y);
 	if (aOverlap.y<0.0f)
 		return false;
-	
+
 	absTrans02 = fabs(trans.m[0][2]);
 	absTrans12 = fabs(trans.m[1][2]);
 	absTrans22 = fabs(trans.m[2][2]);
@@ -365,65 +365,65 @@ bool m_OBoxOBox(const Point3F & aRadii, const Point3F & bRadii, const TMat3F & t
 		return false;
 
 	bOverlap.x = aRadii.x*absTrans00 + aRadii.y*absTrans01+ aRadii.z*absTrans02 + bRadii.x -
-	             fabs(T.x*trans.m[0][0] + T.y*trans.m[0][1] + T.z*trans.m[0][2]);
+					 fabs(T.x*trans.m[0][0] + T.y*trans.m[0][1] + T.z*trans.m[0][2]);
 	if (bOverlap.x<0.0f)
 		return false;
 
 	bOverlap.y = aRadii.x*absTrans10 + aRadii.y*absTrans11+ aRadii.z*absTrans12 + bRadii.y -
-	             fabs(T.x*trans.m[1][0] + T.y*trans.m[1][1] + T.z*trans.m[1][2]);
+					 fabs(T.x*trans.m[1][0] + T.y*trans.m[1][1] + T.z*trans.m[1][2]);
 	if (bOverlap.y<0.0f)
-		return false;		
-	
+		return false;
+
 	bOverlap.z = aRadii.x*absTrans20 + aRadii.y*absTrans21 + aRadii.z*absTrans22 + bRadii.z -
-	             fabs(T.x*trans.m[2][0] + T.y*trans.m[2][1] + T.z*trans.m[2][2]);
+					 fabs(T.x*trans.m[2][0] + T.y*trans.m[2][1] + T.z*trans.m[2][2]);
 	if (bOverlap.z<0.0f)
-		return false;		
-	
-	if (fabs(T.z*trans.m[0][1] - T.y*trans.m[0][2]) > 
+		return false;
+
+	if (fabs(T.z*trans.m[0][1] - T.y*trans.m[0][2]) >
 				aRadii.y * absTrans02 + aRadii.z * absTrans01 +
 				bRadii.y * absTrans20 + bRadii.z * absTrans10)
 		return false;
-	
-	if (fabs(T.z*trans.m[1][1] - T.y*trans.m[1][2]) > 
+
+	if (fabs(T.z*trans.m[1][1] - T.y*trans.m[1][2]) >
 				aRadii.y * absTrans12 + aRadii.z * absTrans11 +
 				bRadii.x * absTrans20 + bRadii.z * absTrans00)
 		return false;
-	
-	if (fabs(T.z*trans.m[2][1] - T.y*trans.m[2][2]) > 
+
+	if (fabs(T.z*trans.m[2][1] - T.y*trans.m[2][2]) >
 				aRadii.y * absTrans22 + aRadii.z * absTrans21 +
 				bRadii.x * absTrans10 + bRadii.y * absTrans00)
 		return false;
-	
-	if (fabs(T.x*trans.m[0][2] - T.z*trans.m[0][0]) > 
+
+	if (fabs(T.x*trans.m[0][2] - T.z*trans.m[0][0]) >
 				aRadii.x * absTrans02 + aRadii.z * absTrans00 +
 				bRadii.y * absTrans21 + bRadii.z * absTrans11)
 		return false;
-	
-	if (fabs(T.x*trans.m[1][2] - T.z*trans.m[1][0]) > 
+
+	if (fabs(T.x*trans.m[1][2] - T.z*trans.m[1][0]) >
 				aRadii.x * absTrans12 + aRadii.z * absTrans10 +
 				bRadii.x * absTrans21 + bRadii.z * absTrans01)
 		return false;
-	
-	if (fabs(T.x*trans.m[2][2] - T.z*trans.m[2][0]) > 
+
+	if (fabs(T.x*trans.m[2][2] - T.z*trans.m[2][0]) >
 				aRadii.x * absTrans22 + aRadii.z * absTrans20 +
 				bRadii.x * absTrans11 + bRadii.y * absTrans01)
 		return false;
-	
-	if (fabs(T.y*trans.m[0][0] - T.x*trans.m[0][1]) > 
+
+	if (fabs(T.y*trans.m[0][0] - T.x*trans.m[0][1]) >
 				aRadii.x * absTrans01 + aRadii.y * absTrans00 +
 				bRadii.y * absTrans22 + bRadii.z * absTrans12)
 		return false;
-	
-	if (fabs(T.y*trans.m[1][0] - T.x*trans.m[1][1]) > 
+
+	if (fabs(T.y*trans.m[1][0] - T.x*trans.m[1][1]) >
 				aRadii.x * absTrans11 + aRadii.y * absTrans10 +
 				bRadii.x * absTrans22 + bRadii.z * absTrans02)
 		return false;
-	
-	if (fabs(T.y*trans.m[2][0] - T.x*trans.m[2][1]) > 
+
+	if (fabs(T.y*trans.m[2][0] - T.x*trans.m[2][1]) >
 				aRadii.x * absTrans21 + aRadii.y * absTrans20 +
 				bRadii.x * absTrans12 + bRadii.y * absTrans02)
 		return false;
-	
+
 	return true;
 }
 
@@ -431,14 +431,14 @@ bool m_OBoxOBox(const Point3F & aRadii, const Point3F & bRadii, const TMat3F & t
 // like m_OBoxOBox but assumes aRadii.z = 0, saves about 10% of the *,+,-'s
 //------------------------------------------------------------------------------------
 bool m_rectOBox(const Point3F & aRadii, const Point3F & bRadii, const TMat3F & trans,
-                        Point3F & aOverlap, Point3F & bOverlap)
+								Point3F & aOverlap, Point3F & bOverlap)
 {
 	const Point3F & T = trans.p;
 
 	float absTrans00,absTrans01,absTrans02;
 	float absTrans10,absTrans11,absTrans12;
 	float absTrans20,absTrans21,absTrans22;
-	
+
 	absTrans00 = fabs(trans.m[0][0]);
 	absTrans10 = fabs(trans.m[1][0]);
 	absTrans20 = fabs(trans.m[2][0]);
@@ -453,7 +453,7 @@ bool m_rectOBox(const Point3F & aRadii, const Point3F & bRadii, const TMat3F & t
 	aOverlap.y = aRadii.y + bRadii.x * absTrans01 +	bRadii.y * absTrans11 +	bRadii.z * absTrans21 - fabs(T.y);
 	if (aOverlap.y<0.0f)
 		return false;
-	
+
 	absTrans02 = fabs(trans.m[0][2]);
 	absTrans12 = fabs(trans.m[1][2]);
 	absTrans22 = fabs(trans.m[2][2]);
@@ -462,65 +462,65 @@ bool m_rectOBox(const Point3F & aRadii, const Point3F & bRadii, const TMat3F & t
 		return false;
 
 	bOverlap.x = aRadii.x*absTrans00 + aRadii.y*absTrans01+ bRadii.x -
-	             fabs(T.x*trans.m[0][0] + T.y*trans.m[0][1] + T.z*trans.m[0][2]);
+					 fabs(T.x*trans.m[0][0] + T.y*trans.m[0][1] + T.z*trans.m[0][2]);
 	if (bOverlap.x<0.0f)
 		return false;
 
 	bOverlap.y = aRadii.x*absTrans10 + aRadii.y*absTrans11+ bRadii.y -
-	             fabs(T.x*trans.m[1][0] + T.y*trans.m[1][1] + T.z*trans.m[1][2]);
+					 fabs(T.x*trans.m[1][0] + T.y*trans.m[1][1] + T.z*trans.m[1][2]);
 	if (bOverlap.y<0.0f)
-		return false;		
-	
+		return false;
+
 	bOverlap.z = aRadii.x*absTrans20 + aRadii.y*absTrans21 + bRadii.z -
-	             fabs(T.x*trans.m[2][0] + T.y*trans.m[2][1] + T.z*trans.m[2][2]);
+					 fabs(T.x*trans.m[2][0] + T.y*trans.m[2][1] + T.z*trans.m[2][2]);
 	if (bOverlap.z<0.0f)
-		return false;		
-	
-	if (fabs(T.z*trans.m[0][1] - T.y*trans.m[0][2]) > 
-				aRadii.y * absTrans02 + 
+		return false;
+
+	if (fabs(T.z*trans.m[0][1] - T.y*trans.m[0][2]) >
+				aRadii.y * absTrans02 +
 				bRadii.y * absTrans20 + bRadii.z * absTrans10)
 		return false;
-	
-	if (fabs(T.z*trans.m[1][1] - T.y*trans.m[1][2]) > 
-				aRadii.y * absTrans12 + 
+
+	if (fabs(T.z*trans.m[1][1] - T.y*trans.m[1][2]) >
+				aRadii.y * absTrans12 +
 				bRadii.x * absTrans20 + bRadii.z * absTrans00)
 		return false;
-	
-	if (fabs(T.z*trans.m[2][1] - T.y*trans.m[2][2]) > 
-				aRadii.y * absTrans22 + 
+
+	if (fabs(T.z*trans.m[2][1] - T.y*trans.m[2][2]) >
+				aRadii.y * absTrans22 +
 				bRadii.x * absTrans10 + bRadii.y * absTrans00)
 		return false;
-	
-	if (fabs(T.x*trans.m[0][2] - T.z*trans.m[0][0]) > 
-				aRadii.x * absTrans02 + 
+
+	if (fabs(T.x*trans.m[0][2] - T.z*trans.m[0][0]) >
+				aRadii.x * absTrans02 +
 				bRadii.y * absTrans21 + bRadii.z * absTrans11)
 		return false;
-	
-	if (fabs(T.x*trans.m[1][2] - T.z*trans.m[1][0]) > 
-				aRadii.x * absTrans12 + 
+
+	if (fabs(T.x*trans.m[1][2] - T.z*trans.m[1][0]) >
+				aRadii.x * absTrans12 +
 				bRadii.x * absTrans21 + bRadii.z * absTrans01)
 		return false;
-	
-	if (fabs(T.x*trans.m[2][2] - T.z*trans.m[2][0]) > 
-				aRadii.x * absTrans22 + 
+
+	if (fabs(T.x*trans.m[2][2] - T.z*trans.m[2][0]) >
+				aRadii.x * absTrans22 +
 				bRadii.x * absTrans11 + bRadii.y * absTrans01)
 		return false;
-	
-	if (fabs(T.y*trans.m[0][0] - T.x*trans.m[0][1]) > 
+
+	if (fabs(T.y*trans.m[0][0] - T.x*trans.m[0][1]) >
 				aRadii.x * absTrans01 + aRadii.y * absTrans00 +
 				bRadii.y * absTrans22 + bRadii.z * absTrans12)
 		return false;
-	
-	if (fabs(T.y*trans.m[1][0] - T.x*trans.m[1][1]) > 
+
+	if (fabs(T.y*trans.m[1][0] - T.x*trans.m[1][1]) >
 				aRadii.x * absTrans11 + aRadii.y * absTrans10 +
 				bRadii.x * absTrans22 + bRadii.z * absTrans02)
 		return false;
-	
-	if (fabs(T.y*trans.m[2][0] - T.x*trans.m[2][1]) > 
+
+	if (fabs(T.y*trans.m[2][0] - T.x*trans.m[2][1]) >
 				aRadii.x * absTrans21 + aRadii.y * absTrans20 +
 				bRadii.x * absTrans12 + bRadii.y * absTrans02)
 		return false;
-	
+
 	return true;
 }
 
@@ -535,8 +535,8 @@ bool m_rectOBox(const Point3F & aRadii, const Point3F & bRadii, const TMat3F & t
 // of the normal)
 //------------------------------------------------------------------------------------
 bool m_planeOBox(const Point3F & bRadii, const TMat3F & trans,
-                         const Point3F & n, const Point3F & p,
-                         float & overlap)
+								 const Point3F & n, const Point3F & p,
+								 float & overlap)
 {
 	const Point3F & T = trans.p;
 	float planeDist = m_dot(n,p);
@@ -545,15 +545,15 @@ bool m_planeOBox(const Point3F & bRadii, const TMat3F & trans,
 		return false;
 
 	overlap = bRadii.x * fabs(trans.m[0][0] * n.x + trans.m[0][1] * n.y + trans.m[0][2] * n.z) +
-	          bRadii.y * fabs(trans.m[1][0] * n.x + trans.m[1][1] * n.y + trans.m[1][2] * n.z) +
-	          bRadii.z * fabs(trans.m[2][0] * n.x + trans.m[2][1] * n.y + trans.m[2][2] * n.z) -
-	          planeDist+negBoxDist;
+				 bRadii.y * fabs(trans.m[1][0] * n.x + trans.m[1][1] * n.y + trans.m[1][2] * n.z) +
+				 bRadii.z * fabs(trans.m[2][0] * n.x + trans.m[2][1] * n.y + trans.m[2][2] * n.z) -
+				 planeDist+negBoxDist;
 
 	return overlap>0.0f;
 }
 /*
 bool m_overlapBPA(const Point3F & radii,const TMat3F & trans,
-                          const Point3F * v,int n,Point3F & axis)
+								  const Point3F * v,int n,Point3F & axis)
 {
 	// project box center onto axis (this is negative of actual value)
 	float negBC = m_dot(trans.p,axis);
@@ -570,17 +570,17 @@ bool m_overlapBPA(const Point3F & radii,const TMat3F & trans,
 	}
 
 	// now project box radii onto axis
-	float rProj = 
-	          radii.x * fabs(trans.m[0][0] * axis.x + trans.m[0][1] * axis.y + trans.m[0][2] * axis.z) +
-	          radii.y * fabs(trans.m[1][0] * axis.x + trans.m[1][1] * axis.y + trans.m[1][2] * axis.z) +
-	          radii.z * fabs(trans.m[2][0] * axis.x + trans.m[2][1] * axis.y + trans.m[2][2] * axis.z);
+	float rProj =
+				 radii.x * fabs(trans.m[0][0] * axis.x + trans.m[0][1] * axis.y + trans.m[0][2] * axis.z) +
+				 radii.y * fabs(trans.m[1][0] * axis.x + trans.m[1][1] * axis.y + trans.m[1][2] * axis.z) +
+				 radii.z * fabs(trans.m[2][0] * axis.x + trans.m[2][1] * axis.y + trans.m[2][2] * axis.z);
 
 	return min<rProj;
 }
 
 bool m_polyOBox(const Point3F & radii, const TMat3F & trans,
-               			const Point3F & normal, const Point3F * v, Point3F * e, int n,
-                        float & overlap)
+								const Point3F & normal, const Point3F * v, Point3F * e, int n,
+								float & overlap)
 {
 	// does poly plane intersect box
 	if (!m_planeOBox(radii,trans,normal,v[0],overlap))
@@ -608,7 +608,7 @@ bool m_polyOBox(const Point3F & radii, const TMat3F & trans,
 		e[j].z = v[k].z - v[j].z;
 		Point3F en;
 		m_cross(e[j],normal);
-		
+
 		if (!m_overlapBPA(radii,trans,v,n,en))
 			return false;
 	}
@@ -628,8 +628,8 @@ bool m_polyOBox(const Point3F & radii, const TMat3F & trans,
 */
 // warning: the following is a work in progress...not testeed yet
 bool m_polyOBox(const Point3F & radii, const TMat3F & trans, const TMat3F & invTrans,
-               			const Point3F & normal, const Point3F * v, Point3F * tv, int n,
-                        float & overlap)
+								const Point3F & normal, const Point3F * v, Point3F * tv, int n,
+								float & overlap)
 {
 	// does poly plane intersect box
 	if (!m_planeOBox(radii,trans,normal,v[0],overlap))
@@ -697,7 +697,7 @@ bool m_polyOBox(const Point3F & radii, const TMat3F & trans, const TMat3F & invT
 		if (fabs(m_dot(tv[i],ne)) > radii.x * fabs(ne.x) + radii.y * fabs(ne.y) + radii.z * fabs(ne.z))
 			return false;
 	}
-	
+
 	// now test the poly's normal crossed w/ each box axis as the projection axis
 	Point3F absN;
 	absN.x = fabs(normal.x);
@@ -737,14 +737,14 @@ bool m_polyOBox(const Point3F & radii, const TMat3F & trans, const TMat3F & invT
 // like m_OBoxOBox but assumes aRadii.z = 0, aRadii.x = 0, saves about 20% of the *,+,-'s
 //------------------------------------------------------------------------------------
 bool m_lineOBox(const Point3F & aRadii, const Point3F & bRadii, const TMat3F & trans,
-                        Point3F & aOverlap, Point3F & bOverlap)
+								Point3F & aOverlap, Point3F & bOverlap)
 {
 	const Point3F & T = trans.p;
 
 	float absTrans00,absTrans01,absTrans02;
 	float absTrans10,absTrans11,absTrans12;
 	float absTrans20,absTrans21,absTrans22;
-	
+
 	absTrans00 = fabs(trans.m[0][0]);
 	absTrans10 = fabs(trans.m[1][0]);
 	absTrans20 = fabs(trans.m[2][0]);
@@ -759,7 +759,7 @@ bool m_lineOBox(const Point3F & aRadii, const Point3F & bRadii, const TMat3F & t
 	aOverlap.y = aRadii.y + bRadii.x * absTrans01 +	bRadii.y * absTrans11 +	bRadii.z * absTrans21 - fabs(T.y);
 	if (aOverlap.y<0.0f)
 		return false;
-	
+
 	absTrans02 = fabs(trans.m[0][2]);
 	absTrans12 = fabs(trans.m[1][2]);
 	absTrans22 = fabs(trans.m[2][2]);
@@ -768,61 +768,61 @@ bool m_lineOBox(const Point3F & aRadii, const Point3F & bRadii, const TMat3F & t
 		return false;
 
 	bOverlap.x = aRadii.y*absTrans01+ bRadii.x -
-	             fabs(T.x*trans.m[0][0] + T.y*trans.m[0][1] + T.z*trans.m[0][2]);
+					 fabs(T.x*trans.m[0][0] + T.y*trans.m[0][1] + T.z*trans.m[0][2]);
 	if (bOverlap.x<0.0f)
 		return false;
 
 	bOverlap.y = aRadii.y*absTrans11+ bRadii.y -
-	             fabs(T.x*trans.m[1][0] + T.y*trans.m[1][1] + T.z*trans.m[1][2]);
+					 fabs(T.x*trans.m[1][0] + T.y*trans.m[1][1] + T.z*trans.m[1][2]);
 	if (bOverlap.y<0.0f)
-		return false;		
-	
+		return false;
+
 	bOverlap.z = aRadii.y*absTrans21 + bRadii.z -
-	             fabs(T.x*trans.m[2][0] + T.y*trans.m[2][1] + T.z*trans.m[2][2]);
+					 fabs(T.x*trans.m[2][0] + T.y*trans.m[2][1] + T.z*trans.m[2][2]);
 	if (bOverlap.z<0.0f)
-		return false;		
-	
-	if (fabs(T.z*trans.m[0][1] - T.y*trans.m[0][2]) > 
-				aRadii.y * absTrans02 + 
+		return false;
+
+	if (fabs(T.z*trans.m[0][1] - T.y*trans.m[0][2]) >
+				aRadii.y * absTrans02 +
 				bRadii.y * absTrans20 + bRadii.z * absTrans10)
 		return false;
-	
-	if (fabs(T.z*trans.m[1][1] - T.y*trans.m[1][2]) > 
-				aRadii.y * absTrans12 + 
+
+	if (fabs(T.z*trans.m[1][1] - T.y*trans.m[1][2]) >
+				aRadii.y * absTrans12 +
 				bRadii.x * absTrans20 + bRadii.z * absTrans00)
 		return false;
-	
-	if (fabs(T.z*trans.m[2][1] - T.y*trans.m[2][2]) > 
-				aRadii.y * absTrans22 + 
+
+	if (fabs(T.z*trans.m[2][1] - T.y*trans.m[2][2]) >
+				aRadii.y * absTrans22 +
 				bRadii.x * absTrans10 + bRadii.y * absTrans00)
 		return false;
-	
+
 	if (fabs(T.x*trans.m[0][2] - T.z*trans.m[0][0]) >
 				bRadii.y * absTrans21 + bRadii.z * absTrans11)
 		return false;
-	
-	if (fabs(T.x*trans.m[1][2] - T.z*trans.m[1][0]) > 
+
+	if (fabs(T.x*trans.m[1][2] - T.z*trans.m[1][0]) >
 				bRadii.x * absTrans21 + bRadii.z * absTrans01)
 		return false;
-	
-	if (fabs(T.x*trans.m[2][2] - T.z*trans.m[2][0]) > 
+
+	if (fabs(T.x*trans.m[2][2] - T.z*trans.m[2][0]) >
 				bRadii.x * absTrans11 + bRadii.y * absTrans01)
 		return false;
-	
-	if (fabs(T.y*trans.m[0][0] - T.x*trans.m[0][1]) > 
+
+	if (fabs(T.y*trans.m[0][0] - T.x*trans.m[0][1]) >
 				aRadii.y * absTrans00 +
 				bRadii.y * absTrans22 + bRadii.z * absTrans12)
 		return false;
-	
-	if (fabs(T.y*trans.m[1][0] - T.x*trans.m[1][1]) > 
+
+	if (fabs(T.y*trans.m[1][0] - T.x*trans.m[1][1]) >
 				aRadii.y * absTrans10 +
 				bRadii.x * absTrans22 + bRadii.z * absTrans02)
 		return false;
-	
-	if (fabs(T.y*trans.m[2][0] - T.x*trans.m[2][1]) > 
+
+	if (fabs(T.y*trans.m[2][0] - T.x*trans.m[2][1]) >
 				aRadii.y * absTrans20 +
 				bRadii.x * absTrans12 + bRadii.y * absTrans02)
 		return false;
-	
+
 	return true;
 }

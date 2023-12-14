@@ -2,8 +2,8 @@
 //    tVarArray.h
 //
 //    Modified tString.h to have a sort of string of variable type.  Size must
-//    be given.  Comparison is left out, a CmpVarArray could be derived from 
-//    this one for types T warranted to have < defined.  
+//    be given.  Comparison is left out, a CmpVarArray could be derived from
+//    this one for types T warranted to have < defined.
 //------------------------------------------------------------------------------
 
 #ifndef _TVARARRAY_H_
@@ -28,25 +28,25 @@
 
 //-----------------------------------------------------------------------------
 
-// Implement an array with a length that's stored here.  
+// Implement an array with a length that's stored here.
 
 template <class T>
 class VarArray
 {
-   int            len;
-   T              * array;
+	int            len;
+	T              * array;
 
 	void assign ( const T * inArr, int N, bool ownIt = false );
 
 public:
-   BitSet16       flags;
-   enum  { OwnsData = 1, };
-   
+	BitSet16       flags;
+	enum  { OwnsData = 1, };
+
 	VarArray()  { array = NULL; len = 0; flags.clear(); }
 	VarArray(const T * inArr, int N, bool ownIt = false );
 	VarArray(const VarArray&, bool ownIt = false );
 	~VarArray();
-   
+
 
 	typedef T value_type;
 	typedef T & reference;
@@ -71,13 +71,13 @@ public:
 	T & front();
 	const T & front() const;
 
-   // this is undefined memory:
+	// this is undefined memory:
 	// T & back();
 	// const T & back() const;
 
-   T & operator[](int);
-   operator int() const   { return len; }
-   const T & operator[](int) const;
+	T & operator[](int);
+	operator int() const   { return len; }
+	const T & operator[](int) const;
 
 	void operator= (const VarArray& p);
 	bool operator== (const VarArray& p) const;
@@ -88,137 +88,137 @@ public:
 
 //-----------------------------------------------------------------------------
 
-template <class T> 
+template <class T>
 inline void VarArray<T>::assign(const T * inData, int N, bool ownsIt )
 {
-   flags.clear();
+	flags.clear();
 	if(inData != NULL) {
-      if( ownsIt ){
-         array = const_cast<T *>(inData);
-         flags.set(OwnsData);
-      }
-      else{
-		   array = new T [ N ];
-		   memcpy( array, inData, sizeof(T) * N );
-      }
-      len = N;
+		if( ownsIt ){
+			array = const_cast<T *>(inData);
+			flags.set(OwnsData);
+		}
+		else{
+			array = new T [ N ];
+			memcpy( array, inData, sizeof(T) * N );
+		}
+		len = N;
 	}
 	else
 		array = NULL, len = 0;
 }
 
-template <class T> 
+template <class T>
 inline VarArray<T>::VarArray(const T * data, int N, bool ownsIt )
 {
 	assign(data,N,ownsIt);
 }
 
-template <class T> 
+template <class T>
 inline VarArray<T>::VarArray(const VarArray& va, bool ownsIt )
 {
 	assign(va.array, va.len, ownsIt );
 }
 
-template <class T> 
+template <class T>
 inline VarArray<T>::~VarArray()
 {
-   if( !flags.test(OwnsData) )
-	   delete [] array;
-   len = 0;
-   array = NULL;
-   flags.clear();
+	if( !flags.test(OwnsData) )
+		delete [] array;
+	len = 0;
+	array = NULL;
+	flags.clear();
 }
 
-template <class T> 
+template <class T>
 inline VarArray<T>::iterator VarArray<T>::begin()
 {
 	return array;
 }
 
-template <class T> 
+template <class T>
 inline VarArray<T>::const_iterator VarArray<T>::begin() const
 {
 	return array;
 }
 
-template <class T> 
+template <class T>
 inline VarArray<T>::iterator VarArray<T>::end()
 {
 	return array != NULL ? &array[len]: 0;
 }
 
-template <class T> 
+template <class T>
 inline VarArray<T>::const_iterator VarArray<T>::end() const
 {
 	return array != NULL ? &array[len]: 0;
 }
 
-template <class T> 
+template <class T>
 inline VarArray<T>::size_type VarArray<T>::length () const
 {
 	return array ? len : 0;
 }
 
-template <class T> 
+template <class T>
 inline VarArray<T>::size_type VarArray<T>::size() const
 {
 	return length();
 }
 
-template <class T> 
+template <class T>
 inline bool VarArray<T>::empty() const
 {
 	return length() == 0;
 }
 
-template <class T> 
+template <class T>
 inline T & VarArray<T>::front()
 {
 	AssertFatal(array != 0,"VA:front1" );
 	return array[0];
 }
 
-template <class T> 
+template <class T>
 inline const T & VarArray<T>::front() const
 {
 	AssertFatal(array != 0,"VA:front2" );
 	return array[0];
 }
 
-template <class T> 
+template <class T>
 inline T & VarArray<T>::operator[](int index)
 {
 	AssertFatal(array != NULL && index<len ,"VA:operator[]");
 	return array[index];
 }
 
-template <class T> 
+template <class T>
 inline const T & VarArray<T>::operator[](int index) const
 {
 	AssertFatal(array != NULL && index<len ,"VA:operator[]");
 	return array[index];
 }
 
-template <class T> 
+template <class T>
 inline void VarArray<T>::operator=(const VarArray& inVA )
 {
 	if (inVA.array != array) {
-      if( !flags.test(OwnsData) )
-		   delete [] array;
+		if( !flags.test(OwnsData) )
+			delete [] array;
 		assign(inVA.array, inVA.len, inVA.flags.test(OwnsData) );
 	}
 }
 
-template <class T> 
+template <class T>
 inline bool VarArray<T>::operator==(const VarArray& p) const
 {
 	AssertFatal(array != 0,"VA:operator==()");
-   if( len == N )
-	   return !memcmp( array, data, len*sizeof(T) );
-   return false;
+	if( len == N )
+		return !memcmp( array, data, len*sizeof(T) );
+	return false;
 }
 
-template <class T> 
+template <class T>
 inline bool VarArray<T>::operator!=(const VarArray& p) const
 {
 	AssertFatal(array != 0,"VA:operator!=()");

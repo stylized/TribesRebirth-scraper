@@ -24,9 +24,9 @@ protected: // create from serialization only
 
 // Attributes
 public:
-	
-    void DoBrushRotate(CPoint point, int DeltaX, int DeltaY);
-    void SetPalette(GFXPalette* Pal);
+
+	 void DoBrushRotate(CPoint point, int DeltaX, int DeltaY);
+	 void SetPalette(GFXPalette* Pal);
 	void SetTool(int Tool);
 	CTHREDView();
 	void SetTitle();
@@ -36,13 +36,13 @@ public:
 	CTHREDDoc* GetDocument();
 	UINT mViewType;
 
-    CRect selectRect;
-    BOOL  showSelectRect;
+	 CRect selectRect;
+	 BOOL  showSelectRect;
 	CButton	ViewButton;
 	CChildFrame * pFrame;
 
 protected:
-    void DrawSolid(ThredPolygon* poly, int color, TSRenderContext* rc, int vertex_dir);
+	 void DrawSolid(ThredPolygon* poly, int color, TSRenderContext* rc, int vertex_dir);
 
 // Operations
 public:
@@ -116,10 +116,10 @@ private:
 	double mZoomFactor;
 	int mShowBrush;
 	//int mViewAxis;
-    int m_LeftOp;
-    int m_RightOp;
+	 int m_LeftOp;
+	 int m_RightOp;
 	CPoint mStartPoint;
-    CPoint mLastCursorPos;
+	 CPoint mLastCursorPos;
 	CPoint mCurrentPoint;
 	CRenderCamera mCamera;
 
@@ -127,24 +127,24 @@ private:
 	double	m_YAxisRotation;	// In radians
 	double	m_ZAxisRotation;	// In radians
 
-    // For New 3space
-    TSRenderContext*      m_renderContext;
-    TSPointArray          DefaultPointArray;
+	 // For New 3space
+	 TSRenderContext*      m_renderContext;
+	 TSPointArray          DefaultPointArray;
 	TSPerspectiveCamera*  m_pTSCamera;
 	GFXSurface*           pBuffer;  // The view allocs/reallocs this on size updates & gives to r.c.
-    double                 nearPlane;
+	 double                 nearPlane;
 	double                 farPlane;
 	TSSceneLighting 	  m_GSceneLights;
-    bool                  ShiftIsDown;
-    bool                  CtrlIsDown;
-    bool                  AltIsDown;
-    bool                  TextureEditing;
+	 bool                  ShiftIsDown;
+	 bool                  CtrlIsDown;
+	 bool                  AltIsDown;
+	 bool                  TextureEditing;
 
 };
 
 #ifndef _DEBUG  // debug version in THREDView.cpp
 inline CTHREDDoc* CTHREDView::GetDocument()
-   { return (CTHREDDoc*)m_pDocument; }
+	{ return (CTHREDDoc*)m_pDocument; }
 #endif
 
 /////////////////////////////////////////////////////////////////////////////

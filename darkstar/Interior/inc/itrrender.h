@@ -22,7 +22,7 @@ class ITRLighting;
 class ITRRender
 {
   public:
-   static UInt32 PrefInteriorTextureDetail;
+	static UInt32 PrefInteriorTextureDetail;
 
   protected:
 	static ITRBitVector surfaceSet;
@@ -48,22 +48,22 @@ class ITRRender
 	int outsideBits;						// Outside visibility
 
 public:
-   struct VertexMapEntry {
-      int      localIndex[2];
-      UInt32   copiedFrameKey;
-      float    distance;
+	struct VertexMapEntry {
+		int      localIndex[2];
+		UInt32   copiedFrameKey;
+		float    distance;
 
-      Point3F  projectedPoint;
-      int      status;
-      Point4F  transformedPoint;
-      float    paDist;
-   };
+		Point3F  projectedPoint;
+		int      status;
+		Point4F  transformedPoint;
+		float    paDist;
+	};
 
-   struct VertexRenderMap {
-      VertexMapEntry* pVertexMap;
-      int             numEntries;
-      int             myKey;
-   };
+	struct VertexRenderMap {
+		VertexMapEntry* pVertexMap;
+		int             numEntries;
+		int             myKey;
+	};
 
   private:
 	//
@@ -79,12 +79,12 @@ public:
 
   public:
 	void render(TSRenderContext&         rc,
-	            ITRInstance*             instance);
-   int getOutsideVisibility() {
-      return outsideBits;
-   }
+					ITRInstance*             instance);
+	int getOutsideVisibility() {
+		return outsideBits;
+	}
 
-   // For separate vis queries (SimInterior)
+	// For separate vis queries (SimInterior)
 	int getOutsideVisibility(const Point3F& in_cameraPos, ITRInstance*);
 };
 

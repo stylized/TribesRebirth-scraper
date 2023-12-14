@@ -1,11 +1,11 @@
 //================================================================
-//   
+//
 // $Workfile:   g_cds.h  $
 // $Version$
 // $Revision:   1.5  $
-//   
+//
 // DESCRIPTION:
-//   
+//
 //================================================================
 
 #ifndef _G_CDS_H_
@@ -41,14 +41,14 @@ protected:
 	HWND		   hWnd;
  	Bool		   paletteSelected;
 	Point2I		m_offset;
-   ColorF      alphaColor;
-   float       alphaBlend;
+	ColorF      alphaColor;
+	float       alphaBlend;
 
-   ColorF      lastAlphaColor;
-   float       lastAlphaBlend;
+	ColorF      lastAlphaColor;
+	float       lastAlphaBlend;
 
-   Bool _setPalette(GFXPalette *lpPalette, Int32 in_start, Int32 in_count, Bool in_rsvPal = true);
-   void _setGamma();
+	Bool _setPalette(GFXPalette *lpPalette, Int32 in_start, Int32 in_count, Bool in_rsvPal = true);
+	void _setGamma();
 	void _lock(const GFXLockMode in_lockMode);
 	void _unlock();
 
@@ -58,26 +58,26 @@ public:
 	~GFXCDSSurface();
 
 	static Bool create(GFXSurface *&pSurface, Bool lPrimary, Int32 lWidth, Int32 lHeight, HWND hWnd, Point2I *off, Int32 bpp=8);
-   
+
 	void setHWND( HWND hWnd );
-   void setSurfaceAlphaBlend(ColorF *color, float alpha);
+	void setSurfaceAlphaBlend(ColorF *color, float alpha);
 
  	void flip();
 	void update(const RectI *rect = NULL);
-   void easyFlip();
+	void easyFlip();
 	void drawSurface(GFXSurface *lpSourceSurface, const RectI *in_subRegion, const Point2I *in_at);
 };
 
 inline void GFXCDSSurface::easyFlip()
 {
-   update();
+	update();
 }
 
 struct LogPal
 {
-    WORD         palVersion; 
-    WORD         palNumEntries; 
-    PALETTEENTRY color[256]; 
+	 WORD         palVersion;
+	 WORD         palNumEntries;
+	 PALETTEENTRY color[256];
 };
 
 class PaletteManager
@@ -89,7 +89,7 @@ class PaletteManager
 	PaletteManager();
 	void destruct(HDC dc);
 	HPALETTE select(HDC dc, GFXPalette *pPalette);
-   void animate16(HDC dc, LogPal *pal);
+	void animate16(HDC dc, LogPal *pal);
 	void animate(Int32 in_start, Int32 in_count, GFXPalette *pPalette);
 	void animate(Int32 in_start, Int32 in_count, PALETTEENTRY colors[256]);
 	HPALETTE getPalette() { return hPalette; }

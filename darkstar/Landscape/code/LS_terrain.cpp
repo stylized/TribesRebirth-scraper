@@ -1,14 +1,14 @@
 //----------------------------------------------------------------------------
-//   
+//
 //  $Workfile:   LS_cmplx.cpp  $
 //  $Version$
 //  $Revision:   1.00  $
-//    
+//
 //  DESCRIPTION:
 //        LandScape complex or compund methods
-//        
+//
 //  (c) Copyright 1996, Dynamix Inc.   All rights reserved.
-// 
+//
 //----------------------------------------------------------------------------
 
 #include "LS.h"
@@ -18,16 +18,16 @@
 
 void LandScape::terrain( int size, float _h )
 {
-    Matrix *real = new Matrix(size);
-    stack.push_front(real);
-    Matrix *imag = new Matrix(size);
-    stack.push_front(imag);
+	 Matrix *real = new Matrix(size);
+	 stack.push_front(real);
+	 Matrix *imag = new Matrix(size);
+	 stack.push_front(imag);
 
-    fillNormal(_h);
-    fft(1);              // perform forward fft
+	 fillNormal(_h);
+	 fft(1);              // perform forward fft
 
-    stack.pop_front();   // pop imaginaries back off the stack
-    delete imag;
+	 stack.pop_front();   // pop imaginaries back off the stack
+	 delete imag;
 }
 
 
@@ -105,8 +105,8 @@ void LandScape::plasma( int size, float deviation )
 	clr(0.0f);
 
 	Plasma pp;
-   pp.width = stack[0]->size;
-   pp.data = stack[0]->real;
+	pp.width = stack[0]->size;
+	pp.data = stack[0]->real;
 	pp.deviation = deviation;
 	pp.rand = &rand;
 
