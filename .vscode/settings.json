@@ -1,0 +1,11 @@
+{
+    "[c]": {
+        "editor.insertSpaces": false,
+        "editor.tabSize": 3
+    },
+    "[cpp]": {
+        "editor.insertSpaces": false,
+        "editor.tabSize": 3
+    },
+    "files.trimTrailingWhitespace": false
+}
