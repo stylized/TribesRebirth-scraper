@@ -25,7 +25,7 @@ public:
 		float tracerLength;
 	} *m_pBulletData;
 
-	struct TracerRenderImage : fxRenderImage
+	struct TracerRenderImage : SimRenderQueryImage
 	{
 		Point3F m_endPoint;
 		Point3F m_startPoint;
