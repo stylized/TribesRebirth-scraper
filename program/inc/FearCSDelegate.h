@@ -68,9 +68,9 @@ public:
 
 public: //private:
 
+	PlayerManager* playerManager;
 	UInt16 mPacketVersion;
 	DNet::VC* vcConnection;
-	PlayerManager* playerManager;
 
 	Vector<ServerInfo> mServerList;
 
