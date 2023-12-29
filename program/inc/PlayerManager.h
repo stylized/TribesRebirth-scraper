@@ -217,7 +217,7 @@ public: //private:
 	
 	char teamScoreHeading[MaxScoreString];
 	char clientScoreHeading[MaxScoreString];
-	int numClients;
+	UInt8 numClients;
 	int numBaseReps;
 	int curLoginId;
 	int numTeams;
