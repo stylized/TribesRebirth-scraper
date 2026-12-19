@@ -64,10 +64,8 @@ public:
 
 public: //private:
 
-	// TODO: Get real size;
 	static const size_t HashTableSize = 1024;
 
-	// TODO: Get real mask.
 	static const size_t HashTableMask = 1023;
 
 	bool isServer;

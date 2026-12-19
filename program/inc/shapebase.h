@@ -168,13 +168,13 @@ public:
 			Play, Stop, Pause
 		};
 		TSShapeInstance::Thread* thread; ///< Pointer to 3space data.
-		UInt32 state;        ///< State of the thread
+		Int32 sequence; ///< The animation sequence which is running in this thread.
 
+		UInt32 state : 2; ///< State of the thread
+		bool atEnd : 1; ///< Are we at the end of this thread?
+		bool forward : 1;
 
-		Int32 sequence;     ///< The animation sequence which is running in this thread.
-		SFX_HANDLE sound;        ///< Handle to sound.
-		bool atEnd;       ///< Are we at the end of this thread?
-		bool forward;
+		SFX_HANDLE sound; ///< Handle to sound.
 	} scriptThread[MaxScriptThreads];
 
 	bool blowedUpGood;

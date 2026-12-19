@@ -172,9 +172,8 @@ enum
 //#define DataBlockEventType SimRangeNum(FearTypeRange, 19)
 #define DropPointQueryType SimRangeNum(FearTypeRange, 20)
 
-// TODO: Real value
-#define TribesJetForce (SimMovementAppForce << 1)
-#define TribesRocketForce (SimMovementAppForce << 2)
+#define TribesJetForce (SimMovementAppForce << 5)
+#define TribesRocketForce (SimMovementAppForce << 6)
 
 // SimEvent Type ID
 enum EventId

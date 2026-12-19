@@ -112,7 +112,6 @@ public:
 	// TODO: Guess ShapeBase?
 	typedef ShapeBase Parent;
 
-	// TODO: Get real value
 	static const size_t MaxItemImages = 8;
 
 	// TODO Order maybe mirror with Item::ItemData
@@ -198,7 +197,7 @@ public:
 		ANIM_PDA = pdaaccess,
 		ANIM_FLIER = flyerroot,
 		ANIM_APC_RIDE = apcroot,
-		ANIM_STAND = root,
+		ANIM_STAND = crouchroot3,
 		ANIM_TUMBLE_LOOP = tumbleloop,
 		ANIM_DIE_GRAB_BACK = diegrabback,
 	};
@@ -345,8 +344,7 @@ public:
 	static int getItemType(const char* name);
 public: //private:
 
-	// TODO: find size
-	static const size_t MaxItemTypes = 256;
+	static const size_t MaxItemTypes = 200;
 
 	// TODO: find size
 	static const size_t ItemImageMaskBits = 3;

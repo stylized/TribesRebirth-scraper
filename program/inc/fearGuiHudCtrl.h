@@ -2,6 +2,8 @@
 
 #include "fearGuiControl.h"
 
+#define SnapDistance 1
+
 namespace FearGui
 {
 	class HudCtrl : public SimGui::Control
@@ -17,9 +19,6 @@ namespace FearGui
 
 	private:
 		Point2I hitPt;
-
-		// TODO: static const? some value? Is this set anywhere?
-		float SnapDistance;
 
 	protected:
 
