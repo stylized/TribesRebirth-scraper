@@ -7,5 +7,20 @@
         "editor.insertSpaces": false,
         "editor.tabSize": 3
     },
-    "files.trimTrailingWhitespace": false
+    "[yacc]": {
+        "editor.insertSpaces": false,
+        "editor.tabSize": 3
+    },
+    "[lex]": {
+        "editor.insertSpaces": false,
+        "editor.tabSize": 3
+    },
+    "files.trimTrailingWhitespace": false,
+    "files.associations": {
+        ".clang-format": "yaml",
+        "*.fsfx": "hlsl",
+        "chrono": "cpp",
+        "*.rh": "cpp",
+        "format": "cpp"
+    }
 }

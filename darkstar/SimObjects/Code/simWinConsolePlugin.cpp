@@ -207,7 +207,7 @@ void SimWinConsolePlugin::endFrame()
 								// If we've gone off the end of our array, wrap
 								// back to the beginning
 								if (iCmdIndex >= MAX_CMDS)
-									 iCmdIndex %= MAX_CMDS;
+									iCmdIndex %= MAX_CMDS;
 
 								// Put the new command into the array
 								strcpy(rgCmds[iCmdIndex ++], inbuf);

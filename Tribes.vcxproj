@@ -113,6 +113,7 @@
       <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;comctl32.lib;shell32.lib;advapi32.lib;uuid.lib;wsock32.lib;rpcrt4.lib;vfw32.lib;winmm.lib;ole32.lib;dsound.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <StackReserveSize>8000000</StackReserveSize>
       <StackCommitSize>1000000</StackCommitSize>
+      <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
     </Link>
     <MASM>
       <PreprocessorDefinitions>__MASM__;MSVC;%(PreprocessorDefinitions)</PreprocessorDefinitions>

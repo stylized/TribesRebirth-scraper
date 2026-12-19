@@ -245,9 +245,9 @@ void Vehicle::clientProcess (DWORD curTime)
 
 	if(interpDoneTime)
 	{
-		DWORD endInterpTime = min(curTime, interpDoneTime);
+		DWORD endInterpTime = min(curTime, (DWORD)interpDoneTime);
 
-		if(lastProcessTime < endInterpTime)
+		if((DWORD)lastProcessTime < endInterpTime)
 		{
 			float interval = endInterpTime - lastProcessTime;
 			Point3F rot = getRot();
@@ -266,7 +266,7 @@ void Vehicle::clientProcess (DWORD curTime)
 			interpDoneTime = 0;
 	}
 
-	while(lastProcessTime < curTime)
+	while((DWORD)lastProcessTime < curTime)
 	{
 		DWORD endTick = (lastProcessTime + 32) & ~0x1F;
 		if(endTick > curTime)

@@ -702,8 +702,7 @@ void FearDynamicDataPlugin::registerClassBegin(const char *className, const char
 			walk = walk->nextClass;
 		}
 		AssertFatal(walk != NULL, "Invalid superclass!");
-		int i;
-		for(i = 0; i < walk->fieldTableSize; i++)
+		for(size_t i = 0; i < walk->fieldTableSize; i++)
 		{
 			if(walk->fieldTable[i].fieldName)
 				tempFields.push_back(walk->fieldTable[i]);
@@ -953,7 +952,7 @@ static void setDataTypeAnimData(void *dptr, int argc, const char **argv)
 
 		ad->direction = atoi(argv[2]);
 		int flags = 0;
-		flags |= CMDConsole::getBool(argv[3]);
+		flags |= CMDConsole::getBool(argv[3]) << 0;
 		flags |= CMDConsole::getBool(argv[4]) << 1;
 		flags |= CMDConsole::getBool(argv[5]) << 2;
 		flags |= CMDConsole::getBool(argv[6]) << 3;
@@ -1358,7 +1357,7 @@ const char *FearDynamicDataPlugin::getDataField(StringTableEntry objectName, Str
 	DataBlockClass *cls = (DataBlockClass *) dat->pluginClass;
 	if(!cls)
 		return "False";
-	int startIndex = (((DWORD) slotName) >> 2) % cls->fieldTableSize;
+	size_t startIndex = (((DWORD) slotName) >> 2) % cls->fieldTableSize;
 	while(cls->fieldTable[startIndex].fieldName != slotName)
 	{
 		if(!cls->fieldTable[startIndex].fieldName) {

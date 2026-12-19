@@ -225,6 +225,7 @@ const UInt32	M_MAX_UINT32 =	0xffffffff;
 
 // Windows Values used by us.
 
+#undef INVALID_HANDLE_VALUE
 #define INVALID_HANDLE_VALUE (HANDLE)-1
 
 struct ColorX

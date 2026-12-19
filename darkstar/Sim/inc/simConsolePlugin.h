@@ -20,15 +20,13 @@ protected:
 
 public:
 	SimConsolePlugin();
+	virtual const char *consoleCallback(CMDConsole*,int id,int argc, const char *argv[]) override;
 	virtual ~SimConsolePlugin();
-	void init(CMDConsole* con,SimManager* mgr);
-	virtual void setManager(SimManager* mgr);
-
-	// Methods added by new plugins
-	virtual const char *consoleCallback(CMDConsole*,int id,int argc,const char *argv[]);
 	virtual void init();
+	virtual void setManager(SimManager* mgr);
 	virtual void startFrame();
 	virtual void endFrame();
+	void init(CMDConsole* con,SimManager* mgr);
 };
 
 #endif
