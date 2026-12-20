@@ -21,7 +21,7 @@ char * __cdecl AbstractClass::convertClassName( char const *rawClassName,
 	#ifdef _MSC_VER
 	char *pos = strstr( className, "class " );
 	if( pos )
-		strcpy( pos, pos + 6 );
+		memmove( pos, pos + 6, strlen(pos + 6) + 1 );
 	#endif
 
 	return className;
