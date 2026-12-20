@@ -101,7 +101,7 @@ class MultiHashMap {
 	entry_type  m_freeList;
 	entry_type* m_pSentries;
 
-	HashedCache(); // _must_ pass a hash function to the constructor...
+	MultiHashMap(); // _must_ pass a hash function to the constructor...
 };
 
 template<class Key, class Value>
