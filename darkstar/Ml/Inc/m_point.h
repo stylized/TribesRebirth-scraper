@@ -979,7 +979,7 @@ public:
 
 	//
 	Point3F();
-	explicit Point3F( const float _x, const float _y, const float _z );
+	explicit constexpr Point3F( const float _x, const float _y, const float _z );
 
 	// access operators
 	float& operator[](int i) { return (&x)[i]; }
@@ -1345,11 +1345,9 @@ inline Point3F::Point3F()
 {
 }
 
-inline Point3F::Point3F( const float _x, const float _y, const float _z )
+inline constexpr Point3F::Point3F( const float _x, const float _y, const float _z )
+	: x(_x), y(_y), z(_z)
 {
-	x = _x;
-	y = _y;
-	z = _z;
 }
 
 inline Point3F& Point3F::average( const Point3F& a,

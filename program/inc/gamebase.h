@@ -58,7 +58,8 @@ public:
 
 	virtual const Vector3F& getCompassRotation()
 	{
-		return Vector3F(1,0,0);
+		constexpr Vector3F x(1,0,0);
+		return x;
 	}
 public:
 
