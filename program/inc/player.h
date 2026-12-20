@@ -15,12 +15,12 @@ public:
 	int leftAction;
 	int rightAction;
 	bool jetting;
-	bool jumpAction;
 	bool crouching;
-	float turnRot;
-	float pitch;
+	bool jumpAction;
 	bool trigger;
 	int useItem;
+	float turnRot;
+	float pitch;
 
 	void write(BitStream* bstream, bool full = true, PlayerMove* prev = nullptr);
 	void read(BitStream* bstream, bool full = true, PlayerMove* prev = nullptr);
