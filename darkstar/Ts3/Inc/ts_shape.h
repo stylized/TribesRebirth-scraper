@@ -70,6 +70,8 @@ typedef Vector<ObjectInfo> objectList;
 class DLLAPI ObjectInstance
 {
 public:
+	virtual ~ObjectInstance() = default;
+
 	virtual void animate( ShapeInstance *pShapeInst ) {};
 	virtual void render( ShapeInstance *pShapeInst, RenderContext & rc ) {};
 
