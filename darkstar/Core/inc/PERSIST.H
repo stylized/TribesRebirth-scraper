@@ -295,6 +295,8 @@ class DLLAPI Base
 	// Objects may be loaded from or stored to a stream.
 
   public:
+	virtual ~Base() = default;
+
 	//---------------------------------------------------------------
 	// These two methods turn on/off object dictionary construction
 	// while writing persistant objects.
