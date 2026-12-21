@@ -1989,7 +1989,7 @@ bool PlayerManager::processEvent(const SimEvent *event)
 				break;
 
 			Sfx::Manager *sfx = Sfx::Manager::find(manager);
-			if(!rep)
+			if(!sfx)
 				break;
 			if(rep->chatSfxHandle)
 			{
