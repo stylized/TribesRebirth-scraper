@@ -482,12 +482,15 @@ bool Player::initResources(GameBase::GameBaseData *in_data)
 		// HACK Alert!
 		// Lower detail nodes are patch to reference the same
 		// transform as the highest detail.
-		TS::ShapeInstance::NodeInstance *node = image.shape->getNode(mountNode[i]);
-		for (int d = 1; d < image.shape->getShape().fDetails.size(); d++) {
-			image.shape->setDetailLevel(d);
-			int dn = image.shape->getNodeAtCurrentDetail(NodeMountName[i]);
-			if (dn != -1)
-				image.shape->getNode(dn)->fpTransform = node->fpTransform;
+		if (mountNode[i] != -1)
+		{
+			TS::ShapeInstance::NodeInstance *node = image.shape->getNode(mountNode[i]);
+			for (int d = 1; d < image.shape->getShape().fDetails.size(); d++) {
+				image.shape->setDetailLevel(d);
+				int dn = image.shape->getNodeAtCurrentDetail(NodeMountName[i]);
+				if (dn != -1)
+					image.shape->getNode(dn)->fpTransform = node->fpTransform;
+			}
 		}
 	}
 	image.shape->setDetailLevel(0);
@@ -753,64 +756,63 @@ void Player::updateAnimation(SimTime t)
 
 		if(!pickNewAnimation || newAnimation == currentAnimation || priorityOverride)
 		{
-			if(offsetList[currentAnimation].hasOffset)
+			if (currentAnimation != -1)
 			{
-				// rotate velocity into player's coordinate system:
-				Point3F relVel;
-				m_mul( getLinearVelocity(), getInvRotation(), &relVel);
-				float lspeed = m_dot(relVel, offsetList[currentAnimation].dir);
-
-				// anim travels offsetList.dist in 1 second
-				// we want to slow/speed it by (lspeed / animspeed) * time;
-
-				// only play if we were on the ground recently
-
-				if(lastContactCount < 8)
+				if (offsetList[currentAnimation].hasOffset)
 				{
-					float speedRatio = lspeed / offsetList[currentAnimation].dist;
-					if(speedRatio < 0.66)
-						speedRatio = 0.66f;
-					else if(speedRatio > 1.5)
-						speedRatio = 1.5;
+					// rotate velocity into player's coordinate system:
+					Point3F relVel;
+					m_mul(getLinearVelocity(), getInvRotation(), &relVel);
+					float lspeed = m_dot(relVel, offsetList[currentAnimation].dir);
 
+					// anim travels offsetList.dist in 1 second
+					// we want to slow/speed it by (lspeed / animspeed) * time;
 
-					myThread->AdvanceTime( float(time) * speedRatio *
-						data->animData[currentAnimation].direction);
-				}
-				else
-				{
-					if(gAnimateTransitions)
+					// only play if we were on the ground recently
+
+					if (lastContactCount < 8)
 					{
-						float curPos = myThread->getPosition();
-						if(curPos > 0.1)
-						{
-							playerTransition.fStartSequence = animIndex[currentAnimation];
-							playerTransition.fEndSequence = animIndex[currentAnimation];
-							playerTransition.fStartPosition = curPos;
-							playerTransition.fEndPosition = 0;
-							playerTransition.fDuration = 0.045;
-							transitionTime = 0.04;
-							if(!myThread->SetTransition(&playerTransition))
-							{
-								myThread->SetSequence(animIndex[currentAnimation]);
-								myThread->SetPosition(0);
-							}
-							else
-								myThread->AdvanceTime(0.005);
-						}
-					}
-					else
-						myThread->SetPosition(0);
-				}
-			}
-			else
-				myThread->AdvanceTime( float(time) *
-							data->animData[currentAnimation].direction);
+						float speedRatio = lspeed / offsetList[currentAnimation].dist;
+						if (speedRatio < 0.66)
+							speedRatio = 0.66f;
+						else if (speedRatio > 1.5)
+							speedRatio = 1.5;
 
-			if(pickNewAnimation && done && !myThread->getSequence().fCyclic)
-				myThread->SetPosition (data->animData[currentAnimation].direction > 0 ? 1.0 : 0.0);
+
+						myThread->AdvanceTime(float(time) * speedRatio *
+							data->animData[currentAnimation].direction);
+					} else
+					{
+						if (gAnimateTransitions)
+						{
+							float curPos = myThread->getPosition();
+							if (curPos > 0.1)
+							{
+								playerTransition.fStartSequence = animIndex[currentAnimation];
+								playerTransition.fEndSequence = animIndex[currentAnimation];
+								playerTransition.fStartPosition = curPos;
+								playerTransition.fEndPosition = 0;
+								playerTransition.fDuration = 0.045;
+								transitionTime = 0.04;
+								if (!myThread->SetTransition(&playerTransition))
+								{
+									myThread->SetSequence(animIndex[currentAnimation]);
+									myThread->SetPosition(0);
+								} else
+									myThread->AdvanceTime(0.005);
+							}
+						} else
+							myThread->SetPosition(0);
+					}
+				} else
+					myThread->AdvanceTime(float(time) *
+						data->animData[currentAnimation].direction);
+
+				if (pickNewAnimation && done && !myThread->getSequence().fCyclic)
+					myThread->SetPosition(data->animData[currentAnimation].direction > 0 ? 1.0 : 0.0);
+			}
 		}
-		else
+		else if (newAnimation != -1)
 		{
 			// got a new animation
 			// make a transition:
@@ -820,7 +822,7 @@ void Player::updateAnimation(SimTime t)
 			else
 				endpos = 0.99;
 
-			if(gAnimateTransitions)
+			if(gAnimateTransitions && currentAnimation != -1)
 			{
 				playerTransition.fStartSequence = animIndex[currentAnimation];
 				playerTransition.fEndSequence = animIndex[newAnimation];

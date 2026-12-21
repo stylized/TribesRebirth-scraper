@@ -95,7 +95,7 @@ bool ITRBitVector::iterator::next()
 {
 	if (!(bits & 0x7f)) {
 		UInt8* start = pos;
-		while (!*pos && pos < end)
+		while (pos < end && !*pos)
 			pos++;
 		if (pos >= end)
 			return false;

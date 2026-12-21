@@ -61,14 +61,17 @@ TerrainFile *createFileFromGridFile(GridFile *gf)
 			int g = (lmsrc >> 4) & 0xF;
 			int b = lmsrc & 0xF;
 
-			*((UInt16*)lightMap->getAddress(i,j)) =
+			int wrapped_i = (int)((unsigned int)i % block->getSize().x);
+			int wrapped_j = (int)((unsigned int)j % block->getSize().y);
+
+			*((UInt16*)lightMap->getAddress(wrapped_i,wrapped_j)) =
 					(r << 12) | ((r << 8) & 0x8) |
 					(g << 7) | ((g << 3) & 0xC) |
 					(b << 1) | (b >> 3);
 
 
-			BYTE *tMapPtr = baseTextureMap->getAddress(i,j);
-			GridBlock::Material *material = blk->getMaterial(i, j);
+			BYTE *tMapPtr = baseTextureMap->getAddress(wrapped_i,wrapped_j);
+			GridBlock::Material *material = blk->getMaterial(wrapped_i, wrapped_j);
 
 			if(material->index >= numMaterials)
 			{

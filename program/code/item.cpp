@@ -614,8 +614,13 @@ void Item::unpackUpdate(Net::GhostManager *gm, BitStream *stream)
 		if (stream->readFlag())
 			sensorKey = stream->readInt(7);
 		if (stream->readFlag()) {
-			if (SimNetObject* obj = gm->resolveGhost(stream->readInt(10)))
+			if (SimNetObject* obj = gm->resolveGhost(stream->readInt(10))) {
+				if(throwSource)
+					clearNotify(throwSource);
 				throwSource = dynamic_cast<GameBase*>(obj);
+				if (throwSource)
+					deleteNotify(throwSource);
+			}
 		}
 		isRotate = stream->readFlag();
 		isCollideable = stream->readFlag();

@@ -276,7 +276,7 @@ int ShapeInstance::Thread::findTriggerFrames( const Shape &shp,
 				Bool forward = pp->fRepeatCount > 0  ||
 						(!pp->fRepeatCount && pp->fPosition > prev->fPosition);
 
-				for ( int i = 0; i < seq.fNumFrameTriggers; i++ )
+				for ( int i = 0; i < seq.fNumFrameTriggers && trig_count < max_vals; i++ )
 				{
 					trig = &shp.getFrameTrigger( seq.fFirstFrameTrigger + i );
 
@@ -1372,6 +1372,8 @@ ShapeInstance::Thread::AdvancePosition( RealF deltaPosition, Bool startPath )
 		  "TS::ShapeInstance::Thread::AdvancePosition: invalid thread state" );
 			break;
 	}
+
+	AssertFatal( fPosition == fPosition, "NAN fPosition" );
 
 	if ( startPath ) // end path now...
 	{
