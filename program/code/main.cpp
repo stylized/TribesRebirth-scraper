@@ -485,10 +485,10 @@ void FearMain::onIdle()
 {
 	game->startFrame();
 	game->serverProcess();
-	if(cg.manager)
-		Sleep(0);
-	else
-		Sleep(1);
+	//if(cg.manager)
+	//	Sleep(0);
+	//else
+	//	Sleep(1);
 	game->clientProcess();
 	game->endFrame();
 }

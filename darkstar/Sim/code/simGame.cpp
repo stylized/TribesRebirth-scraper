@@ -973,7 +973,7 @@ void SimGame::advanceToTime(double time)
 {
 	// Give the Windows Socket thread to time to process async
 	// socket messages.  This is a hack for WinNT.
-	Sleep(0);
+	//Sleep(0);
 
 	WorldType w;
 	SimManager *oldManager = world[FOCUSED]->getManager();
