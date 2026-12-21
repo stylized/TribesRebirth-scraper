@@ -50,6 +50,7 @@ public:
 		const char* mapIcon;
 		Resource<GFXBitmap> iconBmp[2];
 
+		virtual ~GameBaseData() = default;
 		virtual void pack(BitStream* stream);
 		virtual void unpack(BitStream* stream);
 		GameBaseData();
