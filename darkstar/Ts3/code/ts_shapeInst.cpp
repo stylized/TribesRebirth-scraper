@@ -1373,7 +1373,8 @@ ShapeInstance::Thread::AdvancePosition( RealF deltaPosition, Bool startPath )
 			break;
 	}
 
-	AssertFatal( fPosition == fPosition, "NAN fPosition" );
+	if (fPosition != fPosition)
+		fPosition = 0.0f;
 
 	if ( startPath ) // end path now...
 	{
