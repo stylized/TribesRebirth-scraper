@@ -686,8 +686,9 @@ void FuncCallExprNode::eval(ExprEvalState *state)
 			ret = "False";
 		if(ret)
 		{
-			state->alloc(strlen(ret) + 1);
-			strcpy(state->baseAddr + state->curIndex, ret);
+			size_t size = strlen(ret) + 1;
+			state->alloc(size);
+			memmove(state->baseAddr + state->curIndex, ret, size);
 		}
 	}
 }
