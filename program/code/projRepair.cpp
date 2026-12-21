@@ -279,7 +279,7 @@ RepairEffect::RepairRenderImage::createSinSegments(const int in_line)
 void
 RepairEffect::RepairRenderImage::render(TS::RenderContext& io_rRC)
 {
-	if (m_attached == true) {
+	/*if (m_attached == true) {
 		AssertFatal(isCreated(), "no points?");
 		TS::PointArray* pArray = io_rRC.getPointArray();
 		GFXSurface* pSurface   = io_rRC.getSurface();
@@ -375,7 +375,7 @@ RepairEffect::RepairRenderImage::render(TS::RenderContext& io_rRC)
 			}
 		}
 		pSurface->setZTest(GFX_ZTEST_AND_WRITE);
-	}
+	}*/
 }
 
 bool
