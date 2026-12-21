@@ -773,7 +773,8 @@ void PlayerPSC::readPacket(BitStream *bstream, DWORD currentTime)
 
 		if(curGuiMode != newMode)
 		{
-			cg.playDelegate->setCurrentGuiMode(newMode);
+			if(cg.playDelegate)
+				cg.playDelegate->setCurrentGuiMode(newMode);
 			curGuiMode = newMode;
 		}
 		if(cg.playDelegate)
