@@ -356,8 +356,12 @@ void FearGame::clientProcess()
 	grp->processEvent(&event);
 
 	cg.lastTime = cg.currentTime;
-	double curTime = getTime();
-	cg.currentTime = curTime * 1000;
+
+	if (Console->getBoolVariable("Headless"))
+		cg.currentTime += 32;
+	else
+		cg.currentTime = getTime() * 1000;
+
 	Net::PacketStream::currentTime = cg.currentTime;
 
 	if(cg.psc)
@@ -371,9 +375,9 @@ void FearGame::clientProcess()
 	if(cg.packetStream)
 		cg.packetStream->checkPacketSend();
 
-	curTime = (cg.currentTime - cg.timeBase) * 0.001;
-	cg.clockTime += curTime - cManager->getCurrentTime();
-	cManager->advanceToTime(curTime);
+	double simTime = (cg.currentTime - cg.timeBase) * 0.001;
+	cg.clockTime += simTime - cManager->getCurrentTime();
+	cManager->advanceToTime(simTime);
 
 	SimSet *set = (SimSet *) cManager->findObject(MoveableSetId);
 	int s;
