@@ -240,6 +240,13 @@ void TSCommander::buildMap()
 	resetPos();
 	int i, j;
 
+	GFXDeviceManager *gfxDeviceManager = deviceManager.getGFXDeviceManager();
+
+	if (!gfxDeviceManager)
+	{
+		return;
+	}
+
 	Resource<GFXPalette> pal;
 	SimGroup *group = (SimGroup *) manager->findObject("GhostGroup");
 	if(group)
@@ -266,7 +273,7 @@ void TSCommander::buildMap()
 	boundsBox.fMax.y = 1024;
 	GFXBitmap *scratch = GFXBitmap::create(128, 128);
 
-	GFXSurface *mem = deviceManager.getGFXDeviceManager()->createMemSurface(scratch);
+	GFXSurface *mem = gfxDeviceManager->createMemSurface(scratch);
 	mem->setPalette(pal);
 
 	numTargets = 0;
