@@ -533,6 +533,10 @@ bool SimMovement::setPosition(TMat3F mat,bool force)
 
 bool SimMovement::stepPosition(TMat3F target,float minDist,float maxDist)
 {
+	if (!getSelfImage()) {
+		return false;
+	}
+
 	contact = false;
 	flags.clear(AtRest);
 
