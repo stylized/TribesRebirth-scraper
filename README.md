@@ -69,3 +69,82 @@ At a shared edge the game looks up the next block's first vertex. Keep
 the last row and column when building triangles within a block, since
 opposite edges can differ. The matrix includes vertices under empty
 terrain squares and excludes buildings and other mission objects.
+
+## Exporting interiors for SDForcer
+
+The exporter reads `InteriorShape` placements from each mission, resolves the
+mission-lit or base `.dis` file in the declared volumes and loads state zero's
+highest detail `.dig` geometry. It transforms the surfaces into the game's
+Z-up world coordinates before voxelizing all the shapes together. This
+preserves their spacing and includes indoor surfaces. Terrain, movable
+objects, props, textures, link surfaces and null materials are excluded.
+
+Use Python 3.12, NumPy, Open3D and a C++17 g++ on PATH. The build script
+downloads and verifies pinned copies of Eigen and the
+[SDForcer CPU converter](https://github.com/Voxoul/SDForcer/blob/273023f54b9e8d6eadc70ba8a3e3fba506130111/o-voxel/src/convert/flexible_dual_grid.cpp).
+It builds a standalone executable under `obj/ovoxel`. No GPU or model
+checkpoint is needed for the export.
+
+```powershell
+python scripts/build_ovoxel.py
+python scripts/interior_voxels.py path/to/base/missions --assets path/to/extra/volumes --jobs 3
+```
+
+The mission directory and its parent take priority over repeatable
+`--assets` directories. `--extra-mission` adds a specific external `.mis`.
+The default destination is `missions/interiors`. Inspect `manifest.json`
+for each map's sources, shape counts, volume warnings, voxel spacing and
+world transform. `--allow-missing` explicitly permits partial exports.
+Exclude maps with a nonempty `missing` object when complete geometry matters.
+
+### Reading a map
+
+Each map has one compressed O-Voxel NPZ. `coord` contains integer XYZ cells.
+`vertices` stores the local dual vertex as three bytes, and `intersected` packs
+X, Y and Z edge flags into bits 0, 1 and 2. `edge_t` and `edge_count` store
+crossing positions and counts. Following
+[SDForcer's reconstruction example](https://github.com/Voxoul/SDForcer/blob/273023f54b9e8d6eadc70ba8a3e3fba506130111/example_recon.py),
+`vertex_sdf` contains eight **unsigned** corner distances in Marching Cubes
+order, divided by four voxel widths and clamped to one. The arrays are
+aligned by row. The NPZ combines geometry and distances in one file.
+Use the included loader in an SDForcer environment with a loaded shape encoder.
+
+```python
+from scripts.interior_voxels import encoder_inputs
+
+z = encoder(*encoder_inputs("path/to/interiors/Raindance.npz"))
+```
+
+Recover the world position of every dual vertex with NumPy.
+
+```python
+import numpy as np
+
+with np.load("path/to/interiors/Raindance.npz") as grid:
+    unit = (grid["coord"] + grid["vertices"] / 255.0) / grid["resolution"]
+    xyz = (unit - 0.5) / grid["scale"] + grid["center"]
+```
+
+### Resolution
+
+Aim for **0.25 world units per voxel** where the cell budget permits.
+`--pitch` sets that target. The converter chooses a multiple of 16 per
+mission, up to 4096 for 8-bit latent coordinates after 16× downsampling.
+Dense maps use a coarser pitch to fit `--limit`, which defaults to the
+[training configuration's one million active cells](https://github.com/Voxoul/SDForcer/blob/273023f54b9e8d6eadc70ba8a3e3fba506130111/configs/scvae/sdforcer_shape_vae_f16c32_512.json).
+The actual world spacing is `1 / (resolution * scale)`.
+
+Run `python scripts/benchmark_interiors.py path/to/base/missions` to
+compare uncapped targets on DangerousCrossing, Raindance, Snowblind,
+Broadside and Stonehenge. The benchmark measures distance from source
+vertices and triangle centers to reconstructed dual-grid triangles with
+a fixed quad diagonal, before VAE encoding. The table pools distances
+across the five maps and reports the median fraction of crossed grid
+edges with multiple surface hits.
+
+| Target spacing | Total active cells | Multiple hits | 95th percentile error | 99th percentile error |
+|---:|---:|---:|---:|---:|
+| 1 | 381,255 | 3.180% | 0.22704 | 0.35551 |
+| 0.5 | 1,528,586 | 0.824% | 0.04098 | 0.13112 |
+| 0.375 | 2,729,689 | 0.588% | 0.01915 | 0.07670 |
+| 0.25 | 6,115,524 | 0.383% | 0.00479 | 0.03754 |
