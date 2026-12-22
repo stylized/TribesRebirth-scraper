@@ -65,7 +65,7 @@ class HuffmanProcessor
 
 	static HuffmanProcessor g_huffProcessor;
 
-	bool readHuffBuffer(BitStream* pStream, char* out_pBuffer);
+	bool readHuffBuffer(BitStream* pStream, char* out_pBuffer, bool chatMessage);
 	bool writeHuffBuffer(BitStream* pStream, const char* out_pBuffer, int maxLen);
 };
 
@@ -322,7 +322,12 @@ void BitStream::readNormalVector(Point3F * vec, int angleBitCount, int zBitCount
 void
 BitStream::readString(char buf[256])
 {
-	HuffmanProcessor::g_huffProcessor.readHuffBuffer(this, buf);
+	HuffmanProcessor::g_huffProcessor.readHuffBuffer(this, buf, false);
+}
+
+void BitStream::readChatString(char buf[256])
+{
+	HuffmanProcessor::g_huffProcessor.readHuffBuffer(this, buf, true);
 }
 
 void
@@ -452,8 +457,7 @@ HuffmanProcessor::determineIndex(HuffWrap& rWrap)
 }
 
 bool
-HuffmanProcessor::readHuffBuffer(BitStream* pStream,
-											char*      out_pBuffer)
+HuffmanProcessor::readHuffBuffer(BitStream* pStream, char* out_pBuffer, bool chatMessage)
 {
 	if (m_tablesBuilt == false)
 		buildTables();
@@ -472,7 +476,9 @@ HuffmanProcessor::readHuffBuffer(BitStream* pStream,
 					}
 				} else {
 					out_pBuffer[i] = m_huffLeaves[-(index+1)].symbol;
-					if(i == 0 && out_pBuffer[i] < 0) { --i; --len; skip32 = true; }
+					// Chat macros can start with ordinary high-bit text (e.g. a
+					// bullet). They carry no trailing 32-bit resource field.
+					if(!chatMessage && i == 0 && out_pBuffer[i] < 0) { --i; --len; skip32 = true; }
 					break;
 				}
 			}

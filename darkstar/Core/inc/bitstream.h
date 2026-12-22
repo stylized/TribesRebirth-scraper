@@ -66,7 +66,8 @@ public:
 	Bool    write(int size,const void* d);
 	Bool    read (int size,void* d);
 
-	void readString(char stringBuf[256]);
+	void readString(char stringBuf[256]) override;
+	void readChatString(char stringBuf[256]);
 	void writeString(const char *stringBuf, int maxLen=255);
 };
 

@@ -370,7 +370,7 @@ void PlayerSayEvent::unpack(SimManager *manager, Net::PacketStream *ps, BitStrea
 
 	sender = bs->readInt(12);
 	msgType = bs->readInt(5);
-	bs->readString(message);
+	bs->readChatString(message);
 	address.objectId = PlayerManagerId;
 }
 
@@ -988,10 +988,9 @@ static void pushFrontSLL( T * * listPtr, T * elemPtr )
 	* listPtr = elemPtr;
 }
 
-// Unhook the element from the given list.  Put it back in the free list if
-//  one is supplied.  Return value indicates if element was found and axed.
+// Unhook the element without changing its link to the rest of the list.
 template <class T>
-static bool unhookFromSLL( T * * listPtr, T * elemPtr, T * * freeList = 0 )
+static bool unhookFromSLL( T * * listPtr, T * elemPtr )
 {
 	T  * cl;
 	while((cl = *listPtr) != NULL)
@@ -999,8 +998,6 @@ static bool unhookFromSLL( T * * listPtr, T * elemPtr, T * * freeList = 0 )
 		if( cl == elemPtr )
 		{
 			* listPtr = cl->nextClient;
-			if( freeList )
-				pushFrontSLL( freeList, cl );
 			return true;
 		}
 		listPtr = reinterpret_cast<T**>(&(cl->nextClient));
@@ -1521,15 +1518,14 @@ void PlayerManager::removeClient(ClientRep *cr)
 
 	cr->name = NULL;
 	if( cr->isClientRep() ){
-		unhookFromSLL( & clientLink, cr, & clientFreeList );
+		unhookFromSLL( & clientLink, cr );
 		numClients--;
 	}
-	else{
-		// Need to put AI objects back into free list.
-		pushFrontSLL( & clientFreeList, cr );
-	}
+	// Both lists use nextClient. Reusing it sooner can splice the free
+	// list into baseRepLink when the most recently added client leaves.
 	unhookFromSLL( & baseRepLink, (BaseRep *)cr );
 	numBaseReps--;
+	pushFrontSLL( & clientFreeList, cr );
 
 	for(ClientRep *walk = clientLink; walk; walk = walk->nextClient)
 	{
@@ -2045,6 +2041,10 @@ bool PlayerManager::processEvent(const SimEvent *event)
 			{
 				TeamObjectiveEvent *evt = (TeamObjectiveEvent *) event;
 				ClientRep *me = findClient(manager->getId());
+				// Some servers send 32 objective rows. This client only has 24.
+				if(!me || me->team < -1 || me->team >= int(MaxTeams) - 1 ||
+					unsigned(evt->objNum) >= MAX_NUM_OBJECTIVES)
+					break;
 				strcpy(teamList[me->team+1].objectives[evt->objNum].text, evt->text);
 
 				//find the mission objectives page

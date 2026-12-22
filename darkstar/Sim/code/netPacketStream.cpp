@@ -631,6 +631,13 @@ bool PacketStream::onAdd()
 			SimObjectId managerId, myId;
 			demoReadFile.read(&managerId);
 			demoReadFile.read(&myId);
+			// Later recordings mark a two-byte protocol version in the server ID.
+			if(myId & 0x80000000u)
+			{
+				myId &= 0x7fffffff;
+				if(!demoReadFile.read(&demoVersion))
+					return false;
+			}
 			setId(myId);
 			SimGroupObjectIdEvent event1( managerId );
 			manager->processEvent( &event1 );

@@ -1,5 +1,6 @@
 #include <gamebase.h>
 #include <datablockmanager.h>
+#include <netPacketStream.h>
 #include <feardcl.h>
 #include <staticbase.h>
 #include <player.h>
@@ -100,21 +101,22 @@ void DataBlockEvent::unpack(SimManager *manager, Net::PacketStream *ps, BitStrea
 {
 	if(!verifyNotServer(manager))
 		return;
-	ps;
 
 	DataBlockManager *dbm = (DataBlockManager *) manager->findObject(DataBlockManagerId);
 
 	group = bstream->readInt(6);
-	gsize = bstream->readInt(8);
-	block = bstream->readInt(8);
+	// Version 1.1 recordings use full-width counts and -1 for an empty group.
+	const int width = ps->getDemoVersion() == 0x0101 ? 32 : 8;
+	gsize = bstream->readInt(width);
+	block = bstream->readInt(width);
+	if(width == 8 && block == 255)
+		block = -1;
 
-	if(block != 255)
+	if(block != -1)
 	{
 		data = dbm->createDataBlock(group);
 		data->unpack(bstream);
 	}
-	else
-		block = -1;
 	address.objectId = DataBlockManagerId;
 }
 

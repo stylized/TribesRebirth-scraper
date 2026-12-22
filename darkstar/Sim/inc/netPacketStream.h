@@ -46,6 +46,7 @@ class PacketStream : public SimGroup
 	char fileName[256];
 	FileWStream demoWriteFile;
 	FileRStream demoReadFile;
+	UInt16 demoVersion = 0;
 	float demoStartTime;
 	DWORD timeOffset;
 	DWORD nextEventTime;
@@ -143,6 +144,7 @@ public:
 
 	bool processEvent(const SimEvent *event);
 	Mode getStreamMode() { return streamMode; }
+	UInt16 getDemoVersion() const { return demoVersion; }
 	const char *getRecordingFileName() { return &(fileName[0]); }
 };
 
