@@ -5,12 +5,20 @@
 
 TerrainFile *createFileFromGridFile(GridFile *gf)
 {
+	// Terrain2 aliases the grid's material map with a fixed 256-cell stride.
+	// Other grid sizes must use SimTerrain's native grid renderer. Wrapping
+	// the coordinates alone still writes outside a smaller material map.
+	GridBlock *block = gf->getBlock(Point2I(0,0));
+	if(!block || block->getSize().x != TerrainBlock::BlockSize - 1 ||
+		block->getSize().y != TerrainBlock::BlockSize - 1 ||
+		!block->getLightMap() || block->getLightMapWidth() != TerrainBlock::BlockSize)
+		return nullptr;
+
 	TerrainFile *ret = new TerrainFile;
 	ret->squareSize = 8;
 
 	int i, j;
 
-	GridBlock *block = gf->getBlock(Point2I(0,0));
 	BYTE textureVals[256];
 	TSMaterialList *materialMap = gf->getMaterialList();
 

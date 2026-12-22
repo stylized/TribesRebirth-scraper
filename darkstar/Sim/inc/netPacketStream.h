@@ -125,13 +125,13 @@ public:
 	void connectionDied();
 	void disconnect();
 
-	void processRecorder(DWORD time);
+	void processRecorder(DWORD time, bool deferPlaybackEnd = false);
 	void checkMaxRate();
 	DWORD getAverageRTT();
 	DWORD getUpdateDelay() {return curRate.updateDelay;}
 	void checkPacketSend();
 	void sendRemoteEvent(const SimEvent *event, bool deliverThroughGhostManager=false);
-	void handlePacket(BYTE *data, int datalen);
+	bool handlePacket(BYTE *data, int datalen);
 	void handleNotify(DWORD notifyKey, bool recvd);
 
 	bool onSimTimerEvent(const SimTimerEvent *event);

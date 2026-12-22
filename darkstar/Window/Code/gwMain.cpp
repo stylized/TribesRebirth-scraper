@@ -122,21 +122,9 @@ int PASCAL WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance,
 	//
 	GWMain::cmdLine = lpszCmdLine;
 	GWMain::processedCmdLine.clear();
-	const char* tokCmdLine;
-
-	char* searchLine = new char[strlen(lpszCmdLine) + 1];
-	strcpy(searchLine, lpszCmdLine);
-	while ((tokCmdLine = strtok(searchLine, " \t")) != NULL) {
-		// search the same line...
-		searchLine = NULL;
-
-		Int32 strSize = strlen(tokCmdLine) + 1;
-		char* cmd = new char[strSize];
-		strcpy(cmd, tokCmdLine);
-
-		GWMain::processedCmdLine.push_back(cmd);
-	}
-	delete [] searchLine;
+	// The CRT has already parsed quoting, including recording paths with spaces.
+	for(int i = 1; i < __argc; ++i)
+		GWMain::processedCmdLine.push_back(__argv[i]);
 
 	if (!GWMain::hPrevInstance)
 		GWMain::pMain->initApplication();

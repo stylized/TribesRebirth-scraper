@@ -186,7 +186,7 @@ void PacketStream::handleNotify(DWORD notifyKey, bool recvd)
 	freeNotifyHead(noteHead);
 }
 
-void PacketStream::handlePacket(BYTE *data, int len)
+bool PacketStream::handlePacket(BYTE *data, int len)
 {
 	BitStream bstream(data, len);
 	if(streamMode == RecordMode)
@@ -242,9 +242,10 @@ void PacketStream::handlePacket(BYTE *data, int len)
 			CSDelegate *delegate = (CSDelegate *) manager->findObject(SimCSDelegateId);
 			if(delegate)
 				delegate->onConnectionError(this, error);
-			return;
+			return false; // onConnectionError may have deleted this stream
 		}
 	}
+	return true;
 }
 
 void PacketStream::checkMaxRate()
@@ -419,7 +420,7 @@ void PacketStream::endRecording()
 	}
 }
 
-void PacketStream::processRecorder(DWORD time)
+void PacketStream::processRecorder(DWORD time, bool deferPlaybackEnd)
 {
 	if(streamMode == PlaybackMode)
 	{
@@ -451,17 +452,37 @@ void PacketStream::processRecorder(DWORD time)
 				{
 					UInt16 len;
 					demoReadFile.read(&len);
+					if(demoReadFile.getStatus() != STRM_OK || len > sizeof(buf))
+					{
+						endPlayback();
+						return;
+					}
 					demoReadFile.read(len, buf);
+					if(demoReadFile.getStatus() != STRM_OK)
+					{
+						endPlayback();
+						return;
+					}
 					currentTime = timeOffset + nextEventTime;
-					handlePacket(buf, len);
+					if(!handlePacket(buf, len))
+						return;
 				}
 				else
 				{
+					if(destIdx >= objectList.size())
+					{
+						endPlayback();
+						return;
+					}
 					PacketStreamClient *cl = (PacketStreamClient *) objectList[destIdx];
 					cl->processRecorderStream(&demoReadFile, nextEventTime + timeOffset);
 				}
 				nextEventTime = 0xFFFFFFFF;
 				demoReadFile.read(&nextEventTime);
+				// The final packet can contain moves and events for this tick.
+				// Leave the ghosts alive until the client has simulated it.
+				if(deferPlaybackEnd && nextEventTime == 0xFFFFFFFF)
+					return;
 			}
 			else
 				return;
@@ -540,7 +561,8 @@ bool PacketStream::onSimTimerEvent(const SimTimerEvent *)
 				{
 					// it's a packet for me, so I'll just read it in and handle it.
 					demoReadFile.read(len, buf);
-					handlePacket(buf, len);
+					if(!handlePacket(buf, len))
+						return true;
 				}
 			}
 			else

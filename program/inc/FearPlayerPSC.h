@@ -99,6 +99,8 @@ public: //private:
 	PlayerManager* playerManager;
 	int lastPlayerMove;
 	int firstMoveSeq;
+	int dumpMoveIndex = 0;
+	PlayerMove idleMove;
 
 	float targetFov;
 	float fovStartTime;

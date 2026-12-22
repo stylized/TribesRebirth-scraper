@@ -31,6 +31,7 @@
 #include "FearPlayerPSC.h"
 
 #include "fearGlobals.h"
+#include "demoDump.h"
 #include "vehicle.h"
 #include "stringTable.h"
 #include "dataBlockManager.h"
@@ -583,7 +584,9 @@ void Player::serverProcess(DWORD curTime)
 
 void Player::updateMove(PlayerMove *curMove, bool server)
 {
-	server;
+	const bool dump = !server && DemoDump::active();
+	if(dump)
+		DemoDump::beginMove(this, *curMove);
 
 	for (int i = 0; i < MaxItemImages; i++)
 		updateImageState(i,0.032);
@@ -834,6 +837,8 @@ void Player::updateMove(PlayerMove *curMove, bool server)
 		damageFlash = 0;
 
 	setBoundingBox();
+	if(dump)
+		DemoDump::endMove(this);
 }
 
 //-------------------------------------------------------------------------------------

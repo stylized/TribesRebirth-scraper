@@ -10,10 +10,10 @@
 class PlayerMove
 {
 public:
-	int forwardAction;
-	int backwardAction;
-	int leftAction;
-	int rightAction;
+	float forwardAction;
+	float backwardAction;
+	float leftAction;
+	float rightAction;
 	bool jetting;
 	bool crouching;
 	bool jumpAction;

@@ -143,7 +143,6 @@ def packet_events(packet):
                     yield "matchstarted", ""
                 elif message.startswith("match starts in "):
                     yield "countdown", ""
-        # These two wire IDs differ from the provisional ones in FearDcl.h.
         elif tag == 1104:  # MissionResetEvent
             yield "reset", ""
         elif tag == 1113:  # TeamObjectiveEvent

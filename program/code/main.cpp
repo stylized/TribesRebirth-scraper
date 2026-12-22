@@ -36,6 +36,7 @@
 #include <feardynamicdataplugin.h>
 #include "simGame.h"
 #include "fearglobals.h"
+#include "demoDump.h"
 #include "netPacketStream.h"
 #include "FearCSDelegate.h"
 #include "simCanvas.h"
@@ -357,7 +358,7 @@ void FearGame::clientProcess()
 
 	cg.lastTime = cg.currentTime;
 
-	if (Console->getBoolVariable("Headless"))
+	if (DemoDump::active())
 		cg.currentTime += 32;
 	else
 		cg.currentTime = getTime() * 1000;
@@ -371,7 +372,7 @@ void FearGame::clientProcess()
 	if(cg.csDelegate)
 		cg.csDelegate->process();
 	if(cg.packetStream)
-		cg.packetStream->processRecorder(cg.currentTime);
+		cg.packetStream->processRecorder(cg.currentTime, DemoDump::active());
 	if(cg.packetStream)
 		cg.packetStream->checkPacketSend();
 
@@ -379,29 +380,21 @@ void FearGame::clientProcess()
 	cg.clockTime += simTime - cManager->getCurrentTime();
 	cManager->advanceToTime(simTime);
 
-	SimSet *set = (SimSet *) cManager->findObject(MoveableSetId);
-	int s;
-
-	for(s = 0; s < set->size(); s++)
+	DemoDump::beginTick();
+	const SimObjectId updateSets[] = { MoveableSetId, PlayerSetId, ObserverSetId };
+	for(SimObjectId id : updateSets)
 	{
-		GameBase *b = static_cast<GameBase *>((*set)[s]);
-		if(b->getLastProcessTime() != cg.currentTime)
-			b->clientProcess(cg.currentTime);
+		SimSet *set = static_cast<SimSet *>(cManager->findObject(id));
+		for(int s = 0; s < set->size(); s++)
+		{
+			GameBase *b = static_cast<GameBase *>((*set)[s]);
+			if(DemoDump::active())
+				DemoDump::clientProcess(b);
+			else if(b->getLastProcessTime() != cg.currentTime)
+				b->clientProcess(cg.currentTime);
+		}
 	}
-	set = (SimSet *) cManager->findObject(PlayerSetId);
-	for(s = 0; s < set->size(); s++)
-	{
-		GameBase *b = static_cast<GameBase *>((*set)[s]);
-		if(b->getLastProcessTime() != cg.currentTime)
-			b->clientProcess(cg.currentTime);
-	}
-	set = (SimSet *) cManager->findObject(ObserverSetId);
-	for(s = 0; s < set->size(); s++)
-	{
-		GameBase *b = static_cast<GameBase *>((*set)[s]);
-		if(b->getLastProcessTime() != cg.currentTime)
-			b->clientProcess(cg.currentTime);
-	}
+	DemoDump::endTick();
 
 	Sfx::Manager *sfx = Sfx::Manager::find(manager);
 	if(sfx && cg.psc)
@@ -510,6 +503,7 @@ void checkHeap()
 
 void FearMain::onExit()
 {
+	DemoDump::finish();
 	checkHeap();
 
 	// Evaluate the default onExit script

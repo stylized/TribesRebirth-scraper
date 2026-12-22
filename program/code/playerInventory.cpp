@@ -988,7 +988,9 @@ void Player::setImageState(int imageSlot, ItemImageEntry::State state)
 	}
 	if (itemImage.animThread && itemImage.animThread->getSequence().fCyclic)  {
 		itemImage.animThread->setTimeScale(1.0);
-		while (itemImage.animThread->getPosition() != 0)
+		// A cyclic sequence can wrap back to the same position on a seek.
+		// Retrying until an exact floating-point zero can hang playback.
+		if (itemImage.animThread->getPosition() != 0)
 			itemImage.animThread->SetPosition(0);
 		itemImage.animThread->setTimeScale(0);
 	}

@@ -229,9 +229,6 @@ enum EventId
 	//AIObjectType,
 
 
-	TeamObjectiveEventType = 1151, //  Needs testing.
-
-	PlayerCommandEventType = 40000, //  Needs testing.
 	PlayerSelectCmdrEventType = 50000, //  Needs testing.
 
 
@@ -241,13 +238,15 @@ enum EventId
 	PlayerRemoveEventType = 1100, //  Confirmed correct.
 	DeltaScoreEventType = 1101, //  Confirmed correct.
 	TeamAddEventType = 1103, //  Confirmed correct.
+	MissionResetEventType = 1104,
 
 
 	PlayerTeamChangeEventType = 1106, //  Confirmed correct.
 	PlayerSayEventType = 1107, //  Confirmed correct.
+	PlayerCommandEventType = 1109,
 
 	DataBlockEventType = 1112, //  Confirmed correct.
-	MissionResetEventType = 1113, //  Needs testing.
+	TeamObjectiveEventType = 1113,
 	LocSoundEventType = 1116, //  Confirmed correct.
 
 	TargetNameEventType = 1117,

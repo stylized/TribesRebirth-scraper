@@ -7,6 +7,7 @@
 
 class Vehicle : public StaticBase
 {
+	friend class DemoWriter;
 	typedef StaticBase Parent;
 
 	DECLARE_PERSISTENT(Vehicle);

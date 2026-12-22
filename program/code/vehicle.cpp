@@ -6,6 +6,7 @@
 
 #include <simNetObject.h>
 #include "vehicle.h"
+#include "demoDump.h"
 #include "sfx.strings.h"
 #include "esfObjectTypes.h"
 #include "debris.h"
@@ -49,6 +50,7 @@ Vehicle::Vehicle()
 	gunCount = 0;
 
 	desiredSpeed = speed = 0;
+	lift = 0;
 	fireCount = 0;
 	waitTime = 0;
 
@@ -856,7 +858,11 @@ void Vehicle::ghostSetMove(PlayerMove *move, Point3F *newPos, Point3F *newRot, f
 	updateSkip = 0;
 	while(t < endTime)
 	{
+		if(DemoDump::active())
+			DemoDump::beginMove(this, lastPlayerMove);
 		updateMove(&lastPlayerMove, 0.032);
+		if(DemoDump::active())
+			DemoDump::endMove(this);
 		t += 32;
 	}
 	updateSkip = skipCount;

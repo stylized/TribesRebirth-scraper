@@ -1,5 +1,6 @@
 #include "sim.h"
 #include "FearPlayerPSC.h"
+#include "demoDump.h"
 #include "player.h"
 #include "feardcl.h"
 
@@ -74,6 +75,8 @@ const char *PlayerPSC::validateFov(CMDConsole*,int id,int argc, const char *argv
 
 	return 0;
 }
+
+static_assert(sizeof(PlayerMove) == 32, "Recordings store raw 32-byte moves");
 
 PlayerMove::PlayerMove()
 {
@@ -160,7 +163,10 @@ PlayerPSC::PlayerPSC(bool in_isServer)
 PlayerPSC::~PlayerPSC()
 {
 	if(!isServer && cg.psc == this)
+	{
+		DemoDump::finish();
 		cg.psc = 0;
+	}
 }
 
 
@@ -310,6 +316,9 @@ void PlayerMove::read(BitStream *bstream, bool full, PlayerMove *prev)
 
 PlayerMove *PlayerPSC::getClientMove(DWORD time)
 {
+	if(DemoDump::active())
+		return dumpMoveIndex < moves.size() ? &moves[dumpMoveIndex] : &idleMove;
+
 	if(moves.size() == 30)
 		return NULL;
 
@@ -323,6 +332,10 @@ PlayerMove *PlayerPSC::getClientMove(DWORD time)
 
 void PlayerPSC::clientCollectInput(DWORD startTime, DWORD endTime)
 {
+	// Advance past the move used last tick unless we ran out of recorded input.
+	if(DemoDump::active() && dumpMoveIndex < moves.size())
+		dumpMoveIndex++;
+
 	if (firstPerson && camDist)
 	{
 		camDist -= CAM_SPEED * (endTime - startTime) * 0.001;
@@ -782,6 +795,8 @@ void PlayerPSC::readPacket(BitStream *bstream, DWORD currentTime)
 
 		Int32 lastMove = bstream->readInt(32);
 		Int32 popMoves = lastMove - firstMoveSeq;
+		if(DemoDump::active() && popMoves > 0)
+			dumpMoveIndex = max(0, dumpMoveIndex - popMoves);
 
 		for(int i = 0; i < pmvec.size(); i++)
 			moves.push_back(pmvec[i]);
@@ -819,9 +834,18 @@ void PlayerPSC::readPacket(BitStream *bstream, DWORD currentTime)
 //				camDist = 0;
 			}
 			controlObject->readPacketData(bstream);
-			DWORD ct = (currentTime-1) & ~0x1F;
-
-			controlObject->setLastProcessTime(ct - ((moves.size() - 1) << 5));
+			if(DemoDump::active())
+			{
+				// The server sends the state just before the first remaining move.
+				// Execute only that move, even when several are still outstanding.
+				dumpMoveIndex = 0;
+				controlObject->setLastProcessTime(cg.currentTime - 32);
+			}
+			else
+			{
+				DWORD ct = (currentTime-1) & ~0x1F;
+				controlObject->setLastProcessTime(ct - ((moves.size() - 1) << 5));
+			}
 		}
 		else
 		{
@@ -1024,7 +1048,9 @@ void PlayerPSC::notifyPlaybackOver()
 	// a demo finished playing back,
 	// notify the game via a console call.
 	cg.packetStream = 0;
-	Console->executef(3, "schedule", "onPlaybackFinished();", "0");
+	bool quit = DemoDump::active() && Console->getBoolVariable("dumpDemo");
+	DemoDump::finish();
+	Console->executef(3, "schedule", quit ? "quit();" : "onPlaybackFinished();", "0");
 }
 DWORD gPlayerZoomChangeTime = 0;
 

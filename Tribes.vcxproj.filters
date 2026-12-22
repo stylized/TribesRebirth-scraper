@@ -283,6 +283,7 @@
     <ClCompile Include="program\code\editCamera.cpp" />
     <ClCompile Include="program\code\explosion.cpp" />
     <ClCompile Include="program\code\f_base.cpp" />
+    <ClCompile Include="program\code\demoDump.cpp" />
     <ClCompile Include="program\code\FearCSDelegate.cpp" />
     <ClCompile Include="program\code\FearDynamicDataPlugin.cpp" />
     <ClCompile Include="program\code\FearGuiAbort.cpp" />

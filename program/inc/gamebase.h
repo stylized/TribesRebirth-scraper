@@ -20,6 +20,7 @@ class GameBase : public SimMovement
 	friend class SensorManager;
 	friend class PlayerPSC;
 	friend class FearGame;
+	friend class DemoWriter;
 
 protected:
 	// TODO: Values

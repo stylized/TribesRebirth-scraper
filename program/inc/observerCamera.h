@@ -5,6 +5,7 @@
 
 class ObserverCamera : public GameBase
 {
+	friend class DemoWriter;
 	// TODO: Guess GameBase
 	typedef GameBase Parent;
 

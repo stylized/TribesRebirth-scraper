@@ -39,6 +39,9 @@ public:
 	EventManager();
 	~EventManager();
 
+	// Optional per-stream observer, called in delivery order before dispatch.
+	void (*onEventReceived)(const SimEvent *) = nullptr;
+
 	void packetDropped(DWORD key);
 	void packetReceived(DWORD key);
 	bool sendEvent(SimEvent *event);

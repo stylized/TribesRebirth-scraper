@@ -262,7 +262,11 @@ bool EventManager::sendEvent(SimEvent *event)
 {
 	SimObject *obj = event->address.resolve(manager);
 	if(obj && !obj->isDeleted())
+	{
+		if(onEventReceived)
+			onEventReceived(event);
 		obj->processEvent(event);
+	}
 	delete event;
 	return getLastError()[0] == 0;
 }

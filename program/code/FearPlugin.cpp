@@ -25,6 +25,7 @@
 #include "PlayerManager.h"
 #include "fearPlayerPSC.h"
 #include "fearCSDelegate.h"
+#include "demoDump.h"
 #include "netGhostManager.h"
 #include "fearGlobals.h"
 #include "FearGuiTSCommander.h"
@@ -3776,6 +3777,7 @@ void FearPlugin::init()
 
 	// Misc functions
 	console->addCommand(0, "version", c_version);
+	console->addCommand(0, "dumpDemo", DemoDump::command);
 	console->addCommand(0, "timeStamp", c_timeStamp);
 	console->addCommand(0, "sprintf", c_sprintf);
 	console->addCommand(0, "getIntegerTime", c_getIntTime);
