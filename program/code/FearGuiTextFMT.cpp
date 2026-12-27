@@ -59,7 +59,7 @@ void FearGuiFormattedText::onPreRender()
 
 void FearGuiFormattedText::setScriptValue(const char *text)
 {
-	int newXExt = parent ? parent->extent.x : 100;
+	int newXExt = parent && parent->extent.x > 0 ? parent->extent.x : 100;
 
 	formatControlString(text, newXExt, false, true);
 	resize(position, Point2I(newXExt, getHeight() + 4));
